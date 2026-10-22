@@ -60,6 +60,8 @@ notes/
 analysis/
   *.py                85 个分析/生成脚本
   data/               符号表、函数映射、对象匹配等 CSV/JSON
+tools/
+  rebuild_cn_artifacts.py  从 ROM 重建 cn_obj/*.o 与 cn_src/*.s
 recon/fomt_cn/
   Makefile            构建入口（由 analysis/gen_assets.py 生成）
   fomt_cn.lds         链接脚本：每个区域的地址钉死
@@ -79,6 +81,49 @@ recon/fomt_cn/
 - 字体图集（6,921 张 PNG）、参考字库等大文件
 
 ---
+
+## 源码 vs 生成物（为什么仓库里有 `.o`）
+
+这是最容易被误解的一点，先说清楚：
+
+### 37 个 C++ 对象：**仓库里没有 `.o`**
+
+它们由上游 `ref/fomt/src/*.cc` 在构建时现编，本仓库只保留引用。
+你把 ROM 和上游工程放好，`make` 就会编出来。
+
+### 17 个汉化版专用产物：**必须带 `.o` / `.s`**
+
+| 目录 | 数量 | 为什么不能只存源码 |
+|---|---|---|
+| `recon/fomt_cn/cn_obj/*.o` | 15 | 由「上游对象」+「汉化 ROM 里的地址/字节」**合成**，合成需要 ROM |
+| `recon/fomt_cn/cn_src/*.s` | 2 | 同上，只是产出汇编（`item_cn.s`、`scene_cn.s`） |
+| `recon/fomt_cn/cn_cxx/*.cc` | 2 | 汉化版**真实源码差异**（数组步长、删掉的分支），是源码 |
+
+也就是说：
+
+- `cn_cxx/*.cc` 是**真源码**（汉化版相对美版改了逻辑）；
+- `cn_obj/*.o` / `cn_src/*.s` 是**生成物**（地址类字面量、`bl` 目标从汉化 ROM 取），
+  它们不是"手写源码"，也不该手工修改。
+
+### 想自己从 ROM 重建这些产物
+
+```bash
+python tools/rebuild_cn_artifacts.py            # 全部重建
+python tools/rebuild_cn_artifacts.py field m4a  # 只重建指定项
+```
+
+脚本会临时借用 `ref/fomt` 的构建目录（用汉化版 `.def` 编译 `item`、
+用 `cn_cxx/` 的源码替换 `field` / `code_0800E2E4`），**跑完自动还原**，
+不会破坏美版构建。
+
+重建完照常验证：
+
+```bash
+cd recon/fomt_cn && make clean && make && make compare   # hmcn.gba: OK
+```
+
+> 如果哪天发现仓库里的 `.o` 和源码/ROM 对不上，跑一遍这个脚本即可；
+> 这也是把 `.o` 放进仓库的前提——**它随时可以被重新推导出来**。
 
 ## 如何搭建环境
 
