@@ -1,0 +1,85 @@
+# fomt_cn — Harvest Moon: Mineral Town (CN) reconstruction
+
+Baseline: [StanHash/fomt](https://github.com/StanHash/fomt) (US decompilation).
+Target ROM: `HMCN.gba` (A4NJ base + CN patch, 8 MiB).
+
+Goal of this tree: **reach Stan's coverage first**, then fill the CN-specific parts.
+
+## Layout
+
+```
+fomt_cn/
+  include/     headers copied from Stan (39 files)
+  src/         C++/C sources from Stan (40 .cc -> .cpp, m4a.c, pure_virtual.c)
+               plus src/crt0.s, src/m4a_1.s (hand-written asm in Stan too)
+  asm/         2901 functions disassembled from HMCN.gba, grouped by Stan's
+               asm file (main.s, interrupt.s, code_entities.s, ...)
+  data/        (to be generated: data.s / start.s / event.s / font / unknown)
+  MAPPING.csv  our_addr, stan_addr, name, file, mode, size
+```
+
+## Naming / address convention
+
+- Labels in `asm/` follow **Stan's (US) names** (`func_0803A8A4`, `AgbMain`, ...),
+  so the files diff directly against Stan's repo.
+- Every function header records **our** address and ROM offset:
+  `@ func_0803A8A4   stan 0x0803A8A4   ours 0x0803A638 (rom 0x03A638)`
+- Functions with no Stan match are `sub_<our GBA address>`.
+- Branch targets are converted to labels (`bl AgbMain`, `b .L080001C6`).
+
+## Address mapping
+
+The code is almost identical to Stan's US build, but **not at a constant offset**:
+function sizes differ slightly, so the delta drifts.
+
+Known deltas (our address minus Stan address):
+
+| region | delta |
+|---|---|
+| 0x0800018C (AgbMain) | 0 |
+| 0x08020060 | -0x26C |
+| 0x0803A8A4 | -0x26C |
+| 0x0809E804 | ~-0x5C8 |
+| 0x080D102C (Unpack) | -0x848 |
+| 0x080D3948 (memcmp) | -0x848 |
+
+`MAPPING.csv` has the per-function result (2404 matched / 497 unmatched).
+
+## IMPORTANT: data offsets
+
+- Literal pools in `asm/` are **our** values (correct for HMCN.gba).
+- `src/*.cpp` are symbolic; they do not hardcode data addresses.
+- Stan's `asm/data/*.s` and `src/sound_data.s` are **not copied**: they `.incbin`
+  from `baserom.gba` with US offsets. Our data layer will be generated separately
+  with our own offsets.
+
+## Progress
+
+| file | range | status |
+|---|---|---|
+| `src/sram_proxy.cpp` | 0x080002E0-0x080004C2 | C++ |
+| `src/sram_proxy_2.cpp` | 0x0800063C-0x080007E6 | C++ |
+| `src/interrupt.cpp` | 0x080004C4-0x08000580 | C++ |
+| `asm/heap_runtime.s` | 0x08000584-0x0800063A | asm (libagbc++ new/delete thunks) |
+
+Replaced originals are kept in `asm/_replaced/`.
+The C++ files also provide `func_080xxxxx` / `sub_080xxxxx` aliases so the rest
+of the assembly tree still resolves.
+
+## Known issues
+
+1. Function boundaries are heuristic (prologue + BL targets + Stan matching).
+   A few false-positive/tiny functions and some merged functions remain,
+   especially near the end of the code region (0x0E0000+).
+2. `src/` and `asm/` overlap: we cannot map Stan's `src/*.cc` functions to
+   addresses without building Stan's ROM (needs agbcc + US baserom).
+   So `src/` is the C++ baseline, `asm/` is the address-complete picture.
+3. No build system yet (Makefile/lds) — needs toolchain + baserom decision.
+4. CN-specific code changes are among the 497 unmatched functions; not yet
+   separated from detection noise.
+
+## Next steps
+
+- Generate `data/` (data.s with `.incbin`, event.s, start.s, unknown blocks).
+- Confirm the CN font format (12x12? column-major?) via the text renderer.
+- Split the 497 unmatched functions into "CN patch" vs "detection noise".

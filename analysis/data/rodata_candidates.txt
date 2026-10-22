@@ -1,0 +1,4 @@
+# obj  CN地址  大小  (key长度, 整块相似度)
+0x080EFD44 0x159C asm/data/data_080F0348.o .rodata   # key 48, 88.0%
+0x080FAFF0 0x40D08 asm/data/data_080F9EB8.o .rodata   # key 48, 56.8%
+0x080E8A6C 0x39 src/shipping_bin.o .rodata   # key 48, 100.0%

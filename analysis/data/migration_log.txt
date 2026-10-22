@@ -1,0 +1,25 @@
+FAIL 1.000 ../tools/agbcc/lib/libgcc.a(_call_via_rX.o) 0x080D30C4  ld/cn_fill_054.o build/cn_fill_055.o build/cn_fill_058.o build/cn_fill_059.o build/cn_fill_060.o build/cn_fill
+FAIL 0.998 src/m4a_1.o                      0x080D0D4C  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 856605, line 4920 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.982 asm/sram_proxy_2.o               0x0800063C  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 1825, line 11 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.980 src/m4a.o                        0x080D1968  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 863737, line 4964 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.968 src/item.o                       0x0800DB0C  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 56125, line 201 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.968 asm/hardware.o                   0x08007374  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 28977, line 119 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.959 asm/main.o                       0x0800018C  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 561, line 3 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.952 src/script_engine.o              0x0803EB08  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 259173, line 1117 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.948 asm/game_scene.o                 0x0801002C  LD hmcn.elf C:\ARMGNU\bin\arm-none-eabi-ld.exe: section .cn_fill_027 LMA [08010328,0801fb0b] overlaps section 
+FAIL 0.948 asm/code_actor_0809BFE8.o        0x0809BAD8  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 637473, line 3005 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.947 src/barn.o                       0x0800CD9C  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 55459, line 198 make: *** [Makefile:71: compare] Error 1 
+SKIP overlap  src/new.o                        0x0800059C
+FAIL 0.940 asm/code_entities_08034CEC.o     0x08035114  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 224159, line 984 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.938 src/scene.o                      0x080007EC  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 2029, line 12 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.935 asm/code_entities_080320DC.o     0x080321C0  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 206631, line 885 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.926 asm/interrupt.o                  0x080004C4  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 1375, line 9 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.911 asm/code_entities.o              0x0801FDF4  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 131439, line 512 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.866 src/code_0800E2E4.o              0x0800E2C4  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 58069, line 203 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.669 asm/intro_scene.o                0x08000914  LD hmcn.elf C:\ARMGNU\bin\arm-none-eabi-ld.exe: section .cn_fill_008 LMA [08003788,0800712f] overlaps section 
+SKIP overlap  src/field.o                      0x08009F94
+FAIL 0.420 asm/code_0803A8A4.o              0x0803A638  LD hmcn.elf hmcn.gba ../../HMCN.gba differ: char 240095, line 1054 make: *** [Makefile:71: compare] Error 1 
+FAIL 0.359 asm/code_809E804.o               0x0809E23C  LD hmcn.elf C:\ARMGNU\bin\arm-none-eabi-ld.exe: section .cn_fill_050 LMA [080d0fcc,080d2eff] overlaps section 
+SKIP overlap  asm/new_game.o                   0x080037A0
+SKIP overlap  asm/game_state.o                 0x08010328
+SKIP overlap  asm/code_0803EE94.o              0x0803F550

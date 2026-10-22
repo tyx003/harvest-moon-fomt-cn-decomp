@@ -1,0 +1,60 @@
+ 0 code=9249 idx=3496 freq= 7797  current=漠
+ 1 code=8E56 idx=2490 freq= 4979  current=损
+ 2 code=88DA idx=1095 freq= 4957  current=又
+ 3 code=88A7 idx=1044 freq= 3285  current=单
+ 4 code=896E idx=1242 freq= 3181  current=哇
+ 5 code=8C5A idx=1985 freq= 2838  current=帧
+ 6 code=8B76 idx=1759 freq= 2743  current=孜
+ 7 code=965A idx=4487 freq= 2480  current=籍
+ 8 code=88C7 idx=1076 freq= 2440  current=厌
+ 9 code=889F idx=1036 freq= 2420  current=午
+10 code=8C41 idx=1960 freq= 2009  current=己
+11 code=8ADC idx=1606 freq= 1976  current=夺
+12 code=8CD4 idx=2106 freq= 1975  current=役
+13 code=8BBF idx=1831 freq= 1945  current=尕
+14 code=8FA6 idx=2824 freq= 1859  current=李
+15 code=8FC1 idx=2851 freq= 1835  current=枇
+16 code=9693 idx=4544 freq= 1651  current=繁
+17 code=94E4 idx=4115 freq= 1617  current=瞄
+18 code=88F1 idx=1117 freq= 1476  current=召
+19 code=88B8 idx=1061 freq= 1440  current=印
+20 code=8957 idx=1219 freq= 1359  current=咛
+21 code=8AC2 idx=1580 freq= 1344  current=壹
+22 code=8A44 idx=1455 freq= 1292  current=坂
+23 code=8945 idx=1201 freq= 1282  current=呸
+24 code=96AB idx=4568 freq= 1278  current=纵
+25 code=8C40 idx=1959 freq= 1245  current=巯
+26 code=88F2 idx=1118 freq= 1237  current=叭
+27 code=9260 idx=3519 freq= 1205  current=潴
+28 code=90AA idx=3083 freq= 1195  current=檄
+29 code=9584 idx=4274 freq= 1159  current=祸
+30 code=88D3 idx=1088 freq= 1152  current=厩
+31 code=88A6 idx=1043 freq= 1074  current=卓
+32 code=9654 idx=4481 freq= 1039  current=簧
+33 code=8AA9 idx=1555 freq=  988  current=墀
+34 code=9261 idx=3520 freq=  983  current=潸
+35 code=88F5 idx=1121 freq=  980  current=台
+36 code=9659 idx=4486 freq=  976  current=籁
+37 code=8947 idx=1203 freq=  971  current=呼
+38 code=93EF idx=3873 freq=  955  current=瓷
+39 code=9591 idx=4287 freq=  950  current=离
+40 code=88FC idx=1128 freq=  938  current=司
+41 code=8D9C idx=2305 freq=  935  current=憎
+42 code=8F71 idx=2772 freq=  928  current=暨
+43 code=9170 idx=3280 freq=  923  current=泮
+44 code=91DF idx=3390 freq=  880  current=淝
+45 code=88A5 idx=1042 freq=  872  current=卒
+46 code=8F77 idx=2778 freq=  862  current=曛
+47 code=8CAF idx=2069 freq=  843  current=弗
+48 code=8FE8 idx=2890 freq=  842  current=柝
+49 code=8D79 idx=2270 freq=  814  current=惶
+50 code=8CCC idx=2098 freq=  812  current=彩
+51 code=88DD idx=1098 freq=  798  current=友
+52 code=89EE idx=1369 freq=  795  current=嗳
+53 code=8AD6 idx=1600 freq=  789  current=夯
+54 code=8BC1 idx=1833 freq=  773  current=尜
+55 code=9684 idx=4529 freq=  757  current=糨
+56 code=91A3 idx=3331 freq=  750  current=浑
+57 code=8C8A idx=2033 freq=  746  current=庥
+58 code=8997 idx=1283 freq=  730  current=唣
+59 code=8DEE idx=2387 freq=  716  current=把

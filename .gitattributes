@@ -1,0 +1,4 @@
+# 保持字节原样，避免 CRLF 转换破坏汇编/对象文件
+* -text
+*.o binary
+*.png binary

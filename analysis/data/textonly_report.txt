@@ -1,0 +1,26 @@
+object                             state        size  sameUSA   sameCN note
+asm/main.o                         OK            340    0.788    0.785 
+asm/interrupt.o                    OK            216    0.843    0.829 
+src/new.o                          OK            156    0.833    0.833 
+asm/sram_proxy_2.o                 OK            432    0.910    0.905 
+src/scene.o                        OK             64    0.828    0.828 
+asm/intro_scene.o                  OK          11892    0.861    0.603 
+asm/new_game.o                     OK          14752    0.850    0.308 
+asm/hardware.o                     OK           9948    0.928    0.918 
+src/field.o                        OK           4432    0.773    0.513 
+src/barn.o                         OK           3440    0.909    0.889 
+src/item.o                         OK           1976    0.918    0.918 
+src/code_0800E2E4.o                OK            112    0.857    0.830 
+asm/game_scene.o                   OK            764    0.935    0.908 
+asm/game_state.o                   OK          64048    0.894    0.130 
+asm/code_entities.o                OK          73852    0.859    0.837 
+asm/code_entities_080320DC.o       OK          10432    0.905    0.892 
+asm/code_entities_08034CEC.o       OK          21796    0.865    0.863 
+asm/code_0803A8A4.o                OK          17904    0.898    0.400 
+src/script_engine.o                OK           2632    0.889    0.889 
+asm/code_0803EE94.o                OK         374824    0.857    0.093 
+asm/code_actor_0809BFE8.o          OK           8756    0.914    0.902 
+asm/code_809E804.o                 OK         208272    0.882    0.331 
+src/m4a_1.o                        NO_ASM          0    0.000    0.000 
+src/m4a.o                          OK           5528    0.927    0.927 
+../tools/agbcc/lib/libgcc.a(_call_via_rX.o) NO_ASM          0    0.000    0.000 

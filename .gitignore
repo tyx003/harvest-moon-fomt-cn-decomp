@@ -1,0 +1,45 @@
+# ---- ROM / 版权物（绝对不要提交）----
+*.gba
+*.sav
+*.sgm
+*.sgm.*
+*.state
+*.ss1
+*.ss2
+*.ss3
+
+# ---- 上游工程（公开仓库，按 README 自行 clone）----
+ref/fomt/
+ref/fomt_orig/
+ref/agbcc-cp/
+
+# ---- 构建产物 ----
+build/
+*.o
+# 但 CN 自建对象要保留（构建直接 cp 它们）
+!recon/fomt_cn/cn_obj/*.o
+*.elf
+*.map
+*.gba.sha1
+hmcn.gba
+fomt.gba
+
+# ---- 生成/临时 ----
+analysis/tmp*/
+analysis/**/__pycache__/
+__pycache__/
+*.pyc
+
+# ---- 大文件（字体图集 / 参考字库 / 转储）----
+analysis/font_glyphs/
+analysis/assets_v1_backup/
+analysis/*.npy
+analysis/fomt_cn_code.cpp
+*.bin
+*.npy
+
+# ---- 其它 ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
