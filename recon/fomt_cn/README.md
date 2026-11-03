@@ -135,3 +135,5 @@ hmcn.gba: OK
 不许：改 progress.json 里的 build_evidence 字符串来「对齐」实际输出。
       账本要描述的必须是真实构建状态，不是反过来。
 ```
+
+<!-- commit test 1793683892 -->
