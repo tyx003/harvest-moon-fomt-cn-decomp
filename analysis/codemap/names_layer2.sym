@@ -1,0 +1,8 @@
+080412FE RetOneStub
+080451E6 RetZeroEpilogue
+080451E8 EpilogueReturn
+08048E14 RetZeroEpilogueR8
+08045734 MapObjCmdDispatch590
+08048E24 MapObjCmdDispatch562
+0804D856 MapObjCmdDefault
+0804D850 RetOneStub2

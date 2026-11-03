@@ -1,0 +1,10 @@
+{
+  "rom": "Harvest Moon - Friends of Mineral Town (USA).gba",
+  "sha1": "a2fc3574f0a65a4fcf7682fb274b9d7eebdef963",
+  "tableAddress": 135290588,
+  "tableBase": "0x08105EDC",
+  "entries": 66,
+  "detectedBy": "config",
+  "scriptTable": "0x080F89D4",
+  "palette": "D:\\Gba\\mGBA-0.10.3-win64\\BG Pal hospital.pal"
+}

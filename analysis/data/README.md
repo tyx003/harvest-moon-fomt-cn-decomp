@@ -1,0 +1,296 @@
+# data/ 目录说明
+
+> **本目录分两层：`generated/` 可重建，`curated/` 是资产。**
+
+---
+
+# §1 目录
+
+```
+data/
+├── rom.json               ROM 身份
+├── generated/             从 ROM 自动生成（可 rm -rf 重建）
+└── curated/               人工维护（改动必须带 evidence）
+```
+
+**规则：**
+
+```
+generated/  →  任何人不许手改；hm gen 会覆盖
+curated/    →  手改；每条新增/修改必须带 evidence 或 needs_review
+```
+
+---
+
+# §2 锚点规则（重要，写死）
+
+## 2.1 `bytes` 固定 16 字节
+
+```
+从 addr 开始，取 16 字节 = 32 个 hex 字符。
+不足 16 字节时：取到文件尾，并置 "truncated": true。
+```
+
+**为什么是 16：**
+
+```
+太短  → 碰撞概率高（8 字节在 8MB ROM 里已有 1e-6 量级碰撞）
+太长  → 函数边界外 1 字节改动就误报
+16 字节 = 4 条 Thumb 指令 = 一个稳定的函数序言特征
+```
+
+## 2.1b `bytes` 是**原始字节**，不是半字
+
+```
+✅ 正确: "00b5021c107a4018..."   (hexdump 顺序，小端)
+❌ 错误: "b5001c027a101840..."   (把半字当字节，读出来会错)
+
+验证方法：和 objdump 输出对照
+  objdump:  b500 1c02 7a10 1840        <- 半字
+  bytes  :  00 b5 02 1c 10 7a 40 18    <- 原始字节
+```
+## 2.2 `addr` 是「证据位置」，不是函数入口
+
+```
+✅ 正确: addr = 0x0809DDA8，这是 byte[record+8] += n 那条指令的地址
+❌ 误解: addr 必须是函数起始地址
+
+一个函数可以有多条证据（不同指令），addr 各自独立。
+```
+
+## 2.2b `addr` 选取标准
+
+```
+addr 应指向「能独立支撑该语义结论的最短连续指令序列」的起始位置。
+```
+
+**具体要求：**
+
+| 情况 | 锚定位置 |
+|---|---|
+| 线性指令序列 | 序列的第一条 |
+| 被调函数实现语义 | **被调函数内**的关键指令（note 里注明调用点地址）|
+| 跳转表 | 表的起始 |
+| switch 分支 | 分支入口 |
+
+**不要：**
+
+```
+❌ 指向函数中段某条无关指令
+❌ 证据跨指令边界（比如从 push 中间开始）
+❌ 指向调用点却不注明被调函数
+```
+
+**判断方法**：问「如果这段字节变了，我的结论还成立吗？」
+如果答案是「不一定」，说明锚错了位置。
+
+## 2.2c `confidence: confirmed` 的判定标准
+
+```
+confirmed = 锚点已通过 hm verify
+           且 note 描述的行为与反汇编指令**逐条对应**
+```
+
+**「逐条对应」的意思：能指出具体哪条指令实现了什么。**
+
+例（0x7D 好感度 += n）：
+
+```
+809dda8:  push {lr}
+809ddaa:  adds r2, r0, #0        ; r2 = record
+809ddac:  ldrb r0, [r2, #8]      ; r0 = byte[record+8]   <- 读好感度
+809ddae:  adds r0, r0, r1        ; r0 += n               <- 加
+809ddb0:  cmp  r0, #0
+809ddb2:  bge  0x809ddb8         ; if (x < 0)            <- 下界钳位
+809ddb4:  movs r0, #0            ;   x = 0
+809ddb6:  b    0x809ddbe
+809ddb8:  cmp  r0, #255
+809ddba:  ble  0x809ddc0         ; if (x > 255)          <- 上界钳位
+809ddbc:  movs r0, #255          ;   x = 255
+```
+
+note 写成 `byte[record+8] += n; clamp 0-255` 能对上每一条指令 → **confirmed** ✓
+
+**仅「地址对得上」不够。**
+
+**反例（应标 documented 或 guess）：**
+
+```
+note: "好感度相关"          ← 说不出哪条指令加了什么
+note: "0x0809DDA8 是加好感"  ← 只是重复地址，没有行为描述
+```
+## 2.3 完整格式
+
+```json
+{
+  "addr": "0x0809DDA8",
+  "bytes": "00b5021c107a4018002801da002002e0",
+  "truncated": false,
+  "note": "byte[record+8] += n；钳位 0-255",
+  "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+}
+```
+
+| 字段 | 必需 | 说明 |
+|---|---|---|
+| `addr` | ✅ | 证据所在地址（不一定是函数入口）|
+| `bytes` | ✅ | 16 字节指纹（32 hex 字符）|
+| `truncated` | 仅不足 16 字节时 | 取到文件尾 |
+| `note` | ✅ | 人话说明这条证据证明了什么 |
+| `verified_rom_sha1` | ✅ | 填锚点时的 ROM SHA1 |
+
+## 2.4 没有锚点的条目
+
+```json
+{
+  "confidence": "documented",
+  "evidence": null,
+  "needs_review": true
+}
+```
+
+**`needs_review: true` 的条目会让 `hm verify` 返回非 0。** 这是刻意的：
+
+```
+未复核的条目 = 技术债。CI 必须拦住，否则 hm verify --todo
+列出来了但没人管，等于白列。
+```
+
+---
+
+# §3 退出码约定
+
+## 3.1 `hm verify`
+
+| 情况 | 退出码 | 输出 |
+|---|---:|---|
+| 全部 OK | **0** | `verify: OK (1328 scripts, 312 anchors)` |
+| 有 `WARN_ROM` | **0** | `warn: 3 anchors verified against a different ROM` |
+| 有 `ERROR_CODE` | **1** | `error: 2 anchors FAILED` + 逐条列出 |
+| 有 `needs_review` | **1** | `error: 14 entries need review` + 逐条列出 |
+| 脚本解析失败 | **1** | |
+| `generated/` 缺失 | **2** | `error: generated/ missing, run hm gen first` |
+
+**`--strict` 时 `WARN_ROM` 也返回 1。**
+
+## 3.2 `hm gen --check`
+
+| 情况 | 退出码 |
+|---|---:|
+| 生成结果与磁盘一致 | **0** |
+| 有差异 | **1** |
+
+## 3.3 `hm test`
+
+| 情况 | 退出码 |
+|---|---:|
+| 全部通过 | **0** |
+| 有 diff | **1** |
+| 有异常（冒烟失败） | **2** |
+
+---
+
+# §4 `hm gen --check` 的语义
+
+**不是只比对文件头，而是完整重新生成再逐文件 diff。**
+
+```
+理由：能发现「ROM 没变但生成逻辑改了」的情况。
+代价：慢（约 10-20 秒，要解析 1328 个脚本）。
+      CI 可以接受；本地开发用 hm gen 不带 --check。
+```
+
+## 4.1 依赖关系
+
+```
+hm verify  依赖  generated/ 存在
+          缺失时 exit 2，并提示「先跑 hm gen」
+          绝不静默通过
+```
+
+---
+
+# §4b ⚠ ROM 基准
+
+```
+基准 ROM: D:/Gba/HMCN - 副本.gba
+SHA1   : 12671948b0aafa155237973fc709fc21348c07c7
+```
+
+**`D:/Gba/HMCN.gba` 是已打补丁的版本（SHA1 `8e7164...`），不能作为锚点基准。**
+
+所有锚点必须针对基准 ROM 生成。
+
+---
+
+# §5 ROM 身份
+
+## 5.1 `data/rom.json`
+
+```json
+{
+  "name": "Harvest Moon - Friends of Mineral Town (CN)",
+  "file": "HMCN.gba",
+  "size": 8388608,
+  "sha1": "12671948b0aafa155237973fc709fc21348c07c7",
+  "base": "0x08000000",
+  "region": "CN",
+  "build": "fan-translation",
+  "notes": "基于美版汉化；脚本指令编号与美版不同"
+}
+```
+
+## 5.2 生成数据的指纹
+
+```json
+{
+  "_generated": {
+    "rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7",
+    "generator": "hm gen scripts",
+    "tool_version": "0.1.0"
+  },
+  "data": [ ... ]
+}
+```
+
+---
+
+# §5b ⚠ ARM 机器码 vs VM 字节码
+
+**两套完全不同的指令集，别混用：**
+
+| 目标 | 工具 | 说明 |
+|---|---|---|
+| 引擎函数（如 `0x0809DDA8`） | `objdump -M force-thumb` | ARM7TDMI 机器码 |
+| 事件脚本（如 `0x08531BD0`） | `hm disasm` | VM 字节码 |
+
+```bash
+# 引擎代码
+arm-none-eabi-objdump -D -b binary -m armv4t -M force-thumb \
+    --adjust-vma=0x08000000 --start-address=0x0809DDA8 \
+    --stop-address=0x0809DDB8 "HMCN - 副本.gba"
+
+# VM 字节码
+hm disasm --addr 0x08531BD0
+```
+
+**锚点（`hm anchor`）只取字节，不反汇编，两种都能用。**
+
+---
+
+# §6 填锚点的工作流（重要）
+
+```bash
+# 1. 找到证据地址
+hm disasm --addr 0x0809DDA8 --count 10
+
+# 2. 输出里直接有可复制的锚点：
+#    evidence_bytes: b500 1c02 7a10 1840 c01c 0a30 ...
+
+# 3. 粘贴进 calls.json
+
+# 4. 立刻验证（不要攒一批）
+hm verify --todo
+```
+
+**每填一条立刻验一次。** 攒一批再验，一旦锚点规则理解有偏差，返工量会很大。

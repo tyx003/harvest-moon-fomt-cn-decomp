@@ -1,0 +1,42 @@
+"""VM opcode table (verified against all 1328 scripts)."""
+
+# Operand size in bytes (total instruction length).
+SIZE = {
+    0x13: 5, 0x14: 5, 0x17: 5,
+    0x18: 5, 0x19: 5, 0x1A: 5, 0x1B: 5, 0x1C: 5, 0x1D: 5, 0x1E: 5,
+    0x21: 5, 0x22: 3, 0x23: 2, 0x24: 5,
+}
+
+NAME = {
+    0x00: "nop", 0x01: "equ", 0x02: "add_equ", 0x03: "sub_equ",
+    0x04: "mul_equ", 0x05: "div_equ", 0x06: "mod_equ",
+    0x07: "add", 0x08: "sub", 0x09: "mul", 0x0A: "div", 0x0B: "mod",
+    0x0C: "and", 0x0D: "or", 0x0E: "inc", 0x0F: "dec",
+    0x10: "neg", 0x11: "not", 0x12: "cmp",
+    0x13: "pushv", 0x14: "popv", 0x15: "dup", 0x16: "disc", 0x17: "push32",
+    0x18: "jmp", 0x19: "blt", 0x1A: "ble", 0x1B: "beq",
+    0x1C: "bne", 0x1D: "bge", 0x1E: "bgt", 0x1F: "jpi",
+    0x20: "end", 0x21: "call", 0x22: "push16", 0x23: "push8",
+    0x24: "switch", 0xFF: "fill",
+}
+
+CATEGORY = {
+    0x18: "branch", 0x19: "branch", 0x1A: "branch", 0x1B: "branch",
+    0x1C: "branch", 0x1D: "branch", 0x1E: "branch",
+    0x20: "terminator",
+    0x21: "call",
+    0x22: "push", 0x23: "push", 0x17: "push", 0x13: "push",
+    0x12: "compare",
+}
+
+
+def size_of(op):
+    return SIZE.get(op, 1)
+
+
+def name_of(op):
+    return NAME.get(op, "op_%02X" % op)
+
+
+def category_of(op):
+    return CATEGORY.get(op, "core")

@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "description": "call 语义表（人工维护）。每条必须带 evidence 字节锚点，或 needs_review:true。",
+    "schema": "data/README.md#§2",
+    "batch": "1/5",
+    "rule": "note 必须能逐条对上指令；evidence 锚定被调函数，handler 记录调用点"
+  },
+  "calls": {
+    "0x7C": {
+      "name": "readFriendship",
+      "label": "读好感度",
+      "args": 1,
+      "category": "query",
+      "returns": "int 0-255",
+      "confidence": "confirmed",
+      "evidence": {
+        "addr": "0x0809DD74",
+        "bytes": "007a7047407ac006c00e7047407ac009",
+        "note": "ldrb r0,[r0,#8] 单条读取；r0=实体记录。调用点 handler=0x08041840，弹 1 参转成记录指针",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      },
+      "handler": "0x08041840"
+    },
+    "0x7D": {
+      "name": "addFriendship",
+      "label": "好感度 += n",
+      "args": 2,
+      "category": "action",
+      "confidence": "confirmed",
+      "evidence": {
+        "addr": "0x0809DDA8",
+        "bytes": "00b5021c107a4018002801da002002e0",
+        "note": "ldrb 读 byte[record+8] -> adds r0,r0,r1 加 n -> cmp/bge 下界钳 0 -> cmp/ble 上界钳 255。调用点 handler=0x08041884，弹 2 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      },
+      "handler": "0x08041884"
+    },
+    "0x7E": {
+      "name": "setFriendship",
+      "label": "好感度 = n",
+      "args": 2,
+      "category": "action",
+      "confidence": "confirmed",
+      "evidence": {
+        "addr": "0x0809DDD0",
+        "bytes": "0172704700b5021c917ac807002806d0",
+        "note": "strb r1,[r0,#8] 单条写入，无钳位。调用点 handler=0x080418D8，弹 2 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      },
+      "handler": "0x080418D8"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# gSoundInfo dump #1 (music playing, 0x02001C30 .. 0x0200202F)
+# 关键字段初判：
+#   0x02001C30..0x02001CBC  引擎函数指针表（全部指向 0x080Dxxxx）
+#   0x02001CC0..0x02001D00  播放器状态（tempo/音量/轨道数等小数值）
+#   0x02001DC0  = 0x082A4F74   语音/波表结构指针
+#   0x02001DF0  = 0x0813AEA4   采样描述表指针
+#   0x02001DF8  = "shms"       魔数（MP2K SoundInfo 标志）
+#   0x02001E30  = 0x0813B4A4   另一个采样表指针 + "shms"
+#   0x02001F28..0x02002014  指向 0x080E4F4C/58/88/A0/B0/D0/0x080E5018/0x080E52A4 及大量 0x0200xxxx
+#                          -> 疑似 MusicPlayerTrack 数组（ROM 指针 = 轨道数据）

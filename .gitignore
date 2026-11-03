@@ -1,0 +1,49 @@
+# 版权物
+*.gba
+*.sav
+*.sgm
+*.sgm.*
+*.state
+*.ss1
+*.ss2
+*.ss3
+
+# 嵌套仓库 / 第三方
+archive/
+ref/
+vendor/
+
+# 构建产物
+recon/fomt_cn/build/
+recon/fomt_cn/rom/
+*.o
+*.elf
+*.map
+recon/fomt_cn/hmcn.gba
+map_editor/build/
+*.exe
+*.dll
+*.pdb
+__pycache__/
+mGBA-*/
+*.bak
+*.mkv
+*.dat
+*.exe
+0x*
+_build_backup/
+*.log
+*.pyc
+recon/fomt_cn/.ci_verify.log
+recon/fomt_cn/reports/
+
+# 生成的大文件
+analysis/out/
+analysis/maps/
+analysis/maps2/
+analysis/maps3/
+analysis/tmp_mig2/
+analysis/palcmp/
+analysis/*.txt
+analysis/*.bin
+analysis/.diff.txt

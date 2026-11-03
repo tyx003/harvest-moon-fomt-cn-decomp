@@ -1,0 +1,52 @@
+=== ctrl 24  (8 occurrences) ===
+   #505  talkDisplayInstant(0);  // 「↑矿石镇北部/````矿石镇南部→/↓[ctrl 24]牧场」
+   #1164  talkDisplay(0);  // 「明天上午，在广场进行牛祭/如果方便的话。/来看看吧、`怀孕的或者是生病的/牛不能参加比赛、/必须是健康的大牛、我希望明年。/[ctrl 24]`也来参赛哦、/那好。[player_name]、/明天见、」
+   #1164  talkDisplay(2);  // 「[player_name]、/明天上午１０点。/在广场进行牛祭、[ctrl 24]。/要参赛吗？」
+   #1166  talkDisplay(1);  // 「对了。[ctrl 24]牧场/的牛也参赛？/能获胜就好了、」
+   #1190  talkDisplay(0);  // 「······/优胜者是[ctrl 24]牧场的/[animal_name]！这只牛毛很油润。/而?很可爱哦、/」
+   #1265  talkDisplay(0);  // 「明天在广场进行羊祭。/如果有空。就来看看吧、/怀孕的，生病的，/或者已经剪了毛的羊/不能参加羊祭、/希望明年[ctrl 24]牧场/也能参赛、/[player_name]。/明天见、」
+
+=== ctrl 27  (5 occurrences) ===
+   #225  talkDisplayInstant(11);  // 「第[animal_name]年/[birth_remain_days]季`[ctrl 27]日`（[ctrl 28]）」
+   #347  talkDisplayInstant(11);  // 「第[animal_name]年/[birth_remain_days]`季`[ctrl 27]日`（[ctrl 28]）」
+   #427  talkDisplayInstant(11);  // 「第[animal_name]年/[birth_remain_days]的月`[ctrl 27]日`（[ctrl 28]）」
+   #536  talkDisplayInstant(11);  // 「第[animal_name]年/[birth_remain_days]`季`[ctrl 27]日`（[ctrl 28]）」
+   #976  talkDisplayInstant(3);  // 「钓到[animal_name]啦！/长度是[birth_remain_days]ｍ[ctrl 27]ｃｍ、」
+
+=== ctrl 28  (4 occurrences) ===
+   #225  talkDisplayInstant(11);  // 「第[animal_name]年/[birth_remain_days]季`[ctrl 27]日`（[ctrl 28]）」
+   #347  talkDisplayInstant(11);  // 「第[animal_name]年/[birth_remain_days]`季`[ctrl 27]日`（[ctrl 28]）」
+   #427  talkDisplayInstant(11);  // 「第[animal_name]年/[birth_remain_days]的月`[ctrl 27]日`（[ctrl 28]）」
+   #536  talkDisplayInstant(11);  // 「第[animal_name]年/[birth_remain_days]`季`[ctrl 27]日`（[ctrl 28]）」
+
+=== ctrl 29  (177 occurrences) ===
+   #35  talkDisplay(6);  // 「[ctrl 29]`/···我这么叫你行吗？」
+   #35  talkDisplay(6);  // 「[ctrl 29]`/···我这么叫你行吗？」
+   #35  talkDisplay(6);  // 「[ctrl 29]`/···我这么叫你行吗？」
+   #35  talkDisplay(8);  // 「我知道了、/以后我就叫你[ctrl 29]吧」
+   #35  talkDisplay(9);  // 「[ctrl 29]。/我跟你说件事···/虽然我嫁给了你。/不过我还是想帮我爸爸干活、/可以吗？」
+   #35  talkDisplay(12);  // 「[ctrl 29]。你真好、」
+
+=== ctrl 2A  (105 occurrences) ===
+   #341  talkDisplay(2);  // 「一看不到[ctrl 2A]。/就会很担心···」
+   #610  3. [ctrl 2A]的生日   → 偏移 457
+   #610  talkDisplay(7);  // 「啊。你在说什么啊？/今天是[ctrl 2A]的生日才对！你真是个大笨蛋！」
+   #610  talkDisplay(7);  // 「啊。你在说什么啊？/今天是[ctrl 2A]的生日才对！你真是个大笨蛋！」
+   #610  └─ 3 [ctrl 2A]的生日
+   #610  talkDisplay(9);  // 「就是啊、···啊？/[ctrl 2A]/还吃不了这么多东西？没关系。/我会帮他吃的了、」
+
+=== ctrl 2B  (5 occurrences) ===
+   #992  talkDisplay(13);  // 「我听说···/[ctrl 2B]牧场养了很多动物、[player_name]。你也要加油啊、」
+   #1007  talkDisplay(18);  // 「[ctrl 2B]牧场有一种珍贵的/花。据说会说人话、我的店里要是有那种花卖/就好了、」
+   #1022  talkDisplay(12);  // 「忘忧谷有一个叫/[ctrl 2B]的牧场。/听说那个牧场赚了不少钱、我估计。那个牧场/肯定在干一些非法买卖、」
+   #1024  talkDisplay(14);  // 「听说。/[ctrl 2B]牧场的夫妇俩/感情老好了、」
+   #1028  talkDisplay(16);  // 「听说。/[ctrl 2B]牧场的设备/很齐全、真想去见识一下、」
+
+=== ctrl 2C  (4 occurrences) ===
+   #1006  talkDisplay(15);  // 「听说。/忘忧谷里有一个叫/[ctrl 2C]的小孩。/呃···/好像记错了？啊。是叫/[ctrl 2D]才对、/听说他特别可爱、/真想去看看他、」
+   #1012  talkDisplay(12);  // 「我住的忘忧谷里有一个叫/[ctrl 2C]的人。他特别擅长钓鱼、/他很厉害。真的、」
+   #1017  talkDisplay(12);  // 「[player_name]。/你听说过忘忧谷吗？我听说那里有一个叫/[ctrl 2C]的人。/他很出名啊、真想去看看他长什么样、」
+   #1030  talkDisplay(14);  // 「你知道忘忧谷/这个地方吗？在那里有个开牧场的人叫/[ctrl 2C]。/他养的马可爱得不得了啊、」
+
+=== ctrl 2D  (1 occurrences) ===
+   #1006  talkDisplay(15);  // 「听说。/忘忧谷里有一个叫/[ctrl 2C]的小孩。/呃···/好像记错了？啊。是叫/[ctrl 2D]才对、/听说他特别可爱、/真想去看看他、」

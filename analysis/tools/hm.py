@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""hm - Harvest Moon FOMT CN reverse-engineering CLI (stage 0+1)."""
+from __future__ import annotations
+import argparse
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HERE))
+
+from hm.rom import Rom
+from hm import disasm as D
+from hm.verify import verify_calls
+
+DATA = HERE / "data"
+
+
+def _load_rom(args):
+    if args.rom:
+        return Rom(args.rom)
+    meta = DATA / "rom.json"
+    if not meta.exists():
+        raise SystemExit("no ROM: pass --rom or create data/rom.json")
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    p = Path(m["file"])
+    if not p.is_absolute():
+        p = Path("D:/Gba") / p
+    return Rom(p)
+
+
+def _baseline_sha1():
+    meta = DATA / "rom.json"
+    if not meta.exists():
+        return None
+    return json.loads(meta.read_text(encoding="utf-8")).get("sha1")
+
+
+def cmd_rom(args):
+    rom = _load_rom(args)
+    print("file :", rom.path)
+    print("size :", rom.size)
+    print("sha1 :", rom.sha1)
+    b = _baseline_sha1()
+    if b:
+        print("meta :", "MATCH" if b == rom.sha1 else "MISMATCH (expected %s)" % b)
+        if b != rom.sha1:
+            return 1
+    return 0
+
+
+def cmd_disasm(args):
+    rom = _load_rom(args)
+    addr = int(args.addr, 0)
+    for i in D.disasm(rom, addr, args.count):
+        print("  " + i.format())
+    hexs, trunc = D.evidence_bytes(rom, addr, 16)
+    print()
+    print("  evidence_addr : 0x%08X" % addr)
+    print("  evidence_bytes: " + " ".join(hexs[i:i+2] for i in range(0, len(hexs), 2)))
+    if trunc:
+        print("  truncated     : true")
+    print("  rom_sha1      : " + rom.sha1)
+    return 0
+
+
+def cmd_anchor(args):
+    rom = _load_rom(args)
+    addr = int(args.addr, 0)
+    hexs, trunc = D.evidence_bytes(rom, addr, 16)
+    obj = {
+        "addr": "0x%08X" % addr,
+        "bytes": hexs,
+        "note": args.note or "",
+        "verified_rom_sha1": rom.sha1,
+    }
+    if trunc:
+        obj["truncated"] = True
+    print(json.dumps(obj, indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_verify(args):
+    rom = _load_rom(args)
+    b = _baseline_sha1()
+    if not b:
+        print("error: data/rom.json missing or has no sha1", file=sys.stderr)
+        return 1
+    return verify_calls(rom, DATA, b, todo_only=args.todo)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="hm")
+    p.add_argument("--rom", help="ROM path (default: data/rom.json)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("rom", help="show ROM identity")
+    s.set_defaults(func=cmd_rom)
+
+    s = sub.add_parser("disasm", help="disassemble VM bytecode at an address")
+    s.add_argument("--addr", required=True)
+    s.add_argument("--count", type=int, default=20)
+    s.set_defaults(func=cmd_disasm)
+
+    s = sub.add_parser("anchor", help="emit an evidence anchor (16 raw bytes)")
+    s.add_argument("--addr", required=True)
+    s.add_argument("--note", default="")
+    s.set_defaults(func=cmd_anchor)
+
+    s = sub.add_parser("verify", help="verify curated/calls.json anchors")
+    s.add_argument("--todo", action="store_true", help="list entries needing review")
+    s.set_defaults(func=cmd_verify)
+
+    args = p.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

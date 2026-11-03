@@ -1,0 +1,10 @@
+{
+  "name": "Harvest Moon - Friends of Mineral Town (CN)",
+  "file": "HMCN_original.gba",
+  "size": 8388608,
+  "sha1": "12671948b0aafa155237973fc709fc21348c07c7",
+  "base": "0x08000000",
+  "region": "CN",
+  "build": "fan-translation",
+  "notes": "标准的未修改版本（HMCN_original.gba）。HMCN.gba 是已打补丁的副本，不能作为基准。"
+}
