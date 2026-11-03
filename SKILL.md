@@ -133,6 +133,7 @@ cd D:/Gba/analysis
 export PYTHONIOENCODING=utf-8
 
 hm gen --only opcodes_sizes     # 38 个操作码 + 14 条尺寸表
+hm gen --only syscalls          # `call 0x03D` 的 590 个二级系统函数编目
 hm gen --only glyphs            # 6448 行字模表（2639 个 □）
 hm gen --only scripts           # 1328 条脚本
 hm gen --only maps              # 66 张地图
@@ -697,7 +698,7 @@ cd recon/fomt_cn && make clean && make -j8 && make compare
 bash recon/fomt_cn/scripts/ci.sh
 
 # 重新生成所有表
-hm gen --only opcodes_sizes && hm gen --only glyphs && hm gen --only scripts && hm gen --only maps
+hm gen --only opcodes_sizes && hm gen --only glyphs && hm gen --only scripts && hm gen --only maps && hm gen --only syscalls
 
 # 查文本
 hm find-text <中文> [--by-script]

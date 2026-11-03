@@ -441,6 +441,43 @@ def cmd_gen(args):
         else:
             target.write_text(text, encoding="utf-8")
             print("glyphs: wrote %d rows, %d unknown" % (stats["rows"], stats["unknown_count"]))
+    elif only == "syscalls":
+        entries, sstats = GEN.gen_syscalls(rom)
+        payload = {
+            "_generated": {
+                "rom_sha1": rom.sha1,
+                "generator": "hm gen --only syscalls",
+                "table_addr": sstats["table_addr"],
+                "table_addr_source": (
+                    "hardcoded constant, verified: the 590 entries are all Thumb code in ROM "
+                    "and the `call 0x03D` dispatcher (0x08045734) indexes this table directly"
+                ),
+                "count": sstats["count"],
+            },
+            "stats": sstats,
+            "syscalls": entries,
+        }
+        text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        target = out_dir / "syscalls.json"
+        if args.check:
+            if not target.exists():
+                print("error: %s missing" % target, file=sys.stderr); return 3
+            old = json.loads(target.read_text(encoding="utf-8")).get("syscalls") or []
+            if old == entries:
+                print("syscalls: up to date (%d entries, %d used)"
+                      % (len(entries), sstats["used_by_scripts"]))
+            else:
+                print("error: syscalls.json is stale (%d old vs %d new)"
+                      % (len(old), len(entries)), file=sys.stderr)
+                for sid, field, a, b in GEN.diff_syscalls(old, entries):
+                    print("       #%-4d %-10s %r -> %r" % (sid, field, a, b), file=sys.stderr)
+                print("       run: hm gen --only syscalls", file=sys.stderr)
+                rc = 1
+        else:
+            target.write_text(text, encoding="utf-8")
+            print("syscalls: wrote %d entries (%d used, %d never used), %d families"
+                  % (len(entries), sstats["used_by_scripts"], sstats["never_used"],
+                     sstats["distinct_families"]))
     else:
         print("error: unknown table %r" % only, file=sys.stderr)
         return 3

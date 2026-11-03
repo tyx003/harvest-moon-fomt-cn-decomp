@@ -2,11 +2,15 @@
 
 Only tables that do NOT depend on address mapping are implemented so far:
   - opcodes_sizes.json   (operand sizes, validated against all scripts)
+  - syscalls.json        (the 590 second-level syscalls dispatched by `call 0x03D`)
 """
 from __future__ import annotations
+import hashlib
 import json
+import re
 from pathlib import Path
 
+from . import arm
 from . import opcodes
 
 SCRIPT_TABLE = 0x080F8230
@@ -331,4 +335,159 @@ def diff_maps(old_list, new_list, limit=10):
                 if v != b.get("ptrs", {}).get(k):
                     out.append((idx, "ptrs." + k, v, b["ptrs"].get(k)))
                     break
+    return out
+
+
+# ---- syscalls.json ----
+
+SYSCALL_TABLE = 0x0804575C
+SYSCALL_COUNT = 590
+# Two shared tail blocks that every syscall falls into; not real "helpers".
+SYSCALL_TAIL = (0x08048E16, 0x080466B6)
+# opcodes that push a literal we can read back
+_PUSH_OPS = (0x13, 0x14, 0x17, 0x22, 0x23)
+_NUM_RE = re.compile(r"(0x[0-9a-f]+|\b\d+\b)")
+
+
+def _thumb_bl(rom, a):
+    if not rom.has(a, 4):
+        return None
+    h1, h2 = rom.u16(a), rom.u16(a + 2)
+    if (h1 & 0xF800) != 0xF000 or (h2 & 0xD000) != 0xD000:
+        return None
+    s = (h1 >> 10) & 1
+    i1 = 1 - (((h2 >> 13) & 1) ^ s)
+    i2 = 1 - (((h2 >> 11) & 1) ^ s)
+    v = (s << 24) | (i1 << 23) | (i2 << 22) | ((h1 & 0x3FF) << 12) | ((h2 & 0x7FF) << 1)
+    if s:
+        v -= 1 << 25
+    return a + 4 + v
+
+
+def _thumb_lit(rom, a):
+    """Constant loaded by `ldr Rt,[pc,#imm]` at a, or None."""
+    h = rom.u16(a)
+    if (h & 0xF800) != 0x4800:
+        return None
+    q = ((a + 4) & ~3) + (h & 0xFF) * 4
+    return rom.u32(q) if rom.has(q, 4) else None
+
+
+def _payload_value(ops, i, op):
+    """Operand of one bytecode instruction, for the ops we care about."""
+    if op == 0x23:
+        return ops[i + 1]
+    if op == 0x22:
+        return ops[i + 1] | (ops[i + 2] << 8)
+    if op in (0x13, 0x14, 0x17, 0x21):
+        return int.from_bytes(ops[i + 1:i + 5], "little")
+    return None
+
+
+def syscall_usage(rom):
+    """{syscall index: number of `push idx; call 0x03D` sites} over all scripts."""
+    counts = {}
+    for _idx, base, size in iter_scripts(rom):
+        ops = _code_payload(rom, base, size)
+        if ops is None:
+            continue
+        i = 0
+        prev = None
+        while i < len(ops):
+            op = ops[i] & 0x7F
+            n = opcodes.size_of(op)
+            if i + n > len(ops):
+                break
+            val = _payload_value(ops, i, op)
+            if (op == 0x21 and val == 0x3D and prev is not None
+                    and prev[0] in _PUSH_OPS and prev[1] is not None):
+                counts[prev[1]] = counts.get(prev[1], 0) + 1
+            prev = (op, val)
+            i += n
+    return counts
+
+
+def gen_syscalls(rom):
+    """Catalog the 590 second-level syscalls: handler, span, helpers, family, usage."""
+    counts = syscall_usage(rom)
+    handlers = [rom.u32(SYSCALL_TABLE + i * 4) for i in range(SYSCALL_COUNT)]
+    uniq = sorted(set(handlers))
+    nxt = {h: (uniq[k + 1] if k + 1 < len(uniq) else h + 0x80) for k, h in enumerate(uniq)}
+
+    entries = []
+    for i, h in enumerate(handlers):
+        end = nxt[h]
+        helpers, lits, shape = [], [], []
+        a = h
+        while a < end - 1:
+            t = _thumb_bl(rom, a)
+            if t is not None:
+                if t not in SYSCALL_TAIL:
+                    helpers.append(t)
+                shape.append("bl")
+                a += 4
+                continue
+            v = _thumb_lit(rom, a)
+            if v is not None:
+                lits.append(v)
+            sz, text = arm.decode_thumb(rom, a)
+            if a + sz > end:
+                break
+            shape.append(_NUM_RE.sub("#", text))
+            a += sz
+        entries.append({
+            "id": i,
+            "handler": "0x%08X" % h,
+            "span": end - h,
+            "insns": len(shape),
+            "helpers": ["0x%08X" % t for t in dict.fromkeys(helpers)],
+            "literals": ["0x%08X" % v for v in sorted(set(lits))],
+            "family": hashlib.sha1("\n".join(shape).encode("utf-8")).hexdigest()[:8],
+            "uses": counts.get(i, 0),
+        })
+
+    fams = {}
+    for e in entries:
+        fams.setdefault(e["family"], []).append(e["id"])
+    ranked = sorted(counts.items(), key=lambda kv: -kv[1])
+    total = sum(counts.values())
+    stats = {
+        "table_addr": "0x%08X" % SYSCALL_TABLE,
+        "count": len(entries),
+        "used_by_scripts": sum(1 for e in entries if e["uses"]),
+        "never_used": sum(1 for e in entries if not e["uses"]),
+        "total_call_sites": total,
+        "distinct_families": len(fams),
+        "largest_families": [
+            {"family": f, "members": len(ids), "uses": sum(counts.get(i, 0) for i in ids),
+             "sample_ids": ids[:12]}
+            for f, ids in sorted(fams.items(), key=lambda kv: -len(kv[1]))[:10]
+        ],
+        "coverage": {
+            str(k): round(100.0 * sum(c for _, c in ranked[:k]) / total, 1) if total else 0.0
+            for k in (10, 20, 50, 100, 200)
+        },
+        "usage_distribution_note": (
+            "flat: top-10 syscalls cover ~22% of the 15614 `call 0x03D` sites, top-100 ~53%. "
+            "Unlike the first-level call ids there is no small high-value subset."
+        ),
+    }
+    return entries, stats
+
+
+def diff_syscalls(old_list, new_list, limit=12):
+    o = {x["id"]: x for x in old_list}
+    n = {x["id"]: x for x in new_list}
+    out = []
+    for sid in sorted(set(o) | set(n)):
+        if len(out) >= limit:
+            break
+        a, b = o.get(sid), n.get(sid)
+        if a is None or b is None:
+            out.append((sid, "<added/removed>", None, None))
+            continue
+        for f in ("handler", "span", "insns", "family", "uses", "helpers", "literals"):
+            if a.get(f) != b.get(f):
+                out.append((sid, f, a.get(f), b.get(f)))
+                break
     return out
