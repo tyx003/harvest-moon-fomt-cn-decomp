@@ -521,6 +521,34 @@
         "note": "设置角色动画帧号与 2 态模式：actor 由 GameObject 虚表 +0x40 槽按第 1 参查得，node = *(actor+0x10)；node 非空时先 0x805E5A4(node+0x70, 第 2 参) 设 SpriteAnimator 帧号，再置 node+0x84=1、node+0x86=0、node+0x87=1；本段按第 3 参是否非 0 取 r3=1 或 2，把 node+0x8A 的 bit0-1（ands ~3 后 orrs）设成该值。trampoline 0x0803FEEC 弹 3 参，第 3 参在 0x0801215C 处经 negs/orrs/lsrs 折成 0/1",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
+    },
+    "0x019": {
+      "name": "playBgm",
+      "label": "播放 BGM（第1参 0/1/2 选变体，第2参为歌曲号）",
+      "args": 2,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08040090",
+      "evidence": {
+        "addr": "0x080122A6",
+        "bytes": "201cbc3001290bd0012902dc002903d0",
+        "note": "播放 BGM：r4 = [ctx+4]，r0 = r4 + 0xBC 即 EventScripts.txt 记的 MusicPlayer 字段；r2 = (第 2 参 << 16) >> 16 取歌曲号为 u16；再按第 1 参 0/1/2 三路 switch 分别 bl 0x8008B74 / 0x8008B90 / 0x8008BB8，随后 bl 0x8008CCC 在 MusicPlayer 上实际起播，并从栈上配置结构（handler 0x08040090 预填 {u16 0x100, u16 0x100, u16 0, u8 0, u8 0, u8 0}）取音量/声像。trampoline 0x08040090 弹 2 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x01B": {
+      "name": "playSong",
+      "label": "播放音效（在 MusicPlayer 区间里找空闲通道）",
+      "args": 2,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0804010C",
+      "evidence": {
+        "addr": "0x0801233A",
+        "bytes": "4068d03004684568ac4208d02068f6f7",
+        "note": "播放音效：r0 = [ctx+4] + 0xD0，取 [0xD0] 与 [0xD4] 作为 EventScripts.txt 记的 MusicPlayer 区间首尾；遍历该区间，对每个 MusicPlayer 调 0x8008CD8 判断是否空闲，取第一个空闲者（都不空闲则退回区间末项），再按第 1 参 0/1/2 三路 switch bl 0x8008B74 / 0x8008B90 / 0x8008BB8，歌曲号为第 2 参低 16 位。即「在通道池里找一个空闲通道播音效」。trampoline 0x0804010C 弹 2 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
     }
   }
 }
