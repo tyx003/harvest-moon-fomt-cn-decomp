@@ -259,7 +259,7 @@ setActorFacing: 读 byte[actor+0x20]，与实参比较，不同则 strb 写回�
 | `0x0F0` | `clearFlag34C4` | 清 GameData+0x34C4 标志为 0 | 0 | 243 |
 | `0x019` | `playBgm` | 播放 BGM（第1参 0/1/2 选变体，第2参为歌曲号） | 2 | 241 |
 | `0x081` | `readFlagA` | 查标志A（+9 bit6） | 1 | 190 |
-| `0x030` | `talkClearFace` | 清除立绘（清 TextBox+0x1DC 的 bit1） | 0 | 142 |
+| `0x030` | `talkClearFace` | 重置立绘写入标志（清 TextBox+0x1DC 的 bit0） | 0 | 142 |
 | `0x003` | `getActorX` | 读角色 X 坐标 | 1 | 140 |
 | `0x0EF` | `setFlag34C4` | 置 GameData+0x34C4 标志为 1 | 0 | 136 |
 | `0x004` | `getActorY` | 读角色 Y 坐标 | 1 | 124 |
@@ -515,7 +515,9 @@ fn  = *(sub + 0x38)     <- AbstractActor 虚表槽 +0x38
     先做范围检查（0x80AD758，模板 0x082B3AE0 首字 = 184，与实测上界 183 吻合）
     与缓存的 *(TextBox+0x1E0) 比较，不同才 0x804E5C8(TextBox+0x1E4, id) 并更新缓存
     最后置 byte[TextBox+0x1DC] 的 bit0|bit1
-0x030 -> 0x8050BE8 -> 0x80508C8：只清 byte[TextBox+0x1DC] 的 bit1（成对的清除）
+0x030 -> 0x8050BE8 -> 0x80508C8：做 byte[TextBox+0x1DC] &= ~1，即清 **bit0**
+       （⚠ 曾误记为清 bit1。0x80508C8 的机器码是 movs r1,#2 / negs r1,r1 = 0xFFFFFFFE，
+        清的是 bit0；~2 才会清 bit1，两者不同。2024 年改正）
 ```
 
 **定性依据（纯统计，不依赖任何断点）**：对全 ROM 做
@@ -1250,6 +1252,36 @@ C++ 必须用 agbcc 编译到逐字节相同，不是"语义等价"就行
 
 **结论：反编译只能逐函数推进，没有批量捷径。** 这也解释了为什么 4.6% 是
 一个需要以「几百个会话」计的工程量。
+
+#### 真正的瓶颈是「让 agbcc 生成同样的字节」，不是「看懂代码」
+
+实测案例：`0x080508C8`（20 字节）。机器码是
+
+```
+movs r1,#0xEE / lsls r1,#1  -> r1 = 0x1DC
+adds r0,r0,r1               -> &self->flags
+ldrb r2,[r0]
+movs r1,#2 / negs r1,r1     -> r1 = 0xFFFFFFFE   ← 关键
+ands r1,r2
+strb r1,[r0]                ; bx lr
+```
+
+语义一眼就懂：`self->flags &= ~1`（清 bit0）。但把这个写成 C++ 后 agbcc 输出的是
+
+```
+mov r1, #0xfe ; and r1, r1, r2     ← 4 字节，不是 6 字节
+```
+
+因为它把 `~1` 折叠成了常量 0xFE，而原文是**在运行时做取负**（`movs #2; negs`）。
+试过 `&= ~2`、`&= ~1` 都折叠。要复现 `negs`，取负的操作数必须对编译器不透明 ——
+这一条至今没找到对应的 C 写法。
+
+**结论：反编译的工作量主要不在"读懂"，而在"让编译器吐出同样的字节"。**
+每个函数都可能卡在这种 1-2 条指令的差异上，需要反复试写 + 比对。
+这也解释了为什么 §8.15 的 4.6% 推进得慢。
+
+**另外，这个案例顺带纠出一个真错误**：`0x030`（`0x80508C8`）清的是 **bit0** 不是 bit1。
+`negs(2)` = 0xFFFFFFFE；`~2` = 0xFFFFFFFD。已修正 calls.json 与本文档，`hm verify` 仍 56 ok。
 
 #### 一个顺带的强验证
 

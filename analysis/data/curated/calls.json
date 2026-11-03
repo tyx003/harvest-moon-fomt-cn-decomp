@@ -740,7 +740,7 @@
     },
     "0x030": {
       "name": "talkClearFace",
-      "label": "清除立绘（清 TextBox+0x1DC 的 bit1）",
+      "label": "重置立绘写入标志（清 TextBox+0x1DC 的 bit0）",
       "args": 0,
       "category": "action",
       "confidence": "confirmed",
@@ -748,7 +748,7 @@
       "evidence": {
         "addr": "0x0801265C",
         "bytes": "00b54068ac300068002801d03ef0befa",
-        "note": "清除立绘：r0 = [ctx+4]，+0xAC 取 TextBox 句柄，非空则 0x8050BE8(*box) -> 0x80508C8，后者把 byte[TextBox+0x1DC] 的 bit1 清 0 —— 正是 0x02F 设置的 bit0|bit1 中的一位，两者成对。trampoline 0x08040ABE，弹 0 参",
+        "note": "重置立绘写入标志：r0 = [ctx+4]，+0xAC 取 TextBox 句柄，非空则 0x8050BE8(*box) -> 0x80508C8，后者做 byte[TextBox+0x1DC] &= ~1 —— 注意 0x80508C8 的机器码是 movs r1,#2 / negs r1,r1，得到 0xFFFFFFFE，清的是 **bit0** 而不是 bit1（曾误记为 bit1，已更正）。与 0x02F 的关系：0x02F 在 bit0 为 0 时先置 bit0 再写入，之后 bit0 为 1 则走缓存比较；本操作码把 bit0 清 0，等于让下一次 0x02F 无条件重新写入。trampoline 0x08040ABE，弹 0 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
     },
