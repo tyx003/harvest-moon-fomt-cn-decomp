@@ -297,7 +297,7 @@ map #65  30x20  tilemap0=0x0849DB9C  type=0x70  size=1200  (600 cells, 317 disti
 | 目标 | 命令 | 说明 |
 |---|---|---|
 | **VM 字节码**（事件脚本）| `hm disasm --script <N>` | 自动定位、自动停在 code_len |
-| **ARM/Thumb 机器码**（引擎函数）| `objdump` 或 `hm disasm --func`（未实现）| 必须手动指定地址范围 |
+| **ARM/Thumb 机器码**（引擎函数）| `hm disasm --mode arm --addr <A>` 或 `objdump` | `--end` 指定范围；不给则停在第一条 return |
 
 ```
 不要用 hm disasm --script 的输出当 ARM 反汇编看。
@@ -311,7 +311,44 @@ ARM 的 0x21 是一个字节的位移。
 # VM bytecode (script #172), NOT ARM machine code
 ```
 
-`--mode arm` 目前直接报错退出（exit 3），留给未来的 `--func`。
+### 8.1b 机器码：`--mode arm`（已实现，纯 Python）
+
+```bash
+hm disasm --mode arm --addr 0x08050864              # 停在第一条 return
+hm disasm --mode arm --addr 0x08050864 --end 0x080508C8
+hm disasm --mode arm --addr 0x08040250 --count 200  # 强制多看几条
+```
+
+```
+# ARM/Thumb machine code (Thumb-1), NOT VM bytecode
+#   start=0x08032174  end=-  insns=8
+#   stopped at the first return; pass --end to list a wider range
+
+  0x08032174  00 b5      push      {lr}
+  0x08032176  00 69      ldr     r0, [r0, #16]
+  ...
+```
+
+**实现**：`analysis/hm/arm.py`，纯 Python 的 Thumb-1 解码器，覆盖全部 19 个
+Thumb-1 指令格式 + 32 位 BL 对。**不依赖 ARM 工具链**，所以 `hm` 保持自包含。
+
+**精度**：在 10,180 条**确定是代码**的指令上与 `arm-none-eabi-objdump` 逐条对账，
+**0 处差异**（99.50% 逐字节相同；余下 0.50% 是字面量池里的 `0xFFFF`，本工具正确报
+`.word`，而 objdump 用 Thumb-2 的 NEON 指令去硬解）。
+
+**边界**：
+
+```
+Thumb-1  完整支持（含 BL / bx / ldmia / push pop / 条件分支 / SWI）
+ARM 态    不支持 —— 请用 objdump（本 ROM 的引擎代码全是 Thumb）
+数据区    无法与代码区分，遇到非法半字报 .word（比 objdump 硬解更诚实）
+```
+
+**停止规则**（不给 `--end` 时）：停在第一条 return。注意本 ROM 的函数结尾是
+`pop {rX}; pop {r0}; bx r0` 这种尾返回（见 `workingon.md` §8.10），所以**任何 `bx`
+寄存器都算 return**；函数有多个提前返回时请显式给 `--end`。
+
+**回写锚点时可以直接抄它的 `evidence_bytes`** —— 格式与 `hm anchor` 一致。
 
 ### 8.2 VM 字节码：按脚本号（推荐）
 

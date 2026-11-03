@@ -11,6 +11,7 @@ sys.path.insert(0, str(HERE))
 
 from hm.rom import Rom
 from hm import disasm as D
+from hm import arm as A
 from hm.verify import verify_calls
 from hm import gen as GEN
 from hm import render as RENDER
@@ -81,14 +82,48 @@ def _load_calls():
     return out
 
 
+def _evidence_tail(rom, addr):
+    hexs, trunc = D.evidence_bytes(rom, addr, 16)
+    print()
+    print("  evidence_addr : 0x%08X" % addr)
+    print("  evidence_bytes: " + " ".join(hexs[i:i+2] for i in range(0, len(hexs), 2)))
+    if trunc:
+        print("  truncated     : true")
+    print("  rom_sha1      : " + rom.sha1)
+
+
+def cmd_disasm_arm(rom, args):
+    """Disassemble ARM7TDMI machine code (Thumb-1)."""
+    addr = int(args.addr, 0)
+    if not rom.has(addr, 2):
+        print("error: 0x%08X outside ROM" % addr, file=sys.stderr)
+        return 3
+    end = int(args.end, 0) if args.end else None
+    count = args.count if args.count is not None else 60
+    insns, hit_return = A.disasm_func(rom, addr, end=end, count=count)
+    print("# ARM/Thumb machine code (Thumb-1), NOT VM bytecode")
+    print("#   start=0x%08X  end=%s  insns=%d"
+          % (addr, ("0x%08X" % end) if end else "-", len(insns)))
+    print("#   note: for ARM-state code use objdump (see SKILL.md \u00a78.1)")
+    if hit_return:
+        print("#   stopped at the first return; pass --end to list a wider range")
+    print()
+    for a, raw, text in insns:
+        print(A.format_line(a, raw, text))
+    _evidence_tail(rom, addr)
+    return 0
+
+
 def cmd_disasm(args):
     rom = _load_rom(args)
     if args.script is None and args.addr is None:
         print("error: need --addr or --script", file=sys.stderr)
         return 3
     if args.mode == "arm":
-        print("error: --mode arm not implemented yet (use objdump, see SKILL.md \u00a78)", file=sys.stderr)
-        return 3
+        if args.addr is None:
+            print("error: --mode arm needs --addr (and optionally --end)", file=sys.stderr)
+            return 3
+        return cmd_disasm_arm(rom, args)
     if args.script is not None:
         sp = DATA / "generated" / "scripts.json"
         if not sp.exists():
@@ -116,15 +151,9 @@ def cmd_disasm(args):
             print(line)
         return 0
     addr = int(args.addr, 0)
-    for i in D.disasm(rom, addr, args.count):
+    for i in D.disasm(rom, addr, args.count if args.count is not None else 20):
         print("  " + i.format())
-    hexs, trunc = D.evidence_bytes(rom, addr, 16)
-    print()
-    print("  evidence_addr : 0x%08X" % addr)
-    print("  evidence_bytes: " + " ".join(hexs[i:i+2] for i in range(0, len(hexs), 2)))
-    if trunc:
-        print("  truncated     : true")
-    print("  rom_sha1      : " + rom.sha1)
+    _evidence_tail(rom, addr)
     return 0
 
 
@@ -440,10 +469,12 @@ def main(argv=None):
 
     s = sub.add_parser("disasm", help="disassemble VM bytecode (address or script index)")
     s.add_argument("--mode", default="vm", choices=["vm", "arm"],
-                   help="vm = event-script bytecode (default); arm = machine code (not implemented)")
+                   help="vm = event-script bytecode (default); arm = ARM7TDMI machine code (Thumb-1)")
     s.add_argument("--script", type=int, help="disassemble a whole script by index")
     s.add_argument("--addr", help="start address (required unless --script is given)")
-    s.add_argument("--count", type=int, default=20)
+    s.add_argument("--end", help="--mode arm only: stop address (exclusive)")
+    s.add_argument("--count", type=int, default=None,
+                   help="instruction count (vm --addr: default 20; arm: default 60)")
     s.set_defaults(func=cmd_disasm)
 
     s = sub.add_parser("anchor", help="emit an evidence anchor (16 raw bytes)")
