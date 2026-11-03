@@ -563,6 +563,21 @@
         "note": "显示说话者名字：实参为角色 id。r2 = *(obj+0x8C)（=GameData），r0 = GameData+0x1CD4，bl 0x809F874(基址, id) 取名字串指针 —— 该函数先用 cmp r1,#42(0x2A) 做上界检查，再取 0x08103D9C + id*8 的 32 位项（43 项名字表，已逐项解码确认：1=莉莉雅 2=里克 3=珀布利 4=穆奇 … 36..42=七个精灵，与 Entities.txt 的实体编号完全一致，0 和 35 为空串并有特殊分支）；随后 0x8050BF4 -> 0x80508DC 先用 0x80D3330(strlen) 求长并卡在 1..12，再按每段最多 4 字符分成 3 段写进文本框行结构，并置 byte[TextBox+0x1F0] 的 bit0|bit1。门控：*(GameData+0x2210) 的 bit3。trampoline 0x080402A0 弹 1 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
+    },
+    "0x013": {
+      "name": "oppositeFacing",
+      "label": "取反方向（0↔1, 2↔3）",
+      "args": 1,
+      "category": "query",
+      "returns": "int 0-3",
+      "confidence": "confirmed",
+      "handler": "0x08040E38",
+      "evidence": {
+        "addr": "0x08040E56",
+        "bytes": "3060012b13d0012b02dc002b05d02ce0",
+        "note": "取反方向：弹 1 参后按 cmp r3,#1 / #0 / #2 / #3 分四路，每路只把 1 个常量推回 VM 栈（bl 0x8043382 = 写 stack[sp] 且 sp+1，其末尾 bl 0x080451E6 是 tail return）。实测映射 0→1 / 1→0 / 2→3 / 3→2，其他→1；Entities.txt 记 facing 为 0=DOWN 1=UP 2=LEFT 3=RIGHT，故 0↔1、2↔3 正是 opposite。各 case 身体虽首尾相连但每路结束都经 0x080451E6 返回（该函数 add sp,#64 后恢复分派器寄存器并 bx，不返回调用者），因此不存在真正贯穿，后续同构代码是死代码。trampoline 0x08040E38",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
     }
   }
 }
