@@ -15,6 +15,7 @@ from hm.verify import verify_calls
 from hm import gen as GEN
 from hm import render as RENDER
 from hm import text as TEXT
+from hm import show as SHOW
 
 DATA = HERE / "data"
 
@@ -50,6 +51,20 @@ def cmd_rom(args):
         if b != rom.sha1:
             return 1
     return 0
+
+
+def _load_calls_raw():
+    p = DATA / "curated" / "calls.json"
+    if not p.exists():
+        return {}
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+    for k, v in (d.get("calls") or {}).items():
+        out[int(k, 16)] = v.get("name", "?")
+    return out
 
 
 def _load_calls():
@@ -175,6 +190,34 @@ def cmd_find_text(args):
         for idx, k, t, u in hits:
             mark = "  [\u25a1%d]" % u if u else ""
             print("  #%-5d [%d]%s %s" % (idx, k, mark, t.replace("\n", "\\n")))
+    return 0
+
+
+def cmd_show(args):
+    rom = _load_rom(args)
+    sp = DATA / "generated" / "scripts.json"
+    if not sp.exists():
+        print("error: scripts.json missing; run hm gen --only scripts", file=sys.stderr)
+        return 3
+    doc = json.loads(sp.read_text(encoding="utf-8"))
+    entry = next((x for x in doc.get("scripts", []) if x["index"] == args.index), None)
+    if entry is None:
+        print("error: script %d not found" % args.index, file=sys.stderr)
+        return 3
+    calls = {}
+    for k, v in _load_calls_raw().items():
+        calls[k] = v
+    lines, blocks, reach, partial, unmapped = SHOW.render(rom, entry, calls)
+    print("# script #%d  base=%s  code=%d  jump=%d  str=%d"
+          % (args.index, entry["addr"], entry["layout"]["code_len"],
+             entry["layout"]["jump_len"], entry["layout"]["str_count"]))
+    print("# blocks=%d  reachable=%d  (semantic view; use `hm disasm --script %d` for raw bytecode)"
+          % (len(blocks), len(reach), args.index))
+    print("# note: [no path found] is a HEURISTIC (BFS over jcc/jmp/switch targets).")
+    print("#       switch tables and collapsed conds can hide edges; verify with hm disasm --script.")
+    print()
+    for l in lines:
+        print(l)
     return 0
 
 
@@ -388,6 +431,10 @@ def main(argv=None):
     s.add_argument("needle")
     s.add_argument("--by-script", action="store_true", help="group output by script instead of by string")
     s.set_defaults(func=cmd_find_text)
+
+    s = sub.add_parser("show", help="semantic block view of one script")
+    s.add_argument("index", type=int)
+    s.set_defaults(func=cmd_show)
 
     s = sub.add_parser("show-text", help="decode one script's strings")
     s.add_argument("index", type=int)
