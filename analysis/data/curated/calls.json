@@ -549,6 +549,20 @@
         "note": "播放音效：r0 = [ctx+4] + 0xD0，取 [0xD0] 与 [0xD4] 作为 EventScripts.txt 记的 MusicPlayer 区间首尾；遍历该区间，对每个 MusicPlayer 调 0x8008CD8 判断是否空闲，取第一个空闲者（都不空闲则退回区间末项），再按第 1 参 0/1/2 三路 switch bl 0x8008B74 / 0x8008B90 / 0x8008BB8，歌曲号为第 2 参低 16 位。即「在通道池里找一个空闲通道播音效」。trampoline 0x0804010C 弹 2 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
+    },
+    "0x02C": {
+      "name": "talkShowName",
+      "label": "显示说话者名字（按角色 id 查 43 项名字表）",
+      "args": 1,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x080402A0",
+      "evidence": {
+        "addr": "0x080125D2",
+        "bytes": "064bd0188df04df9011c201c3ef009fb",
+        "note": "显示说话者名字：实参为角色 id。r2 = *(obj+0x8C)（=GameData），r0 = GameData+0x1CD4，bl 0x809F874(基址, id) 取名字串指针 —— 该函数先用 cmp r1,#42(0x2A) 做上界检查，再取 0x08103D9C + id*8 的 32 位项（43 项名字表，已逐项解码确认：1=莉莉雅 2=里克 3=珀布利 4=穆奇 … 36..42=七个精灵，与 Entities.txt 的实体编号完全一致，0 和 35 为空串并有特殊分支）；随后 0x8050BF4 -> 0x80508DC 先用 0x80D3330(strlen) 求长并卡在 1..12，再按每段最多 4 字符分成 3 段写进文本框行结构，并置 byte[TextBox+0x1F0] 的 bit0|bit1。门控：*(GameData+0x2210) 的 bit3。trampoline 0x080402A0 弹 1 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
     }
   }
 }
