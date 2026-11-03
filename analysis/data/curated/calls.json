@@ -207,6 +207,21 @@
         "note": "设置角色动画：ldrh 读 u16[actor+0x22] 当前动画号，cmp 与实参 anim 比较，相同则 beq 跳过，不同才 bl 0x08031F44 写入（0x08031F46 strh r1,[r0,#0x22] 后重算 +0x24/+0x26）。实参 actor 由 0x080120C0-CA 经 GameObject 虚表 +0x40 槽查表得到。handler 弹 2 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
+    },
+    "0x03D": {
+      "name": "sysCall",
+      "label": "二级系统调用（表 0x0804575C，590 项，有返回值）",
+      "args": 1,
+      "category": "query",
+      "returns": "子函数返回值",
+      "confidence": "confirmed",
+      "handler": "0x08040DD8",
+      "evidence": {
+        "addr": "0x0804573E",
+        "bytes": "0548814201d903f066fb880003494018",
+        "note": "二级系统调用：弹 1 个选择子 n 后，cmp n,#589(0x24D) 做上界检查（越界走 0x08048E14 返回 0）；r0 = n*4 加表基址 0x0804575C 取 [n] 再 mov pc 尾调用子处理函数（590 项，条目全为互不相同的代码指针）。子函数以 r2=ctx 工作，经统一尾部 0x08048E16 返回 r0；0x03D handler 随后用 0x08044DDA 把返回值推回 VM 栈。handler=0x08040DD8，弹 1 参（即选择子 n）",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
     }
   }
 }
