@@ -48,12 +48,20 @@
       "hard_dependency": "recon/fomt_cn/rom/HMCN_original.gba（只读，.gitignore 忽略，构建前由 check-rom 校验 SHA1）",
       "sha1": "12671948b0aafa155237973fc709fc21348c07c7",
       "verified": "make clean 后重建，cmp 0 字节差异；已证明构建不依赖 D:/Gba/HMCN_original.gba"
+    },
+    "counts_detail": {
+      "done": "1447（function 1430 + call_semantic 7 + parser 8 + data_table 2）",
+      "partial": "54（function 52 + data_table 2）",
+      "todo": "20（parser 子命令/模块 + generated 数据表）",
+      "blocked": "0",
+      "unknown": "45 = 33 真未知(call_semantic) + 11 外部前端 + 1 过期映射(MAPPING.csv)",
+      "unknown_note": "原「49 = 33 真未知 + 4 陈旧」中的 4 条陈旧(0x80~0x83)已由 backfill 回填为 done"
     }
   },
   "counts": {
-    "done": 1443,
+    "done": 1447,
     "partial": 54,
-    "unknown": 49,
+    "unknown": 45,
     "todo": 20
   },
   "unknown_summary": [
@@ -1573,8 +1581,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_ip@0x080D30F4",
@@ -1586,8 +1595,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_lr@0x080D30FC",
@@ -1599,8 +1609,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_r0@0x080D30C4",
@@ -1612,8 +1623,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_r1@0x080D30C8",
@@ -1625,8 +1637,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_r2@0x080D30CC",
@@ -1638,8 +1651,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_r3@0x080D30D0",
@@ -1651,8 +1665,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_r4@0x080D30D4",
@@ -1664,8 +1679,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_r5@0x080D30D8",
@@ -1677,8 +1693,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_r6@0x080D30DC",
@@ -1690,8 +1707,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_r7@0x080D30E0",
@@ -1703,8 +1721,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_r8@0x080D30E4",
@@ -1716,8 +1735,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_r9@0x080D30E8",
@@ -1729,8 +1749,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_sl@0x080D30EC",
@@ -1742,8 +1763,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:_call_via_sp@0x080D30F8",
@@ -1755,8 +1777,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:AddAdequacy__3Peti@0x0809ADC0",
@@ -2308,8 +2331,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:alloc__FUl@0x0800059C",
@@ -2471,8 +2495,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:AsArticle__C11ItemVariant@0x0800E298",
@@ -3069,8 +3094,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:CpuSet@0x080D2F08",
@@ -3082,8 +3108,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:CycleItemBack__8RucksackG12RucksackItem@0x0800FD00",
@@ -16904,8 +16931,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:IsDisplayEnabled__C11ShippingBini@0x0800B104",
@@ -17742,8 +17770,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:memcpy@0x080D314C",
@@ -17755,8 +17784,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:memmove@0x080D31B0",
@@ -17768,8 +17798,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:memset@0x080D323C",
@@ -17781,8 +17812,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:method_08009AF4__C4Farm@0x08009AFC",
@@ -20809,8 +20841,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:SoundClear@0x080D2040",
@@ -20882,8 +20915,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:st_r2_inc_pt_cmd_ptr@0x080D1222",
@@ -20940,8 +20974,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:strcpy@0x080D32E0",
@@ -20953,8 +20988,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:strlen@0x080D3330",
@@ -20966,8 +21002,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "SDK/运行时符号，保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:sub_080010BE@0x080010BE",
@@ -22653,54 +22690,54 @@
     {
       "unit": "call:0x080",
       "category": "call_semantic",
-      "status": "unknown",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm verify exit 0; calls.json entry 0x80 has anchor",
       "depends_on": [
         "ROM:12671948b0aafa155237973fc709fc21348c07c7"
       ],
-      "source": "对话/文档确认，无字节锚点",
+      "source": "data/curated/calls.json",
       "session": "analysis/EVENT_CALL_REFERENCE.md 等",
-      "note": "仅对话与文档提及，需复核并补 evidence",
-      "evidence_scope": null
+      "note": "语义已确认并落盘锚点（backfill 自 calls.json）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "call:0x081",
       "category": "call_semantic",
-      "status": "unknown",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm verify exit 0; calls.json entry 0x81 has anchor",
       "depends_on": [
         "ROM:12671948b0aafa155237973fc709fc21348c07c7"
       ],
-      "source": "对话/文档确认，无字节锚点",
+      "source": "data/curated/calls.json",
       "session": "analysis/EVENT_CALL_REFERENCE.md 等",
-      "note": "仅对话与文档提及，需复核并补 evidence",
-      "evidence_scope": null
+      "note": "语义已确认并落盘锚点（backfill 自 calls.json）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "call:0x082",
       "category": "call_semantic",
-      "status": "unknown",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm verify exit 0; calls.json entry 0x82 has anchor",
       "depends_on": [
         "ROM:12671948b0aafa155237973fc709fc21348c07c7"
       ],
-      "source": "对话/文档确认，无字节锚点",
+      "source": "data/curated/calls.json",
       "session": "analysis/EVENT_CALL_REFERENCE.md 等",
-      "note": "仅对话与文档提及，需复核并补 evidence",
-      "evidence_scope": null
+      "note": "语义已确认并落盘锚点（backfill 自 calls.json）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "call:0x083",
       "category": "call_semantic",
-      "status": "unknown",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm verify exit 0; calls.json entry 0x83 has anchor",
       "depends_on": [
         "ROM:12671948b0aafa155237973fc709fc21348c07c7"
       ],
-      "source": "对话/文档确认，无字节锚点",
+      "source": "data/curated/calls.json",
       "session": "analysis/EVENT_CALL_REFERENCE.md 等",
-      "note": "仅对话与文档提及，需复核并补 evidence",
-      "evidence_scope": null
+      "note": "语义已确认并落盘锚点（backfill 自 calls.json）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "call:0x143",

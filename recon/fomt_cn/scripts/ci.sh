@@ -125,6 +125,20 @@ layer2() {
     fail "hm verify 失败 (exit $rc)"; echo "$out" | tail -20 | sed "s/^/       /"; return 1; fi
   ok "hm verify: $(echo "$out" | grep -o "verify:.*" | head -1)"
 
+  # 定向回填：calls.json -> progress.json，只碰 call_semantic
+  # 防坑：calls.json 只增不减时才回填。若某次提交删了条目，
+  #       backfill.py 会返回 2 并打印 WARN，此时 progress.json 保持不动，
+  #       ci.sh 只警告不失败，留给人工确认。
+  local bf
+  bf=$("$PY" scripts/backfill.py "$DATA" 2>&1)
+  local bfrc=$?
+  if [ "$bfrc" = "0" ]; then
+    info "$bf"
+  else
+    tool "回填未执行（可能有条目被删除，需人工确认）"
+    echo "$bf" | sed "s/^/       /"
+  fi
+
   # build_evidence 自洽（只在层1 跑过时才有意义；否则用现有 hmcn.gba）
   if [ ! -f hmcn.gba ]; then
     info "无 hmcn.gba（层1 未跑），跳过 build_evidence 自洽检查"; return 0; fi
