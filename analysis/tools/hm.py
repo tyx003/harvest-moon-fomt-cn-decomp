@@ -14,6 +14,7 @@ from hm import disasm as D
 from hm.verify import verify_calls
 from hm import gen as GEN
 from hm import render as RENDER
+from hm import text as TEXT
 
 DATA = HERE / "data"
 
@@ -79,6 +80,26 @@ def cmd_anchor(args):
     if trunc:
         obj["truncated"] = True
     print(json.dumps(obj, indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_show_text(args):
+    rom = _load_rom(args)
+    csv = DATA / "generated" / "glyphs.csv"
+    if not csv.exists():
+        print("error: glyphs.csv missing; run hm gen --only glyphs", file=sys.stderr)
+        return 3
+    glyphs = TEXT.GlyphMap(rom, csv)
+    try:
+        texts, unknowns, info = TEXT.script_strings(rom, glyphs, args.index)
+    except ValueError as e:
+        print("error: %s" % e, file=sys.stderr)
+        return 3
+    print("script #%d  base=0x%08X size=%d  strings=%d"
+          % (args.index, info["base"], info["size"], info["count"]))
+    for i, (t, u) in enumerate(zip(texts, unknowns)):
+        mark = "  [□%d]" % u if u else ""
+        print("  [%d]%s %s" % (i, mark, t.replace("\n", "\\n")))
     return 0
 
 
@@ -264,6 +285,10 @@ def main(argv=None):
     s.add_argument("--addr", required=True)
     s.add_argument("--note", default="")
     s.set_defaults(func=cmd_anchor)
+
+    s = sub.add_parser("show-text", help="decode one script's strings")
+    s.add_argument("index", type=int)
+    s.set_defaults(func=cmd_show_text)
 
     s = sub.add_parser("show-map", help="render one map as a text grid")
     s.add_argument("index", type=int)

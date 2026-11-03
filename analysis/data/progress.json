@@ -156,13 +156,25 @@
       "termination": "stop when decompressed_size bytes produced (truncate last run)",
       "verified": "66/66 maps decompress to exactly w*h*2",
       "warning": "never read w*h*2 bytes from the raw pointer; the stored data is compressed"
+    },
+    "text_format": {
+      "str_block": "count:u32 + offsets[count]:u32 (relative to data_start) + data; data_start = str_payload + 4 + count*4",
+      "terminator": "0x00 alone, or 0x05 0x00",
+      "line_break": "0x05 with a non-zero following byte (consumes 2 bytes)",
+      "skip": "0x0D / 0x0A (CR LF)",
+      "ascii": "bytes < 0x80 are literal ASCII",
+      "double_byte": "hi 0x81-0x9F -> k=(hi-0x81)*189+(lo-0x40); hi 0xE0-0xEA -> k=(hi-0xC1)*189+(lo-0x40)",
+      "glyph_table": "0x0877B76C (u16 per k, 0xFFFF = absent)",
+      "glyph_table_note": "WARNING: find_dialogue.py uses TBL=0x77B76C as a FILE OFFSET; the address is 0x08000000+0x77B76C=0x0877B76C, NOT 0x08077B6C",
+      "glyph_to_char": "data/generated/glyphs.csv (glyph id -> char); □ = unknown",
+      "verified": "#469 / #750 / #172 decode to coherent Chinese"
     }
   },
   "counts": {
-    "done": 1453,
+    "done": 1454,
     "partial": 54,
     "unknown": 45,
-    "todo": 15
+    "todo": 14
   },
   "unknown_summary": [
     {
@@ -23006,15 +23018,15 @@
     {
       "unit": "parser:hm/text.py",
       "category": "parser",
-      "status": "todo",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm show-text 469/750/172 exit 0，解码出通顺中文",
       "depends_on": [
         "parser:hm/rom.py"
       ],
       "source": "本轮设计",
       "session": "stage0/stage1-pre",
-      "note": "字模编解码",
-      "evidence_scope": null
+      "note": "STR 块解析 + 字模解码（0x0877B76C）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "parser:hm/render.py",
