@@ -215,6 +215,19 @@ def cmd_show(args):
           % (len(blocks), len(reach), args.index))
     print("# note: [no path found] is a HEURISTIC (BFS over jcc/jmp/switch targets).")
     print("#       switch tables and collapsed conds can hide edges; verify with hm disasm --script.")
+    nstr = entry["layout"]["str_count"]
+    if nstr:
+        try:
+            csv = DATA / "generated" / "glyphs.csv"
+            g = TEXT.GlyphMap(rom, csv)
+            texts, unknowns, info = TEXT.script_strings(rom, g, args.index)
+            print()
+            print("# strings (%d)" % len(texts))
+            for k, t in enumerate(texts):
+                t = t.replace("\n", "\\n")
+                print("#   [%d] %s" % (k, t[:96] + ("..." if len(t) > 96 else "")))
+        except Exception as e:
+            print("# strings: unavailable (%s)" % e)
     print()
     for l in lines:
         print(l)

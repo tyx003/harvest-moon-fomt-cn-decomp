@@ -351,7 +351,38 @@ call    自动查 data/curated/calls.json；不在表里的标 (unknown)
 
 验证：1328/1328 脚本全部可解析，共 355,800 行。
 
-### 8.3 VM 字节码：按地址
+### 8.3 `hm show <script>` —— 阅读视图（格式契约）
+
+```
+hm show <script> 是阅读视图，不输出完整字节码。
+```
+
+**块切分规则：**
+
+```
+布尔物化折叠： X Y cmp [jcc] push0 jmp push1  ->  if(Y <op> X)
+push 归入后续 call（参数来源）
+块边界： jcc / jmp / end / switch 结尾处切
+```
+
+**可达性是 BFS 启发式。**
+
+```
+[no path found] 表示「BFS 没找到路径」，不是「确定不可达」。
+switch 表和折叠 cond 可能隐藏边。
+```
+
+想看逐条指令用 `hm disasm --script`。
+
+**头部 note 是权威说明，格式契约以 `hm show` 输出头部为准。**
+
+```
+# script #469  base=0x08531BB8  code=8132  jump=32  str=9
+# blocks=18  reachable=12  (semantic view; ...)
+# note: [no path found] is a HEURISTIC ...
+```
+
+### 8.4 VM 字节码：按地址
 
 ```bash
 hm disasm --addr 0x08531BD0 --count 20
@@ -359,7 +390,7 @@ hm disasm --addr 0x08531BD0 --count 20
 
 给地址和条数，不自动停。
 
-### 8.4 ARM/Thumb 机器码：objdump
+### 8.5 ARM/Thumb 机器码：objdump
 
 ```bash
 # 需要的两个地址都要自己查
@@ -381,7 +412,7 @@ arm-none-eabi-objdump -D -b binary -m armv4t -M force-thumb \
 arm-none-eabi-nm -S recon/fomt_cn/hmcn.elf | grep -i func_0800082C
 ```
 
-### 8.5 找调用点（扫全 ROM 的 bl）
+### 8.6 找调用点（扫全 ROM 的 bl）
 
 ```python
 # Thumb bl 是 4 字节；计算目标地址
@@ -397,7 +428,7 @@ for off in range(0, len(rom)-4, 2):
     if 0x08000000+off+4+v == TARGET: ...
 ```
 
-### 8.6 找 handler 的参数个数
+### 8.7 找 handler 的参数个数
 
 ```python
 # 每个参数 pop 以 `subs r0, r2, #1` (0x1E50) 结尾；按 handler 精确区间数它
