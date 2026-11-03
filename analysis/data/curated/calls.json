@@ -723,6 +723,34 @@
         "note": "取手持物品 ID（花卉/毛线类）：先 0x0800F170(rec) 判有效，再要求 0x0800F1E4(rec) == 1（即类别 1），任一不满足则推 -1；满足则 0x0800F238(rec) 取 ID（类别1 且 id<=94 时返回 byte[rec+2]，否则返回兜底 95），存到栈上后经 0x0800DF34 取回并推回。类别 1 的物品名表是 0x080EF738（95 项 ×12B，月泪草/猫薄荷/青色奇幻草/Ｓ型羊毛/Ｓ型毛线团）。实测脚本侧该返回值与 24..94 的常量比较（16 个不同值，上限正好 94），与表域吻合。rec = GameData+0x1C2C。trampoline 0x080410B0，弹 0 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
+    },
+    "0x02F": {
+      "name": "talkSetFace",
+      "label": "设置说话者立绘（全局立绘表 id 0..183）",
+      "args": 1,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08040A90",
+      "evidence": {
+        "addr": "0x080508A0",
+        "bytes": "f22149006018291c5cf018fff0214900",
+        "note": "设置说话者立绘：实参是全局立绘表 id（0..183）。本函数先做范围检查（0x80AD758，模板 0x082B3AE0 首字为 184，与实测 id 上界 183 吻合），再与被缓存的 *(TextBox+0x1E0) 比较，不同才调 0x804E5C8(TextBox+0x1E4, id) 写入并更新缓存，最后置 byte[TextBox+0x1DC] 的 bit0|bit1。门控：TextBox+0xAC 非空且 *(GameData+0x2210) 的 bit2。定性依据：严格相邻配对 2831 对后，42 个角色的实参各占一段互不重叠的连续区间（actor2=0..4、actor3=7..12、actor4=180..183、actor13=117..120、actor19=72..77、actor21=121..126、actor25=87..92，七个收获精灵 actor36..42 各 2 种），并集正好 0..183 共 184 项 —— 即每个角色若干种表情、共享一张全局立绘表。trampoline 0x08040A90，弹 1 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x030": {
+      "name": "talkClearFace",
+      "label": "清除立绘（清 TextBox+0x1DC 的 bit1）",
+      "args": 0,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08040ABE",
+      "evidence": {
+        "addr": "0x0801265C",
+        "bytes": "00b54068ac300068002801d03ef0befa",
+        "note": "清除立绘：r0 = [ctx+4]，+0xAC 取 TextBox 句柄，非空则 0x8050BE8(*box) -> 0x80508C8，后者把 byte[TextBox+0x1DC] 的 bit1 清 0 —— 正是 0x02F 设置的 bit0|bit1 中的一位，两者成对。trampoline 0x08040ABE，弹 0 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
     }
   }
 }
