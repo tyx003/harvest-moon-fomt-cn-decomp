@@ -12,7 +12,8 @@
       "构建依赖 assets/*.s 的 4247 处 .incbin，必须指向 HMCN_original.gba；曾误指 HMCN.gba（打补丁版）导致 159244 字节差异",
       "HMCN.gba 是打补丁工作副本，不参与构建；所有 .incbin 必须指向 rom/HMCN_original.gba",
       "CI B1 阶段（ci.sh --no-rom）symbol_address_map 只检查格式，不校验与 nm 一致（CI 无 ELF/nm）；CI 绿不代表映射正确。与 nm 的一致性只在 pre-commit（有 ELF）时保证。B2 完整链路（下载 ROM→构建→nm→check→compare）未实现",
-      "glyphs.csv 6448 条中 2639 条为 □（合法未知占位符，非错误）；□ 对 □ 算一致，□ 对实际字符算不一致"
+      "glyphs.csv 6448 条中 2639 条为 □（合法未知占位符，非错误）；□ 对 □ 算一致，□ 对实际字符算不一致",
+      "部分脚本的字符串槽在结束符之后还有残留日文（如 #469 [8]），引擎读到第一个结束符即停，后半不可达；find-text 搜日文返回 0 印证"
     ],
     "rom_file": "HMCN_original.gba",
     "evidence_audit": {
@@ -171,10 +172,10 @@
     }
   },
   "counts": {
-    "done": 1454,
+    "done": 1455,
     "partial": 54,
     "unknown": 45,
-    "todo": 14
+    "todo": 13
   },
   "unknown_summary": [
     {
@@ -23213,15 +23214,15 @@
     {
       "unit": "parser:cli:find-text",
       "category": "parser",
-      "status": "todo",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm find-text 竹筐 -> 5 hits; □ -> 413 hits; 0.34s 扫 8389 条",
       "depends_on": [
         "parser:hm/rom.py"
       ],
       "source": "本轮设计",
       "session": "stage0/stage1-pre",
-      "note": "按中文搜",
-      "evidence_scope": null
+      "note": "按字符串/按脚本两种粒度；□ 不参与普通匹配跨段",
+      "evidence_scope": "unit"
     },
     {
       "unit": "parser:cli:find-call",

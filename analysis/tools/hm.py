@@ -83,6 +83,55 @@ def cmd_anchor(args):
     return 0
 
 
+def _all_strings(rom, glyphs):
+    """Yield (script_index, string_index, text, unknown_count) for every script."""
+    out = []
+    for idx in range(1, 1329):
+        try:
+            texts, unknowns, info = TEXT.script_strings(rom, glyphs, idx)
+        except Exception:
+            continue
+        for k, (t, u) in enumerate(zip(texts, unknowns)):
+            out.append((idx, k, t, u))
+    return out
+
+
+def _matches(text, needle):
+    """Match within segments split by the unknown placeholder (never spans it)."""
+    if needle == "\u25a1":
+        return "\u25a1" in text
+    if "\u25a1" not in text:
+        return needle in text
+    return any(needle in seg for seg in text.split("\u25a1"))
+
+
+def cmd_find_text(args):
+    rom = _load_rom(args)
+    csv = DATA / "generated" / "glyphs.csv"
+    if not csv.exists():
+        print("error: glyphs.csv missing; run hm gen --only glyphs", file=sys.stderr)
+        return 3
+    glyphs = TEXT.GlyphMap(rom, csv)
+    rows = _all_strings(rom, glyphs)
+    needle = args.needle
+    hits = [r for r in rows if _matches(r[2], needle)]
+    print("find-text %r: %d hit(s) in %d strings" % (needle, len(hits), len(rows)))
+    if args.by_script:
+        by: dict = {}
+        for idx, k, t, u in hits:
+            by.setdefault(idx, []).append((k, t, u))
+        for idx in sorted(by):
+            print("  script #%d  (%d string(s))" % (idx, len(by[idx])))
+            for k, t, u in by[idx]:
+                mark = "  [\u25a1]" if u else ""
+                print("    [%d]%s %s" % (k, mark, t.replace("\n", "\\n")))
+    else:
+        for idx, k, t, u in hits:
+            mark = "  [\u25a1%d]" % u if u else ""
+            print("  #%-5d [%d]%s %s" % (idx, k, mark, t.replace("\n", "\\n")))
+    return 0
+
+
 def cmd_show_text(args):
     rom = _load_rom(args)
     csv = DATA / "generated" / "glyphs.csv"
@@ -285,6 +334,11 @@ def main(argv=None):
     s.add_argument("--addr", required=True)
     s.add_argument("--note", default="")
     s.set_defaults(func=cmd_anchor)
+
+    s = sub.add_parser("find-text", help="search decoded script text")
+    s.add_argument("needle")
+    s.add_argument("--by-script", action="store_true", help="group output by script instead of by string")
+    s.set_defaults(func=cmd_find_text)
 
     s = sub.add_parser("show-text", help="decode one script's strings")
     s.add_argument("index", type=int)
