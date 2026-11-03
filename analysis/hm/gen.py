@@ -239,3 +239,101 @@ def diff_scripts(old_list, new_list, limit=10):
                     out.append((idx, "layout." + f, a["layout"].get(f), b["layout"].get(f)))
                     break
     return out
+
+
+# ---- maps.json ----
+
+MAP_TABLE = 0x08105A24
+MAP_COUNT = 66
+MAP_ENTRY = 0x28
+ROM_BASE = 0x08000000
+
+MAP_PTR_FIELDS = (
+    ("tiles", 0x00),
+    ("palette", 0x04),
+    ("palette2", 0x08),
+    ("tilemap0", 0x0C),
+    ("tilemap1", 0x10),
+    ("tilemap2", 0x14),
+    ("terrain", 0x18),
+    ("terrain_map", 0x1C),
+)
+
+
+def gen_maps(rom):
+    rom_end = ROM_BASE + rom.size
+    table_end = MAP_TABLE + MAP_COUNT * MAP_ENTRY
+    entries = []
+    out_of_range = 0
+    null_ptrs = 0
+    for i in range(MAP_COUNT):
+        a = MAP_TABLE + i * MAP_ENTRY
+        ptrs = {}
+        for name, off in MAP_PTR_FIELDS:
+            v = rom.u32(a + off)
+            ptrs[name] = "0x%08X" % v
+            if v == 0:
+                null_ptrs += 1
+            elif v < ROM_BASE or v >= rom_end:
+                out_of_range += 1
+        entries.append({
+            "index": i,
+            "ptrs": ptrs,
+            "width": rom.u16(a + 0x20),
+            "height": rom.u16(a + 0x22),
+            "indoor": rom.u8(a + 0x24),
+        })
+    stats = {
+        "table_in_rom": table_end <= rom_end,
+        "table_end": "0x%08X" % table_end,
+        "out_of_range_pointers": out_of_range,
+        "null_pointers": null_ptrs,
+        "tilemap_sampled": [],
+    }
+    for i in (0, 1, MAP_COUNT - 1):
+        e = entries[i]
+        tm = int(e["ptrs"]["tilemap0"], 16)
+        w, h = e["width"], e["height"]
+        if not (ROM_BASE <= tm < rom_end and tm + 32 <= rom_end):
+            stats["tilemap_sampled"].append({"index": i, "ok": False, "why": "pointer"})
+            continue
+        data = rom.bytes_at(tm, 32)
+        vals = set()
+        ffs = 0
+        for k in range(0, 30, 2):
+            v = data[k] | (data[k + 1] << 8)
+            vals.add(v)
+            if v == 0xFFFF:
+                ffs += 1
+        ok = len(vals) > 3 and ffs < 4
+        stats["tilemap_sampled"].append({
+            "index": i, "ok": ok, "distinct_in_first_30B": len(vals), "ffff": ffs,
+            "w": w, "h": h,
+        })
+    return entries, stats
+
+
+MAP_SCALAR = ("width", "height", "indoor")
+
+
+def diff_maps(old_list, new_list, limit=10):
+    o = {x["index"]: x for x in old_list}
+    n = {x["index"]: x for x in new_list}
+    out = []
+    for idx in sorted(set(o) | set(n)):
+        if len(out) >= limit:
+            break
+        a, b = o.get(idx), n.get(idx)
+        if a is None or b is None:
+            out.append((idx, "<added/removed>", None, None))
+            continue
+        for f in MAP_SCALAR:
+            if a.get(f) != b.get(f):
+                out.append((idx, f, a.get(f), b.get(f)))
+                break
+        else:
+            for k, v in a.get("ptrs", {}).items():
+                if v != b.get("ptrs", {}).get(k):
+                    out.append((idx, "ptrs." + k, v, b["ptrs"].get(k)))
+                    break
+    return out

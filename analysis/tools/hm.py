@@ -108,6 +108,43 @@ def cmd_gen(args):
             target.write_text(text, encoding="utf-8")
             print("opcodes_sizes: wrote %d opcodes, %d scripts parsed, %d overruns"
                   % (len(doc["opcodes"]), stats["scripts_parsed"], stats["operand_overruns"]))
+    elif only == "maps":
+        maps, mstats = GEN.gen_maps(rom)
+        sampled_ok = sum(1 for s in mstats["tilemap_sampled"] if s.get("ok"))
+        sampled_n = len(mstats["tilemap_sampled"])
+        payload = {
+            "_generated": {
+                "rom_sha1": rom.sha1,
+                "generator": "hm gen --only maps",
+                "table_addr": "0x%08X" % GEN.MAP_TABLE,
+                "table_addr_source": (
+                    "hardcoded constant, verified: %d/%d entries have valid pointers in ROM, "
+                    "tilemap sampled %d/%d parseable"
+                ) % (GEN.MAP_COUNT - (1 if mstats["out_of_range_pointers"] else 0), GEN.MAP_COUNT, sampled_ok, sampled_n),
+                "count": len(maps),
+                "null_pointer_note": "pointer==0 means the layer does not exist for that map (legal)",
+                "tilemap_size_warning": "w*h*2 is NOT the tilemap byte length; map0 tilemap + 22528B runs into map1 data",
+                "stats": mstats,
+            },
+            "maps": maps,
+        }
+        text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        target = out_dir / "maps.json"
+        if args.check:
+            if not target.exists():
+                print("error: %s missing" % target, file=sys.stderr); return 3
+            old = json.loads(target.read_text(encoding="utf-8")).get("maps") or []
+            if old == maps:
+                print("maps: up to date (%d maps)" % len(maps))
+            else:
+                print("error: maps.json is stale (%d old vs %d new)" % (len(old), len(maps)), file=sys.stderr)
+                for idx, field, a, b in GEN.diff_maps(old, maps):
+                    print("       #%-3d %-16s %r -> %r" % (idx, field, a, b), file=sys.stderr)
+                print("       run: hm gen --only maps", file=sys.stderr)
+                rc = 1
+        else:
+            target.write_text(text, encoding="utf-8")
+            print("maps: wrote %d maps (tilemap sampled %d/%d ok)" % (len(maps), sampled_ok, sampled_n))
     elif only == "scripts":
         scripts, bad = GEN.gen_scripts(rom)
         payload = {
