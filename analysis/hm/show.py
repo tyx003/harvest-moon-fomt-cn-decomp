@@ -47,7 +47,20 @@ def parse(rom, entry):
 
 
 def collapse_cond(ins):
-    """X Y cmp [jcc] push0 jmp push1  ->  cond(op, first=X, second=Y)"""
+    """Fold comparison chains into semantic items.
+
+    Two shapes exist in the scripts, both starting with `X Y cmp`:
+
+      A. boolean materialisation  X Y cmp jcc L1 push0 jmp L2  (L1:) push1
+         -> a value-producing `cond` item (control flow is fully absorbed)
+
+      B. bare branch              X Y cmp jcc L
+         -> a `jcc` item carrying the relation, so the renderer can print
+            `if(X < Y) -> L` instead of an uninformative `if(stack)`.
+            This shape is ~66% of all jcc in the ROM.
+
+    Operand order: the VM's cmp pushes sign(first - second), see _cond_text.
+    """
     out, i = [], 0
     while i < len(ins):
         if (i + 2 < len(ins) and ins[i]["k"] in PRODUCERS
@@ -66,6 +79,18 @@ def collapse_cond(ins):
                 })
                 i = j + 3
                 continue
+            if jcc is not None:
+                # shape B: the cmp result is consumed straight by the branch
+                out.append({
+                    "off": ins[i]["off"],
+                    "sz": jcc["off"] + jcc["sz"] - ins[i]["off"],
+                    "k": "jcc", "op": jcc["op"], "v": jcc["v"],
+                    "first": ins[i], "second": ins[i + 1],
+                    "rel": CMP_OPS.get(jcc["op"]), "cond": True,
+                    "inner_offs": [ins[i + 1]["off"], ins[i + 2]["off"], jcc["off"]],
+                })
+                i += 4
+                continue
         out.append(ins[i]); i += 1
     return out
 
@@ -79,6 +104,11 @@ def make_blocks(ins):
               "v": x["v"], "args": list(pend), "arg_offs": list(poffs)}
         if x["k"] == "cond":
             it["first"], it["second"], it["rel"] = x["first"], x["second"], x["rel"]
+        if x.get("cond"):
+            it["cond"] = True
+            it["first"], it["second"], it["rel"] = x["first"], x["second"], x["rel"]
+        if x.get("inner_offs"):
+            it["inner_offs"] = list(x["inner_offs"])
         items.append(it)
         pend, poffs = [], []
     blocks, cur = [], []
@@ -88,6 +118,42 @@ def make_blocks(ins):
             blocks.append(cur); cur = []
     if cur:
         blocks.append(cur)
+    # A materialised boolean (cond) is very often consumed by the next jcc:
+    #     X Y cmp jcc ... push0 jmp push1 ... push1   <jcc target>
+    # Merge that into one readable branch line instead of
+    #     if(X < Y)
+    #     if(stack) -> Bn
+    # The same applies to short-circuit chains built with 0x0C and / 0x0D or:
+    #     if(a) / if(b) / and -> Bn      becomes      if(a and b) -> Bn
+    LOGIC = {0x0C: "and", 0x0D: "or"}
+    for b in blocks:
+        if not (len(b) >= 2 and b[-1]["k"] == "jcc" and not b[-1].get("cond")
+                and b[-1].get("args") == []):
+            continue
+        # longest trailing run of cond / and / or items
+        k = len(b) - 1
+        while k >= 1:
+            it = b[k - 1]
+            if it["k"] == "cond" or (it["k"] == "other" and it["v"] in LOGIC):
+                k -= 1
+            else:
+                break
+        chain = b[k:-1]
+        if not chain:
+            continue
+        if not any(it["k"] == "cond" for it in chain):
+            continue
+        # Keep every offset the removed items covered, including their pending
+        # push offsets: branch targets may point at any of them, and losing them
+        # silently disconnects the control-flow graph.
+        offs = []
+        for it in chain:
+            offs.append(it["off"])
+            offs.extend(it.get("arg_offs", []))
+            offs.extend(it.get("inner_offs", []))
+        b[-1]["cond_chain"] = chain
+        b[-1]["inner_offs"] = offs
+        del b[k:-1]
     return blocks
 
 
@@ -97,6 +163,8 @@ def offset_map(blocks):
     for i, b in enumerate(blocks):
         for it in b:
             for o in it.get("arg_offs", []):
+                m[o] = i
+            for o in it.get("inner_offs", []):
                 m[o] = i
             m[it["off"]] = i
     return m
@@ -143,20 +211,33 @@ def jump_targets(rom, entry):
 
 
 def reachable(blocks, extra_targets=()):
-    """BFS from B0 over jcc/jmp offsets plus switch jump-table targets."""
+    """BFS from B0 over jcc/jmp offsets plus the script's jump-table code offsets.
+
+    Branch semantics verified against the VM interpreter (0x0803ED54):
+      - a jcc target is an ABSOLUTE byte offset within the script code
+        (handler 0x0803F2AA: pc = operand, else pc += 5), so a fall-through
+        edge must be added for anything that is not a jmp/end.
+      - a 0x24 switch operand is NOT a code offset: it indexes the per-script
+        jump data at *(ctx+0x20) (handler 0x0803F3D6), so switch arms are
+        reached through `extra_targets` instead. A switch can still fall
+        through (default offset <= 0 -> pc += 5), so keep that edge.
+    """
     off_to_block = offset_map(blocks)
+    seen, queue = set(), []
+    if blocks:
+        seen.add(0)
+        queue.append(0)
     for t in extra_targets:
         nb = off_to_block.get(t)
-        if nb is not None:
-            pass
-    seen, queue = {0}, [0]
+        if nb is not None and nb not in seen:
+            seen.add(nb)
+            queue.append(nb)
     while queue:
         bi = queue.pop()
         b = blocks[bi]
         for it in b:
-            if it["k"] in ("jcc", "jmp", "switch"):
-                tgt = it["v"]
-                nb = off_to_block.get(tgt)
+            if it["k"] in ("jcc", "jmp"):
+                nb = off_to_block.get(it["v"])
                 if nb is not None and nb not in seen:
                     seen.add(nb); queue.append(nb)
         last = b[-1]["k"]
@@ -183,8 +264,28 @@ def _cond_text(c, calls):
     rel = c.get("rel")
     if rel is None:
         return "%s ? %s (unknown cond)" % (_prod(c["first"], calls), _prod(c["second"], calls))
-    # 语义方向: second OP first  (push A; push B; cmp; bge 读作 B >= A)
-    return "%s %s %s" % (_prod(c["second"], calls), rel, _prod(c["first"], calls))
+    # Operand order verified against the VM (cmp handler 0x0803F230):
+    #   r6 = stack[sp-1] = second pushed, r2 = stack[sp-2] = first pushed,
+    #   cmp r2, r6  ->  pushes sign(first - second)  (+1 / 0 / -1)
+    # and the jcc handlers jump when that sign satisfies the relation, e.g.
+    #   blt (0x0803F2AA) jumps iff sign < 0  ->  first < second
+    # So the source order is "first OP second", NOT the other way round.
+    return "%s %s %s" % (_prod(c["first"], calls), rel, _prod(c["second"], calls))
+
+
+def _chain_text(chain, calls):
+    """Render a cond / and / or chain (RPN) as one infix expression."""
+    LOGIC = {0x0C: "and", 0x0D: "or"}
+    st = []
+    for it in chain:
+        if it["k"] == "cond":
+            st.append(_cond_text(it, calls))
+        else:
+            op = LOGIC.get(it["v"], "?")
+            b = st.pop() if st else "?"
+            a = st.pop() if st else "?"
+            st.append("%s %s %s" % (a, op, b))
+    return st[-1] if st else "?"
 
 
 def _item_text(it, calls):
@@ -229,7 +330,8 @@ def render(rom, entry, calls, strings=None):
     off_to_block = offset_map(blocks)
     out = []
     for i, b in enumerate(blocks):
-        start, end = b[0]["off"], b[-1]["end"]
+        start = min([b[0]["off"]] + list(b[0].get("inner_offs", [])))
+        end = b[-1]["end"]
         tag = "" if (partial or i in reach) else "  [no path found]"
         out.append("B%-2d  0x%04X..0x%04X%s" % (i, start, end, tag))
         # 结尾的跳转单独处理（要引用块号）
@@ -265,8 +367,13 @@ def render(rom, entry, calls, strings=None):
         nb = off_to_block.get(tgt)
         ref = ("B%d (0x%X)" % (nb, tgt)) if nb is not None else ("0x%X (no block)" % tgt)
         if last["k"] == "jcc":
-            argtxt = ",".join(str(a) for a in last["args"]) if last["args"] else "stack"
-            out.append("    if(%s) -> %s" % (argtxt, ref))
+            if last.get("cond_chain"):
+                out.append("    if(%s) -> %s" % (_chain_text(last["cond_chain"], calls), ref))
+            elif last.get("cond"):
+                out.append("    if(%s) -> %s" % (_cond_text(last, calls), ref))
+            else:
+                argtxt = ",".join(str(a) for a in last["args"]) if last["args"] else "stack"
+                out.append("    if(%s) -> %s" % (argtxt, ref))
         else:
             out.append("    jmp -> %s" % ref)
 

@@ -809,6 +809,33 @@ jmp / blt..bgt / call / switch: pc += 5
 `EventScripts.txt` 记 `+34C = vtable`、vtable `+10 = int usercommand(int id)`，逐条吻合。
 至此「字节码 -> 一级分派 -> handler -> 引擎函数」整条链全部打通。
 
+**`0x12 cmp` 的操作数顺序（`hm show` 曾搞反过）**
+
+`cmp` 的 handler 在 `0x0803F230`：
+
+```
+r6 = stack[sp-1]      ; 后压入的 B
+r2 = stack[sp-2]      ; 先压入的 A
+cmp r2, r6
+    r2 > r6  -> 推 +1        ; A > B
+    r2 < r6  -> 推 -1        ; A < B
+    r2 == r6 -> 推  0        ; A == B
+```
+
+`blt`（`0x0803F2AA`）读栈顶 `cmp` 结果，**只有 `< 0` 才跳**：
+
+```
+r0 = stack[sp-1]
+if (r0 >= 0) 跳过跳转
+else pc = target
+```
+
+所以 **`push A; push B; cmp; blt` 表示「A < B 时跳」**，源码顺序就是 `A OP B`。
+
+`hm show` 早期版本把这一条搞反了（注释写着 `push A; push B; cmp; bge 读作 B >= A`，
+渲染成 `B >= A`），导致**所有大小比较方向都是反的**（等号因为对称看不出来）。
+已修正为 `first OP second`，并在 `_cond_text` 里写明依据。
+
 **`0x24 switch` 与文档逐字吻合**
 
 ```

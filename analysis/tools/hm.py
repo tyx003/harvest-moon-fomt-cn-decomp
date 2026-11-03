@@ -251,8 +251,9 @@ def cmd_show(args):
              entry["layout"]["jump_len"], entry["layout"]["str_count"]))
     print("# blocks=%d  reachable=%d  (semantic view; use `hm disasm --script %d` for raw bytecode)"
           % (len(blocks), len(reach), args.index))
-    print("# note: [no path found] is a HEURISTIC (BFS over jcc/jmp/switch targets).")
-    print("#       switch tables and collapsed conds can hide edges; verify with hm disasm --script.")
+    print("# note: [no path found] is a HEURISTIC (BFS over jcc/jmp targets plus the")
+    print("#       script's JUMP table). switch arms are reached through the table,")
+    print("#       because a 0x24 operand indexes it rather than naming a code offset.")
     if jmeta and len(jmeta) <= 4:
         ms = " ".join("(%d,%s)" % (i, "-1" if t == 0xFFFFFFFF else str(t)) for i, t in jmeta)
         print("# JUMP[metadata: %s]  (%d pair(s), excluded from the jump table)" % (ms, len(jmeta)))
