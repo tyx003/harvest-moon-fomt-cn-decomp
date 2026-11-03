@@ -22449,41 +22449,41 @@
     {
       "unit": "call:0x002",
       "category": "call_semantic",
-      "status": "unknown",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm verify exit 0; calls.json entry 0x2 has anchor",
       "depends_on": [
         "ROM:12671948b0aafa155237973fc709fc21348c07c7"
       ],
-      "source": "对话/文档确认，无字节锚点",
+      "source": "data/curated/calls.json",
       "session": "analysis/EVENT_CALL_REFERENCE.md 等",
-      "note": "仅对话与文档提及，需复核并补 evidence",
-      "evidence_scope": null
+      "note": "语义已确认并落盘锚点（backfill 自 calls.json）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "call:0x005",
       "category": "call_semantic",
-      "status": "unknown",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm verify exit 0; calls.json entry 0x5 has anchor",
       "depends_on": [
         "ROM:12671948b0aafa155237973fc709fc21348c07c7"
       ],
-      "source": "对话/文档确认，无字节锚点",
+      "source": "data/curated/calls.json",
       "session": "analysis/EVENT_CALL_REFERENCE.md 等",
-      "note": "仅对话与文档提及，需复核并补 evidence",
-      "evidence_scope": null
+      "note": "语义已确认并落盘锚点（backfill 自 calls.json）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "call:0x006",
       "category": "call_semantic",
-      "status": "unknown",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm verify exit 0; calls.json entry 0x6 has anchor",
       "depends_on": [
         "ROM:12671948b0aafa155237973fc709fc21348c07c7"
       ],
-      "source": "对话/文档确认，无字节锚点",
+      "source": "data/curated/calls.json",
       "session": "analysis/EVENT_CALL_REFERENCE.md 等",
-      "note": "仅对话与文档提及，需复核并补 evidence",
-      "evidence_scope": null
+      "note": "语义已确认并落盘锚点（backfill 自 calls.json）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "call:0x00A",
@@ -22501,15 +22501,15 @@
     {
       "unit": "call:0x00C",
       "category": "call_semantic",
-      "status": "unknown",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm verify exit 0; calls.json entry 0xC has anchor",
       "depends_on": [
         "ROM:12671948b0aafa155237973fc709fc21348c07c7"
       ],
-      "source": "对话/文档确认，无字节锚点",
+      "source": "data/curated/calls.json",
       "session": "analysis/EVENT_CALL_REFERENCE.md 等",
-      "note": "仅对话与文档提及，需复核并补 evidence",
-      "evidence_scope": null
+      "note": "语义已确认并落盘锚点（backfill 自 calls.json）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "call:0x00D",
@@ -22527,15 +22527,15 @@
     {
       "unit": "call:0x00F",
       "category": "call_semantic",
-      "status": "unknown",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm verify exit 0; calls.json entry 0xF has anchor",
       "depends_on": [
         "ROM:12671948b0aafa155237973fc709fc21348c07c7"
       ],
-      "source": "对话/文档确认，无字节锚点",
+      "source": "data/curated/calls.json",
       "session": "analysis/EVENT_CALL_REFERENCE.md 等",
-      "note": "仅对话与文档提及，需复核并补 evidence",
-      "evidence_scope": null
+      "note": "语义已确认并落盘锚点（backfill 自 calls.json）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "call:0x016",
@@ -22735,15 +22735,15 @@
     {
       "unit": "call:0x036",
       "category": "call_semantic",
-      "status": "unknown",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm verify exit 0; calls.json entry 0x36 has anchor",
       "depends_on": [
         "ROM:12671948b0aafa155237973fc709fc21348c07c7"
       ],
-      "source": "对话/文档确认，无字节锚点",
+      "source": "data/curated/calls.json",
       "session": "analysis/EVENT_CALL_REFERENCE.md 等",
-      "note": "仅对话与文档提及，需复核并补 evidence",
-      "evidence_scope": null
+      "note": "语义已确认并落盘锚点（backfill 自 calls.json）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "call:0x03D",

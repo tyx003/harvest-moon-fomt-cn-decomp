@@ -222,6 +222,136 @@
         "note": "二级系统调用：弹 1 个选择子 n 后，cmp n,#589(0x24D) 做上界检查（越界走 0x08048E14 返回 0）；r0 = n*4 加表基址 0x0804575C 取 [n] 再 mov pc 尾调用子处理函数（590 项，条目全为互不相同的代码指针）。子函数以 r2=ctx 工作，经统一尾部 0x08048E16 返回 r0；0x03D handler 随后用 0x08044DDA 把返回值推回 VM 栈。handler=0x08040DD8，弹 1 参（即选择子 n）",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
+    },
+    "0x002": {
+      "name": "setActorPosition",
+      "label": "设置角色位置",
+      "args": 4,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0803FAB4",
+      "evidence": {
+        "addr": "0x08011F3E",
+        "bytes": "884691461d1c089e4468201ca8300068",
+        "note": "设置角色位置：trampoline 0x0803FAB4 弹 4 参（弹序 facing,y,x,actor）。本引擎把 r1(actor)->r8、r2(x)->r9、r3(y)->r5、第 5 个栈参数(facing)->r6，取 GameObject 虚表 +0x14 槽后调 0x080D7754(obj, actor, r2, x, 栈={y,facing})。脚本实例 script#5: push8 4 / push16 228 / push16 145 / push8 1 即 setActorPosition(4,228,145,1)",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x003": {
+      "name": "getActorX",
+      "label": "读角色 X 坐标",
+      "args": 1,
+      "category": "query",
+      "returns": "int",
+      "confidence": "confirmed",
+      "handler": "0x0803FB26",
+      "evidence": {
+        "addr": "0x08011F84",
+        "bytes": "0021002800d08168081402bc08470000",
+        "note": "读角色 X：经 GameObject 虚表 +0x40 槽按 actor 查表，非空则 ldr r1,[actor+8]（Q16.16 定点）再 asrs #16 取整数，空则 0。trampoline 0x0803FB26 弹 1 参并用 0x08044DDA 把返回值推回 VM 栈",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x004": {
+      "name": "getActorY",
+      "label": "读角色 Y 坐标",
+      "args": 1,
+      "category": "query",
+      "returns": "int",
+      "confidence": "confirmed",
+      "handler": "0x0803FB60",
+      "evidence": {
+        "addr": "0x08011FA4",
+        "bytes": "0021002800d0c168081402bc08470000",
+        "note": "读角色 Y：经 GameObject 虚表 +0x40 槽按 actor 查表，非空则 ldr r1,[actor+12]（Q16.16 定点）再 asrs #16 取整数，空则 0。trampoline 0x0803FB60 弹 1 参并用 0x08044DDA 把返回值推回 VM 栈",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x005": {
+      "name": "setActorFacing",
+      "label": "设置角色朝向",
+      "args": 2,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0803FB9A",
+      "evidence": {
+        "addr": "0x08011FCC",
+        "bytes": "20300078a04203d0081c211c1ff0a8ff",
+        "note": "设置角色朝向：ldrb 读 byte[actor+0x20] 当前朝向，cmp 与实参比较，相同则 beq 跳过，不同才 bl 0x08031F2C（0x08031F32 strb r1,[r0+0x20] 后按 u16[+0x22]+byte[+0x20] 重算动画）。trampoline 0x0803FB9A 弹 2 参：r1=actor、r2=facing",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x006": {
+      "name": "getActorFacing",
+      "label": "读角色朝向",
+      "args": 1,
+      "category": "query",
+      "returns": "int",
+      "confidence": "confirmed",
+      "handler": "0x0803FC7E",
+      "evidence": {
+        "addr": "0x08011FF4",
+        "bytes": "002802d02030007800e0002002bc0847",
+        "note": "读角色朝向：经 GameObject 虚表 +0x40 槽按 actor 查表，非空则 ldrb 读 byte[actor+0x20]，空则返回 0。trampoline 0x0803FC7E 弹 1 参并用 0x08044DDA 把返回值推回 VM 栈",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x00C": {
+      "name": "setCurrentActor",
+      "label": "选定当前角色（存 +0xE4，状态置 0x16）",
+      "args": 1,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0803FE1C",
+      "evidence": {
+        "addr": "0x080120A6",
+        "bytes": "211ce4310860002802d0483916200860",
+        "note": "选定当前角色：按 actor 经 GameObject 虚表 +0x40 槽查表，把结果存进 *(obj+0xE4)（EventScripts.txt: +E4 = pointer to an Entity/Actor）；非空时再把 *(obj+0x9C) 置 0x16。0x80120b0 subs r1,#0x48 即 obj+0xE4-0x48=obj+0x9C。trampoline 0x0803FE1C 弹 1 参；EventScripts.txt 亦记载 +9C 由 080122B0 设置并同设 +E4",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x00F": {
+      "name": "disableActor",
+      "label": "禁用角色（地点字段置 0x234）",
+      "args": 1,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0803FEBE",
+      "evidence": {
+        "addr": "0x080120FC",
+        "bytes": "002803d08d2189000df0e2fd01bc0047",
+        "note": "禁用角色：按 actor 查表，非空则 movs r1,#141 / lsls #2 得 0x234，调 0x0801FCCC(actor,0x234)；后者先 ldrh 比较再 strh 写 u16[actor+4]（地点字段）并刷新。与 0x014 的默认返回值 0x234 互证该值为「不在地点」哨兵（官方文档记作 0x23A，实测 0x234）。trampoline 0x0803FEBE 弹 1 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x014": {
+      "name": "getActorLocation",
+      "label": "读角色地点",
+      "args": 1,
+      "category": "query",
+      "returns": "int",
+      "confidence": "confirmed",
+      "handler": "0x08040ED4",
+      "evidence": {
+        "addr": "0x08012014",
+        "bytes": "8d218900002800d08188081c02bc0847",
+        "note": "读角色地点：按 actor 查表，非空则 ldrh 读 u16[actor+4]，为空则返回 0x234（不在地点哨兵，与 0x00F 写入值一致）。trampoline 0x08040ED4 弹 1 参并用 0x08044DDA 把返回值推回 VM 栈",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x036": {
+      "name": "setWaitCount",
+      "label": "写等待计数 +0xE0 并进入等待状态 0x15",
+      "args": 1,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08040C06",
+      "evidence": {
+        "addr": "0x08012A7C",
+        "bytes": "4068021ce03211809c30152101607047",
+        "note": "写等待计数并进入等待：r0=[ctx+4]=obj，strh r1,[obj+0xE0] 存实参，再把 *(obj+0x9C) 置 0x15(21)。EventScripts.txt 记载 +E0 为 short「set by 08012D38/scr func 37, which also sets +9C to 15」，与本段指令逐条吻合。实参实测 30 个不同值，以 60/30/20/10/90/120 等 10 或 12 的倍数为主，故推断为等待帧数（用途未最终确认）。trampoline 0x08040C06 弹 1 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
     }
   }
 }
