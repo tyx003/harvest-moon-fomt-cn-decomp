@@ -422,6 +422,105 @@
         "note": "显示文本（变体）：与 0x022 同一套字符串表查表，但走引擎 0x0801258C，以速度 0x40 调 0x8050B54(TextBoxHandle, 串指针, 0x40, expander) 写 TextBox+0xEC 解释器，随后把 *(obj+0x9C) 置 0x11；其余三个显示文本（0x021/0x022/0x023）置的是 0x10。trampoline 0x08044A64 弹 1 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
+    },
+    "0x022": {
+      "name": "talkDisplayFast",
+      "label": "显示文本（快档，速度 0x40）",
+      "args": 1,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x080401B2",
+      "evidence": {
+        "addr": "0x080401F0",
+        "bytes": "101c4022d2f7b2f901f081f814970f08",
+        "note": "显示文本（快档）：与 0x021 完全同一套字符串表查表逻辑，仅速度常量不同 —— 此处 movs r2,#0x40 后 bl 0x0801255C(TextBoxHandle, 串指针, 0x40)，引擎写入 TextBox+0xEC 解释器并把 TextBox+0x08 置 4(推进中)，再把 *(obj+0x9C) 置 0x10。trampoline 0x080401B2 弹 1 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x023": {
+      "name": "talkDisplayInstant",
+      "label": "显示文本（瞬显，速度 0）",
+      "args": 1,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08040200",
+      "evidence": {
+        "addr": "0x0804023E",
+        "bytes": "101c0022d2f78bf901f05af800001497",
+        "note": "显示文本（瞬显）：与 0x021 同一套字符串表查表逻辑，仅速度常量为 0 —— 此处 movs r2,#0 后 bl 0x0801255C(TextBoxHandle, 串指针, 0)，即不逐字推进直接整段显示；引擎把 TextBox+0x08 置 4，再把 *(obj+0x9C) 置 0x10。trampoline 0x08040200 弹 1 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x086": {
+      "name": "getActorPoints",
+      "label": "读角色点数（u16[记录+0x14]）",
+      "args": 1,
+      "category": "query",
+      "returns": "int 0-65535",
+      "confidence": "confirmed",
+      "handler": "0x08041B08",
+      "evidence": {
+        "addr": "0x08041B2C",
+        "bytes": "064bc0185ef0befb0022002801d103f0",
+        "note": "读角色点数：r0 = *(ctx+0x350) + 0x1CD4 得实体记录基址，bl 0x80A02B0(基址, 实参 actorId) 取记录；为 0 时经 0x08044DDA 把 0 推回 VM 栈，否则 0x08041B3E bl 0x809DED0 读 u16[记录+0x14] 再推回。该字段与 0x031 显示心形图标时读取的是同一个 u16[记录+0x14]。trampoline 0x08041B08 弹 1 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x087": {
+      "name": "addActorPoints",
+      "label": "角色点数 += delta（钳位 0-65535）",
+      "args": 2,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08041B4C",
+      "evidence": {
+        "addr": "0x08041B92",
+        "bytes": "211c5cf0b2f903f025fbd41c0000291c",
+        "note": "给角色点数加增量：r0 = *(ctx+0x350)+0x1CD4 得记录基址，bl 0x80A02B0(基址, 第2参 actorId) 取记录（空则 0x080451E6 报错），再 bl 0x0809DEFC(记录, 第1参 delta)；后者 ldrh 读 u16[记录+0x14]、adds 加 delta、cmp #0 钳下界 0、cmp 0xFFFF（字面量在 0x0809DF1C）钳上界、strh 写回，即 clamp 0..65535。trampoline 0x08041B4C 弹 2 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x008": {
+      "name": "moveActorX",
+      "label": "沿 X 轴移动角色到 x（速度 Q16.16）",
+      "args": 3,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0803FCB8",
+      "evidence": {
+        "addr": "0x0803209C",
+        "bytes": "10b5031c0c1c0a20195e08049860002a",
+        "note": "沿 X 轴移动角色：0x08012044 先经 GameObject 虚表 +0x40 槽查表得 actor，再调本函数(actor, x, 速度Q16.16)。本函数 ldrsh 读 i16[actor+0x0A] 当前 X，lsls #16 转成 Q16.16 写入 [actor+0x08]（与 0x003 getActorX 读的是同一字段），随后若速度非 0 且目标与当前不同，则把速度写 [actor+0x28]、目标写 i16[actor+0x2C]、轴标志 byte[actor+0x2E]=0，即开始沿 X 轴平滑移动。trampoline 0x0803FCB8 弹 3 参，第 3 参经 lsls #16 作 make_q16",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x00A": {
+      "name": "moveActorY",
+      "label": "沿 Y 轴移动角色到 y（速度 Q16.16）",
+      "args": 3,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0803FD6A",
+      "evidence": {
+        "addr": "0x080320D0",
+        "bytes": "10b5031c0c1c0e20195e0804d860002a",
+        "note": "沿 Y 轴移动角色：0x0801206C 先经 GameObject 虚表 +0x40 槽查表得 actor，再调本函数(actor, y, 速度Q16.16)。本函数 ldrsh 读 i16[actor+0x0E] 当前 Y，lsls #16 转成 Q16.16 写入 [actor+0x0C]（与 0x004 getActorY 读的是同一字段），随后若速度非 0 且目标与当前不同，则把速度写 [actor+0x28]、目标写 i16[actor+0x2C]、轴标志 byte[actor+0x2E]=1。与 0x008 逐条对称，仅轴字段不同。trampoline 0x0803FD6A 弹 3 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x011": {
+      "name": "setActorAnimMode",
+      "label": "设置角色动画帧号与 2 态模式",
+      "args": 3,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0803FEEC",
+      "evidence": {
+        "addr": "0x0803213E",
+        "bytes": "0123002d00d00223221c8a3211780420",
+        "note": "设置角色动画帧号与 2 态模式：actor 由 GameObject 虚表 +0x40 槽按第 1 参查得，node = *(actor+0x10)；node 非空时先 0x805E5A4(node+0x70, 第 2 参) 设 SpriteAnimator 帧号，再置 node+0x84=1、node+0x86=0、node+0x87=1；本段按第 3 参是否非 0 取 r3=1 或 2，把 node+0x8A 的 bit0-1（ands ~3 后 orrs）设成该值。trampoline 0x0803FEEC 弹 3 参，第 3 参在 0x0801215C 处经 negs/orrs/lsrs 折成 0/1",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
     }
   }
 }
