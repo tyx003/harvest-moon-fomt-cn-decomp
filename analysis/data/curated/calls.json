@@ -2,7 +2,7 @@
   "_meta": {
     "description": "call 语义表（人工维护）。每条必须带 evidence 字节锚点，或 needs_review:true。",
     "schema": "data/README.md#§2",
-    "batch": "1/5",
+    "batch": "3/5",
     "rule": "note 必须能逐条对上指令；evidence 锚定被调函数，handler 记录调用点"
   },
   "calls": {
@@ -48,6 +48,109 @@
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       },
       "handler": "0x080418D8"
+    },
+    "0x81": {
+      "name": "readFlagA",
+      "label": "查标志A（+9 bit6）",
+      "args": 1,
+      "category": "query",
+      "returns": "0/1",
+      "confidence": "confirmed",
+      "handler": "0x080419AC",
+      "evidence": {
+        "addr": "0x0809DD88",
+        "bytes": "407a8006c00f7047407a4006c00f7047",
+        "note": "ldrb [r0+9] -> lsls #26 -> lsrs #31 = ȡ bit6�������������� 0/1��handler=0x080419AC ��1��",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x82": {
+      "name": "readFlagB",
+      "label": "查标志B（+9 bit7）",
+      "args": 1,
+      "category": "query",
+      "returns": "0/1",
+      "confidence": "confirmed",
+      "handler": "0x080419F4",
+      "evidence": {
+        "addr": "0x0809DD90",
+        "bytes": "407a4006c00f7047807ac007c00f7047",
+        "note": "ldrb [r0+9] -> lsls #25 -> lsrs #31 = ȡ bit7�������������� 0/1��handler=0x080419F4 ��1��",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x83": {
+      "name": "readFlagC",
+      "label": "查标志C（+10 bit0）",
+      "args": 1,
+      "category": "query",
+      "returns": "0/1",
+      "confidence": "confirmed",
+      "handler": "0x08041A3C",
+      "evidence": {
+        "addr": "0x0809DD98",
+        "bytes": "807ac007c00f70470cc90cc070470000",
+        "note": "ldrb [r0+10] -> lsls #31 -> lsrs #31 = ȡ bit0�������������� 0/1��handler=0x08041A3C ��1��",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x7F": {
+      "name": "readBits0to4",
+      "label": "读 +9 bit0-4（5位值）",
+      "args": 1,
+      "category": "query",
+      "returns": "0-31",
+      "confidence": "confirmed",
+      "handler": "0x0804192C",
+      "evidence": {
+        "addr": "0x0809DD78",
+        "bytes": "407ac006c00e7047407ac00970470000",
+        "note": "ldrb [r0+9] -> lsls #27 -> lsrs #27 = ȡ bit0-4��5λֵ������������handler=0x0804192C ��1��",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x80": {
+      "name": "markTwoStage",
+      "label": "两阶段标记实体",
+      "args": 1,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08041970",
+      "evidence": {
+        "addr": "0x0809DDD4",
+        "bytes": "00b5021c917ac807002806d0507a2021",
+        "note": "���׶α�ǣ�+10 bit0 δ��λʱ�� +10 bit0������λʱ�� +9 bit5|bit6������·������� +9 bit0-4��handler=0x08041970 ��1��",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x84": {
+      "name": "setFlagB_clearBits",
+      "label": "置 +9 bit7 并清 bit0-4",
+      "args": 1,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08041A84",
+      "evidence": {
+        "addr": "0x0809DE04",
+        "bytes": "417a8022114320225242114041727047",
+        "note": "ldrb [r0+9] -> orrs #0x80 �� bit7 -> ands ~0x20 �� bit0-4 -> strb����������handler=0x08041A84 ��1��",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x85": {
+      "name": "readBit7",
+      "label": "读 +9 bit7",
+      "args": 1,
+      "category": "query",
+      "returns": "0/1",
+      "confidence": "confirmed",
+      "handler": "0x08041AC0",
+      "evidence": {
+        "addr": "0x0809DD80",
+        "bytes": "407ac00970470000407a8006c00f7047",
+        "note": "ldrb [r0+9] -> lsrs #7 = ȡ bit7����������handler=0x08041AC0 ��1��",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
     }
   }
 }

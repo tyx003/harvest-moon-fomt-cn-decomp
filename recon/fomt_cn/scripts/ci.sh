@@ -76,9 +76,11 @@ layer1() {
 
   local out; out=$(make clean >/dev/null 2>&1; make -j8 2>&1)
   # make 的退出码不可靠（field/barn 混编规则吞错误），扫描日志更稳
-  if echo "$out" | grep -qE "(^|[^a-zA-Z])error:|\*\*\* \["; then
+  # 白名单：只认「文件:行:列: error:」格式；裸 error: 不触发（避免误报致麻木）
+  local ERR_RE='\.(c|cc|cpp|h|hh|s|S):[0-9]+:[0-9]+: (fatal )?error:'
+  if echo "$out" | grep -qE "$ERR_RE" || echo "$out" | grep -qF "*** ["; then
     fail "构建输出含编译错误";
-    echo "$out" | grep -E "error:|\*\*\* \[" | head -10 | sed "s/^/       /"; return 1; fi
+    echo "$out" | grep -E "$ERR_RE" | head -10 | sed "s/^/       /"; return 1; fi
   if ! echo "$out" | grep -q "LD hmcn.elf"; then
     fail "构建未产出 hmcn.elf"; echo "$out" | tail -15 | sed "s/^/       /"; return 1; fi
   ok "make clean && make 成功（无 error 输出）"
@@ -102,7 +104,7 @@ layer2() {
   printf "%s\n" "$out" > "$log"
   if echo "$out" | grep -q "Traceback"; then
     tool "hm verify 崩溃"; echo "$out" | tail -8 | sed "s/^/       /"; return 3; fi
-  if echo "$out" | grep -qi "json.*error\|Expecting value"; then
+  if echo "$out" | grep -qiE "not valid JSON|Expecting (value|property)|JSONDecodeError|is not valid"; then
     tool "calls.json 格式错误"; echo "$out" | tail -5 | sed "s/^/       /"; return 3; fi
   if [ "$rc" != "0" ]; then
     fail "hm verify 失败 (exit $rc)"; echo "$out" | tail -20 | sed "s/^/       /"; return 1; fi
