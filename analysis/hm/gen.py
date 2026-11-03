@@ -158,3 +158,84 @@ def check_glyphs(generated_text, src_path, rom_sha1):
     if recorded != actual:
         problems.append("unknown_count %d -> %d (\u25a1 gained/lost)" % (recorded, actual))
     return (not problems), problems
+
+
+# ---- scripts.json ----
+
+SCRIPT_HEADER_LEN = 12
+
+
+def _blocks(rom, base, size):
+    """Return {tag: (block_off, payload_off, payload_len)} and the end offset."""
+    out = {}
+    p = base + SCRIPT_HEADER_LEN
+    end = base + size
+    while p < end - 8:
+        tag = rom.bytes_at(p, 4).decode("latin-1").strip()
+        ln = rom.u32(p + 4)
+        out[tag] = (p - base, p + 8 - base, ln)
+        p += 8 + ln + (ln & 1)
+    return out, p - base
+
+
+def gen_scripts(rom):
+    scripts = []
+    bad = []
+    for idx, base, size in iter_scripts(rom):
+        try:
+            blocks, consumed = _blocks(rom, base, size)
+        except Exception as e:
+            bad.append({"index": idx, "error": str(e)})
+            continue
+        code = blocks.get("CODE")
+        if code is None:
+            bad.append({"index": idx, "error": "no CODE block"})
+            continue
+        jump = blocks.get("JUMP")
+        st = blocks.get("STR")
+        str_len = st[2] if st else 0
+        str_count = rom.u32(base + st[1]) if (st and st[2] >= 4) else 0
+        scripts.append({
+            "index": idx,
+            "addr": "0x%08X" % base,
+            "size": size,
+            "layout": {
+                "code_off": code[0],
+                "code_len": code[2],
+                "jump_len": jump[2] if jump else 0,
+                "str_len": str_len,
+                "str_count": str_count,
+            },
+        })
+    return scripts, bad
+
+
+SCALAR_FIELDS = ("addr", "size")
+LAYOUT_FIELDS = ("code_off", "code_len", "jump_len", "str_len", "str_count")
+
+
+def diff_scripts(old_list, new_list, limit=10):
+    """Return [(index, field, old, new)] for the first `limit` differences."""
+    o = {x["index"]: x for x in old_list}
+    n = {x["index"]: x for x in new_list}
+    out = []
+    for idx in sorted(set(o) | set(n)):
+        if len(out) >= limit:
+            break
+        a, b = o.get(idx), n.get(idx)
+        if a is None:
+            out.append((idx, "<new script>", None, b["addr"]))
+            continue
+        if b is None:
+            out.append((idx, "<removed>", a["addr"], None))
+            continue
+        for f in SCALAR_FIELDS:
+            if a.get(f) != b.get(f):
+                out.append((idx, f, a.get(f), b.get(f)))
+                break
+        else:
+            for f in LAYOUT_FIELDS:
+                if a.get("layout", {}).get(f) != b.get("layout", {}).get(f):
+                    out.append((idx, "layout." + f, a["layout"].get(f), b["layout"].get(f)))
+                    break
+    return out

@@ -108,6 +108,39 @@ def cmd_gen(args):
             target.write_text(text, encoding="utf-8")
             print("opcodes_sizes: wrote %d opcodes, %d scripts parsed, %d overruns"
                   % (len(doc["opcodes"]), stats["scripts_parsed"], stats["operand_overruns"]))
+    elif only == "scripts":
+        scripts, bad = GEN.gen_scripts(rom)
+        payload = {
+            "_generated": {
+                "rom_sha1": rom.sha1,
+                "generator": "hm gen --only scripts",
+                "table_addr": "0x%08X" % GEN.SCRIPT_TABLE,
+                "table_addr_source": "hardcoded constant, verified against ROM analysis",
+                "script_addr_source": "read from table at table_addr + index*4",
+                "count": len(scripts),
+            },
+            "scripts": scripts,
+        }
+        if bad:
+            payload["_generated"]["bad"] = bad[:10]
+        text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        target = out_dir / "scripts.json"
+        if args.check:
+            if not target.exists():
+                print("error: %s missing" % target, file=sys.stderr); return 3
+            old = json.loads(target.read_text(encoding="utf-8")).get("scripts") or []
+            new = scripts
+            if old == new:
+                print("scripts: up to date (%d scripts)" % len(new))
+            else:
+                print("error: scripts.json is stale (%d old vs %d new)" % (len(old), len(new)), file=sys.stderr)
+                for idx, field, a, b in GEN.diff_scripts(old, new):
+                    print("       #%-5d %-14s %r -> %r" % (idx, field, a, b), file=sys.stderr)
+                print("       run: hm gen --only scripts", file=sys.stderr)
+                rc = 1
+        else:
+            target.write_text(text, encoding="utf-8")
+            print("scripts: wrote %d scripts, %d bad" % (len(scripts), len(bad)))
     elif only == "glyphs":
         src = Path("/d/Gba/analysis/glyph_map_ocr.csv") if False else Path("D:/Gba/analysis/glyph_map_ocr.csv")
         if not src.exists():
