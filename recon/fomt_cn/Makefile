@@ -152,7 +152,7 @@ $(BUILD)/src/barn.o: $(ROM_DIR)/src/barn.cc $(ROM_DIR)/analysis/barn_cn_blobs.bi
 $(BUILD)/src/%.o: $(ROM_DIR)/src/%.cc
 	@mkdir -p $(dir $@)
 	@echo "CP $<"
-	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS) -o $(BUILD)/src/$*.s || false)
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS) -o $(BUILD)/src/$*.s)
 	@$(TOOLS)/align_sections.sh $(BUILD)/src/$*.s
 	@$(AS) $(ASFLAGS) $(BUILD)/src/$*.s -o $@
 

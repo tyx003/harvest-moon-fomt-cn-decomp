@@ -75,9 +75,13 @@ layer1() {
   ok "assets/*.s 无 .incbin \"HMCN.gba\" 残留"
 
   local out; out=$(make clean >/dev/null 2>&1; make -j8 2>&1)
+  # make 的退出码不可靠（field/barn 混编规则吞错误），扫描日志更稳
+  if echo "$out" | grep -qE "(^|[^a-zA-Z])error:|\*\*\* \["; then
+    fail "构建输出含编译错误";
+    echo "$out" | grep -E "error:|\*\*\* \[" | head -10 | sed "s/^/       /"; return 1; fi
   if ! echo "$out" | grep -q "LD hmcn.elf"; then
-    fail "构建失败"; echo "$out" | tail -15 | sed "s/^/       /"; return 1; fi
-  ok "make clean && make 成功"
+    fail "构建未产出 hmcn.elf"; echo "$out" | tail -15 | sed "s/^/       /"; return 1; fi
+  ok "make clean && make 成功（无 error 输出）"
 
   out=$(make compare 2>&1)
   if ! echo "$out" | grep -q "hmcn.gba: OK"; then
