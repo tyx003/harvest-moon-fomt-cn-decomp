@@ -58,6 +58,12 @@ SECTIONS
   .cn_obj_W1    0x08050BDC : { */src/window.o(.text) }
   .cn_obj_WB    0x08050BE8 : { */src/window_b.o(.text) }
   .cn_fill_043b 0x08050C24 : { *(.cn_fill_043b) }
+  .cn_obj_043d 0x080939E4 : { */src/code_080939E4.o(.text) }
+  .cn_fill_043b_b 0x080939EC : { *(.cn_fill_043b_b) }
+  .cn_obj_043e 0x08093E80 : { */src/code_08093E80.o(.text) }
+  .cn_fill_043b_c 0x08093E88 : { *(.cn_fill_043b_c) }
+  .cn_obj_043f 0x08094180 : { */src/code_08094180.o(.text) }
+  .cn_fill_043b_d 0x08094188 : { *(.cn_fill_043b_d) }
   .cn_obj_043c 0x080943C0 : { */src/code_080943C0.o(.text) }
   .cn_fill_043b2 0x080943D8 : { *(.cn_fill_043b2) }
     .cn_obj_044 0x0809AB3C : { */src/actor.o(.text) }

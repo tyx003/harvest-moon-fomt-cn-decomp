@@ -2075,16 +2075,8 @@ func_08093E20:
 func_08093EEC:
 
 	.incbin "rom/HMCN_original.gba", 0x939B0, 0x34
-	.global func_08093F20
-	.thumb_func
-func_08093F20:
+	.section .cn_fill_043b_b,"a",%progbits
 
-	.incbin "rom/HMCN_original.gba", 0x939E4, 0x4
-	.global func_08093F24
-	.thumb_func
-func_08093F24:
-
-	.incbin "rom/HMCN_original.gba", 0x939E8, 0x4
 	.global func_08093F28
 	.thumb_func
 func_08093F28:
@@ -2165,16 +2157,8 @@ func_080942BC:
 func_08094388:
 
 	.incbin "rom/HMCN_original.gba", 0x93E4C, 0x34
-	.global func_080943BC
-	.thumb_func
-func_080943BC:
+	.section .cn_fill_043b_c,"a",%progbits
 
-	.incbin "rom/HMCN_original.gba", 0x93E80, 0x4
-	.global func_080943C0
-	.thumb_func
-func_080943C0:
-
-	.incbin "rom/HMCN_original.gba", 0x93E84, 0x4
 	.global func_080943C4
 	.thumb_func
 func_080943C4:
@@ -2235,16 +2219,8 @@ func_08094668:
 func_080946A8:
 
 	.incbin "rom/HMCN_original.gba", 0x9416C, 0x14
-	.global func_080946BC
-	.thumb_func
-func_080946BC:
+	.section .cn_fill_043b_d,"a",%progbits
 
-	.incbin "rom/HMCN_original.gba", 0x94180, 0x4
-	.global func_080946C0
-	.thumb_func
-func_080946C0:
-
-	.incbin "rom/HMCN_original.gba", 0x94184, 0x4
 	.global func_080946C4
 	.thumb_func
 func_080946C4:
