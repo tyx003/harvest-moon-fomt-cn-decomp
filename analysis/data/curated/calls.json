@@ -751,6 +751,62 @@
         "note": "清除立绘：r0 = [ctx+4]，+0xAC 取 TextBox 句柄，非空则 0x8050BE8(*box) -> 0x80508C8，后者把 byte[TextBox+0x1DC] 的 bit1 清 0 —— 正是 0x02F 设置的 bit0|bit1 中的一位，两者成对。trampoline 0x08040ABE，弹 0 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
+    },
+    "0x0EF": {
+      "name": "setFlag34C4",
+      "label": "置 GameData+0x34C4 标志为 1",
+      "args": 0,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0804328C",
+      "evidence": {
+        "addr": "0x080141C4",
+        "bytes": "40688c30006802494018012101707047",
+        "note": "置游戏标志位：r0 = [ctx+4]，+0x8C 取 GameData，加 0x34C4 后 strb 1 写入。与 0x0F0（同地址写 0）是严格成对的置位/清零，均 0 参。trampoline 0x0804328C",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x0F0": {
+      "name": "clearFlag34C4",
+      "label": "清 GameData+0x34C4 标志为 0",
+      "args": 0,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x080432A4",
+      "evidence": {
+        "addr": "0x080141D8",
+        "bytes": "40688c30006802494018002101707047",
+        "note": "清游戏标志位：r0 = [ctx+4]，+0x8C 取 GameData，加 0x34C4 后 strb 0 写入。与 0x0EF（同地址写 1）是严格成对的置位/清零，均 0 参。trampoline 0x080432A4",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x038": {
+      "name": "setTextSlotNum",
+      "label": "文本替换槽 = 格式化后的数值（槽号, 值）",
+      "args": 2,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08040C60",
+      "evidence": {
+        "addr": "0x08012974",
+        "bytes": "30b58db00d1c4468101c694600223cf0",
+        "note": "把数值格式化后写入文本替换槽：r0 = [ctx+4]，+0xB0 取 TextBoxCharExpander（EventScripts.txt: +B0 = pointer to TextBoxCharExpander）；先 0x804E98C(第2参, 栈上缓冲, 0) 把第 2 参转成文本，再 bl 0x0803B44C(expander, 第1参, 缓冲) —— 后者按 expander + 8 + index*24 算出槽地址并 strcpy（串长截到 20）。与 0x03A 的区别是第 2 参先经一次格式化。实测首参只有 {0,1,2} 三个值，符合槽位索引。trampoline 0x08040C60 弹 2 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x03A": {
+      "name": "setTextSlot",
+      "label": "文本替换槽 = 字符串（槽号, 串指针）",
+      "args": 2,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08040CFE",
+      "evidence": {
+        "addr": "0x0801299C",
+        "bytes": "00b54068b030006828f052fd01bc0047",
+        "note": "把字符串写入文本替换槽：r0 = [ctx+4]，+0xB0 取 TextBoxCharExpander（EventScripts.txt: +B0 = pointer to TextBoxCharExpander），随即 bl 0x0803B44C(expander, 第1参, 第2参) —— 该函数先 strlen 并把长度截到 20，memcpy 到栈上临时串，再按 expander + 8 + index*24 算出槽地址后 strcpy 写入，即「槽 #index = 字符串」。实测首参只有 {0,1,3} 三个值，符合槽位索引。trampoline 0x08040CFE 弹 2 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
     }
   }
 }
