@@ -58,6 +58,8 @@ SECTIONS
   .cn_obj_W1    0x08050BDC : { */src/window.o(.text) }
   .cn_obj_WB    0x08050BE8 : { */src/window_b.o(.text) }
   .cn_fill_043b 0x08050C24 : { *(.cn_fill_043b) }
+  .cn_obj_043c 0x080943C0 : { */src/code_080943C0.o(.text) }
+  .cn_fill_043b2 0x080943D8 : { *(.cn_fill_043b2) }
     .cn_obj_044 0x0809AB3C : { */src/actor.o(.text) }
     .cn_obj_045 0x0809AB64 : { */src/animal.o(.text) }
     .cn_obj_046 0x0809AD64 : { */src/pet.o(.text) }

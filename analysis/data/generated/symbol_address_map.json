@@ -3,16 +3,16 @@
     "rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7",
     "generator": "symbol_map.py",
     "source": "nm hmcn.elf",
-    "derived_from": "2026-11-03T14:03:35+08:00"
+    "derived_from": "2026-11-04T07:14:37+08:00"
   },
   "rule": "符号名中的地址不可作为实际地址使用；按地址定位必须用 nm 输出或查本表",
   "derivation": "分段常数归纳：6 段 + 5 例外（见 segments / exceptions）",
   "staleness_rule": "当 pre-commit 的 symbol_map.py --check 报告新增漂移值，或现有段的条数变化超过 5% 时，必须重新归纳并更新此文件；不要只改几个数字让它变绿",
-  "last_check": "2026-11-03T14:03:35+08:00",
+  "last_check": "2026-11-04T07:14:37+08:00",
   "counts": {
-    "total_with_addr": 773,
+    "total_with_addr": 779,
     "match": 52,
-    "mismatch": 721
+    "mismatch": 727
   },
   "segments": [
     {
@@ -3732,6 +3732,42 @@
       "name_address": "0x0803A798",
       "real_address": "0x0803A52C",
       "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080948FC",
+      "name_address": "0x080948FC",
+      "real_address": "0x080943C0",
+      "delta": "-0x53C"
+    },
+    {
+      "symbol": "func_08094900",
+      "name_address": "0x08094900",
+      "real_address": "0x080943C4",
+      "delta": "-0x53C"
+    },
+    {
+      "symbol": "func_08094904",
+      "name_address": "0x08094904",
+      "real_address": "0x080943C8",
+      "delta": "-0x53C"
+    },
+    {
+      "symbol": "func_08094908",
+      "name_address": "0x08094908",
+      "real_address": "0x080943CC",
+      "delta": "-0x53C"
+    },
+    {
+      "symbol": "func_0809490C",
+      "name_address": "0x0809490C",
+      "real_address": "0x080943D0",
+      "delta": "-0x53C"
+    },
+    {
+      "symbol": "func_08094910",
+      "name_address": "0x08094910",
+      "real_address": "0x080943D4",
+      "delta": "-0x53C"
     },
     {
       "symbol": "func_0809BFE8",

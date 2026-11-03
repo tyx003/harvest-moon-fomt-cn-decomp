@@ -1157,6 +1157,101 @@ npc  bachelorette  harvest_sprite  m4a  interrupt  new  scene
 
 ---
 
+### 8.16 反编译落地流程（已端到端验证）
+
+以 `0x080943C0..0x080943D8`（6 个 getter，24 字节）为例走通了一遍：
+`make compare` → `hmcn.gba: OK`，ROM SHA1 未变。**首次尝试即字节一致。**
+
+#### 工具链与目录（⚠ 两个坑）
+
+```
+编译器  vendor/agbcc/bin/agbcp.exe（C++） / old_agbcc.exe（C）
+        CXXFLAGS := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2
+                    -fhex-asm -fno-exceptions -fno-rtti -fvtable-thunks
+后处理  vendor/align_sections.sh
+链接    fomt_cn.lds（每个对象被钉死在精确地址）
+```
+
+**坑 1：源码树不在 `recon/fomt_cn/src/`。**
+Makefile 里 `ROM_DIR := ../..`，所以真正参与编译的是：
+
+```
+D:/Gba/src/*.cc        <- 写这里
+D:/Gba/include/*.hh    <- 头文件写这里
+```
+
+`recon/fomt_cn/src/*.cpp`（47 个）是**旧副本**，不参与构建。别改错地方。
+
+**坑 2：MAPPING.csv 和 assets 里的符号名用的是参考工程（Stan 美版）地址，
+不是我们的地址。** 偏差逐区漂移（示例：我们的 `0x0800F170` 叫 `func_0800F190`，
+偏 0x20；我们的 `0x080943C0` 叫 `func_080948FC`，偏 0x53C）。
+**永远按地址定位，不要按名字里的数字反推地址。**
+
+#### 六步流程
+
+**1. 选目标**：在某个 `assets/cn_fill_*.s` 里找函数。`cn_fill_043b.s` 是
+**按函数切分**的（512 条 `.incbin`，每条一个函数）；`cn_fill_043a1.s` 则是
+大块（第一条就 0x5CA8 字节），需要自己找边界。
+
+**2. 写源码**：`src/<name>.cc`，结构体可以就地定义。风格参考
+`src/code_0800BC58.cc`：成员函数 + `EC <C 符号名>() ALIAS(<mangled>)` 导出。
+
+**3. 切 assets**：删掉该函数的
+`.global LABEL / .thumb_func / LABEL: / .incbin ..., OFF, LEN` 四行块，
+并在**下一个** label 前插入续接段：
+
+```
+	.section .cn_fill_043b2,"a",%progbits
+```
+
+**4. 切 lds**：在原来的 fill 行之后加两行（对象段 + 续接段）：
+
+```
+  .cn_obj_043c 0x080943C0 : { */src/code_080943C0.o(.text) }
+  .cn_fill_043b2 0x080943D8 : { *(.cn_fill_043b2) }
+```
+
+**5. 加 Makefile**：把 `$(BUILD)/src/<name>.o` 加进 `EXTRA_OBJS`。
+
+**6. 验证**：`make compare` 必须输出 `hmcn.gba: OK`。
+`HMCN_original.gba` 的 SHA1 必须仍是 `12671948…`。
+
+#### 关键约束
+
+```
+对象内函数顺序必须与地址顺序一致 —— lds 把整个 .text 钉在一个地址上
+-Werror 是开的，警告即失败
+C++ 必须用 agbcc 编译到逐字节相同，不是"语义等价"就行
+```
+
+#### 本次落地内容
+
+```
+新增  D:/Gba/src/code_080943C0.cc        6 个 getter（24 字节）
+改动  assets/cn_fill_043b.s              删 6 个 incbin 块，加 .cn_fill_043b2
+改动  fomt_cn.lds                        加 .cn_obj_043c + .cn_fill_043b2
+改动  Makefile                           EXTRA_OBJS += code_080943C0.o
+```
+
+#### 一个顺带的强验证
+
+`held_item.cpp` 里的 `func_0800F190`（我们的 `0x0800F170`）与 §8.11 手工逆出的
+手持物品槽判定**逐条吻合**：
+
+```cpp
+case KIND_FOOD:    return self->inner.food.id >= FOOD_NONE;      // >= 171
+case KIND_ARTICLE: return self->inner.article.id >= ARTICLE_NONE; // >= 95
+case KIND_2:       return false;
+case KIND_3:       return self->inner.unk_k3.id >= 8;
+case KIND_4:       return false;
+case KIND_5:       return self->inner.unk_k5_02 == 0xFFFF;
+```
+
+即 **kind 0 = FOOD（食物）、kind 1 = ARTICLE（收藏品/加工品）** ——
+补上了 §8.11 当时只能靠统计推断的那一环。
+
+---
+
 ## §9 提交前自检清单
 
 ```

@@ -58,6 +58,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/barn_animal.o \
               $(BUILD)/src/chicken.o \
               $(BUILD)/src/code_0800BC58.o \
+              $(BUILD)/src/code_080943C0.o \
               $(BUILD)/src/code_0800E2E4.o \
               $(BUILD)/src/code_actor_0809BFE8.o \
               $(BUILD)/src/code_entity_08020018.o \

@@ -2265,36 +2265,8 @@ func_08094814:
 func_08094844:
 
 	.incbin "rom/HMCN_original.gba", 0x94308, 0xB8
-	.global func_080948FC
-	.thumb_func
-func_080948FC:
+	.section .cn_fill_043b2,"a",%progbits
 
-	.incbin "rom/HMCN_original.gba", 0x943C0, 0x4
-	.global func_08094900
-	.thumb_func
-func_08094900:
-
-	.incbin "rom/HMCN_original.gba", 0x943C4, 0x4
-	.global func_08094904
-	.thumb_func
-func_08094904:
-
-	.incbin "rom/HMCN_original.gba", 0x943C8, 0x4
-	.global func_08094908
-	.thumb_func
-func_08094908:
-
-	.incbin "rom/HMCN_original.gba", 0x943CC, 0x4
-	.global func_0809490C
-	.thumb_func
-func_0809490C:
-
-	.incbin "rom/HMCN_original.gba", 0x943D0, 0x4
-	.global func_08094910
-	.thumb_func
-func_08094910:
-
-	.incbin "rom/HMCN_original.gba", 0x943D4, 0x4
 	.global func_080948E0
 	.thumb_func
 func_080948E0:
