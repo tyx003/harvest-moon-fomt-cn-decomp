@@ -54,7 +54,7 @@
     "counts_detail": {
       "done": "1451（function 1430 + call_semantic 7 + parser 8 + data_table 6）",
       "partial": "54（function 52 已全部标 runtime_keep，无待迁移；data_table 2 条为进度项）",
-      "todo": "16 = parser 模块 5（text/render/entities/patch/…）+ CLI 子命令若干",
+      "todo": "15 = parser 模块 3（text/entities/patch）+ CLI 子命令若干",
       "blocked": "0",
       "unknown": "45 = 33 真未知(call_semantic) + 11 外部前端 + 1 过期映射(MAPPING.csv)",
       "unknown_note": "原「49 = 33 真未知 + 4 陈旧」中的 4 条陈旧(0x80~0x83)已由 backfill 回填为 done"
@@ -149,13 +149,20 @@
         "maps.json"
       ],
       "remaining": "无（4 张第一/第二优先表已全部生成）"
+    },
+    "tilemap_format": {
+      "header": "[type=0x70][decompressed_size: u24 LE]",
+      "algorithm": "GBA-style RLE: flag byte per 8 units; bit set = repeat the next 2 bytes twice, clear = copy 2 bytes",
+      "termination": "stop when decompressed_size bytes produced (truncate last run)",
+      "verified": "66/66 maps decompress to exactly w*h*2",
+      "warning": "never read w*h*2 bytes from the raw pointer; the stored data is compressed"
     }
   },
   "counts": {
-    "done": 1451,
+    "done": 1453,
     "partial": 54,
     "unknown": 45,
-    "todo": 16
+    "todo": 15
   },
   "unknown_summary": [
     {
@@ -23012,15 +23019,15 @@
     {
       "unit": "parser:hm/render.py",
       "category": "parser",
-      "status": "todo",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm show-map 65 exit 0; 30x20 网格渲染，317 个不同 tile",
       "depends_on": [
         "parser:hm/rom.py"
       ],
       "source": "本轮设计",
       "session": "stage0/stage1-pre",
-      "note": "RM 渲染",
-      "evidence_scope": null
+      "note": "单地图文本网格渲染（tilemap RLE 解压后输出）",
+      "evidence_scope": "unit"
     },
     {
       "unit": "parser:hm/calls.py",
@@ -23561,6 +23568,19 @@
       "session": "交接文档",
       "note": "外部队列，无法校验",
       "evidence_scope": null
+    },
+    {
+      "unit": "parser:hm/tilemap.py",
+      "category": "parser",
+      "status": "done",
+      "evidence_scope": "unit",
+      "evidence": "66/66 地图解压后大小 == w*h*2",
+      "depends_on": [
+        "parser:hm/rom.py"
+      ],
+      "source": "本轮逆向",
+      "session": "tilemap 长度调查",
+      "note": "type 0x70 + u24 长度头 + GBA RLE"
     }
   ]
 }

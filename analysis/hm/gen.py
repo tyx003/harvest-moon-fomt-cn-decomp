@@ -294,21 +294,16 @@ def gen_maps(rom):
         e = entries[i]
         tm = int(e["ptrs"]["tilemap0"], 16)
         w, h = e["width"], e["height"]
-        if not (ROM_BASE <= tm < rom_end and tm + 32 <= rom_end):
+        if not (ROM_BASE <= tm < rom_end and tm + 4 <= rom_end):
             stats["tilemap_sampled"].append({"index": i, "ok": False, "why": "pointer"})
             continue
-        data = rom.bytes_at(tm, 32)
-        vals = set()
-        ffs = 0
-        for k in range(0, 30, 2):
-            v = data[k] | (data[k + 1] << 8)
-            vals.add(v)
-            if v == 0xFFFF:
-                ffs += 1
-        ok = len(vals) > 3 and ffs < 4
+        dsize = rom.u8(tm + 1) | (rom.u8(tm + 2) << 8) | (rom.u8(tm + 3) << 16)
         stats["tilemap_sampled"].append({
-            "index": i, "ok": ok, "distinct_in_first_30B": len(vals), "ffff": ffs,
-            "w": w, "h": h,
+            "index": i,
+            "type": "0x%02X" % rom.u8(tm),
+            "decompressed_size": dsize,
+            "expected": w * h * 2,
+            "ok": dsize == w * h * 2,
         })
     return entries, stats
 

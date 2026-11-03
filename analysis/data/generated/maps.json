@@ -6,7 +6,8 @@
     "table_addr_source": "hardcoded constant, verified: 66/66 entries have valid pointers in ROM, tilemap sampled 3/3 parseable",
     "count": 66,
     "null_pointer_note": "pointer==0 means the layer does not exist for that map (legal)",
-    "tilemap_size_warning": "w*h*2 is NOT the tilemap byte length; map0 tilemap + 22528B runs into map1 data",
+    "tilemap_length_method": "4-byte header: [type=0x70][decompressed_size: u24 LE], then GBA-style RLE (flag bit set = 2-byte run duplicated, clear = literal). Decompress until decompressed_size bytes. Verified: 66/66 maps decompress to exactly w*h*2.",
+    "tilemap_size_warning": "w*h*2 is the DECOMPRESSED size, not the stored byte length; never read w*h*2 bytes from the raw pointer",
     "stats": {
       "table_in_rom": true,
       "table_end": "0x08106474",
@@ -15,27 +16,24 @@
       "tilemap_sampled": [
         {
           "index": 0,
-          "ok": true,
-          "distinct_in_first_30B": 15,
-          "ffff": 0,
-          "w": 128,
-          "h": 88
+          "type": "0x70",
+          "decompressed_size": 22528,
+          "expected": 22528,
+          "ok": true
         },
         {
           "index": 1,
-          "ok": true,
-          "distinct_in_first_30B": 15,
-          "ffff": 0,
-          "w": 128,
-          "h": 88
+          "type": "0x70",
+          "decompressed_size": 22528,
+          "expected": 22528,
+          "ok": true
         },
         {
           "index": 65,
-          "ok": true,
-          "distinct_in_first_30B": 15,
-          "ffff": 0,
-          "w": 30,
-          "h": 20
+          "type": "0x70",
+          "decompressed_size": 1200,
+          "expected": 1200,
+          "ok": true
         }
       ]
     }

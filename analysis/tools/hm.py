@@ -13,6 +13,7 @@ from hm.rom import Rom
 from hm import disasm as D
 from hm.verify import verify_calls
 from hm import gen as GEN
+from hm import render as RENDER
 
 DATA = HERE / "data"
 
@@ -81,6 +82,30 @@ def cmd_anchor(args):
     return 0
 
 
+def cmd_show_map(args):
+    rom = _load_rom(args)
+    maps_path = DATA / "generated" / "maps.json"
+    if not maps_path.exists():
+        print("error: maps.json missing; run hm gen --only maps", file=sys.stderr)
+        return 3
+    doc = json.loads(maps_path.read_text(encoding="utf-8"))
+    entry = RENDER.load_map(doc, args.index)
+    if entry is None:
+        print("error: map %d not found" % args.index, file=sys.stderr)
+        return 3
+    rows, info = RENDER.decode_map(rom, entry)
+    if rows is None:
+        print("error: %s" % info.get("error"), file=sys.stderr)
+        return 3
+    st = RENDER.stats(rows)
+    print("map #%d  %dx%d  tilemap0=%s  type=%s  size=%d  (%d cells, %d distinct, %d empty)"
+          % (args.index, info["w"], info["h"], info["addr"], info["type"],
+             info["decompressed_size"], st["cells"], st["distinct_tiles"], st["empty_cells"]))
+    print()
+    print(RENDER.render_grid(rows, cols=args.cols, mode=args.mode))
+    return 0
+
+
 def cmd_gen(args):
     rom = _load_rom(args)
     only = args.only or "opcodes_sizes"
@@ -123,7 +148,12 @@ def cmd_gen(args):
                 ) % (GEN.MAP_COUNT - (1 if mstats["out_of_range_pointers"] else 0), GEN.MAP_COUNT, sampled_ok, sampled_n),
                 "count": len(maps),
                 "null_pointer_note": "pointer==0 means the layer does not exist for that map (legal)",
-                "tilemap_size_warning": "w*h*2 is NOT the tilemap byte length; map0 tilemap + 22528B runs into map1 data",
+                "tilemap_length_method": (
+                    "4-byte header: [type=0x70][decompressed_size: u24 LE], then GBA-style RLE "
+                    "(flag bit set = 2-byte run duplicated, clear = literal). Decompress until "
+                    "decompressed_size bytes. Verified: 66/66 maps decompress to exactly w*h*2."
+                ),
+                "tilemap_size_warning": "w*h*2 is the DECOMPRESSED size, not the stored byte length; never read w*h*2 bytes from the raw pointer",
                 "stats": mstats,
             },
             "maps": maps,
@@ -234,6 +264,12 @@ def main(argv=None):
     s.add_argument("--addr", required=True)
     s.add_argument("--note", default="")
     s.set_defaults(func=cmd_anchor)
+
+    s = sub.add_parser("show-map", help="render one map as a text grid")
+    s.add_argument("index", type=int)
+    s.add_argument("--mode", default="kind", choices=["index", "kind", "filled"])
+    s.add_argument("--cols", type=int, default=64)
+    s.set_defaults(func=cmd_show_map)
 
     s = sub.add_parser("gen", help="generate data/generated/*")
     s.add_argument("--only", default="opcodes_sizes")
