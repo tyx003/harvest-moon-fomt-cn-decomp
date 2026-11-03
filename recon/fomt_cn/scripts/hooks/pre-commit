@@ -14,6 +14,8 @@ CHANGED=$(git diff --cached --name-only --diff-filter=ACMR)
 if [ -z "$CHANGED" ]; then echo "[pre-commit] 无暂存内容，跳过"; exit 0; fi
 
 BUILD_RE='^(src/|asm/|recon/fomt_cn/assets/|recon/fomt_cn/Makefile|recon/fomt_cn/fomt_cn\.lds|recon/fomt_cn/rom/)'
+# analysis/data/ 触发 self-test 是因为包含契约文件（README、calls.json）。
+# 如果以后 generated/ 放进这个目录，需重新评估触发范围。
 SCRIPTS_RE='^(recon/fomt_cn/scripts/|analysis/data/)'
 
 NEED_BUILD=0; NEED_SELFTEST=0
