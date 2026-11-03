@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE))
 from hm.rom import Rom
 from hm import disasm as D
 from hm.verify import verify_calls
+from hm import gen as GEN
 
 DATA = HERE / "data"
 
@@ -80,6 +81,39 @@ def cmd_anchor(args):
     return 0
 
 
+def cmd_gen(args):
+    rom = _load_rom(args)
+    only = args.only or "opcodes_sizes"
+    out_dir = DATA / "generated"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rc = 0
+    if only in ("opcodes_sizes", "all"):
+        doc, stats = GEN.gen_opcodes_sizes(rom)
+        payload = {"_generated": {"rom_sha1": rom.sha1,
+                                  "generator": "hm gen opcodes_sizes",
+                                  "source": str(rom.path.name)},
+                   "stats": stats}
+        payload.update(doc)
+        text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        target = out_dir / "opcodes_sizes.json"
+        if args.check:
+            old = target.read_text(encoding="utf-8") if target.exists() else ""
+            if old != text:
+                print("error: %s is stale" % target, file=sys.stderr)
+                print("       run: hm gen --only opcodes_sizes", file=sys.stderr)
+                rc = 1
+            else:
+                print("opcodes_sizes: up to date (%d opcodes)" % len(doc["opcodes"]))
+        else:
+            target.write_text(text, encoding="utf-8")
+            print("opcodes_sizes: wrote %d opcodes, %d scripts parsed, %d overruns"
+                  % (len(doc["opcodes"]), stats["scripts_parsed"], stats["operand_overruns"]))
+    else:
+        print("error: unknown table %r" % only, file=sys.stderr)
+        return 3
+    return rc
+
+
 def cmd_verify(args):
     # --todo 不需要 ROM（B1 CI 无 ROM 环境用）
     if args.todo:
@@ -109,6 +143,11 @@ def main(argv=None):
     s.add_argument("--addr", required=True)
     s.add_argument("--note", default="")
     s.set_defaults(func=cmd_anchor)
+
+    s = sub.add_parser("gen", help="generate data/generated/*")
+    s.add_argument("--only", default="opcodes_sizes")
+    s.add_argument("--check", action="store_true", help="compare only, do not write")
+    s.set_defaults(func=cmd_gen)
 
     s = sub.add_parser("verify", help="verify curated/calls.json anchors")
     s.add_argument("--todo", action="store_true", help="list entries needing review")

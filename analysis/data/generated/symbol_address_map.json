@@ -2,14 +2,76 @@
   "_generated": {
     "rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7",
     "generator": "symbol_map.py",
-    "source": "nm hmcn.elf"
+    "source": "nm hmcn.elf",
+    "derived_from": "2026-11-03T14:03:35+08:00"
   },
-  "rule": "符号名中的地址不可作为实际地址使用；按地址定位必须用 nm 输出或本表",
+  "rule": "符号名中的地址不可作为实际地址使用；按地址定位必须用 nm 输出或查本表",
+  "derivation": "分段常数归纳：6 段 + 5 例外（见 segments / exceptions）",
+  "staleness_rule": "当 pre-commit 的 symbol_map.py --check 报告新增漂移值，或现有段的条数变化超过 5% 时，必须重新归纳并更新此文件；不要只改几个数字让它变绿",
+  "last_check": "2026-11-03T14:03:35+08:00",
   "counts": {
     "total_with_addr": 773,
     "match": 52,
     "mismatch": 721
   },
+  "segments": [
+    {
+      "name_addr_lo": "0x080035C0",
+      "name_addr_hi": "0x0800374C",
+      "delta": "+0x20"
+    },
+    {
+      "name_addr_lo": "0x0800736C",
+      "name_addr_hi": "0x080099D4",
+      "delta": "+0x8"
+    },
+    {
+      "name_addr_lo": "0x0800BC58",
+      "name_addr_hi": "0x08010158",
+      "delta": "-0x20"
+    },
+    {
+      "name_addr_lo": "0x08020018",
+      "name_addr_hi": "0x0803A798",
+      "delta": "-0x26C"
+    },
+    {
+      "name_addr_lo": "0x0809BFE8",
+      "name_addr_hi": "0x0809E1A4",
+      "delta": "-0x5C8"
+    },
+    {
+      "name_addr_lo": "0x080D3778",
+      "name_addr_hi": "0x080D38D4",
+      "delta": "-0x848"
+    }
+  ],
+  "exceptions": [
+    {
+      "name_addr": "0x08000556",
+      "delta": "-0x2"
+    },
+    {
+      "name_addr": "0x08021F08",
+      "delta": "-0x2CC"
+    },
+    {
+      "name_addr": "0x08022224",
+      "delta": "-0xA0"
+    },
+    {
+      "name_addr": "0x08022454",
+      "delta": "-0x27C"
+    },
+    {
+      "name_addr": "0x08022490",
+      "delta": "-0x274"
+    },
+    {
+      "name_addr": "0x08022A74",
+      "delta": "-0x80"
+    }
+  ],
   "mismatches": [
     {
       "symbol": "func_08000556__FUs",

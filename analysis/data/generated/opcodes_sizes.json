@@ -1,0 +1,221 @@
+{
+  "_generated": {
+    "rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7",
+    "generator": "hm gen opcodes_sizes",
+    "source": "HMCN_original.gba"
+  },
+  "stats": {
+    "scripts_parsed": 1328,
+    "scripts_failed": 0,
+    "operand_overruns": 0,
+    "bad_examples": []
+  },
+  "opcodes": {
+    "0x00": {
+      "name": "nop",
+      "size": 1,
+      "category": "core"
+    },
+    "0x01": {
+      "name": "equ",
+      "size": 1,
+      "category": "core"
+    },
+    "0x02": {
+      "name": "add_equ",
+      "size": 1,
+      "category": "core"
+    },
+    "0x03": {
+      "name": "sub_equ",
+      "size": 1,
+      "category": "core"
+    },
+    "0x04": {
+      "name": "mul_equ",
+      "size": 1,
+      "category": "core"
+    },
+    "0x05": {
+      "name": "div_equ",
+      "size": 1,
+      "category": "core"
+    },
+    "0x06": {
+      "name": "mod_equ",
+      "size": 1,
+      "category": "core"
+    },
+    "0x07": {
+      "name": "add",
+      "size": 1,
+      "category": "core"
+    },
+    "0x08": {
+      "name": "sub",
+      "size": 1,
+      "category": "core"
+    },
+    "0x09": {
+      "name": "mul",
+      "size": 1,
+      "category": "core"
+    },
+    "0x0A": {
+      "name": "div",
+      "size": 1,
+      "category": "core"
+    },
+    "0x0B": {
+      "name": "mod",
+      "size": 1,
+      "category": "core"
+    },
+    "0x0C": {
+      "name": "and",
+      "size": 1,
+      "category": "core"
+    },
+    "0x0D": {
+      "name": "or",
+      "size": 1,
+      "category": "core"
+    },
+    "0x0E": {
+      "name": "inc",
+      "size": 1,
+      "category": "core"
+    },
+    "0x0F": {
+      "name": "dec",
+      "size": 1,
+      "category": "core"
+    },
+    "0x10": {
+      "name": "neg",
+      "size": 1,
+      "category": "core"
+    },
+    "0x11": {
+      "name": "not",
+      "size": 1,
+      "category": "core"
+    },
+    "0x12": {
+      "name": "cmp",
+      "size": 1,
+      "category": "compare"
+    },
+    "0x13": {
+      "name": "pushv",
+      "size": 5,
+      "category": "push"
+    },
+    "0x14": {
+      "name": "popv",
+      "size": 5,
+      "category": "core"
+    },
+    "0x15": {
+      "name": "dup",
+      "size": 1,
+      "category": "core"
+    },
+    "0x16": {
+      "name": "disc",
+      "size": 1,
+      "category": "core"
+    },
+    "0x17": {
+      "name": "push32",
+      "size": 5,
+      "category": "push"
+    },
+    "0x18": {
+      "name": "jmp",
+      "size": 5,
+      "category": "branch"
+    },
+    "0x19": {
+      "name": "blt",
+      "size": 5,
+      "category": "branch"
+    },
+    "0x1A": {
+      "name": "ble",
+      "size": 5,
+      "category": "branch"
+    },
+    "0x1B": {
+      "name": "beq",
+      "size": 5,
+      "category": "branch"
+    },
+    "0x1C": {
+      "name": "bne",
+      "size": 5,
+      "category": "branch"
+    },
+    "0x1D": {
+      "name": "bge",
+      "size": 5,
+      "category": "branch"
+    },
+    "0x1E": {
+      "name": "bgt",
+      "size": 5,
+      "category": "branch"
+    },
+    "0x1F": {
+      "name": "jpi",
+      "size": 1,
+      "category": "core"
+    },
+    "0x20": {
+      "name": "end",
+      "size": 1,
+      "category": "terminator"
+    },
+    "0x21": {
+      "name": "call",
+      "size": 5,
+      "category": "call"
+    },
+    "0x22": {
+      "name": "push16",
+      "size": 3,
+      "category": "push"
+    },
+    "0x23": {
+      "name": "push8",
+      "size": 2,
+      "category": "push"
+    },
+    "0x24": {
+      "name": "switch",
+      "size": 5,
+      "category": "core"
+    },
+    "0xFF": {
+      "name": "fill",
+      "size": 1,
+      "category": "core"
+    }
+  },
+  "size_table": {
+    "0x13": 5,
+    "0x14": 5,
+    "0x17": 5,
+    "0x18": 5,
+    "0x19": 5,
+    "0x1A": 5,
+    "0x1B": 5,
+    "0x1C": 5,
+    "0x1D": 5,
+    "0x1E": 5,
+    "0x21": 5,
+    "0x22": 3,
+    "0x23": 2,
+    "0x24": 5
+  }
+}

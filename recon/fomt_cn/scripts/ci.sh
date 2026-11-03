@@ -131,6 +131,15 @@ layer2() {
   # 防坑：calls.json 只增不减时才回填。若某次提交删了条目，
   #       backfill.py 会返回 2 并打印 WARN，此时 progress.json 保持不动，
   #       ci.sh 只警告不失败，留给人工确认。
+  # 不阻断统计：glyph □ 数量（手修后能看到变化）
+  local gl="$DATA/../glyph_map_ocr.csv"
+  if [ -f "$gl" ]; then
+    local box tot
+    box=$(awk -F, 'NR>1 && $2=="□"' "$gl" | wc -l)
+    tot=$(awk -F, 'NR>1' "$gl" | wc -l)
+    info "glyph: □ $box / $tot ($(awk "BEGIN{printf \"%.1f\", $box*100/$tot}")%)"
+  fi
+
   local bf
   bf=$("$PY" scripts/backfill.py "$DATA" 2>&1)
   local bfrc=$?

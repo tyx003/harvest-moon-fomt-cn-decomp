@@ -11,7 +11,8 @@
       "逐函数 objdiff 不能补出独立证据：整个 ROM 字节一致时，逐函数 diff 只是把同一事实重述。它只对回归定位有价值",
       "构建依赖 assets/*.s 的 4247 处 .incbin，必须指向 HMCN_original.gba；曾误指 HMCN.gba（打补丁版）导致 159244 字节差异",
       "HMCN.gba 是打补丁工作副本，不参与构建；所有 .incbin 必须指向 rom/HMCN_original.gba",
-      "CI B1 阶段（ci.sh --no-rom）symbol_address_map 只检查格式，不校验与 nm 一致（CI 无 ELF/nm）；CI 绿不代表映射正确。与 nm 的一致性只在 pre-commit（有 ELF）时保证。B2 完整链路（下载 ROM→构建→nm→check→compare）未实现"
+      "CI B1 阶段（ci.sh --no-rom）symbol_address_map 只检查格式，不校验与 nm 一致（CI 无 ELF/nm）；CI 绿不代表映射正确。与 nm 的一致性只在 pre-commit（有 ELF）时保证。B2 完整链路（下载 ROM→构建→nm→check→compare）未实现",
+      "glyphs.csv 6448 条中 2639 条为 □（合法未知占位符，非错误）；□ 对 □ 算一致，□ 对实际字符算不一致"
     ],
     "rom_file": "HMCN_original.gba",
     "evidence_audit": {
@@ -51,9 +52,9 @@
       "verified": "make clean 后重建，cmp 0 字节差异；已证明构建不依赖 D:/Gba/HMCN_original.gba"
     },
     "counts_detail": {
-      "done": "1447（function 1430 + call_semantic 7 + parser 8 + data_table 2）",
+      "done": "1448（function 1430 + call_semantic 7 + parser 8 + data_table 3）",
       "partial": "54（function 52 已全部标 runtime_keep，无待迁移；data_table 2 条为进度项）",
-      "todo": "20 = parser 模块 6（text/render/calls/entities/patch/gen）+ CLI 子命令 10（gen/show/text/call/opcode/find-text/find-call/patch/diff/test）+ generated 数据表 4（scripts/maps/opcodes_sizes/glyphs）",
+      "todo": "19 = parser 模块 5（text/render/calls/entities/patch）+ CLI 子命令 9 + generated 数据表 3（scripts/maps/glyphs）",
       "blocked": "0",
       "unknown": "45 = 33 真未知(call_semantic) + 11 外部前端 + 1 过期映射(MAPPING.csv)",
       "unknown_note": "原「49 = 33 真未知 + 4 陈旧」中的 4 条陈旧(0x80~0x83)已由 backfill 回填为 done"
@@ -142,10 +143,10 @@
     "mapping_check_review": "已核验：mapping_check 的 1430 条单元地址全部取自 nm 实际地址，0 条取自符号名地址。834 confirmed 的判定未受符号名漂移影响"
   },
   "counts": {
-    "done": 1447,
+    "done": 1448,
     "partial": 54,
     "unknown": 45,
-    "todo": 20
+    "todo": 19
   },
   "unknown_summary": [
     {
@@ -23314,15 +23315,15 @@
     {
       "unit": "data:data/generated/opcodes_sizes.json",
       "category": "data_table",
-      "status": "todo",
-      "evidence": null,
+      "status": "done",
+      "evidence": "hm gen --only opcodes_sizes exit 0; 1328/1328 脚本解析通过，0 overrun",
       "depends_on": [
         "parser:hm/gen.py"
       ],
       "source": "analysis/ 或 recon/",
       "session": "多轮",
-      "note": "未生成",
-      "evidence_scope": null
+      "note": "已生成：38 个操作码 + 14 条尺寸表",
+      "evidence_scope": "unit"
     },
     {
       "unit": "data:data/generated/glyphs.csv",
@@ -23354,14 +23355,14 @@
       "unit": "data:analysis/glyph_map_ocr.csv",
       "category": "data_table",
       "status": "partial",
-      "evidence": null,
+      "evidence": "ci.sh 报告 □ 2639/6448",
       "depends_on": [
         "parser:hm/gen.py"
       ],
       "source": "analysis/ 或 recon/",
       "session": "多轮",
-      "note": "约 6470 条，已知 OCR 错误",
-      "evidence_scope": null
+      "note": "6448 条中 2639 条为 □（40.9%，合法未知占位符）；已确认是 OCR 失败，非错误",
+      "evidence_scope": "unit"
     },
     {
       "unit": "frontend:地图渲染（3层）",

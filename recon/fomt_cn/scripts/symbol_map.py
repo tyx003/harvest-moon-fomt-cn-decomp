@@ -17,6 +17,27 @@ from pathlib import Path
 
 ROM_SHA1 = "12671948b0aafa155237973fc709fc21348c07c7"
 
+# 分段常数归纳（由 2026-11 首次归纳；改动必须重新归纳，不能只改数字）
+# 每段: (name_addr_lo, name_addr_hi, delta)；delta = real - name
+SEGMENTS = [
+    (0x080035C0, 0x0800374C, 0x20),
+    (0x0800736C, 0x080099D4, 0x8),
+    (0x0800BC58, 0x08010158, -0x20),
+    (0x08020018, 0x0803A798, -0x26C),
+    (0x0809BFE8, 0x0809E1A4, -0x5C8),
+    (0x080D3778, 0x080D38D4, -0x848),
+]
+
+# 不落在任何段内、或与所在段 delta 不同的散点
+EXCEPTIONS = [
+    (0x08000556, -0x2),
+    (0x08021F08, -0x2CC),
+    (0x08022224, -0xA0),
+    (0x08022454, -0x27C),
+    (0x08022490, -0x274),
+    (0x08022A74, -0x80),
+]
+
 
 def collect(elf):
     out = subprocess.run(["arm-none-eabi-nm", elf], capture_output=True, text=True, check=True).stdout
@@ -56,14 +77,26 @@ def main():
     counts, mism = collect(elf)
 
     if mode == "--write":
+        import datetime
+        now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
         doc = {
             "_generated": {
                 "rom_sha1": ROM_SHA1,
                 "generator": "symbol_map.py",
                 "source": "nm " + Path(elf).name,
+                "derived_from": now,
             },
-            "rule": "符号名中的地址不可作为实际地址使用；按地址定位必须用 nm 输出或本表",
+            "rule": "符号名中的地址不可作为实际地址使用；按地址定位必须用 nm 输出或查本表",
+            "derivation": "分段常数归纳：6 段 + 5 例外（见 segments / exceptions）",
+            "staleness_rule": (
+                "当 pre-commit 的 symbol_map.py --check 报告新增漂移值，"
+                "或现有段的条数变化超过 5% 时，必须重新归纳并更新此文件；"
+                "不要只改几个数字让它变绿"
+            ),
+            "last_check": now,
             "counts": counts,
+            "segments": [{"name_addr_lo": "0x%08X" % a, "name_addr_hi": "0x%08X" % b, "delta": ("+0x%X" % d) if d >= 0 else ("-0x%X" % -d)} for a, b, d in SEGMENTS],
+            "exceptions": [{"name_addr": "0x%08X" % a, "delta": ("+0x%X" % d) if d >= 0 else ("-0x%X" % -d)} for a, d in EXCEPTIONS],
             "mismatches": mism,
         }
         target.parent.mkdir(parents=True, exist_ok=True)
