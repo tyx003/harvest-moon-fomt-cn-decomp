@@ -103,10 +103,18 @@ def offset_map(blocks):
 
 
 def jump_targets(rom, entry):
-    """Read the JUMP block: list of (optionIndex, codeOffset) pairs."""
+    """Read the JUMP block.
+
+    Returns (metadata, table):
+      table    - (optionIndex, codeOffset) pairs, indices 1,2,3,... consecutive
+      metadata - leading pairs that are NOT part of that suffix (may be empty)
+
+    The suffix rule is the only thing verified to work: the real jump table is
+    always the longest run whose option indices count up from 1.
+    """
     base = int(entry["addr"], 16)
     if entry["layout"]["jump_len"] == 0:
-        return []
+        return [], []
     size = rom.u32(base + 4)
     p = base + 12
     end = base + size
@@ -122,15 +130,16 @@ def jump_targets(rom, entry):
             # 真正的跳转表是「索引从 1 连续递增」的最长后缀：
             #   #811: (1,4)(4,-1) | (1,309)(2,341)(3,373)(4,405)
             #   #469: (1,4)(2,-1) | (1,7979)(2,8053)
-            best = []
+            best, best_at = [], len(pairs)
             for start in range(len(pairs)):
                 cand = pairs[start:]
-                if all(cand[k][0] == k + 1 and 0 < cand[k][1] < 0x100000 for k in range(len(cand))):
+                if all(cand[k][0] == k + 1 and 0 < cand[k][1] < 0x100000
+                       for k in range(len(cand))):
                     if len(cand) > len(best):
-                        best = cand
-            return best
+                        best, best_at = cand, start
+            return pairs[:best_at], best
         p += 8 + ln + (ln & 1)
-    return []
+    return [], []
 
 
 def reachable(blocks, extra_targets=()):
@@ -208,10 +217,11 @@ def _dedupe(lines, with_offsets=None, limit=10):
     return lines[:5] + ["... (%d more)" % (len(lines) - 6)] + lines[-1:]
 
 
-def render(rom, entry, calls, scripts_index=None):
+def render(rom, entry, calls, strings=None):
     ins = collapse_cond(parse(rom, entry))
     blocks = make_blocks(ins)
-    jt = [t for _, t in jump_targets(rom, entry)]
+    jmeta, jtable = jump_targets(rom, entry)
+    jt = [t for _, t in jtable]
     reach = reachable(blocks, jt)
     om = offset_map(blocks)
     unmapped = [t for t in jt if t not in om]
@@ -223,19 +233,41 @@ def render(rom, entry, calls, scripts_index=None):
         tag = "" if (partial or i in reach) else "  [no path found]"
         out.append("B%-2d  0x%04X..0x%04X%s" % (i, start, end, tag))
         # 结尾的跳转单独处理（要引用块号）
-        body = b[:-1] if b[-1]["k"] in ("jcc", "jmp") else b
-        last = b[-1] if b[-1]["k"] in ("jcc", "jmp") else None
+        body = b[:-1] if b[-1]["k"] in ("jcc", "jmp", "switch") else b
+        last = b[-1] if b[-1]["k"] in ("jcc", "jmp", "switch") else None
         lines = [_item_text(it, calls) for it in body]
         for l in _dedupe(lines):
             out.append("    " + l)
-        if last is not None:
-            tgt = last["v"]
-            nb = off_to_block.get(tgt)
-            ref = ("B%d (0x%X)" % (nb, tgt)) if nb is not None else ("0x%X (no block)" % tgt)
-            if last["k"] == "jcc":
-                cond = ("%" + "d" + "?" ) if False else None
-                argtxt = ",".join(str(a) for a in last["args"]) if last["args"] else "stack"
-                out.append("    if(%s) -> %s" % (argtxt, ref))
-            else:
-                out.append("    jmp -> %s" % ref)
-    return out, blocks, reach, partial, unmapped
+        if last is None:
+            continue
+        if last["k"] == "switch":
+            out.append("    switch[%d]" % last["v"])
+            # 选择肢文本: call 0x024 的末尾 len(table) 个参数即各选项的 STR 下标。
+            # 只在 #469 这类脚本上验证过; 其它脚本机制不同 (如 #811 用 0x047)。
+            opt_idx = None
+            for it in blocks:
+                for x in it:
+                    if x["k"] == "call" and x["v"] == 0x024 and x["args"]:
+                        n = len(jtable)
+                        if n and len(x["args"]) >= n:
+                            opt_idx = x["args"][-n:]
+            if not jtable:
+                out.append("      (jump table not parsed)")
+            for k, (oi, tgt) in enumerate(jtable):
+                nb = off_to_block.get(tgt)
+                ref = ("B%d (0x%X)" % (nb, tgt)) if nb is not None else ("0x%X (no block)" % tgt)
+                txt = ""
+                if opt_idx and k < len(opt_idx) and strings and opt_idx[k] < len(strings):
+                    txt = "  [%d] %s" % (opt_idx[k], strings[opt_idx[k]].replace("\n", " / "))
+                out.append("      (%d) -> %s%s" % (oi, ref, txt))
+            continue
+        tgt = last["v"]
+        nb = off_to_block.get(tgt)
+        ref = ("B%d (0x%X)" % (nb, tgt)) if nb is not None else ("0x%X (no block)" % tgt)
+        if last["k"] == "jcc":
+            argtxt = ",".join(str(a) for a in last["args"]) if last["args"] else "stack"
+            out.append("    if(%s) -> %s" % (argtxt, ref))
+        else:
+            out.append("    jmp -> %s" % ref)
+
+    return out, blocks, reach, partial, unmapped, jmeta, jtable

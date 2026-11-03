@@ -16,7 +16,7 @@
       "部分脚本的字符串槽在结束符之后还有残留日文（如 #469 [8]），引擎读到第一个结束符即停，后半不可达；find-text 搜日文返回 0 印证",
       "hm disasm --mode arm 未实现；引擎函数反汇编仍需手动 objdump 并自己确定起止地址",
       "hm show 的可达性是启发式，12,422 个 [no path found] 不代表死代码 —— switch 跳转表和折叠 cond 会隐藏边；措辞已从 [unreachable] 改为 [no path found]",
-      "JUMP 块前段可能含元数据，当前用「索引从 1 连续递增的最长后缀」识别跳转表，识别不完整；这是可达性启发式不准的原因之一。选择肢选项文本要等跳转表识别改进后再做"
+      "JUMP 块已拆分：前段（<=4 对）标为 metadata 不参与选项关联；>4 对标为 unparsed。实测全库 1328 脚本中 101 个有 metadata 段、136 个 unparsed、仅 132 个带跳转表。改进后 [no path found] 仍为 12,422 未变，说明可达性瓶颈在 BFS 边解析而非跳转表识别"
     ],
     "rom_file": "HMCN_original.gba",
     "evidence_audit": {
@@ -71,8 +71,8 @@
       },
       {
         "item": "选择肢选项文本",
-        "status": "blocked",
-        "note": "依赖 JUMP 表识别改进；现在做会基于不完整跳转表输出错位"
+        "status": "partial",
+        "note": "#469 类脚本（call 0x024 末尾参数即选项 STR）已验证；#811 类用 0x047 且参数非 STR 下标，未解"
       },
       {
         "item": "实体名映射",

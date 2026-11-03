@@ -207,7 +207,16 @@ def cmd_show(args):
     calls = {}
     for k, v in _load_calls_raw().items():
         calls[k] = v
-    lines, blocks, reach, partial, unmapped = SHOW.render(rom, entry, calls)
+    # 先取字符串, 供 switch 选择肢标注用
+    all_texts = []
+    try:
+        g = TEXT.GlyphMap(rom, DATA / "generated" / "glyphs.csv")
+        texts, _u, _i = TEXT.script_strings(rom, g, args.index)
+        all_texts = list(texts)
+    except Exception:
+        pass
+    lines, blocks, reach, partial, unmapped, jmeta, jtable = SHOW.render(
+        rom, entry, calls, all_texts)
     print("# script #%d  base=%s  code=%d  jump=%d  str=%d"
           % (args.index, entry["addr"], entry["layout"]["code_len"],
              entry["layout"]["jump_len"], entry["layout"]["str_count"]))
@@ -215,19 +224,21 @@ def cmd_show(args):
           % (len(blocks), len(reach), args.index))
     print("# note: [no path found] is a HEURISTIC (BFS over jcc/jmp/switch targets).")
     print("#       switch tables and collapsed conds can hide edges; verify with hm disasm --script.")
-    nstr = entry["layout"]["str_count"]
-    if nstr:
-        try:
-            csv = DATA / "generated" / "glyphs.csv"
-            g = TEXT.GlyphMap(rom, csv)
-            texts, unknowns, info = TEXT.script_strings(rom, g, args.index)
-            print()
-            print("# strings (%d)" % len(texts))
-            for k, t in enumerate(texts):
-                t = t.replace("\n", "\\n")
-                print("#   [%d] %s" % (k, t[:96] + ("..." if len(t) > 96 else "")))
-        except Exception as e:
-            print("# strings: unavailable (%s)" % e)
+    if jmeta and len(jmeta) <= 4:
+        ms = " ".join("(%d,%s)" % (i, "-1" if t == 0xFFFFFFFF else str(t)) for i, t in jmeta)
+        print("# JUMP[metadata: %s]  (%d pair(s), excluded from the jump table)" % (ms, len(jmeta)))
+    elif jmeta:
+        print("# JUMP[unparsed: %d pair(s)]  prefix longer than 4, layout unknown" % len(jmeta))
+    if jtable:
+        ts = " ".join("(%d,0x%X)" % (i, t) for i, t in jtable)
+        print("# JUMP[table: %s]  -> %d option(s)" % (ts, len(jtable)))
+    if all_texts:
+        print()
+        print("# strings (%d)" % len(all_texts))
+        for k, t in enumerate(all_texts):
+            t = t.replace("\n", "\\n")
+            print("#   [%d] %s" % (k, t[:96] + ("..." if len(t) > 96 else "")))
+
     print()
     for l in lines:
         print(l)
