@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # ============================================================
 # pre-commit  (repo root = D:/Gba, hooksPath = recon/fomt_cn/scripts/hooks)
-#   改了 src/ asm/ recon/fomt_cn/{assets,Makefile,rom}/  -> 层1+2+3（重建）
-#   其它（文档/JSON/脚本）                              -> 层2（不重建）
+#
+#   改了 src/ asm/ assets/ Makefile .lds rom/  -> 层1+2+3 + self-test（重建）
+#   改了 recon/fomt_cn/scripts/                -> 层2 + self-test（不重建）
+#   其它（文档/数据）                          -> 层2（不重建）
 # ============================================================
 set -uo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
@@ -12,30 +14,38 @@ CHANGED=$(git diff --cached --name-only --diff-filter=ACMR)
 if [ -z "$CHANGED" ]; then echo "[pre-commit] 无暂存内容，跳过"; exit 0; fi
 
 BUILD_RE='^(src/|asm/|recon/fomt_cn/assets/|recon/fomt_cn/Makefile|recon/fomt_cn/fomt_cn\.lds|recon/fomt_cn/rom/)'
-NEED_BUILD=0
-if printf "%s\n" "$CHANGED" | grep -qE "$BUILD_RE"; then NEED_BUILD=1; fi
+SCRIPTS_RE='^recon/fomt_cn/scripts/'
+
+NEED_BUILD=0; NEED_SELFTEST=0
+printf "%s\n" "$CHANGED" | grep -qE "$BUILD_RE"   && NEED_BUILD=1
+printf "%s\n" "$CHANGED" | grep -qE "$SCRIPTS_RE" && NEED_SELFTEST=1
 
 if [ "$NEED_BUILD" = "1" ]; then
-  echo "[pre-commit] 检测到构建相关改动 -> 层1+2+3（会 make clean 重建）"
+  echo "[pre-commit] 构建相关改动 -> 层1+2+3 + self-test（会 make clean 重建）"
   printf "%s\n" "$CHANGED" | grep -E "$BUILD_RE" | sed "s/^/             /" | head -5
-  LAYERS="1,2,3"
+  ARGS="--layers 1,2,3 --self-test"
+elif [ "$NEED_SELFTEST" = "1" ]; then
+  echo "[pre-commit] CI 脚本改动 -> 层2 + self-test（不重建，build/ 保留）"
+  printf "%s\n" "$CHANGED" | grep -E "$SCRIPTS_RE" | sed "s/^/             /" | head -5
+  ARGS="--layers 2 --self-test"
 else
   echo "[pre-commit] 仅文档/数据改动 -> 层2（不重建，build/ 保留）"
-  LAYERS="2"
+  ARGS="--layers 2"
 fi
 echo
-bash recon/fomt_cn/scripts/ci.sh --layers "$LAYERS"
+bash recon/fomt_cn/scripts/ci.sh $ARGS
 rc=$?
 echo
 if [ "$rc" = "0" ]; then
   echo "[pre-commit] 通过"; exit 0
 elif [ "$rc" = "3" ]; then
   echo "[pre-commit] CI 脚本异常 (exit 3) —— 先修脚本或环境，不是提交内容的问题"
-  echo "             排查: bash recon/fomt_cn/scripts/ci.sh --layers $LAYERS"
+  echo "             排查: bash recon/fomt_cn/scripts/ci.sh $ARGS"
   exit 1
 else
   echo "[pre-commit] 检查失败 (exit $rc)，提交已阻止"
   echo "             层1 失败 -> 修源码（README §CI 规则1）"
   echo "             层2 失败 -> 查 ROM/锚点（README §CI 规则2/3）"
+  echo "             self-test 失败 -> CI 自身的守卫逻辑退化了"
   exit 1
 fi

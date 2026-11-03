@@ -16,12 +16,12 @@ def verify_calls(rom, data_dir, baseline_sha1, todo_only=False):
     path = Path(data_dir) / "curated" / "calls.json"
     if not path.exists():
         print("error: %s not found" % path, file=sys.stderr)
-        return 1
+        return 3
     try:
         doc = _load_json(path)
     except Exception as e:
         print("error: %s is not valid JSON: %s" % (path, e), file=sys.stderr)
-        return 1
+        return 3
 
     calls = doc.get("calls") or {}
 

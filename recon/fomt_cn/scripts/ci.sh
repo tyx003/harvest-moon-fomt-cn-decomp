@@ -31,13 +31,23 @@ fail() { printf "  %sFAIL%s %s\n" "$RED" "$RST" "$1"; }
 tool() { printf "  %sTOOL%s %s\n" "$YEL" "$RST" "$1"; }
 info() { printf "  --   %s\n" "$1"; }
 
+# ---- ROM SHA1 校验（可复用，返回 0/1）----
+check_rom_sha1() {
+  local f="$1" expect="$2"
+  [ -f "$f" ] || return 1
+  local a; a=$(sha1sum "$f" | cut -d" " -f1)
+  [ "$a" = "$expect" ]
+}
+
 # ---- 退出码 ----
 EXIT_CHECK=1
 EXIT_TOOL=3
 
 LAYERS="1,2,3"
+SELF_TEST=0
 while [ $# -gt 0 ]; do
   case "$1" in
+    --self-test) SELF_TEST=1; shift ;;
     --layers) LAYERS="$2"; shift 2 ;;
     --layers=*) LAYERS="${1#*=}"; shift ;;
     *) echo "unknown arg: $1" >&2; exit $EXIT_TOOL ;;
@@ -156,6 +166,57 @@ layer3() {
 }
 
 # ============================================================
+# self-test：断言 CI 自身的守卫逻辑没有退化
+# ============================================================
+self_test() {
+  echo "== self-test =="
+  local bad=0
+
+  # 1. ERR_RE 白名单
+  local ERR_RE='\.(c|cc|cpp|h|hh|s|S):[0-9]+:[0-9]+: (fatal )?error:'
+  if printf "src/x.cc:1:2: error: boom\n" | grep -qE "$ERR_RE"; then
+    ok "ERR_RE 命中标准格式 (src/x.cc:1:2: error: boom)"
+  else
+    fail "ERR_RE 漏掉了标准格式"; bad=1; fi
+  if printf "some error: blah\n" | grep -qE "$ERR_RE"; then
+    fail "ERR_RE 误命中裸 error:"; bad=1
+  else
+    ok "ERR_RE 不命中裸 error: (some error: blah)"; fi
+
+  # 2. ROM SHA1 校验函数对错误 SHA1 返回非 0
+  if check_rom_sha1 "$ROM" "$ROM_SHA1"; then
+    ok "SHA1 校验：正确 SHA1 返回 0"
+  else
+    fail "SHA1 校验：正确 SHA1 却返回非 0"; bad=1; fi
+  if check_rom_sha1 "$ROM" "0000000000000000000000000000000000000000"; then
+    fail "SHA1 校验：错误 SHA1 竟然返回 0"; bad=1
+  else
+    ok "SHA1 校验：错误 SHA1 返回非 0"; fi
+  if check_rom_sha1 "/nonexistent.gba" "$ROM_SHA1"; then
+    fail "SHA1 校验：文件不存在竟然返回 0"; bad=1
+  else
+    ok "SHA1 校验：文件不存在返回非 0"; fi
+
+  # 3. calls.json 格式错误 -> hm verify exit 3（不是 1）
+  local cj="$DATA/curated/calls.json" bk="$ROOT/.ci_calls.bak"
+  if [ -f "$cj" ]; then
+    cp "$cj" "$bk"
+    printf "{ broken json\n" > "$cj"
+    local rc3=0
+    "$PY" "$TOOLS" verify > /dev/null 2>&1 || rc3=$?
+    cp "$bk" "$cj"; rm -f "$bk"
+    if [ "$rc3" = "3" ]; then
+      ok "calls.json 格式错 -> hm verify exit 3"
+    else
+      fail "calls.json 格式错 -> hm verify exit $rc3（应为 3）"; bad=1; fi
+  else
+    info "calls.json 不存在，跳过断言 3"; fi
+
+  if [ "$bad" = "0" ]; then echo "self-test: PASS"; return 0; fi
+  echo "self-test: FAIL"; return 1
+}
+
+# ============================================================
 echo "=== hm CI  $(date +%Y-%m-%dT%H:%M:%S)  layers=$LAYERS ==="
 echo
 if ! preflight; then
@@ -179,5 +240,9 @@ if want 2; then
   echo
 fi
 if want 3; then layer3 || true; echo; fi
+if [ "$SELF_TEST" = "1" ]; then
+  self_test || exit $EXIT_CHECK
+  echo
+fi
 echo "=== 通过 ==="
 exit 0
