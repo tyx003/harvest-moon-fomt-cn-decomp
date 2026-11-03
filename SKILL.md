@@ -398,17 +398,40 @@ hm show <script> 是阅读视图，不输出完整字节码。
 **块切分规则：**
 
 ```
-布尔物化折叠： X Y cmp [jcc] push0 jmp push1  ->  if(Y <op> X)
+布尔物化折叠： X Y cmp jcc push0 jmp push1  ->  if(X <op> Y)
+  （要求 jcc -> push1，jmp -> push1 之后；否则不折叠，以免丢控制流边）
+直连分支折叠： X Y cmp jcc                  ->  if(X <op> Y) -> Bn
+取反折叠：     X not jcc                    ->  if(X) / if(!X) -> Bn
+逻辑链合并：   if(a) / if(b) / and           ->  if(a and b) -> Bn
+值来源：  push8/16/32、0x13 pushv（局部变量 v0..v10）、call、折叠后的 cond
 push 归入后续 call（参数来源）
 块边界： jcc / jmp / end / switch 结尾处切
 ```
+
+**操作数顺序（已用 VM 解释器验证，别搞反）**
+
+```
+cmp 的 handler 0x0803F230：
+    r6 = stack[sp-1]（后压入 B）, r2 = stack[sp-2]（先压入 A）
+    cmp r2, r6  ->  推 sign(A - B)
+blt 的 handler 0x0803F2AA：只有栈顶 < 0 才跳
+=>  push A; push B; cmp; blt 表示「A < B 时跳」，源码顺序即 A OP B。
+```
+
+早期版本曾把这个方向写反（渲染成 `B OP A`），等号对称所以看不出来 ——
+**大小比较曾经全部是反的**，2024 年修复。
 
 **可达性是 BFS 启发式。**
 
 ```
 [no path found] 表示「BFS 没找到路径」，不是「确定不可达」。
-switch 表和折叠 cond 可能隐藏边。
+边来自：jcc/jmp 的目标 + 该脚本 JUMP 表的全部代码偏移 + 非 jmp/end 块的顺序落下。
+switch 的选择肢是经跳转表到达的：0x24 的操作数是 *(ctx+0x20) 的索引，
+不是代码偏移（handler 0x0803F3D6）。
 ```
+
+判断可达性时**不要用块数做指标** —— 折叠会合并块，块数会变；
+用「可达代码字节数」才是尺度无关的。
 
 想看逐条指令用 `hm disasm --script`。
 

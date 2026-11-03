@@ -6,7 +6,10 @@ from . import text as TEXT
 
 # 0x1B beq, 0x1C bne, 0x1D bge, 0x19 blt, 0x1A ble, 0x1E bgt
 CMP_OPS = {0x1B: "==", 0x1C: "!=", 0x1D: ">=", 0x19: "<", 0x1A: "<=", 0x1E: ">"}
-PRODUCERS = ("push", "call", "cond")
+# Value-producing instructions: a literal push, a call result, a folded
+# comparison, and 0x13 pushv (reads local variable slot `ctx+0x1B8+n*4`).
+PRODUCERS = ("push", "var", "call", "cond")
+LOGIC_OPS = {0x0C: "and", 0x0D: "or"}
 
 
 def parse(rom, entry):
@@ -30,6 +33,10 @@ def parse(rom, entry):
                 d["v"] = int.from_bytes(raw[1:3], "little")
             else:
                 d["v"] = int.from_bytes(raw[1:5], "little")
+        elif op == 0x13:
+            # pushv: pushes the value of local variable slot n (VM handler 0x0803F11A
+            # reads *(ctx + 0x1B8 + n*4)). A value source, not an opaque "other".
+            d["k"] = "var"; d["v"] = int.from_bytes(raw[1:5], "little")
         elif op == 0x21:
             d["k"] = "call"; d["v"] = int.from_bytes(raw[1:5], "little")
         elif 0x18 <= op <= 0x1E:
@@ -67,15 +74,28 @@ def collapse_cond(ins):
                 and ins[i + 1]["k"] in PRODUCERS and ins[i + 2]["op"] == 0x12):
             jcc = ins[i + 3] if i + 3 < len(ins) and ins[i + 3]["k"] == "jcc" else None
             j = i + 4 if jcc else i + 3
+            # A genuine boolean materialisation must have both branch targets
+            # inside the construct, otherwise control flow would be lost by the
+            # fold:  jcc -> push1,  jmp -> the instruction right after push1.
             if (j + 2 < len(ins) and ins[j]["k"] == "push" and ins[j]["v"] == 0
                     and ins[j + 1]["k"] == "jmp"
-                    and ins[j + 2]["k"] == "push" and ins[j + 2]["v"] == 1):
+                    and ins[j + 2]["k"] == "push" and ins[j + 2]["v"] == 1
+                    and jcc is not None
+                    and jcc["v"] == ins[j + 2]["off"]
+                    and ins[j + 1]["v"] == ins[j + 2]["off"] + ins[j + 2]["sz"]):
                 out.append({
                     "off": ins[i]["off"],
                     "sz": ins[j + 2]["off"] + ins[j + 2]["sz"] - ins[i]["off"],
                     "k": "cond", "op": ins[i + 2]["op"], "v": None,
                     "first": ins[i], "second": ins[i + 1],
                     "rel": CMP_OPS.get(jcc["op"]) if jcc else None,
+                    # The folded region is no longer a block of its own, but other
+                    # branches may still target its labels (notably the join point
+                    # right after `push 1`). Keep those offsets mapped.
+                    "inner_offs": [ins[i + 3]["off"], ins[j]["off"],
+                                   ins[j + 1]["off"], ins[j + 2]["off"],
+                                   jcc["v"],
+                                   ins[j + 2]["off"] + ins[j + 2]["sz"]],
                 })
                 i = j + 3
                 continue
@@ -91,6 +111,21 @@ def collapse_cond(ins):
                 })
                 i += 4
                 continue
+        # X not jcc  ->  the branch tests the logical negation of X
+        # (0x11 handler 0x0803F0FE: pushes 1 when the popped value is 0)
+        if (i + 2 < len(ins) and ins[i]["k"] in PRODUCERS
+                and ins[i + 1]["k"] == "other" and ins[i + 1]["v"] == 0x11
+                and ins[i + 2]["k"] == "jcc"):
+            jcc = ins[i + 2]
+            out.append({
+                "off": ins[i]["off"],
+                "sz": jcc["off"] + jcc["sz"] - ins[i]["off"],
+                "k": "jcc", "op": jcc["op"], "v": jcc["v"],
+                "not_of": ins[i],
+                "inner_offs": [ins[i + 1]["off"], jcc["off"]],
+            })
+            i += 3
+            continue
         out.append(ins[i]); i += 1
     return out
 
@@ -101,7 +136,8 @@ def make_blocks(ins):
         if x["k"] == "push":
             pend.append(x["v"]); poffs.append(x["off"]); continue
         it = {"off": x["off"], "end": x["off"] + x["sz"], "k": x["k"],
-              "v": x["v"], "args": list(pend), "arg_offs": list(poffs)}
+              "v": x["v"], "op": x.get("op"), "args": list(pend),
+              "arg_offs": list(poffs)}
         if x["k"] == "cond":
             it["first"], it["second"], it["rel"] = x["first"], x["second"], x["rel"]
         if x.get("cond"):
@@ -109,6 +145,8 @@ def make_blocks(ins):
             it["first"], it["second"], it["rel"] = x["first"], x["second"], x["rel"]
         if x.get("inner_offs"):
             it["inner_offs"] = list(x["inner_offs"])
+        if x.get("not_of"):
+            it["not_of"] = x["not_of"]
         items.append(it)
         pend, poffs = [], []
     blocks, cur = [], []
@@ -252,6 +290,8 @@ def _prod(p, calls):
     k = p["k"]
     if k == "push":
         return str(p["v"])
+    if k == "var":
+        return "v%d" % p["v"]
     if k == "call":
         nm = calls.get(p["v"])
         return "call0x%03X%s" % (p["v"], "[" + nm + "]" if nm else "")
@@ -367,7 +407,17 @@ def render(rom, entry, calls, strings=None):
         nb = off_to_block.get(tgt)
         ref = ("B%d (0x%X)" % (nb, tgt)) if nb is not None else ("0x%X (no block)" % tgt)
         if last["k"] == "jcc":
-            if last.get("cond_chain"):
+            if last.get("not_of"):
+                x = _prod(last["not_of"], calls)
+                op = last["op"]
+                if op == 0x1B:            # !X == 0   ->  X is truthy
+                    out.append("    if(%s) -> %s" % (x, ref))
+                elif op == 0x1C:          # !X != 0   ->  X is falsy
+                    out.append("    if(!%s) -> %s" % (x, ref))
+                else:
+                    out.append("    if(!%s %s 0) -> %s"
+                               % (x, CMP_OPS.get(op, "?"), ref))
+            elif last.get("cond_chain"):
                 out.append("    if(%s) -> %s" % (_chain_text(last["cond_chain"], calls), ref))
             elif last.get("cond"):
                 out.append("    if(%s) -> %s" % (_cond_text(last, calls), ref))
