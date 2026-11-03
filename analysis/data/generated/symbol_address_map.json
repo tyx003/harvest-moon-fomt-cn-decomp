@@ -1,0 +1,4341 @@
+{
+  "_generated": {
+    "rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7",
+    "generator": "symbol address scan",
+    "source": "nm hmcn.elf"
+  },
+  "rule": "符号名中的地址不可作为实际地址使用；按地址定位必须用 nm 输出或本表",
+  "counts": {
+    "total_with_addr": 773,
+    "match": 52,
+    "mismatch": 721
+  },
+  "mismatches": [
+    {
+      "symbol": "func_08000556__FUs",
+      "name_address": "0x08000556",
+      "real_address": "0x08000554",
+      "delta": "-0x2"
+    },
+    {
+      "symbol": "func_080035C0",
+      "name_address": "0x080035C0",
+      "real_address": "0x080035E0",
+      "delta": "+0x20"
+    },
+    {
+      "symbol": "func_080036F8",
+      "name_address": "0x080036F8",
+      "real_address": "0x08003718",
+      "delta": "+0x20"
+    },
+    {
+      "symbol": "func_0800371C",
+      "name_address": "0x0800371C",
+      "real_address": "0x0800373C",
+      "delta": "+0x20"
+    },
+    {
+      "symbol": "func_0800374C",
+      "name_address": "0x0800374C",
+      "real_address": "0x0800376C",
+      "delta": "+0x20"
+    },
+    {
+      "symbol": "func_0800736C",
+      "name_address": "0x0800736C",
+      "real_address": "0x08007374",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080073E0",
+      "name_address": "0x080073E0",
+      "real_address": "0x080073E8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800745C",
+      "name_address": "0x0800745C",
+      "real_address": "0x08007464",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080074C0",
+      "name_address": "0x080074C0",
+      "real_address": "0x080074C8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007510",
+      "name_address": "0x08007510",
+      "real_address": "0x08007518",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800770C",
+      "name_address": "0x0800770C",
+      "real_address": "0x08007714",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007714",
+      "name_address": "0x08007714",
+      "real_address": "0x0800771C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007770",
+      "name_address": "0x08007770",
+      "real_address": "0x08007778",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080077DC",
+      "name_address": "0x080077DC",
+      "real_address": "0x080077E4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007844",
+      "name_address": "0x08007844",
+      "real_address": "0x0800784C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007874",
+      "name_address": "0x08007874",
+      "real_address": "0x0800787C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080079E8",
+      "name_address": "0x080079E8",
+      "real_address": "0x080079F0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007A28",
+      "name_address": "0x08007A28",
+      "real_address": "0x08007A30",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007B54",
+      "name_address": "0x08007B54",
+      "real_address": "0x08007B5C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007C28",
+      "name_address": "0x08007C28",
+      "real_address": "0x08007C30",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007CD8",
+      "name_address": "0x08007CD8",
+      "real_address": "0x08007CE0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007D4C",
+      "name_address": "0x08007D4C",
+      "real_address": "0x08007D54",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007DB8",
+      "name_address": "0x08007DB8",
+      "real_address": "0x08007DC0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007E24",
+      "name_address": "0x08007E24",
+      "real_address": "0x08007E2C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007EA8",
+      "name_address": "0x08007EA8",
+      "real_address": "0x08007EB0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007EC8",
+      "name_address": "0x08007EC8",
+      "real_address": "0x08007ED0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007EE8",
+      "name_address": "0x08007EE8",
+      "real_address": "0x08007EF0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08007F84",
+      "name_address": "0x08007F84",
+      "real_address": "0x08007F8C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008020",
+      "name_address": "0x08008020",
+      "real_address": "0x08008028",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080080A0",
+      "name_address": "0x080080A0",
+      "real_address": "0x080080A8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800835C",
+      "name_address": "0x0800835C",
+      "real_address": "0x08008364",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008364",
+      "name_address": "0x08008364",
+      "real_address": "0x0800836C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080083D0",
+      "name_address": "0x080083D0",
+      "real_address": "0x080083D8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008444",
+      "name_address": "0x08008444",
+      "real_address": "0x0800844C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080084DC",
+      "name_address": "0x080084DC",
+      "real_address": "0x080084E4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008574",
+      "name_address": "0x08008574",
+      "real_address": "0x0800857C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080086BC",
+      "name_address": "0x080086BC",
+      "real_address": "0x080086C4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008724",
+      "name_address": "0x08008724",
+      "real_address": "0x0800872C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080087C8",
+      "name_address": "0x080087C8",
+      "real_address": "0x080087D0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080088B8",
+      "name_address": "0x080088B8",
+      "real_address": "0x080088C0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080088C4",
+      "name_address": "0x080088C4",
+      "real_address": "0x080088CC",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080088CC",
+      "name_address": "0x080088CC",
+      "real_address": "0x080088D4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080088D4",
+      "name_address": "0x080088D4",
+      "real_address": "0x080088DC",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080088DC",
+      "name_address": "0x080088DC",
+      "real_address": "0x080088E4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008910",
+      "name_address": "0x08008910",
+      "real_address": "0x08008918",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008918",
+      "name_address": "0x08008918",
+      "real_address": "0x08008920",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008920",
+      "name_address": "0x08008920",
+      "real_address": "0x08008928",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008940",
+      "name_address": "0x08008940",
+      "real_address": "0x08008948",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800894C",
+      "name_address": "0x0800894C",
+      "real_address": "0x08008954",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008980",
+      "name_address": "0x08008980",
+      "real_address": "0x08008988",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008A68",
+      "name_address": "0x08008A68",
+      "real_address": "0x08008A70",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008AE0",
+      "name_address": "0x08008AE0",
+      "real_address": "0x08008AE8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008AF0",
+      "name_address": "0x08008AF0",
+      "real_address": "0x08008AF8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008AFC",
+      "name_address": "0x08008AFC",
+      "real_address": "0x08008B04",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008B0C",
+      "name_address": "0x08008B0C",
+      "real_address": "0x08008B14",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008B18",
+      "name_address": "0x08008B18",
+      "real_address": "0x08008B20",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008B24",
+      "name_address": "0x08008B24",
+      "real_address": "0x08008B2C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008B54",
+      "name_address": "0x08008B54",
+      "real_address": "0x08008B5C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008B6C",
+      "name_address": "0x08008B6C",
+      "real_address": "0x08008B74",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008B88",
+      "name_address": "0x08008B88",
+      "real_address": "0x08008B90",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008BB0",
+      "name_address": "0x08008BB0",
+      "real_address": "0x08008BB8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008BE0",
+      "name_address": "0x08008BE0",
+      "real_address": "0x08008BE8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008BF8",
+      "name_address": "0x08008BF8",
+      "real_address": "0x08008C00",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008C28",
+      "name_address": "0x08008C28",
+      "real_address": "0x08008C30",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008C38",
+      "name_address": "0x08008C38",
+      "real_address": "0x08008C40",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008C54",
+      "name_address": "0x08008C54",
+      "real_address": "0x08008C5C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008C70",
+      "name_address": "0x08008C70",
+      "real_address": "0x08008C78",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008C8C",
+      "name_address": "0x08008C8C",
+      "real_address": "0x08008C94",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008CA8",
+      "name_address": "0x08008CA8",
+      "real_address": "0x08008CB0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008CC4",
+      "name_address": "0x08008CC4",
+      "real_address": "0x08008CCC",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008CD0",
+      "name_address": "0x08008CD0",
+      "real_address": "0x08008CD8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008D3C",
+      "name_address": "0x08008D3C",
+      "real_address": "0x08008D44",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008D84",
+      "name_address": "0x08008D84",
+      "real_address": "0x08008D8C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008D90",
+      "name_address": "0x08008D90",
+      "real_address": "0x08008D98",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008D9C",
+      "name_address": "0x08008D9C",
+      "real_address": "0x08008DA4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008DA8",
+      "name_address": "0x08008DA8",
+      "real_address": "0x08008DB0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008DB8",
+      "name_address": "0x08008DB8",
+      "real_address": "0x08008DC0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008DE8",
+      "name_address": "0x08008DE8",
+      "real_address": "0x08008DF0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008E64",
+      "name_address": "0x08008E64",
+      "real_address": "0x08008E6C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008EB8",
+      "name_address": "0x08008EB8",
+      "real_address": "0x08008EC0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008F0C",
+      "name_address": "0x08008F0C",
+      "real_address": "0x08008F14",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008F60",
+      "name_address": "0x08008F60",
+      "real_address": "0x08008F68",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08008FE4",
+      "name_address": "0x08008FE4",
+      "real_address": "0x08008FEC",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009094",
+      "name_address": "0x08009094",
+      "real_address": "0x0800909C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800912C",
+      "name_address": "0x0800912C",
+      "real_address": "0x08009134",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009140",
+      "name_address": "0x08009140",
+      "real_address": "0x08009148",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009154",
+      "name_address": "0x08009154",
+      "real_address": "0x0800915C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009158",
+      "name_address": "0x08009158",
+      "real_address": "0x08009160",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009168",
+      "name_address": "0x08009168",
+      "real_address": "0x08009170",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800917C",
+      "name_address": "0x0800917C",
+      "real_address": "0x08009184",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009190",
+      "name_address": "0x08009190",
+      "real_address": "0x08009198",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080091A4",
+      "name_address": "0x080091A4",
+      "real_address": "0x080091AC",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080091E8",
+      "name_address": "0x080091E8",
+      "real_address": "0x080091F0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009268",
+      "name_address": "0x08009268",
+      "real_address": "0x08009270",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080092C8",
+      "name_address": "0x080092C8",
+      "real_address": "0x080092D0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080092FC",
+      "name_address": "0x080092FC",
+      "real_address": "0x08009304",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009300",
+      "name_address": "0x08009300",
+      "real_address": "0x08009308",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009324",
+      "name_address": "0x08009324",
+      "real_address": "0x0800932C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009344",
+      "name_address": "0x08009344",
+      "real_address": "0x0800934C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800934C",
+      "name_address": "0x0800934C",
+      "real_address": "0x08009354",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009378",
+      "name_address": "0x08009378",
+      "real_address": "0x08009380",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080093A0",
+      "name_address": "0x080093A0",
+      "real_address": "0x080093A8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080093AC",
+      "name_address": "0x080093AC",
+      "real_address": "0x080093B4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080094A4",
+      "name_address": "0x080094A4",
+      "real_address": "0x080094AC",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080094AC",
+      "name_address": "0x080094AC",
+      "real_address": "0x080094B4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080094B8",
+      "name_address": "0x080094B8",
+      "real_address": "0x080094C0",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009514",
+      "name_address": "0x08009514",
+      "real_address": "0x0800951C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800956C",
+      "name_address": "0x0800956C",
+      "real_address": "0x08009574",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800959C",
+      "name_address": "0x0800959C",
+      "real_address": "0x080095A4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080095C0",
+      "name_address": "0x080095C0",
+      "real_address": "0x080095C8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080095FC",
+      "name_address": "0x080095FC",
+      "real_address": "0x08009604",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009638",
+      "name_address": "0x08009638",
+      "real_address": "0x08009640",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009674",
+      "name_address": "0x08009674",
+      "real_address": "0x0800967C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080096B0",
+      "name_address": "0x080096B0",
+      "real_address": "0x080096B8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080096F0",
+      "name_address": "0x080096F0",
+      "real_address": "0x080096F8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009744",
+      "name_address": "0x08009744",
+      "real_address": "0x0800974C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800977C",
+      "name_address": "0x0800977C",
+      "real_address": "0x08009784",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080097A4",
+      "name_address": "0x080097A4",
+      "real_address": "0x080097AC",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009834",
+      "name_address": "0x08009834",
+      "real_address": "0x0800983C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009864",
+      "name_address": "0x08009864",
+      "real_address": "0x0800986C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080098AC",
+      "name_address": "0x080098AC",
+      "real_address": "0x080098B4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080098DC",
+      "name_address": "0x080098DC",
+      "real_address": "0x080098E4",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009908",
+      "name_address": "0x08009908",
+      "real_address": "0x08009910",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009940",
+      "name_address": "0x08009940",
+      "real_address": "0x08009948",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009968",
+      "name_address": "0x08009968",
+      "real_address": "0x08009970",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_08009984",
+      "name_address": "0x08009984",
+      "real_address": "0x0800998C",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080099B0",
+      "name_address": "0x080099B0",
+      "real_address": "0x080099B8",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_080099D4",
+      "name_address": "0x080099D4",
+      "real_address": "0x080099DC",
+      "delta": "+0x8"
+    },
+    {
+      "symbol": "func_0800BC58",
+      "name_address": "0x0800BC58",
+      "real_address": "0x0800BC38",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800BCB0",
+      "name_address": "0x0800BCB0",
+      "real_address": "0x0800BC90",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800BCD0",
+      "name_address": "0x0800BCD0",
+      "real_address": "0x0800BCB0",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800BD14",
+      "name_address": "0x0800BD14",
+      "real_address": "0x0800BCF4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800BD40",
+      "name_address": "0x0800BD40",
+      "real_address": "0x0800BD20",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800BD6C",
+      "name_address": "0x0800BD6C",
+      "real_address": "0x0800BD4C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800BDEC",
+      "name_address": "0x0800BDEC",
+      "real_address": "0x0800BDCC",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E2E4",
+      "name_address": "0x0800E2E4",
+      "real_address": "0x0800E2C4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E304",
+      "name_address": "0x0800E304",
+      "real_address": "0x0800E2E4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E324",
+      "name_address": "0x0800E324",
+      "real_address": "0x0800E304",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E4E0",
+      "name_address": "0x0800E4E0",
+      "real_address": "0x0800E4C0",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E4E4",
+      "name_address": "0x0800E4E4",
+      "real_address": "0x0800E4C4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E4E8",
+      "name_address": "0x0800E4E8",
+      "real_address": "0x0800E4C8",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E4F0",
+      "name_address": "0x0800E4F0",
+      "real_address": "0x0800E4D0",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E4FC",
+      "name_address": "0x0800E4FC",
+      "real_address": "0x0800E4DC",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E504",
+      "name_address": "0x0800E504",
+      "real_address": "0x0800E4E4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E51C",
+      "name_address": "0x0800E51C",
+      "real_address": "0x0800E4FC",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E530",
+      "name_address": "0x0800E530",
+      "real_address": "0x0800E510",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E53C",
+      "name_address": "0x0800E53C",
+      "real_address": "0x0800E51C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E548",
+      "name_address": "0x0800E548",
+      "real_address": "0x0800E528",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E550",
+      "name_address": "0x0800E550",
+      "real_address": "0x0800E530",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E924",
+      "name_address": "0x0800E924",
+      "real_address": "0x0800E904",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E934",
+      "name_address": "0x0800E934",
+      "real_address": "0x0800E914",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E940",
+      "name_address": "0x0800E940",
+      "real_address": "0x0800E920",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E94C",
+      "name_address": "0x0800E94C",
+      "real_address": "0x0800E92C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E958",
+      "name_address": "0x0800E958",
+      "real_address": "0x0800E938",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E970",
+      "name_address": "0x0800E970",
+      "real_address": "0x0800E950",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E97C",
+      "name_address": "0x0800E97C",
+      "real_address": "0x0800E95C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E988",
+      "name_address": "0x0800E988",
+      "real_address": "0x0800E968",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E9A0",
+      "name_address": "0x0800E9A0",
+      "real_address": "0x0800E980",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E9A8",
+      "name_address": "0x0800E9A8",
+      "real_address": "0x0800E988",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800E9E4",
+      "name_address": "0x0800E9E4",
+      "real_address": "0x0800E9C4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EA38",
+      "name_address": "0x0800EA38",
+      "real_address": "0x0800EA18",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EA44",
+      "name_address": "0x0800EA44",
+      "real_address": "0x0800EA24",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EA68",
+      "name_address": "0x0800EA68",
+      "real_address": "0x0800EA48",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EAD4",
+      "name_address": "0x0800EAD4",
+      "real_address": "0x0800EAB4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EAE0",
+      "name_address": "0x0800EAE0",
+      "real_address": "0x0800EAC0",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EAF0",
+      "name_address": "0x0800EAF0",
+      "real_address": "0x0800EAD0",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EAFC",
+      "name_address": "0x0800EAFC",
+      "real_address": "0x0800EADC",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EB2C",
+      "name_address": "0x0800EB2C",
+      "real_address": "0x0800EB0C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EB34",
+      "name_address": "0x0800EB34",
+      "real_address": "0x0800EB14",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EB3C",
+      "name_address": "0x0800EB3C",
+      "real_address": "0x0800EB1C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EBC4",
+      "name_address": "0x0800EBC4",
+      "real_address": "0x0800EBA4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EC4C",
+      "name_address": "0x0800EC4C",
+      "real_address": "0x0800EC2C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800ECB0",
+      "name_address": "0x0800ECB0",
+      "real_address": "0x0800EC90",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800ED14",
+      "name_address": "0x0800ED14",
+      "real_address": "0x0800ECF4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800ED20",
+      "name_address": "0x0800ED20",
+      "real_address": "0x0800ED00",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800ED2C",
+      "name_address": "0x0800ED2C",
+      "real_address": "0x0800ED0C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800ED3C",
+      "name_address": "0x0800ED3C",
+      "real_address": "0x0800ED1C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800ED54",
+      "name_address": "0x0800ED54",
+      "real_address": "0x0800ED34",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800ED8C",
+      "name_address": "0x0800ED8C",
+      "real_address": "0x0800ED6C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EE2C",
+      "name_address": "0x0800EE2C",
+      "real_address": "0x0800EE0C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EE60",
+      "name_address": "0x0800EE60",
+      "real_address": "0x0800EE40",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EECC",
+      "name_address": "0x0800EECC",
+      "real_address": "0x0800EEAC",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EEF8",
+      "name_address": "0x0800EEF8",
+      "real_address": "0x0800EED8",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EF68",
+      "name_address": "0x0800EF68",
+      "real_address": "0x0800EF48",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EF6C",
+      "name_address": "0x0800EF6C",
+      "real_address": "0x0800EF4C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EF74",
+      "name_address": "0x0800EF74",
+      "real_address": "0x0800EF54",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EF88",
+      "name_address": "0x0800EF88",
+      "real_address": "0x0800EF68",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EFB4",
+      "name_address": "0x0800EFB4",
+      "real_address": "0x0800EF94",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800EFD8",
+      "name_address": "0x0800EFD8",
+      "real_address": "0x0800EFB8",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F190",
+      "name_address": "0x0800F190",
+      "real_address": "0x0800F170",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F204",
+      "name_address": "0x0800F204",
+      "real_address": "0x0800F1E4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F20C",
+      "name_address": "0x0800F20C",
+      "real_address": "0x0800F1EC",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F258",
+      "name_address": "0x0800F258",
+      "real_address": "0x0800F238",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F294",
+      "name_address": "0x0800F294",
+      "real_address": "0x0800F274",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F344",
+      "name_address": "0x0800F344",
+      "real_address": "0x0800F324",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F360",
+      "name_address": "0x0800F360",
+      "real_address": "0x0800F340",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F388",
+      "name_address": "0x0800F388",
+      "real_address": "0x0800F368",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F390",
+      "name_address": "0x0800F390",
+      "real_address": "0x0800F370",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F3B0",
+      "name_address": "0x0800F3B0",
+      "real_address": "0x0800F390",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F3E8",
+      "name_address": "0x0800F3E8",
+      "real_address": "0x0800F3C8",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F418",
+      "name_address": "0x0800F418",
+      "real_address": "0x0800F3F8",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F4C0",
+      "name_address": "0x0800F4C0",
+      "real_address": "0x0800F4A0",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F4D8",
+      "name_address": "0x0800F4D8",
+      "real_address": "0x0800F4B8",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F4F0",
+      "name_address": "0x0800F4F0",
+      "real_address": "0x0800F4D0",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F510",
+      "name_address": "0x0800F510",
+      "real_address": "0x0800F4F0",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800F528",
+      "name_address": "0x0800F528",
+      "real_address": "0x0800F508",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800FF8C",
+      "name_address": "0x0800FF8C",
+      "real_address": "0x0800FF6C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800FFD0",
+      "name_address": "0x0800FFD0",
+      "real_address": "0x0800FFB0",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800FFD4",
+      "name_address": "0x0800FFD4",
+      "real_address": "0x0800FFB4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800FFD8",
+      "name_address": "0x0800FFD8",
+      "real_address": "0x0800FFB8",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800FFE0",
+      "name_address": "0x0800FFE0",
+      "real_address": "0x0800FFC0",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0800FFF4",
+      "name_address": "0x0800FFF4",
+      "real_address": "0x0800FFD4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_08010014",
+      "name_address": "0x08010014",
+      "real_address": "0x0800FFF4",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_08010024",
+      "name_address": "0x08010024",
+      "real_address": "0x08010004",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_0801004C",
+      "name_address": "0x0801004C",
+      "real_address": "0x0801002C",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_08010158",
+      "name_address": "0x08010158",
+      "real_address": "0x08010138",
+      "delta": "-0x20"
+    },
+    {
+      "symbol": "func_08020018",
+      "name_address": "0x08020018",
+      "real_address": "0x0801FDAC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08020038",
+      "name_address": "0x08020038",
+      "real_address": "0x0801FDCC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08020060",
+      "name_address": "0x08020060",
+      "real_address": "0x0801FDF4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08020080",
+      "name_address": "0x08020080",
+      "real_address": "0x0801FE14",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080200C4",
+      "name_address": "0x080200C4",
+      "real_address": "0x0801FE58",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08020130",
+      "name_address": "0x08020130",
+      "real_address": "0x0801FEC4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08020170",
+      "name_address": "0x08020170",
+      "real_address": "0x0801FF04",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080202A0",
+      "name_address": "0x080202A0",
+      "real_address": "0x08020034",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080202C4",
+      "name_address": "0x080202C4",
+      "real_address": "0x08020058",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08020310",
+      "name_address": "0x08020310",
+      "real_address": "0x080200A4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08020410",
+      "name_address": "0x08020410",
+      "real_address": "0x080201A4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08020460",
+      "name_address": "0x08020460",
+      "real_address": "0x080201F4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080204CC",
+      "name_address": "0x080204CC",
+      "real_address": "0x08020260",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802110C",
+      "name_address": "0x0802110C",
+      "real_address": "0x08020EA0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08021130",
+      "name_address": "0x08021130",
+      "real_address": "0x08020EC4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080211E4",
+      "name_address": "0x080211E4",
+      "real_address": "0x08020F78",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08021264",
+      "name_address": "0x08021264",
+      "real_address": "0x08020FF8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080212C0",
+      "name_address": "0x080212C0",
+      "real_address": "0x08021054",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08021444",
+      "name_address": "0x08021444",
+      "real_address": "0x080211D8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802151C",
+      "name_address": "0x0802151C",
+      "real_address": "0x080212B0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802161C",
+      "name_address": "0x0802161C",
+      "real_address": "0x080213B0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08021620",
+      "name_address": "0x08021620",
+      "real_address": "0x080213B4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080216BC",
+      "name_address": "0x080216BC",
+      "real_address": "0x08021450",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08021EE0",
+      "name_address": "0x08021EE0",
+      "real_address": "0x08021C74",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08021F3C",
+      "name_address": "0x08021F3C",
+      "real_address": "0x08021CD0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08021F88",
+      "name_address": "0x08021F88",
+      "real_address": "0x08021D1C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08021FAC",
+      "name_address": "0x08021FAC",
+      "real_address": "0x08021D40",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08022048",
+      "name_address": "0x08022048",
+      "real_address": "0x08021DDC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080220D4",
+      "name_address": "0x080220D4",
+      "real_address": "0x08021E68",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080221F0",
+      "name_address": "0x080221F0",
+      "real_address": "0x08021F84",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080222A8",
+      "name_address": "0x080222A8",
+      "real_address": "0x0802203C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08022320",
+      "name_address": "0x08022320",
+      "real_address": "0x080220B4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08022334",
+      "name_address": "0x08022334",
+      "real_address": "0x080220C8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080223A8",
+      "name_address": "0x080223A8",
+      "real_address": "0x0802213C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080224E4",
+      "name_address": "0x080224E4",
+      "real_address": "0x08022278",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080228B4",
+      "name_address": "0x080228B4",
+      "real_address": "0x08022648",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08022950",
+      "name_address": "0x08022950",
+      "real_address": "0x080226E4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08022980",
+      "name_address": "0x08022980",
+      "real_address": "0x08022714",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080229A4",
+      "name_address": "0x080229A4",
+      "real_address": "0x08022738",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08022B58",
+      "name_address": "0x08022B58",
+      "real_address": "0x080228EC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08022B5C",
+      "name_address": "0x08022B5C",
+      "real_address": "0x080228F0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08022C18",
+      "name_address": "0x08022C18",
+      "real_address": "0x080229AC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08023308",
+      "name_address": "0x08023308",
+      "real_address": "0x0802309C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08023378",
+      "name_address": "0x08023378",
+      "real_address": "0x0802310C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080233B4",
+      "name_address": "0x080233B4",
+      "real_address": "0x08023148",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08023400",
+      "name_address": "0x08023400",
+      "real_address": "0x08023194",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080237F0",
+      "name_address": "0x080237F0",
+      "real_address": "0x08023584",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08023804",
+      "name_address": "0x08023804",
+      "real_address": "0x08023598",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080238A8",
+      "name_address": "0x080238A8",
+      "real_address": "0x0802363C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08023FB0",
+      "name_address": "0x08023FB0",
+      "real_address": "0x08023D44",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024020",
+      "name_address": "0x08024020",
+      "real_address": "0x08023DB4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802405C",
+      "name_address": "0x0802405C",
+      "real_address": "0x08023DF0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080240BC",
+      "name_address": "0x080240BC",
+      "real_address": "0x08023E50",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080244C4",
+      "name_address": "0x080244C4",
+      "real_address": "0x08024258",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080244D8",
+      "name_address": "0x080244D8",
+      "real_address": "0x0802426C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080245E0",
+      "name_address": "0x080245E0",
+      "real_address": "0x08024374",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080246BC",
+      "name_address": "0x080246BC",
+      "real_address": "0x08024450",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024724",
+      "name_address": "0x08024724",
+      "real_address": "0x080244B8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024974",
+      "name_address": "0x08024974",
+      "real_address": "0x08024708",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024A80",
+      "name_address": "0x08024A80",
+      "real_address": "0x08024814",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024B9C",
+      "name_address": "0x08024B9C",
+      "real_address": "0x08024930",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024BE8",
+      "name_address": "0x08024BE8",
+      "real_address": "0x0802497C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024BFC",
+      "name_address": "0x08024BFC",
+      "real_address": "0x08024990",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024C54",
+      "name_address": "0x08024C54",
+      "real_address": "0x080249E8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024C64",
+      "name_address": "0x08024C64",
+      "real_address": "0x080249F8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024C74",
+      "name_address": "0x08024C74",
+      "real_address": "0x08024A08",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024C88",
+      "name_address": "0x08024C88",
+      "real_address": "0x08024A1C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024C98",
+      "name_address": "0x08024C98",
+      "real_address": "0x08024A2C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024CA0",
+      "name_address": "0x08024CA0",
+      "real_address": "0x08024A34",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08024CD0",
+      "name_address": "0x08024CD0",
+      "real_address": "0x08024A64",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025018",
+      "name_address": "0x08025018",
+      "real_address": "0x08024DAC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025068",
+      "name_address": "0x08025068",
+      "real_address": "0x08024DFC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080251FC",
+      "name_address": "0x080251FC",
+      "real_address": "0x08024F90",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025248",
+      "name_address": "0x08025248",
+      "real_address": "0x08024FDC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025294",
+      "name_address": "0x08025294",
+      "real_address": "0x08025028",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802536C",
+      "name_address": "0x0802536C",
+      "real_address": "0x08025100",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080257D0",
+      "name_address": "0x080257D0",
+      "real_address": "0x08025564",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025838",
+      "name_address": "0x08025838",
+      "real_address": "0x080255CC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080258A0",
+      "name_address": "0x080258A0",
+      "real_address": "0x08025634",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025944",
+      "name_address": "0x08025944",
+      "real_address": "0x080256D8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025A40",
+      "name_address": "0x08025A40",
+      "real_address": "0x080257D4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025AFC",
+      "name_address": "0x08025AFC",
+      "real_address": "0x08025890",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025B10",
+      "name_address": "0x08025B10",
+      "real_address": "0x080258A4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025B64",
+      "name_address": "0x08025B64",
+      "real_address": "0x080258F8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025E38",
+      "name_address": "0x08025E38",
+      "real_address": "0x08025BCC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025EFC",
+      "name_address": "0x08025EFC",
+      "real_address": "0x08025C90",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08025FC4",
+      "name_address": "0x08025FC4",
+      "real_address": "0x08025D58",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08026150",
+      "name_address": "0x08026150",
+      "real_address": "0x08025EE4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080262C4",
+      "name_address": "0x080262C4",
+      "real_address": "0x08026058",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802634C",
+      "name_address": "0x0802634C",
+      "real_address": "0x080260E0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08026830",
+      "name_address": "0x08026830",
+      "real_address": "0x080265C4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08026D14",
+      "name_address": "0x08026D14",
+      "real_address": "0x08026AA8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802720C",
+      "name_address": "0x0802720C",
+      "real_address": "0x08026FA0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802771C",
+      "name_address": "0x0802771C",
+      "real_address": "0x080274B0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08027BFC",
+      "name_address": "0x08027BFC",
+      "real_address": "0x08027990",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08028644",
+      "name_address": "0x08028644",
+      "real_address": "0x080283D8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08028B50",
+      "name_address": "0x08028B50",
+      "real_address": "0x080288E4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802907C",
+      "name_address": "0x0802907C",
+      "real_address": "0x08028E10",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080290D4",
+      "name_address": "0x080290D4",
+      "real_address": "0x08028E68",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08029558",
+      "name_address": "0x08029558",
+      "real_address": "0x080292EC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080299D0",
+      "name_address": "0x080299D0",
+      "real_address": "0x08029764",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080299EC",
+      "name_address": "0x080299EC",
+      "real_address": "0x08029780",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08029F30",
+      "name_address": "0x08029F30",
+      "real_address": "0x08029CC4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802A400",
+      "name_address": "0x0802A400",
+      "real_address": "0x0802A194",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802A4C0",
+      "name_address": "0x0802A4C0",
+      "real_address": "0x0802A254",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802A510",
+      "name_address": "0x0802A510",
+      "real_address": "0x0802A2A4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802A588",
+      "name_address": "0x0802A588",
+      "real_address": "0x0802A31C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802A7D8",
+      "name_address": "0x0802A7D8",
+      "real_address": "0x0802A56C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802A7E0",
+      "name_address": "0x0802A7E0",
+      "real_address": "0x0802A574",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802AA84",
+      "name_address": "0x0802AA84",
+      "real_address": "0x0802A818",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802AB98",
+      "name_address": "0x0802AB98",
+      "real_address": "0x0802A92C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802AC2C",
+      "name_address": "0x0802AC2C",
+      "real_address": "0x0802A9C0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802AD80",
+      "name_address": "0x0802AD80",
+      "real_address": "0x0802AB14",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802AEA4",
+      "name_address": "0x0802AEA4",
+      "real_address": "0x0802AC38",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802B054",
+      "name_address": "0x0802B054",
+      "real_address": "0x0802ADE8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802B260",
+      "name_address": "0x0802B260",
+      "real_address": "0x0802AFF4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802B3B4",
+      "name_address": "0x0802B3B4",
+      "real_address": "0x0802B148",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802B46C",
+      "name_address": "0x0802B46C",
+      "real_address": "0x0802B200",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802B8EC",
+      "name_address": "0x0802B8EC",
+      "real_address": "0x0802B680",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802B908",
+      "name_address": "0x0802B908",
+      "real_address": "0x0802B69C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802B944",
+      "name_address": "0x0802B944",
+      "real_address": "0x0802B6D8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802B9C0",
+      "name_address": "0x0802B9C0",
+      "real_address": "0x0802B754",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802BA74",
+      "name_address": "0x0802BA74",
+      "real_address": "0x0802B808",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802BC48",
+      "name_address": "0x0802BC48",
+      "real_address": "0x0802B9DC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802BE68",
+      "name_address": "0x0802BE68",
+      "real_address": "0x0802BBFC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802BEFC",
+      "name_address": "0x0802BEFC",
+      "real_address": "0x0802BC90",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802BF2C",
+      "name_address": "0x0802BF2C",
+      "real_address": "0x0802BCC0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802BFA0",
+      "name_address": "0x0802BFA0",
+      "real_address": "0x0802BD34",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802BFE4",
+      "name_address": "0x0802BFE4",
+      "real_address": "0x0802BD78",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802C210",
+      "name_address": "0x0802C210",
+      "real_address": "0x0802BFA4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802C2DC",
+      "name_address": "0x0802C2DC",
+      "real_address": "0x0802C070",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802C2E0",
+      "name_address": "0x0802C2E0",
+      "real_address": "0x0802C074",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802C860",
+      "name_address": "0x0802C860",
+      "real_address": "0x0802C5F4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802C908",
+      "name_address": "0x0802C908",
+      "real_address": "0x0802C69C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802C984",
+      "name_address": "0x0802C984",
+      "real_address": "0x0802C718",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802CDCC",
+      "name_address": "0x0802CDCC",
+      "real_address": "0x0802CB60",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802D158",
+      "name_address": "0x0802D158",
+      "real_address": "0x0802CEEC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802D59C",
+      "name_address": "0x0802D59C",
+      "real_address": "0x0802D330",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802D844",
+      "name_address": "0x0802D844",
+      "real_address": "0x0802D5D8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802D8E8",
+      "name_address": "0x0802D8E8",
+      "real_address": "0x0802D67C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802D9AC",
+      "name_address": "0x0802D9AC",
+      "real_address": "0x0802D740",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802DBF0",
+      "name_address": "0x0802DBF0",
+      "real_address": "0x0802D984",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802DE94",
+      "name_address": "0x0802DE94",
+      "real_address": "0x0802DC28",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802E0FC",
+      "name_address": "0x0802E0FC",
+      "real_address": "0x0802DE90",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802EC00",
+      "name_address": "0x0802EC00",
+      "real_address": "0x0802E994",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0802F0EC",
+      "name_address": "0x0802F0EC",
+      "real_address": "0x0802EE80",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803205C",
+      "name_address": "0x0803205C",
+      "real_address": "0x08031DF0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032090",
+      "name_address": "0x08032090",
+      "real_address": "0x08031E24",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032308",
+      "name_address": "0x08032308",
+      "real_address": "0x0803209C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803233C",
+      "name_address": "0x0803233C",
+      "real_address": "0x080320D0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032370",
+      "name_address": "0x08032370",
+      "real_address": "0x08032104",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032384",
+      "name_address": "0x08032384",
+      "real_address": "0x08032118",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080323C8",
+      "name_address": "0x080323C8",
+      "real_address": "0x0803215C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080323E0",
+      "name_address": "0x080323E0",
+      "real_address": "0x08032174",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080323F0",
+      "name_address": "0x080323F0",
+      "real_address": "0x08032184",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803240C",
+      "name_address": "0x0803240C",
+      "real_address": "0x080321A0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803242C",
+      "name_address": "0x0803242C",
+      "real_address": "0x080321C0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080324B8",
+      "name_address": "0x080324B8",
+      "real_address": "0x0803224C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080324BC",
+      "name_address": "0x080324BC",
+      "real_address": "0x08032250",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032560",
+      "name_address": "0x08032560",
+      "real_address": "0x080322F4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803260C",
+      "name_address": "0x0803260C",
+      "real_address": "0x080323A0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032690",
+      "name_address": "0x08032690",
+      "real_address": "0x08032424",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032900",
+      "name_address": "0x08032900",
+      "real_address": "0x08032694",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032934",
+      "name_address": "0x08032934",
+      "real_address": "0x080326C8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032A00",
+      "name_address": "0x08032A00",
+      "real_address": "0x08032794",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032A30",
+      "name_address": "0x08032A30",
+      "real_address": "0x080327C4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08032BB4",
+      "name_address": "0x08032BB4",
+      "real_address": "0x08032948",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080330F4",
+      "name_address": "0x080330F4",
+      "real_address": "0x08032E88",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08033584",
+      "name_address": "0x08033584",
+      "real_address": "0x08033318",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08033784",
+      "name_address": "0x08033784",
+      "real_address": "0x08033518",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08033800",
+      "name_address": "0x08033800",
+      "real_address": "0x08033594",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08033830",
+      "name_address": "0x08033830",
+      "real_address": "0x080335C4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080338F0",
+      "name_address": "0x080338F0",
+      "real_address": "0x08033684",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08033914",
+      "name_address": "0x08033914",
+      "real_address": "0x080336A8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08033928",
+      "name_address": "0x08033928",
+      "real_address": "0x080336BC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08033B24",
+      "name_address": "0x08033B24",
+      "real_address": "0x080338B8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08033B7C",
+      "name_address": "0x08033B7C",
+      "real_address": "0x08033910",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08033B84",
+      "name_address": "0x08033B84",
+      "real_address": "0x08033918",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034180",
+      "name_address": "0x08034180",
+      "real_address": "0x08033F14",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034248",
+      "name_address": "0x08034248",
+      "real_address": "0x08033FDC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034260",
+      "name_address": "0x08034260",
+      "real_address": "0x08033FF4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080342D8",
+      "name_address": "0x080342D8",
+      "real_address": "0x0803406C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803436C",
+      "name_address": "0x0803436C",
+      "real_address": "0x08034100",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034940",
+      "name_address": "0x08034940",
+      "real_address": "0x080346D4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034A14",
+      "name_address": "0x08034A14",
+      "real_address": "0x080347A8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034BFC",
+      "name_address": "0x08034BFC",
+      "real_address": "0x08034990",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034C64",
+      "name_address": "0x08034C64",
+      "real_address": "0x080349F8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034E8C",
+      "name_address": "0x08034E8C",
+      "real_address": "0x08034C20",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034EA0",
+      "name_address": "0x08034EA0",
+      "real_address": "0x08034C34",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034EB4",
+      "name_address": "0x08034EB4",
+      "real_address": "0x08034C48",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034EE0",
+      "name_address": "0x08034EE0",
+      "real_address": "0x08034C74",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034EF8",
+      "name_address": "0x08034EF8",
+      "real_address": "0x08034C8C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08034F00",
+      "name_address": "0x08034F00",
+      "real_address": "0x08034C94",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035380",
+      "name_address": "0x08035380",
+      "real_address": "0x08035114",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035908",
+      "name_address": "0x08035908",
+      "real_address": "0x0803569C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035940",
+      "name_address": "0x08035940",
+      "real_address": "0x080356D4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035978",
+      "name_address": "0x08035978",
+      "real_address": "0x0803570C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035A48",
+      "name_address": "0x08035A48",
+      "real_address": "0x080357DC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035AE0",
+      "name_address": "0x08035AE0",
+      "real_address": "0x08035874",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035AFC",
+      "name_address": "0x08035AFC",
+      "real_address": "0x08035890",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035B38",
+      "name_address": "0x08035B38",
+      "real_address": "0x080358CC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035B64",
+      "name_address": "0x08035B64",
+      "real_address": "0x080358F8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035B9C",
+      "name_address": "0x08035B9C",
+      "real_address": "0x08035930",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035BC8",
+      "name_address": "0x08035BC8",
+      "real_address": "0x0803595C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035C04",
+      "name_address": "0x08035C04",
+      "real_address": "0x08035998",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035CB8",
+      "name_address": "0x08035CB8",
+      "real_address": "0x08035A4C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035CD4",
+      "name_address": "0x08035CD4",
+      "real_address": "0x08035A68",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035D04",
+      "name_address": "0x08035D04",
+      "real_address": "0x08035A98",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035D40",
+      "name_address": "0x08035D40",
+      "real_address": "0x08035AD4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035D70",
+      "name_address": "0x08035D70",
+      "real_address": "0x08035B04",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035DAC",
+      "name_address": "0x08035DAC",
+      "real_address": "0x08035B40",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035DD8",
+      "name_address": "0x08035DD8",
+      "real_address": "0x08035B6C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035E14",
+      "name_address": "0x08035E14",
+      "real_address": "0x08035BA8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035E40",
+      "name_address": "0x08035E40",
+      "real_address": "0x08035BD4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035E7C",
+      "name_address": "0x08035E7C",
+      "real_address": "0x08035C10",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035EAC",
+      "name_address": "0x08035EAC",
+      "real_address": "0x08035C40",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035EE4",
+      "name_address": "0x08035EE4",
+      "real_address": "0x08035C78",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035F10",
+      "name_address": "0x08035F10",
+      "real_address": "0x08035CA4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035F48",
+      "name_address": "0x08035F48",
+      "real_address": "0x08035CDC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035F74",
+      "name_address": "0x08035F74",
+      "real_address": "0x08035D08",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035FB0",
+      "name_address": "0x08035FB0",
+      "real_address": "0x08035D44",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08035FE0",
+      "name_address": "0x08035FE0",
+      "real_address": "0x08035D74",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803601C",
+      "name_address": "0x0803601C",
+      "real_address": "0x08035DB0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036048",
+      "name_address": "0x08036048",
+      "real_address": "0x08035DDC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036084",
+      "name_address": "0x08036084",
+      "real_address": "0x08035E18",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036138",
+      "name_address": "0x08036138",
+      "real_address": "0x08035ECC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036154",
+      "name_address": "0x08036154",
+      "real_address": "0x08035EE8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036184",
+      "name_address": "0x08036184",
+      "real_address": "0x08035F18",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080361C0",
+      "name_address": "0x080361C0",
+      "real_address": "0x08035F54",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080361EC",
+      "name_address": "0x080361EC",
+      "real_address": "0x08035F80",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036228",
+      "name_address": "0x08036228",
+      "real_address": "0x08035FBC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036258",
+      "name_address": "0x08036258",
+      "real_address": "0x08035FEC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036290",
+      "name_address": "0x08036290",
+      "real_address": "0x08036024",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080362C0",
+      "name_address": "0x080362C0",
+      "real_address": "0x08036054",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080362FC",
+      "name_address": "0x080362FC",
+      "real_address": "0x08036090",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036328",
+      "name_address": "0x08036328",
+      "real_address": "0x080360BC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036364",
+      "name_address": "0x08036364",
+      "real_address": "0x080360F8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036390",
+      "name_address": "0x08036390",
+      "real_address": "0x08036124",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080363CC",
+      "name_address": "0x080363CC",
+      "real_address": "0x08036160",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080363F8",
+      "name_address": "0x080363F8",
+      "real_address": "0x0803618C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036430",
+      "name_address": "0x08036430",
+      "real_address": "0x080361C4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080364E4",
+      "name_address": "0x080364E4",
+      "real_address": "0x08036278",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036500",
+      "name_address": "0x08036500",
+      "real_address": "0x08036294",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036530",
+      "name_address": "0x08036530",
+      "real_address": "0x080362C4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036564",
+      "name_address": "0x08036564",
+      "real_address": "0x080362F8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036590",
+      "name_address": "0x08036590",
+      "real_address": "0x08036324",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080365CC",
+      "name_address": "0x080365CC",
+      "real_address": "0x08036360",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036680",
+      "name_address": "0x08036680",
+      "real_address": "0x08036414",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803669C",
+      "name_address": "0x0803669C",
+      "real_address": "0x08036430",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080366CC",
+      "name_address": "0x080366CC",
+      "real_address": "0x08036460",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036704",
+      "name_address": "0x08036704",
+      "real_address": "0x08036498",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036730",
+      "name_address": "0x08036730",
+      "real_address": "0x080364C4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036768",
+      "name_address": "0x08036768",
+      "real_address": "0x080364FC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080367AC",
+      "name_address": "0x080367AC",
+      "real_address": "0x08036540",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080367C8",
+      "name_address": "0x080367C8",
+      "real_address": "0x0803655C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080367F8",
+      "name_address": "0x080367F8",
+      "real_address": "0x0803658C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036834",
+      "name_address": "0x08036834",
+      "real_address": "0x080365C8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036860",
+      "name_address": "0x08036860",
+      "real_address": "0x080365F4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036898",
+      "name_address": "0x08036898",
+      "real_address": "0x0803662C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080368C4",
+      "name_address": "0x080368C4",
+      "real_address": "0x08036658",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036900",
+      "name_address": "0x08036900",
+      "real_address": "0x08036694",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080369C4",
+      "name_address": "0x080369C4",
+      "real_address": "0x08036758",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080369E0",
+      "name_address": "0x080369E0",
+      "real_address": "0x08036774",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036A10",
+      "name_address": "0x08036A10",
+      "real_address": "0x080367A4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036A4C",
+      "name_address": "0x08036A4C",
+      "real_address": "0x080367E0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036A78",
+      "name_address": "0x08036A78",
+      "real_address": "0x0803680C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036AB4",
+      "name_address": "0x08036AB4",
+      "real_address": "0x08036848",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036B00",
+      "name_address": "0x08036B00",
+      "real_address": "0x08036894",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036B1C",
+      "name_address": "0x08036B1C",
+      "real_address": "0x080368B0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036B4C",
+      "name_address": "0x08036B4C",
+      "real_address": "0x080368E0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036B80",
+      "name_address": "0x08036B80",
+      "real_address": "0x08036914",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036BB0",
+      "name_address": "0x08036BB0",
+      "real_address": "0x08036944",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036BF8",
+      "name_address": "0x08036BF8",
+      "real_address": "0x0803698C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036C48",
+      "name_address": "0x08036C48",
+      "real_address": "0x080369DC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036C80",
+      "name_address": "0x08036C80",
+      "real_address": "0x08036A14",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036CAC",
+      "name_address": "0x08036CAC",
+      "real_address": "0x08036A40",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036CDC",
+      "name_address": "0x08036CDC",
+      "real_address": "0x08036A70",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036D0C",
+      "name_address": "0x08036D0C",
+      "real_address": "0x08036AA0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036D3C",
+      "name_address": "0x08036D3C",
+      "real_address": "0x08036AD0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036D68",
+      "name_address": "0x08036D68",
+      "real_address": "0x08036AFC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036D98",
+      "name_address": "0x08036D98",
+      "real_address": "0x08036B2C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036DC4",
+      "name_address": "0x08036DC4",
+      "real_address": "0x08036B58",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036E2C",
+      "name_address": "0x08036E2C",
+      "real_address": "0x08036BC0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08036E70",
+      "name_address": "0x08036E70",
+      "real_address": "0x08036C04",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037008",
+      "name_address": "0x08037008",
+      "real_address": "0x08036D9C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037048",
+      "name_address": "0x08037048",
+      "real_address": "0x08036DDC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037098",
+      "name_address": "0x08037098",
+      "real_address": "0x08036E2C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037118",
+      "name_address": "0x08037118",
+      "real_address": "0x08036EAC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037244",
+      "name_address": "0x08037244",
+      "real_address": "0x08036FD8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803726C",
+      "name_address": "0x0803726C",
+      "real_address": "0x08037000",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037430",
+      "name_address": "0x08037430",
+      "real_address": "0x080371C4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037434",
+      "name_address": "0x08037434",
+      "real_address": "0x080371C8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803745C",
+      "name_address": "0x0803745C",
+      "real_address": "0x080371F0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037470",
+      "name_address": "0x08037470",
+      "real_address": "0x08037204",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037494",
+      "name_address": "0x08037494",
+      "real_address": "0x08037228",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803753C",
+      "name_address": "0x0803753C",
+      "real_address": "0x080372D0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037568",
+      "name_address": "0x08037568",
+      "real_address": "0x080372FC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037618",
+      "name_address": "0x08037618",
+      "real_address": "0x080373AC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037628",
+      "name_address": "0x08037628",
+      "real_address": "0x080373BC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803763C",
+      "name_address": "0x0803763C",
+      "real_address": "0x080373D0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080376E4",
+      "name_address": "0x080376E4",
+      "real_address": "0x08037478",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037714",
+      "name_address": "0x08037714",
+      "real_address": "0x080374A8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080377C4",
+      "name_address": "0x080377C4",
+      "real_address": "0x08037558",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080377D4",
+      "name_address": "0x080377D4",
+      "real_address": "0x08037568",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080377E8",
+      "name_address": "0x080377E8",
+      "real_address": "0x0803757C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803788C",
+      "name_address": "0x0803788C",
+      "real_address": "0x08037620",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080378B8",
+      "name_address": "0x080378B8",
+      "real_address": "0x0803764C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080378EC",
+      "name_address": "0x080378EC",
+      "real_address": "0x08037680",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080378FC",
+      "name_address": "0x080378FC",
+      "real_address": "0x08037690",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037958",
+      "name_address": "0x08037958",
+      "real_address": "0x080376EC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080379D8",
+      "name_address": "0x080379D8",
+      "real_address": "0x0803776C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037A04",
+      "name_address": "0x08037A04",
+      "real_address": "0x08037798",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037A38",
+      "name_address": "0x08037A38",
+      "real_address": "0x080377CC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037A48",
+      "name_address": "0x08037A48",
+      "real_address": "0x080377DC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037A5C",
+      "name_address": "0x08037A5C",
+      "real_address": "0x080377F0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037AD0",
+      "name_address": "0x08037AD0",
+      "real_address": "0x08037864",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037B48",
+      "name_address": "0x08037B48",
+      "real_address": "0x080378DC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037B80",
+      "name_address": "0x08037B80",
+      "real_address": "0x08037914",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037CC4",
+      "name_address": "0x08037CC4",
+      "real_address": "0x08037A58",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037CF0",
+      "name_address": "0x08037CF0",
+      "real_address": "0x08037A84",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037D08",
+      "name_address": "0x08037D08",
+      "real_address": "0x08037A9C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037D74",
+      "name_address": "0x08037D74",
+      "real_address": "0x08037B08",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037E18",
+      "name_address": "0x08037E18",
+      "real_address": "0x08037BAC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037E48",
+      "name_address": "0x08037E48",
+      "real_address": "0x08037BDC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037E9C",
+      "name_address": "0x08037E9C",
+      "real_address": "0x08037C30",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037EB4",
+      "name_address": "0x08037EB4",
+      "real_address": "0x08037C48",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037ED0",
+      "name_address": "0x08037ED0",
+      "real_address": "0x08037C64",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037EF0",
+      "name_address": "0x08037EF0",
+      "real_address": "0x08037C84",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037F60",
+      "name_address": "0x08037F60",
+      "real_address": "0x08037CF4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037F74",
+      "name_address": "0x08037F74",
+      "real_address": "0x08037D08",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08037F7C",
+      "name_address": "0x08037F7C",
+      "real_address": "0x08037D10",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038028",
+      "name_address": "0x08038028",
+      "real_address": "0x08037DBC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038098",
+      "name_address": "0x08038098",
+      "real_address": "0x08037E2C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080380EC",
+      "name_address": "0x080380EC",
+      "real_address": "0x08037E80",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038108",
+      "name_address": "0x08038108",
+      "real_address": "0x08037E9C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038110",
+      "name_address": "0x08038110",
+      "real_address": "0x08037EA4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038300",
+      "name_address": "0x08038300",
+      "real_address": "0x08038094",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038320",
+      "name_address": "0x08038320",
+      "real_address": "0x080380B4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038334",
+      "name_address": "0x08038334",
+      "real_address": "0x080380C8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803834C",
+      "name_address": "0x0803834C",
+      "real_address": "0x080380E0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803836C",
+      "name_address": "0x0803836C",
+      "real_address": "0x08038100",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038374",
+      "name_address": "0x08038374",
+      "real_address": "0x08038108",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038398",
+      "name_address": "0x08038398",
+      "real_address": "0x0803812C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080384FC",
+      "name_address": "0x080384FC",
+      "real_address": "0x08038290",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803853C",
+      "name_address": "0x0803853C",
+      "real_address": "0x080382D0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038580",
+      "name_address": "0x08038580",
+      "real_address": "0x08038314",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080385B0",
+      "name_address": "0x080385B0",
+      "real_address": "0x08038344",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038740",
+      "name_address": "0x08038740",
+      "real_address": "0x080384D4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080387A0",
+      "name_address": "0x080387A0",
+      "real_address": "0x08038534",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080387B8",
+      "name_address": "0x080387B8",
+      "real_address": "0x0803854C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080387C8",
+      "name_address": "0x080387C8",
+      "real_address": "0x0803855C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080387D8",
+      "name_address": "0x080387D8",
+      "real_address": "0x0803856C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080387EC",
+      "name_address": "0x080387EC",
+      "real_address": "0x08038580",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080387FC",
+      "name_address": "0x080387FC",
+      "real_address": "0x08038590",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803880C",
+      "name_address": "0x0803880C",
+      "real_address": "0x080385A0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038820",
+      "name_address": "0x08038820",
+      "real_address": "0x080385B4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038928",
+      "name_address": "0x08038928",
+      "real_address": "0x080386BC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038A70",
+      "name_address": "0x08038A70",
+      "real_address": "0x08038804",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038DF0",
+      "name_address": "0x08038DF0",
+      "real_address": "0x08038B84",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038E90",
+      "name_address": "0x08038E90",
+      "real_address": "0x08038C24",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038EA0",
+      "name_address": "0x08038EA0",
+      "real_address": "0x08038C34",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038EB8",
+      "name_address": "0x08038EB8",
+      "real_address": "0x08038C4C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08038EE0",
+      "name_address": "0x08038EE0",
+      "real_address": "0x08038C74",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080390D0",
+      "name_address": "0x080390D0",
+      "real_address": "0x08038E64",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039134",
+      "name_address": "0x08039134",
+      "real_address": "0x08038EC8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080391C0",
+      "name_address": "0x080391C0",
+      "real_address": "0x08038F54",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080391FC",
+      "name_address": "0x080391FC",
+      "real_address": "0x08038F90",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039200",
+      "name_address": "0x08039200",
+      "real_address": "0x08038F94",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039204",
+      "name_address": "0x08039204",
+      "real_address": "0x08038F98",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803930C",
+      "name_address": "0x0803930C",
+      "real_address": "0x080390A0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039310",
+      "name_address": "0x08039310",
+      "real_address": "0x080390A4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803955C",
+      "name_address": "0x0803955C",
+      "real_address": "0x080392F0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080396F4",
+      "name_address": "0x080396F4",
+      "real_address": "0x08039488",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039708",
+      "name_address": "0x08039708",
+      "real_address": "0x0803949C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080398A4",
+      "name_address": "0x080398A4",
+      "real_address": "0x08039638",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_080399C0",
+      "name_address": "0x080399C0",
+      "real_address": "0x08039754",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039A30",
+      "name_address": "0x08039A30",
+      "real_address": "0x080397C4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039A5C",
+      "name_address": "0x08039A5C",
+      "real_address": "0x080397F0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039A60",
+      "name_address": "0x08039A60",
+      "real_address": "0x080397F4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039D4C",
+      "name_address": "0x08039D4C",
+      "real_address": "0x08039AE0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039D5C",
+      "name_address": "0x08039D5C",
+      "real_address": "0x08039AF0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039D98",
+      "name_address": "0x08039D98",
+      "real_address": "0x08039B2C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039DA8",
+      "name_address": "0x08039DA8",
+      "real_address": "0x08039B3C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039E18",
+      "name_address": "0x08039E18",
+      "real_address": "0x08039BAC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039E98",
+      "name_address": "0x08039E98",
+      "real_address": "0x08039C2C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039F50",
+      "name_address": "0x08039F50",
+      "real_address": "0x08039CE4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_08039F90",
+      "name_address": "0x08039F90",
+      "real_address": "0x08039D24",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803A144",
+      "name_address": "0x0803A144",
+      "real_address": "0x08039ED8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803A180",
+      "name_address": "0x0803A180",
+      "real_address": "0x08039F14",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803A320",
+      "name_address": "0x0803A320",
+      "real_address": "0x0803A0B4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803A334",
+      "name_address": "0x0803A334",
+      "real_address": "0x0803A0C8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803A350",
+      "name_address": "0x0803A350",
+      "real_address": "0x0803A0E4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803A394",
+      "name_address": "0x0803A394",
+      "real_address": "0x0803A128",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0803A798",
+      "name_address": "0x0803A798",
+      "real_address": "0x0803A52C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "func_0809BFE8",
+      "name_address": "0x0809BFE8",
+      "real_address": "0x0809BA20",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C060",
+      "name_address": "0x0809C060",
+      "real_address": "0x0809BA98",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C068",
+      "name_address": "0x0809C068",
+      "real_address": "0x0809BAA0",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C098",
+      "name_address": "0x0809C098",
+      "real_address": "0x0809BAD0",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C0A0",
+      "name_address": "0x0809C0A0",
+      "real_address": "0x0809BAD8",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C0AC",
+      "name_address": "0x0809C0AC",
+      "real_address": "0x0809BAE4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C0BC",
+      "name_address": "0x0809C0BC",
+      "real_address": "0x0809BAF4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C0C8",
+      "name_address": "0x0809C0C8",
+      "real_address": "0x0809BB00",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C0D4",
+      "name_address": "0x0809C0D4",
+      "real_address": "0x0809BB0C",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C144",
+      "name_address": "0x0809C144",
+      "real_address": "0x0809BB7C",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C22C",
+      "name_address": "0x0809C22C",
+      "real_address": "0x0809BC64",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C304",
+      "name_address": "0x0809C304",
+      "real_address": "0x0809BD3C",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C32C",
+      "name_address": "0x0809C32C",
+      "real_address": "0x0809BD64",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C38C",
+      "name_address": "0x0809C38C",
+      "real_address": "0x0809BDC4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C3BC",
+      "name_address": "0x0809C3BC",
+      "real_address": "0x0809BDF4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C3E0",
+      "name_address": "0x0809C3E0",
+      "real_address": "0x0809BE18",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C420",
+      "name_address": "0x0809C420",
+      "real_address": "0x0809BE58",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C444",
+      "name_address": "0x0809C444",
+      "real_address": "0x0809BE7C",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C474",
+      "name_address": "0x0809C474",
+      "real_address": "0x0809BEAC",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C4B4",
+      "name_address": "0x0809C4B4",
+      "real_address": "0x0809BEEC",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C4E4",
+      "name_address": "0x0809C4E4",
+      "real_address": "0x0809BF1C",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C510",
+      "name_address": "0x0809C510",
+      "real_address": "0x0809BF48",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C5B4",
+      "name_address": "0x0809C5B4",
+      "real_address": "0x0809BFEC",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C5D0",
+      "name_address": "0x0809C5D0",
+      "real_address": "0x0809C008",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C5EC",
+      "name_address": "0x0809C5EC",
+      "real_address": "0x0809C024",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C5F4",
+      "name_address": "0x0809C5F4",
+      "real_address": "0x0809C02C",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C600",
+      "name_address": "0x0809C600",
+      "real_address": "0x0809C038",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C644",
+      "name_address": "0x0809C644",
+      "real_address": "0x0809C07C",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C694",
+      "name_address": "0x0809C694",
+      "real_address": "0x0809C0CC",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C6AC",
+      "name_address": "0x0809C6AC",
+      "real_address": "0x0809C0E4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C6B0",
+      "name_address": "0x0809C6B0",
+      "real_address": "0x0809C0E8",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809C6BC",
+      "name_address": "0x0809C6BC",
+      "real_address": "0x0809C0F4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809CD78",
+      "name_address": "0x0809CD78",
+      "real_address": "0x0809C7B0",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809CD98",
+      "name_address": "0x0809CD98",
+      "real_address": "0x0809C7D0",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809CDCC",
+      "name_address": "0x0809CDCC",
+      "real_address": "0x0809C804",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809CDEC",
+      "name_address": "0x0809CDEC",
+      "real_address": "0x0809C824",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809CE1C",
+      "name_address": "0x0809CE1C",
+      "real_address": "0x0809C854",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809CE24",
+      "name_address": "0x0809CE24",
+      "real_address": "0x0809C85C",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809CE30",
+      "name_address": "0x0809CE30",
+      "real_address": "0x0809C868",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809CE7C",
+      "name_address": "0x0809CE7C",
+      "real_address": "0x0809C8B4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809CE8C",
+      "name_address": "0x0809CE8C",
+      "real_address": "0x0809C8C4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809CF34",
+      "name_address": "0x0809CF34",
+      "real_address": "0x0809C96C",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D168",
+      "name_address": "0x0809D168",
+      "real_address": "0x0809CBA0",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D418",
+      "name_address": "0x0809D418",
+      "real_address": "0x0809CE50",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D470",
+      "name_address": "0x0809D470",
+      "real_address": "0x0809CEA8",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D500",
+      "name_address": "0x0809D500",
+      "real_address": "0x0809CF38",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D79C",
+      "name_address": "0x0809D79C",
+      "real_address": "0x0809D1D4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D7D8",
+      "name_address": "0x0809D7D8",
+      "real_address": "0x0809D210",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D8A0",
+      "name_address": "0x0809D8A0",
+      "real_address": "0x0809D2D8",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D8A4",
+      "name_address": "0x0809D8A4",
+      "real_address": "0x0809D2DC",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D8B8",
+      "name_address": "0x0809D8B8",
+      "real_address": "0x0809D2F0",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D8D4",
+      "name_address": "0x0809D8D4",
+      "real_address": "0x0809D30C",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D8E8",
+      "name_address": "0x0809D8E8",
+      "real_address": "0x0809D320",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809D9B4",
+      "name_address": "0x0809D9B4",
+      "real_address": "0x0809D3EC",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809DA00",
+      "name_address": "0x0809DA00",
+      "real_address": "0x0809D438",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809DF2C",
+      "name_address": "0x0809DF2C",
+      "real_address": "0x0809D964",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809DFAC",
+      "name_address": "0x0809DFAC",
+      "real_address": "0x0809D9E4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809E02C",
+      "name_address": "0x0809E02C",
+      "real_address": "0x0809DA64",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809E0AC",
+      "name_address": "0x0809E0AC",
+      "real_address": "0x0809DAE4",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809E174",
+      "name_address": "0x0809E174",
+      "real_address": "0x0809DBAC",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809E184",
+      "name_address": "0x0809E184",
+      "real_address": "0x0809DBBC",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809E194",
+      "name_address": "0x0809E194",
+      "real_address": "0x0809DBCC",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_0809E1A4",
+      "name_address": "0x0809E1A4",
+      "real_address": "0x0809DBDC",
+      "delta": "-0x5C8"
+    },
+    {
+      "symbol": "func_080D3778",
+      "name_address": "0x080D3778",
+      "real_address": "0x080D2F30",
+      "delta": "-0x848"
+    },
+    {
+      "symbol": "func_080D379C",
+      "name_address": "0x080D379C",
+      "real_address": "0x080D2F54",
+      "delta": "-0x848"
+    },
+    {
+      "symbol": "func_080D3800",
+      "name_address": "0x080D3800",
+      "real_address": "0x080D2FB8",
+      "delta": "-0x848"
+    },
+    {
+      "symbol": "func_080D3840",
+      "name_address": "0x080D3840",
+      "real_address": "0x080D2FF8",
+      "delta": "-0x848"
+    },
+    {
+      "symbol": "func_080D3870",
+      "name_address": "0x080D3870",
+      "real_address": "0x080D3028",
+      "delta": "-0x848"
+    },
+    {
+      "symbol": "func_080D38D4",
+      "name_address": "0x080D38D4",
+      "real_address": "0x080D308C",
+      "delta": "-0x848"
+    },
+    {
+      "symbol": "sub_080203A4",
+      "name_address": "0x080203A4",
+      "real_address": "0x08020138",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_0802173C",
+      "name_address": "0x0802173C",
+      "real_address": "0x080214D0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08021F08",
+      "name_address": "0x08021F08",
+      "real_address": "0x08021C3C",
+      "delta": "-0x2CC"
+    },
+    {
+      "symbol": "sub_08022100",
+      "name_address": "0x08022100",
+      "real_address": "0x08021E94",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08022154",
+      "name_address": "0x08022154",
+      "real_address": "0x08021EE8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08022164",
+      "name_address": "0x08022164",
+      "real_address": "0x08021EF8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_0802219C",
+      "name_address": "0x0802219C",
+      "real_address": "0x08021F30",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08022224",
+      "name_address": "0x08022224",
+      "real_address": "0x08022184",
+      "delta": "-0xA0"
+    },
+    {
+      "symbol": "sub_080222F4",
+      "name_address": "0x080222F4",
+      "real_address": "0x08022088",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08022454",
+      "name_address": "0x08022454",
+      "real_address": "0x080221D8",
+      "delta": "-0x27C"
+    },
+    {
+      "symbol": "sub_08022490",
+      "name_address": "0x08022490",
+      "real_address": "0x0802221C",
+      "delta": "-0x274"
+    },
+    {
+      "symbol": "sub_080224BC",
+      "name_address": "0x080224BC",
+      "real_address": "0x08022250",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_080229B8",
+      "name_address": "0x080229B8",
+      "real_address": "0x0802274C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_080229BC",
+      "name_address": "0x080229BC",
+      "real_address": "0x08022750",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_080229C8",
+      "name_address": "0x080229C8",
+      "real_address": "0x0802275C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08022A74",
+      "name_address": "0x08022A74",
+      "real_address": "0x080229F4",
+      "delta": "-0x80"
+    },
+    {
+      "symbol": "sub_08022A88",
+      "name_address": "0x08022A88",
+      "real_address": "0x0802281C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08023570",
+      "name_address": "0x08023570",
+      "real_address": "0x08023304",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08023580",
+      "name_address": "0x08023580",
+      "real_address": "0x08023314",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_0802358C",
+      "name_address": "0x0802358C",
+      "real_address": "0x08023320",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08023598",
+      "name_address": "0x08023598",
+      "real_address": "0x0802332C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_080235C8",
+      "name_address": "0x080235C8",
+      "real_address": "0x0802335C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08023658",
+      "name_address": "0x08023658",
+      "real_address": "0x080233EC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08023664",
+      "name_address": "0x08023664",
+      "real_address": "0x080233F8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_080236C4",
+      "name_address": "0x080236C4",
+      "real_address": "0x08023458",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_080236E4",
+      "name_address": "0x080236E4",
+      "real_address": "0x08023478",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08023708",
+      "name_address": "0x08023708",
+      "real_address": "0x0802349C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_080238F4",
+      "name_address": "0x080238F4",
+      "real_address": "0x08023688",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08024224",
+      "name_address": "0x08024224",
+      "real_address": "0x08023FB8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08024234",
+      "name_address": "0x08024234",
+      "real_address": "0x08023FC8",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08024240",
+      "name_address": "0x08024240",
+      "real_address": "0x08023FD4",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_0802430C",
+      "name_address": "0x0802430C",
+      "real_address": "0x080240A0",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08024318",
+      "name_address": "0x08024318",
+      "real_address": "0x080240AC",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08024378",
+      "name_address": "0x08024378",
+      "real_address": "0x0802410C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_080243B8",
+      "name_address": "0x080243B8",
+      "real_address": "0x0802414C",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_080243DC",
+      "name_address": "0x080243DC",
+      "real_address": "0x08024170",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_0802FBFC",
+      "name_address": "0x0802FBFC",
+      "real_address": "0x0802F990",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08030E0A",
+      "name_address": "0x08030E0A",
+      "real_address": "0x08030B9E",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_0803192E",
+      "name_address": "0x0803192E",
+      "real_address": "0x080316C2",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08031A5E",
+      "name_address": "0x08031A5E",
+      "real_address": "0x080317F2",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08031D74",
+      "name_address": "0x08031D74",
+      "real_address": "0x08031B08",
+      "delta": "-0x26C"
+    },
+    {
+      "symbol": "sub_08031E0A",
+      "name_address": "0x08031E0A",
+      "real_address": "0x08031B9E",
+      "delta": "-0x26C"
+    }
+  ]
+}

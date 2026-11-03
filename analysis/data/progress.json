@@ -51,7 +51,7 @@
     },
     "counts_detail": {
       "done": "1447（function 1430 + call_semantic 7 + parser 8 + data_table 2）",
-      "partial": "54（function 52 + data_table 2）",
+      "partial": "54（function 52 已全部标 runtime_keep，无待迁移；data_table 2 条为进度项）",
       "todo": "20（parser 子命令/模块 + generated 数据表）",
       "blocked": "0",
       "unknown": "45 = 33 真未知(call_semantic) + 11 外部前端 + 1 过期映射(MAPPING.csv)",
@@ -3542,8 +3542,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_080002E0@0x080002E0",
@@ -3555,8 +3556,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_08000358@0x08000358",
@@ -3568,8 +3570,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_080003A0@0x080003A0",
@@ -3581,8 +3584,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_080003DC@0x080003DC",
@@ -3594,8 +3598,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_080003E8@0x080003E8",
@@ -3607,8 +3612,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_08000470@0x08000470",
@@ -3620,8 +3626,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_08000488@0x08000488",
@@ -3633,8 +3640,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_080004C4__Fv@0x080004C4",
@@ -3911,8 +3919,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "通用容器排空，虚调用分发，无游戏数据结构访问",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_08000914@0x08000914",
@@ -6970,8 +6979,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_0800FFD0@0x0800FFB0",
@@ -6983,8 +6993,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_0800FFD4@0x0800FFB4",
@@ -6996,8 +7007,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_0800FFD8@0x0800FFB8",
@@ -7009,8 +7021,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_0800FFE0@0x0800FFC0",
@@ -7022,8 +7035,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_0800FFF4@0x0800FFD4",
@@ -7035,8 +7049,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_08010014@0x0800FFF4",
@@ -7048,8 +7063,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_08010024@0x08010004",
@@ -7061,8 +7077,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_0801004C@0x0801002C",
@@ -13898,8 +13915,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_080D379C@0x080D2F54",
@@ -13911,8 +13929,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_080D3800@0x080D2FB8",
@@ -13924,8 +13943,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_080D3840@0x080D2FF8",
@@ -13937,8 +13957,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_080D3870@0x080D3028",
@@ -13950,8 +13971,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:func_080D38D4@0x080D308C",
@@ -13963,8 +13985,9 @@
       ],
       "source": "StanHash/fomt",
       "session": "recon/fomt_cn",
-      "note": "字节正确但仍为原始汇编",
-      "evidence_scope": "build"
+      "note": "启动/SRAM/库层代码（按 obj 归类），保持汇编，不迁移为 C++",
+      "evidence_scope": "build",
+      "migration_decision": "runtime_keep"
     },
     {
       "unit": "func:GetAdequacy__C3Pet@0x0809ADAC",
