@@ -139,6 +139,20 @@ layer2() {
     echo "$bf" | sed "s/^/       /"
   fi
 
+  # 符号地址对照表必须与当前 nm 一致（README §7：符号名里的地址不可用）
+  if [ -f hmcn.elf ]; then
+    local sm
+    sm=$("$PY" scripts/symbol_map.py --check "$DATA" hmcn.elf 2>&1)
+    if [ $? = "0" ]; then
+      ok "symbol_address_map 与 nm 一致（$(echo "$sm" | grep -o "[0-9]* mismatch")）"
+    else
+      fail "symbol_address_map 与 nm 不一致"; echo "$sm" | sed "s/^/       /"
+      info "修复: python scripts/symbol_map.py --write <data> hmcn.elf"; return 1
+    fi
+  else
+    info "无 hmcn.elf，跳过 symbol_address_map 检查"
+  fi
+
   # build_evidence 自洽（只在层1 跑过时才有意义；否则用现有 hmcn.gba）
   if [ ! -f hmcn.gba ]; then
     info "无 hmcn.gba（层1 未跑），跳过 build_evidence 自洽检查"; return 0; fi

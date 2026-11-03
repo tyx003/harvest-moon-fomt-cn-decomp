@@ -1,7 +1,7 @@
 {
   "_generated": {
     "rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7",
-    "generator": "symbol address scan",
+    "generator": "symbol_map.py",
     "source": "nm hmcn.elf"
   },
   "rule": "符号名中的地址不可作为实际地址使用；按地址定位必须用 nm 输出或本表",
