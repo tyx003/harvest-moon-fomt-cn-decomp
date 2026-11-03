@@ -648,6 +648,81 @@
         "note": "清角色显示模式：引擎 0x08012170 经 GameObject 虚表 +0x40 槽按第 1 参查得 actor，非空才调本函数(actor)。本函数 ldr r2,[actor+0x10] 取显示节点，非空则 adds r2,#0x8a / ldrb / movs r0,#4 / negs r0（得 ~3）/ ands / strb，即把 byte[node+0x8A] 的低 2 位清 0 —— 正好撤销 0x011 写入的 1 或 2 那个 2 态模式。functions.mary 记 actor_012 为「sets [[+10]+8A+00bit]」。trampoline 0x0803FF44 弹 1 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
+    },
+    "0x03F": {
+      "name": "heldItemInvalid",
+      "label": "手持物 ID 越界判定（1 = 超出该类别有效范围）",
+      "args": 0,
+      "category": "query",
+      "returns": "0/1",
+      "confidence": "confirmed",
+      "handler": "0x08040F0E",
+      "evidence": {
+        "addr": "0x0800F1A8",
+        "bytes": "00219078aa280ad908e0002190785e28",
+        "note": "判定手持物品 ID 是否越界（1 = 超出该类别有效范围）：按 byte[rec] 低 3 位选类别后比较 byte[rec+2] —— 类别0 上限 170(0xAA)、类别1 上限 94(0x5E)、类别2 上限 7、类别3/4 恒 0、类别5 判 u16[rec+2]==0xFFFF。类别上限来自两张物品名表：kind0 表 0x080ED3D8（171 项 ×16B，已解码为 羌普/马铃薯/黄瓜/草莓/包心菜/番茄/…/普通品质的鸡蛋），kind1 表 0x080EF738（95 项 ×12B，月泪草/猫薄荷/青色奇幻草/…/Ｓ型羊毛/Ｓ型毛线团）。trampoline 0x08040F0E，弹 0 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x040": {
+      "name": "heldItemKind",
+      "label": "读手持物品类别（0..5，无物品 -1）",
+      "args": 0,
+      "category": "query",
+      "returns": "int -1..5",
+      "confidence": "confirmed",
+      "handler": "0x08040FA6",
+      "evidence": {
+        "addr": "0x08040FB2",
+        "bytes": "201ccef7dcf8000600280cd1201ccef7",
+        "note": "读手持物品类别：先 0x0800F170(rec) 判有效，无效则 0x08040FD8 推 -1；有效则 0x0800F1E4(rec) = byte[rec] & 7 得类别 0..5 并推回 VM 栈。rec = *(obj+0x8C) + 0x1C2C = GameData+0x1C2C。trampoline 0x08040FA6，弹 0 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x041": {
+      "name": "heldItemFlag",
+      "label": "读手持物品标志位 bit3（无物品 0）",
+      "args": 0,
+      "category": "query",
+      "returns": "0/1",
+      "confidence": "confirmed",
+      "handler": "0x08040FF8",
+      "evidence": {
+        "addr": "0x08041010",
+        "bytes": "201ccef7a9f90006040e2a1c2432da23",
+        "note": "读手持物品的标志位：先 0x0800F170(rec) 判有效，无效则推 0；有效则 0x0800F368(rec) = byte[rec] bit3 并推回。rec = GameData+0x1C2C。trampoline 0x08040FF8，弹 0 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x042": {
+      "name": "heldItemIdCrop",
+      "label": "取手持作物类物品 ID（类别 0，上限 170；无物品 -1）",
+      "args": 0,
+      "category": "query",
+      "returns": "int -1 或 0-170",
+      "confidence": "confirmed",
+      "handler": "0x0804104A",
+      "evidence": {
+        "addr": "0x08041062",
+        "bytes": "201ccef7bef8002811d103a8211ccef7",
+        "note": "取手持物品 ID（作物类）：先 0x0800F170(rec) 判有效，再要求 0x0800F1E4(rec) == 0（即类别 0），两者任一不满足则推 -1；满足则 0x0800F1EC(sp+12, rec) 构造 3 字节结构（类别0 且 id<=170 时填 id 与 +3/+4 两个有符号字节，否则填兜底 171），再用 0x0800DC94 取回该结构的第 0 字节即物品 ID 并推回。类别 0 的物品名表是 0x080ED3D8（171 项 ×16B，作物/产物）。实测脚本侧该返回值与 6..165 的常量比较（38 个不同值），落在表域内。rec = GameData+0x1C2C。trampoline 0x0804104A，弹 0 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x043": {
+      "name": "heldItemIdFlower",
+      "label": "取手持花卉毛线类物品 ID（类别 1，上限 94；无物品 -1）",
+      "args": 0,
+      "category": "query",
+      "returns": "int -1 或 0-94",
+      "confidence": "confirmed",
+      "handler": "0x080410B0",
+      "evidence": {
+        "addr": "0x080410C8",
+        "bytes": "201ccef78bf8012812d1201ccef7b0f8",
+        "note": "取手持物品 ID（花卉/毛线类）：先 0x0800F170(rec) 判有效，再要求 0x0800F1E4(rec) == 1（即类别 1），任一不满足则推 -1；满足则 0x0800F238(rec) 取 ID（类别1 且 id<=94 时返回 byte[rec+2]，否则返回兜底 95），存到栈上后经 0x0800DF34 取回并推回。类别 1 的物品名表是 0x080EF738（95 项 ×12B，月泪草/猫薄荷/青色奇幻草/Ｓ型羊毛/Ｓ型毛线团）。实测脚本侧该返回值与 24..94 的常量比较（16 个不同值，上限正好 94），与表域吻合。rec = GameData+0x1C2C。trampoline 0x080410B0，弹 0 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
     }
   }
 }
