@@ -162,16 +162,22 @@ note: "0x0809DDA8 是加好感"  ← 只是重复地址，没有行为描述
 
 ## 3.1 `hm verify`
 
-| 情况 | 退出码 | 输出 |
-|---|---:|---|
-| 全部 OK | **0** | `verify: OK (1328 scripts, 312 anchors)` |
-| 有 `WARN_ROM` | **0** | `warn: 3 anchors verified against a different ROM` |
-| 有 `ERROR_CODE` | **1** | `error: 2 anchors FAILED` + 逐条列出 |
-| 有 `needs_review` | **1** | `error: 14 entries need review` + 逐条列出 |
-| 脚本解析失败 | **1** | |
-| `generated/` 缺失 | **2** | `error: generated/ missing, run hm gen first` |
+| 退出码 | 含义 | 典型场景 | 谁的问题 |
+|---:|---|---|---|
+| 0 | 通过 | 全部锚点 OK，无 needs_review | — |
+| 1 | 检查失败 | 锚点字节不匹配、needs_review 条目存在、verified_rom_sha1 不一致（WARN_ROM 不阻断，不算 1） | 数据 / ROM |
+| 2 | 已废弃 | 旧版「文件缺失」语义，现已不再返回 | — |
+| 3 | 工具异常 | calls.json 不存在、JSON 格式错、读 progress.json 失败、依赖缺失 | 环境 / 脚本 |
 
-**`--strict` 时 `WARN_ROM` 也返回 1。**
+**`--strict` 时 `WARN_ROM` 返回 1。**
+
+```
+1 = 你的数据/ROM 有问题      -> 修数据或换回正确 ROM
+3 = 工具或环境坏了           -> 修脚本/装依赖，不要怀疑数据
+```
+
+**退出码 2 保留说明**：旧版曾用于「generated/ 缺失」。现统一归入 3（工具异常），
+保留此行使按旧记忆排查的人不会误判。
 
 ## 3.2 `hm gen --check`
 

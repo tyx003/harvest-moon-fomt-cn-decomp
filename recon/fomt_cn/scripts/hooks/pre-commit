@@ -14,7 +14,7 @@ CHANGED=$(git diff --cached --name-only --diff-filter=ACMR)
 if [ -z "$CHANGED" ]; then echo "[pre-commit] 无暂存内容，跳过"; exit 0; fi
 
 BUILD_RE='^(src/|asm/|recon/fomt_cn/assets/|recon/fomt_cn/Makefile|recon/fomt_cn/fomt_cn\.lds|recon/fomt_cn/rom/)'
-SCRIPTS_RE='^recon/fomt_cn/scripts/'
+SCRIPTS_RE='^(recon/fomt_cn/scripts/|analysis/data/)'
 
 NEED_BUILD=0; NEED_SELFTEST=0
 printf "%s\n" "$CHANGED" | grep -qE "$BUILD_RE"   && NEED_BUILD=1

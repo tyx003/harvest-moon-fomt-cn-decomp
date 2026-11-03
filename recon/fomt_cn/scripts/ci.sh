@@ -212,6 +212,20 @@ self_test() {
   else
     info "calls.json 不存在，跳过断言 3"; fi
 
+  # 7. data/README.md §3.1 退出码表契约（关键词检查）
+  local rm="$DATA/README.md"
+  if [ -f "$rm" ]; then
+    if ! grep -qF "| 3 |" "$rm"; then
+      fail "data/README.md 缺少退出码 \"| 3 |\""; bad=1
+    elif ! grep -qF "工具异常" "$rm"; then
+      fail "data/README.md 缺少 \"工具异常\" 说明"; bad=1
+    elif grep -qF "文件缺失 → 2" "$rm"; then
+      fail "data/README.md 仍含旧表述 \"文件缺失 → 2\""; bad=1
+    else
+      ok "data/README.md §3.1 退出码表契约完整 (| 3 | + 工具异常)"; fi
+  else
+    info "data/README.md 不存在，跳过断言 7"; fi
+
   if [ "$bad" = "0" ]; then echo "self-test: PASS"; return 0; fi
   echo "self-test: FAIL"; return 1
 }
