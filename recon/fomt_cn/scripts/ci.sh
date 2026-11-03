@@ -50,8 +50,10 @@ EXIT_TOOL=3
 
 LAYERS="1,2,3"
 SELF_TEST=0
+NO_ROM=0
 while [ $# -gt 0 ]; do
   case "$1" in
+    --no-rom) NO_ROM=1; shift ;;
     --self-test) SELF_TEST=1; shift ;;
     --layers) LAYERS="$2"; shift 2 ;;
     --layers=*) LAYERS="${1#*=}"; shift ;;
@@ -264,7 +266,58 @@ self_test() {
 }
 
 # ============================================================
+# ============================================================
+# B1：不依赖 ROM 的检查（CI 用）
+#   - self-test 7 条
+#   - assets/*.s 无 .incbin "HMCN.gba"
+#   - symbol_address_map.json 存在且格式合法
+#   - hm verify --todo（不读 ROM）
+#
+# ！B1 阶段 symbol_address_map 只检查格式，不检查与 nm 一致（CI 里没有 nm/ELF）。
+#   CI 绿不代表映射是对的 —— 与 nm 的一致性只在 pre-commit（有 ELF）时保证。
+#   完整链路见 B2（下载 ROM -> 构建 -> nm -> check 映射 -> compare），暂未实现。
+# ============================================================
+run_b1() {
+  echo "== B1 不依赖 ROM 的检查 =="
+  local bad=0
+  self_test || bad=1
+  echo
+  local n; n=$(grep -l '\.incbin "HMCN\.gba"' assets/*.s 2>/dev/null | wc -l)
+  if [ "$n" = "0" ]; then ok "assets/*.s 无 .incbin \"HMCN.gba\" 残留"
+  else fail "$n 个 assets/*.s 仍引用 .incbin \"HMCN.gba\""; bad=1; fi
+  local sm="$DATA/generated/symbol_address_map.json"
+  local smr
+  smr=$("$PY" -c "
+import json,sys
+try:
+    d=json.load(open(sys.argv[1],encoding='utf-8'))
+except Exception as e:
+    print('BAD:'+str(e)); sys.exit(0)
+m=d.get('mismatches')
+if not isinstance(m,list): print('BAD: mismatches missing'); sys.exit(0)
+need={'symbol','name_address','real_address'}
+for x in m[:5]:
+    if not need.issubset(x): print('BAD: entry missing fields'); sys.exit(0)
+print('OK:%d'%len(m))
+" "$sm" 2>&1)
+  case "$smr" in
+    OK:*) ok "symbol_address_map 格式合法（$(echo "$smr" | cut -d: -f2) 条；仅验格式，未与 nm 比对）" ;;
+    *)   fail "symbol_address_map 格式非法: $smr"; bad=1 ;;
+  esac
+  local v
+  v=$("$PY" "$TOOLS" verify --todo 2>&1)
+  if [ $? = "0" ]; then ok "hm verify --todo: $(echo "$v" | head -1)"
+  else fail "hm verify --todo 失败"; echo "$v" | sed "s/^/       /"; bad=1; fi
+  echo
+  if [ "$bad" = "0" ]; then echo "B1: PASS"; return 0; fi
+  echo "B1: FAIL"; return 1
+}
+
 echo "=== hm CI  $(date +%Y-%m-%dT%H:%M:%S)  layers=$LAYERS ==="
+if [ "$NO_ROM" = "1" ]; then
+  run_b1 || exit $EXIT_CHECK
+  exit 0
+fi
 echo
 if ! preflight; then
   echo; echo "${YEL}工具依赖缺失 —— exit 3，不是提交内容的问题${RST}"; exit $EXIT_TOOL

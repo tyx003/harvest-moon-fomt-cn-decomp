@@ -81,6 +81,9 @@ def cmd_anchor(args):
 
 
 def cmd_verify(args):
+    # --todo 不需要 ROM（B1 CI 无 ROM 环境用）
+    if args.todo:
+        return verify_calls(None, DATA, _baseline_sha1() or "", todo_only=True)
     rom = _load_rom(args)
     b = _baseline_sha1()
     if not b:

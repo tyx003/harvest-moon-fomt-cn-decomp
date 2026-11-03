@@ -10,7 +10,8 @@
       "evidence_scope 为 build/global 的 done 由全局 make compare 担保，不代表该函数有独立验证；回归定位可用 objdiff，但不能替代单元级确认",
       "逐函数 objdiff 不能补出独立证据：整个 ROM 字节一致时，逐函数 diff 只是把同一事实重述。它只对回归定位有价值",
       "构建依赖 assets/*.s 的 4247 处 .incbin，必须指向 HMCN_original.gba；曾误指 HMCN.gba（打补丁版）导致 159244 字节差异",
-      "HMCN.gba 是打补丁工作副本，不参与构建；所有 .incbin 必须指向 rom/HMCN_original.gba"
+      "HMCN.gba 是打补丁工作副本，不参与构建；所有 .incbin 必须指向 rom/HMCN_original.gba",
+      "CI B1 阶段（ci.sh --no-rom）symbol_address_map 只检查格式，不校验与 nm 一致（CI 无 ELF/nm）；CI 绿不代表映射正确。与 nm 的一致性只在 pre-commit（有 ELF）时保证。B2 完整链路（下载 ROM→构建→nm→check→compare）未实现"
     ],
     "rom_file": "HMCN_original.gba",
     "evidence_audit": {
@@ -91,7 +92,54 @@
         "hm/patch.py 被 1 个依赖（长度守卫）",
         "barn/field 混编规则保留 || false，其失败由 splice+as 兜底；hm/gen.py 的实现需要同样的兜底意识"
       ]
-    }
+    },
+    "symbol_drift": {
+      "total_with_addr": 773,
+      "match": 52,
+      "mismatch": 721,
+      "distinct_deltas": 12,
+      "segments": [
+        {
+          "name_addr_range": "0x08000556",
+          "delta": "-0x2",
+          "count": 1,
+          "kind": "exception"
+        },
+        {
+          "name_addr_range": "0x080035C0..0x0800374C",
+          "delta": "+0x20",
+          "count": 4
+        },
+        {
+          "name_addr_range": "0x0800736C..0x080099D4",
+          "delta": "+0x8",
+          "count": 123
+        },
+        {
+          "name_addr_range": "0x0800BC58..0x08010158",
+          "delta": "-0x20",
+          "count": 88
+        },
+        {
+          "name_addr_range": "0x08020018..0x0803A798",
+          "delta": "-0x26C",
+          "count": 431,
+          "note": "含 5 个散点例外(0x08021F08/0x08022224/0x08022454/0x08022490/0x08022A74)"
+        },
+        {
+          "name_addr_range": "0x0809BFE8..0x0809E1A4",
+          "delta": "-0x5C8",
+          "count": 63
+        },
+        {
+          "name_addr_range": "0x080D3778..0x080D38D4",
+          "delta": "-0x848",
+          "count": 6
+        }
+      ],
+      "note": "漂移是分段常数：6 段 + 5 个散点，共 11 条规则覆盖 721 条。可考虑长期改为「公式 + 例外」而非 721 行表"
+    },
+    "mapping_check_review": "已核验：mapping_check 的 1430 条单元地址全部取自 nm 实际地址，0 条取自符号名地址。834 confirmed 的判定未受符号名漂移影响"
   },
   "counts": {
     "done": 1447,

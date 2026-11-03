@@ -35,6 +35,10 @@ def verify_calls(rom, data_dir, baseline_sha1, todo_only=False):
         if "addr" not in ev or "bytes" not in ev:
             errors.append((cid, "evidence missing addr/bytes", "", ""))
             continue
+        if rom is None:
+            # 无 ROM（B1 / --todo）：只收集 todo，不做字节校验
+            oks.append(cid)
+            continue
         addr = int(ev["addr"], 0)
         want = ev["bytes"].lower().replace(" ", "")
         avail = rom.size - (addr - 0x08000000)
