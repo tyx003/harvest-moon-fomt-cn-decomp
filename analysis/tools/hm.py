@@ -108,6 +108,27 @@ def cmd_gen(args):
             target.write_text(text, encoding="utf-8")
             print("opcodes_sizes: wrote %d opcodes, %d scripts parsed, %d overruns"
                   % (len(doc["opcodes"]), stats["scripts_parsed"], stats["operand_overruns"]))
+    elif only == "glyphs":
+        src = Path("/d/Gba/analysis/glyph_map_ocr.csv") if False else Path("D:/Gba/analysis/glyph_map_ocr.csv")
+        if not src.exists():
+            print("error: source CSV not found: %s" % src, file=sys.stderr)
+            return 3
+        target = out_dir / "glyphs.csv"
+        text, stats = GEN.gen_glyphs(src, rom.sha1)
+        if args.check:
+            old = target.read_text(encoding="utf-8") if target.exists() else ""
+            ok, problems = GEN.check_glyphs(old, src, rom.sha1)
+            if ok:
+                print("glyphs: up to date (%d rows, %d unknown)" % (stats["rows"], stats["unknown_count"]))
+            else:
+                print("error: %s is stale" % target, file=sys.stderr)
+                for x in problems:
+                    print("       " + x, file=sys.stderr)
+                print("       run: hm gen --only glyphs", file=sys.stderr)
+                rc = 1
+        else:
+            target.write_text(text, encoding="utf-8")
+            print("glyphs: wrote %d rows, %d unknown" % (stats["rows"], stats["unknown_count"]))
     else:
         print("error: unknown table %r" % only, file=sys.stderr)
         return 3

@@ -404,3 +404,41 @@ analysis/glyph_map_ocr.csv.raw_zao
   替换前的版本，2639 处为 "唣"（OCR 失败的默认输出）
   保留用于对比：确认哪些是占位、哪些是真识别结果
 ```
+
+## 8.4 手修流程（写死）
+
+```bash
+# 1. 改源文件（不是 generated/）
+vi analysis/glyph_map_ocr.csv
+
+# 2. 重新生成
+hm gen --only glyphs
+
+# 3. 确认 unknown_count 变化
+hm gen --only glyphs --check
+#   up to date (6448 rows, 2539 unknown)   <- 2639 -> 2539，说明修了 100 个
+
+# 4. 提交（源 CSV + generated 一起）
+git add analysis/glyph_map_ocr.csv data/generated/glyphs.csv
+```
+
+**不能直接改 `data/generated/glyphs.csv`** —— `generated/` 是随时可重建的目录，手改会被下次 `hm gen` 覆盖。
+
+## 8.5 两层比对（`hm gen --only glyphs --check`）
+
+| 层 | 比什么 | 能发现 |
+|---|---|---|
+| 第一层 | generated 与源 CSV 的**内容**（逐行 index,char）| 任何字符变化，含 □ → 实际字符 |
+| 第二层 | `_generated.unknown_count` 与实际 □ 数量 | 只改 metadata 不改内容 |
+
+**只做第一层会漏掉**「源 CSV 里 □ 数量变了但内容没变」的情况。
+
+`generated/glyphs.csv` 头部：
+
+```
+# _generated: glyph table copied from glyph_map_ocr.csv
+# source_sha1=f67a6c86...
+# unknown_count=2639
+# rom_sha1=12671948...
+# generator=hm gen --only glyphs
+```
