@@ -52,8 +52,54 @@ def cmd_rom(args):
     return 0
 
 
+def _load_calls():
+    p = DATA / "curated" / "calls.json"
+    if not p.exists():
+        return {}
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+    for k, v in (d.get("calls") or {}).items():
+        out["0x%X" % int(k, 16)] = v.get("name", "?")
+    return out
+
+
 def cmd_disasm(args):
     rom = _load_rom(args)
+    if args.script is None and args.addr is None:
+        print("error: need --addr or --script", file=sys.stderr)
+        return 3
+    if args.mode == "arm":
+        print("error: --mode arm not implemented yet (use objdump, see SKILL.md \u00a78)", file=sys.stderr)
+        return 3
+    if args.script is not None:
+        sp = DATA / "generated" / "scripts.json"
+        if not sp.exists():
+            print("error: scripts.json missing; run hm gen --only scripts", file=sys.stderr)
+            return 3
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        entry = next((x for x in doc.get("scripts", []) if x["index"] == args.script), None)
+        if entry is None:
+            print("error: script %d not found" % args.script, file=sys.stderr)
+            return 3
+        base = int(entry["addr"], 16)
+        code = rom.bytes_at(base + entry["layout"]["code_off"] + 8 + 4, entry["layout"]["code_len"] - 4)
+        print("# VM bytecode (script #%d), NOT ARM machine code" % args.script)
+        print("#   base=0x%08X  code_off=%d  code_len=%d  jump_len=%d  str_count=%d"
+              % (base, entry["layout"]["code_off"], entry["layout"]["code_len"],
+                 entry["layout"]["jump_len"], entry["layout"]["str_count"]))
+        print("#   offset  addr      bytes                    disasm")
+        try:
+            lines, code_start, total = D.disasm_script(rom, entry, code, _load_calls())
+        except D.UnknownOpcode as e:
+            print("\n# ERROR: unknown opcode 0x%02X at offset 0x%X (addr 0x%08X)" % (e.op, e.offset, e.addr), file=sys.stderr)
+            print("#        rest of the script was NOT parsed; do not trust a partial listing", file=sys.stderr)
+            return 1
+        for line in lines:
+            print(line)
+        return 0
     addr = int(args.addr, 0)
     for i in D.disasm(rom, addr, args.count):
         print("  " + i.format())
@@ -325,8 +371,11 @@ def main(argv=None):
     s = sub.add_parser("rom", help="show ROM identity")
     s.set_defaults(func=cmd_rom)
 
-    s = sub.add_parser("disasm", help="disassemble VM bytecode at an address")
-    s.add_argument("--addr", required=True)
+    s = sub.add_parser("disasm", help="disassemble VM bytecode (address or script index)")
+    s.add_argument("--mode", default="vm", choices=["vm", "arm"],
+                   help="vm = event-script bytecode (default); arm = machine code (not implemented)")
+    s.add_argument("--script", type=int, help="disassemble a whole script by index")
+    s.add_argument("--addr", help="start address (required unless --script is given)")
     s.add_argument("--count", type=int, default=20)
     s.set_defaults(func=cmd_disasm)
 

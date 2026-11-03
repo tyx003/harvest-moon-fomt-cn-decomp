@@ -13,7 +13,8 @@
       "HMCN.gba 是打补丁工作副本，不参与构建；所有 .incbin 必须指向 rom/HMCN_original.gba",
       "CI B1 阶段（ci.sh --no-rom）symbol_address_map 只检查格式，不校验与 nm 一致（CI 无 ELF/nm）；CI 绿不代表映射正确。与 nm 的一致性只在 pre-commit（有 ELF）时保证。B2 完整链路（下载 ROM→构建→nm→check→compare）未实现",
       "glyphs.csv 6448 条中 2639 条为 □（合法未知占位符，非错误）；□ 对 □ 算一致，□ 对实际字符算不一致",
-      "部分脚本的字符串槽在结束符之后还有残留日文（如 #469 [8]），引擎读到第一个结束符即停，后半不可达；find-text 搜日文返回 0 印证"
+      "部分脚本的字符串槽在结束符之后还有残留日文（如 #469 [8]），引擎读到第一个结束符即停，后半不可达；find-text 搜日文返回 0 印证",
+      "hm disasm --mode arm 未实现；引擎函数反汇编仍需手动 objdump 并自己确定起止地址"
     ],
     "rom_file": "HMCN_original.gba",
     "evidence_audit": {
@@ -23000,7 +23001,7 @@
       ],
       "source": "本轮设计",
       "session": "stage0/stage1-pre",
-      "note": "VM 反汇编 + 锚点",
+      "note": "VM 反汇编 + 锚点 + 按脚本反汇编（未知操作码报错不跳过）",
       "evidence_scope": "unit"
     },
     {
@@ -23111,13 +23112,13 @@
       "unit": "parser:cli:disasm",
       "category": "parser",
       "status": "done",
-      "evidence": "hm disasm exit 0",
+      "evidence": "hm disasm --script 1328/1328 全部成功，355800 行；call 标注来自 calls.json",
       "depends_on": [
         "parser:hm/rom.py"
       ],
       "source": "本轮设计",
       "session": "stage0/stage1-pre",
-      "note": "子命令（仅 VM）",
+      "note": "支持 --script（自动停 code_len）/ --addr（手给条数）；--mode arm 预留未实现",
       "evidence_scope": "unit"
     },
     {
