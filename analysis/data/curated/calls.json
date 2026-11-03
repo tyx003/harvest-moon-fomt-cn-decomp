@@ -60,7 +60,7 @@
       "evidence": {
         "addr": "0x0809DD88",
         "bytes": "407a8006c00f7047407a4006c00f7047",
-        "note": "ldrb [r0+9] -> lsls #26 -> lsrs #31 = ȡ bit6�������������� 0/1��handler=0x080419AC ��1��",
+        "note": "ldrb 读 byte[record+9] -> lsls #26 -> lsrs #31 = 取 bit6（标志A）。handler=0x080419AC 弹 1 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
     },
@@ -75,7 +75,7 @@
       "evidence": {
         "addr": "0x0809DD90",
         "bytes": "407a4006c00f7047807ac007c00f7047",
-        "note": "ldrb [r0+9] -> lsls #25 -> lsrs #31 = ȡ bit7�������������� 0/1��handler=0x080419F4 ��1��",
+        "note": "ldrb 读 byte[record+9] -> lsls #25 -> lsrs #31 = 取 bit7（标志B）。handler=0x080419F4 弹 1 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
     },
@@ -90,13 +90,13 @@
       "evidence": {
         "addr": "0x0809DD98",
         "bytes": "807ac007c00f70470cc90cc070470000",
-        "note": "ldrb [r0+10] -> lsls #31 -> lsrs #31 = ȡ bit0�������������� 0/1��handler=0x08041A3C ��1��",
+        "note": "ldrb 读 byte[record+10] -> lsls #31 -> lsrs #31 = 取 bit0（标志C）。handler=0x08041A3C 弹 1 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
     },
     "0x7F": {
       "name": "readBits0to4",
-      "label": "读 +9 bit0-4（5位值）",
+      "label": "读 +9 bit0-4（5 位值）",
       "args": 1,
       "category": "query",
       "returns": "0-31",
@@ -105,7 +105,7 @@
       "evidence": {
         "addr": "0x0809DD78",
         "bytes": "407ac006c00e7047407ac00970470000",
-        "note": "ldrb [r0+9] -> lsls #27 -> lsrs #27 = ȡ bit0-4��5λֵ������������handler=0x0804192C ��1��",
+        "note": "ldrb 读 byte[record+9] -> lsls #27 -> lsrs #27 = 取 bit0-4（5 位值）。handler=0x0804192C 弹 1 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
     },
@@ -119,13 +119,13 @@
       "evidence": {
         "addr": "0x0809DDD4",
         "bytes": "00b5021c917ac807002806d0507a2021",
-        "note": "���׶α�ǣ�+10 bit0 δ��λʱ�� +10 bit0������λʱ�� +9 bit5|bit6������·������� +9 bit0-4��handler=0x08041970 ��1��",
+        "note": "两阶段标记：测 byte[record+10] bit0；为 0 时置 byte[record+10] bit0（第一阶段），为 1 时置 byte[record+9] 的 0x20|0x40（第二阶段）；两路之后统一 byte[record+9] &= ~0x20 清临时位。handler=0x08041970 弹 1 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
     },
     "0x84": {
       "name": "setFlagB_clearBits",
-      "label": "置 +9 bit7 并清 bit0-4",
+      "label": "置 +9 bit7（标志B）并清 bit5（临时）",
       "args": 1,
       "category": "action",
       "confidence": "confirmed",
@@ -133,7 +133,7 @@
       "evidence": {
         "addr": "0x0809DE04",
         "bytes": "417a8022114320225242114041727047",
-        "note": "ldrb [r0+9] -> orrs #0x80 �� bit7 -> ands ~0x20 �� bit0-4 -> strb����������handler=0x08041A84 ��1��",
+        "note": "ldrb 读 byte[record+9] -> orrs #0x80 置 bit7 -> ands ~0x20 清 bit5 -> strb 写回。handler=0x08041A84 弹 1 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
     },
@@ -148,7 +148,63 @@
       "evidence": {
         "addr": "0x0809DD80",
         "bytes": "407ac00970470000407a8006c00f7047",
-        "note": "ldrb [r0+9] -> lsrs #7 = ȡ bit7����������handler=0x08041AC0 ��1��",
+        "note": "ldrb 读 byte[record+9] -> lsrs #7 = 取低 1 位即 bit7。handler=0x08041AC0 弹 1 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x01F": {
+      "name": "talkBegin",
+      "label": "打开对话框文本框",
+      "args": 0,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08040182",
+      "evidence": {
+        "addr": "0x0801241E",
+        "bytes": "3ef015fb351c041c3068844204d00028",
+        "note": "打开文本框：bl 0x8050A4C 构造 TextBox，0x08012436 str r4,[r5,#0] 回填到 obj+0xAC（已存在则先经 0x8050A98 释放旧框）；随后 0x0801249A ldr box / bl 0x8050AC0 读 TextBox+0x08 状态，cmp #3（文本结束）不等才 0x8050AE8 启动，末尾把 *(obj+0x9C) 置 0x0E。handler=0x08040182，弹 0 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x020": {
+      "name": "talkClose",
+      "label": "关闭对话框文本框",
+      "args": 0,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0804019A",
+      "evidence": {
+        "addr": "0x08050188",
+        "bytes": "00b5011c8868002801d00220886001bc",
+        "note": "关闭文本框：TextBox+0x08 状态字段若非 0 则置 2。TextBoxes.txt 定义 2=关闭中（0=无框 1=打开中 4=推进中 5=等待输入）。调用链 handler 0x0804019A -> 引擎 0x08012528 -> 0x08050B00 -> 本函数；引擎另对文本框句柄调 0x8050C00/0x8050BE8/0x8050C18 清理，末尾把 *(obj+0x9C) 置 0x0F。handler 弹 0 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x021": {
+      "name": "talkDisplay",
+      "label": "显示文本（字符串下标，速度 0x100）",
+      "args": 1,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x08040250",
+      "evidence": {
+        "addr": "0x08040278",
+        "bytes": "2869834206d8696998004018a9690068",
+        "note": "显示文本：弹 1 个字符串下标后，(ctx+0x10)=串表条目数做上界检查、(ctx+0x14)=偏移表取[下标]、(ctx+0x18)=串数据基址相加得串指针（越界用 0x080F9714）。随后 0x0804028E movs r2,#0x80 / lsls r2,#1 形成文本速度 0x100，0x08040294 bl 0x0801255C(文本框, 串指针, 0x100)，后者写入 TextBox+0xEC 解释器并把 TextBox+0x08 置 4（推进中）。handler 弹 1 参",
+        "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
+      }
+    },
+    "0x00D": {
+      "name": "setActorAnim",
+      "label": "设置角色动画 ID",
+      "args": 2,
+      "category": "action",
+      "confidence": "confirmed",
+      "handler": "0x0803FE4A",
+      "evidence": {
+        "addr": "0x080120D4",
+        "bytes": "488ca04203d0081c211c1ff031ff10bc",
+        "note": "设置角色动画：ldrh 读 u16[actor+0x22] 当前动画号，cmp 与实参 anim 比较，相同则 beq 跳过，不同才 bl 0x08031F44 写入（0x08031F46 strh r1,[r0,#0x22] 后重算 +0x24/+0x26）。实参 actor 由 0x080120C0-CA 经 GameObject 虚表 +0x40 槽查表得到。handler 弹 2 参",
         "verified_rom_sha1": "12671948b0aafa155237973fc709fc21348c07c7"
       }
     }
