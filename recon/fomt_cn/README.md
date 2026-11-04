@@ -20,12 +20,19 @@ fomt_cn/
 
 ## Naming / address convention
 
-- Labels in `asm/` follow **Stan's (US) names** (`func_0803A8A4`, `AgbMain`, ...),
-  so the files diff directly against Stan's repo.
-- Every function header records **our** address and ROM offset:
-  `@ func_0803A8A4   stan 0x0803A8A4   ours 0x0803A638 (rom 0x03A638)`
-- Functions with no Stan match are `sub_<our GBA address>`.
-- Branch targets are converted to labels (`bl AgbMain`, `b .L080001C6`).
+- `func_*` / `sub_*` 标签里的数字**是本项目（HMCN）的实际地址**，不是参考工程的地址
+  （2026-11 全量重命名，2,646 个符号；此前用的是 Stan 地址）。
+  按地址查符号请用 `arm-none-eabi-nm -n hmcn.elf`，名字与地址一致（仅 C++ 类名有残留）。
+- 汇编里的 `@ 0xXXXXXXXX` 注释记录的是**参考工程（Stan 美版）的地址**，
+  用它可以直接对照 Stan 的仓库。示例：
+
+  ```
+      thumb_func_start func_0801FDF4
+  func_0801FDF4: @ 0x08020060        <- 标签=本项目地址, 注释=Stan 地址
+  ```
+
+- 语义命名的标签（`AgbMain` 等）两者共用，不做数字替换。
+- 分支目标已转换为标签（`bl AgbMain`, `b .L080001C6`）。
 
 ## Address mapping
 

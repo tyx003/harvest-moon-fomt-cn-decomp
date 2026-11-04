@@ -1,5 +1,5 @@
 """Stage-4 acceptance check: renders a few scripts with map_editor_cli --readable
-and verifies the structure/text promised by MAP_EDITOR_PROMPT_STAGE4.md.
+and verifies the structure/text promised by map_editor/README.md.
 
 usage: python check_readable.py <map_editor_cli.exe> <rom>
 """

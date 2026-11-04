@@ -211,7 +211,7 @@ var(301)  事件 796（凯伊登场）完成标志  1=触发过 2=已完成
 
 `talkDisplay(n)` / `talkClose(n)` 的参数 n 是脚本 `STR` 块的字符串索引。
 
-解码方法见 `MAP_EDITOR_PROMPT_STAGE2.md` 1.7 节。
+解码方法见 `analysis/map/map_format.txt` 与 `map_editor/README.md`。
 
 ## 四、UI 设计建议
 
