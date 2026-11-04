@@ -50,3 +50,7 @@ analysis/.diff.txt
 
 # DSH 操作锁文件（不应入库）
 src/.dsh-ops-update-*.lock
+
+# 构建依赖：混编用的 CN 原始字节块（make 需要，必须入库）
+!analysis/field_cn_blobs.bin
+!analysis/barn_cn_blobs.bin
