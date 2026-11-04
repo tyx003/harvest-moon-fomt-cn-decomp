@@ -48,9 +48,43 @@ analysis/*.txt
 analysis/*.bin
 analysis/.diff.txt
 
-# DSH 操作锁文件（不应入库）
-src/.dsh-ops-update-*.lock
+# DSH 操作锁文件（不应入库；不带斜杠 = 任意层级匹配）
+.dsh-ops-update-*.lock
 
 # 构建依赖：混编用的 CN 原始字节块（make 需要，必须入库）
 !analysis/field_cn_blobs.bin
 !analysis/barn_cn_blobs.bin
+
+# ============================================================
+# 只保留在本地、不入库的部分（仓库只放"能构建出 ROM 的东西"）
+# 注意：必须用 analysis/* 而不是 analysis/，否则下面的 ! 例外不生效
+# ============================================================
+analysis/*
+!analysis/splice_cn_blobs.py
+!analysis/field_cn_blobs.bin
+!analysis/barn_cn_blobs.bin
+
+map_editor/
+TODO/
+SKILL.md
+workingon.md
+actors_filled.txt
+actors_todo.csv
+vba.ini
+*.mapeditor.json
+*.mapnames.json
+data/
+recon/fomt_cn/scripts/
+recon/fomt_cn/src/
+recon/fomt_cn/asm/
+recon/fomt_cn/cn_src/
+recon/fomt_cn/cn_cxx/
+recon/fomt_cn/defs/
+recon/fomt_cn/include/
+recon/fomt_cn/reports/
+
+# 操作锁 / 备份 / 陈旧目录
+*.bak[0-9]
+recon/asm/
+recon/fomt_cn/MAPPING.csv
+矿石镇-改造全流程笔记.md
