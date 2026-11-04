@@ -3,10 +3,10 @@
 
 struct WindowImpl;
 
-extern "C" void func_0805039C(WindowImpl* self);   // 0x08050128 WindowReset
-extern "C" void func_080503E4(WindowImpl* self);   // 0x08050170 WindowOpen
-extern "C" void func_080503FC(WindowImpl* self);   // 0x08050188 WindowSuspend
-extern "C" void func_08050410(WindowImpl* self);   // 0x0805019C WindowResume
+extern "C" void func_08050128(WindowImpl* self);   // 0x08050128 WindowReset
+extern "C" void func_08050170(WindowImpl* self);   // 0x08050170 WindowOpen
+extern "C" void func_08050188(WindowImpl* self);   // 0x08050188 WindowSuspend
+extern "C" void func_0805019C(WindowImpl* self);   // 0x0805019C WindowResume
 
 struct Window
 {
@@ -18,7 +18,7 @@ struct Window
     void ApiResume();
 };
 
-void Window::ApiReset()   { func_0805039C(impl); }
-void Window::ApiOpen()    { func_080503E4(impl); }
-void Window::ApiSuspend() { func_080503FC(impl); }
-void Window::ApiResume()  { func_08050410(impl); }
+void Window::ApiReset()   { func_08050128(impl); }
+void Window::ApiOpen()    { func_08050170(impl); }
+void Window::ApiSuspend() { func_08050188(impl); }
+void Window::ApiResume()  { func_0805019C(impl); }

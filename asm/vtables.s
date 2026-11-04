@@ -308,20 +308,20 @@ vtable_unk_080E5EB4:
 	.global vtable_unk_080E5EC4
 vtable_unk_080E5EC4: @ game object
 	.word 0, 0
-	.word func_080179CC @ 08
-	.word func_08017C30 @ 0C
-	.word func_080182C8 @ 10
+	.word func_08017760 @ 08
+	.word func_080179C4 @ 0C
+	.word func_0801805C @ 10
 	.word 0x0801FD59
 	.word 0x0801FD51
 	.word 0x0801FD49
-	.word func_0801FD6C
-	.word func_0801FD60 @ 20
-	.word func_0801FD3C
-	.word func_08019F7C
-	.word func_08019FE8
-	.word func_0801A054 @ 30
-	.word func_0801A8E0
-	.word func_0801FD0C
+	.word func_0801FB00
+	.word func_0801FAF4 @ 20
+	.word func_0801FAD0
+	.word func_08019D10
+	.word func_08019D7C
+	.word func_08019DE8 @ 30
+	.word func_0801A674
+	.word func_0801FAA0
 	.word 0x0801FD01
 	.word 0x0801FCF5
 	.word 0x0801B5C1
@@ -338,10 +338,10 @@ vtable_unk_080E5EC4: @ game object
 	.word 0x0801FC01
 	.word 0x0801FBF5
 	.word 0x0801FBE9
-	.word func_0801DD78
-	.word func_0801DD18
-	.word func_0801DD24
-	.word func_0801DD30
+	.word func_0801DB0C
+	.word func_0801DAAC
+	.word func_0801DAB8
+	.word func_0801DAC4
 	.word 0x0801DD3D
 	.word 0x0801DD49
 	.word 0x0801DD55
@@ -349,12 +349,12 @@ vtable_unk_080E5EC4: @ game object
 	.word 0x0801DD6D
 	.word 0x0801DD85
 	.word 0x0801DE55
-	.word func_0801DE24
-	.word func_08017C00
-	.word func_08019BEC
-	.word func_08019B90
-	.word func_0801EAA0
-	.word func_0801C29C
+	.word func_0801DBB8
+	.word func_08017994
+	.word func_08019980
+	.word func_08019924
+	.word func_0801E834
+	.word func_0801C030
 	.word 0x0801CA1D
 	.word 0x0801C49D
 	.word 0x0801CAD9
@@ -370,30 +370,30 @@ vtable_unk_080E5EC4: @ game object
 	.word 0x0801C3DD
 	.word 0x0801C3E1
 	.word 0x0801DE31
-	.word func_0801DE3C
-	.word func_0801DE48
-	.word func_0801DEB4
-	.word func_0801DDCC
-	.word func_0801DDF8
-	.word func_0801DCD4
-	.word func_0801DC24
-	.word func_0801DCA8
-	.word func_08019F38
-	.word func_0801D8CC
-	.word func_0801D948
-	.word func_0801FAA8
-	.word func_0801FAB8
+	.word func_0801DBD0
+	.word func_0801DBDC
+	.word func_0801DC48
+	.word func_0801DB60
+	.word func_0801DB8C
+	.word func_0801DA68
+	.word func_0801D9B8
+	.word func_0801DA3C
+	.word func_08019CCC
+	.word func_0801D660
+	.word func_0801D6DC
+	.word func_0801F83C
+	.word func_0801F84C
 	.word 0x0801B499
 	.word 0x0801E085
 	.word 0x0801C0E1
-	.word func_0801D9A8
+	.word func_0801D73C
 	.word 0x0801FCA5
 	.word 0x0801D9BD
-	.word func_0801DB44
+	.word func_0801D8D8
 	.word 0x0801F519
-	.word func_0801F5F0
-	.word func_0801EE00
-	.word func_0801F924
+	.word func_0801F384
+	.word func_0801EB94
+	.word func_0801F6B8
 	.word 0x0801C551
 	.word 0x0801C69D
 
@@ -832,9 +832,9 @@ vtable_unk_080E77E0:
 	.global __vt_12ScriptEngine
 __vt_12ScriptEngine:
 	.word 0, 0
-	.4byte func_080E0EF0 @ ScriptEngine::~ScriptEngine
+	.4byte func_080E06A8 @ ScriptEngine::~ScriptEngine
 	.4byte method_0803EFD8__13AScriptEngine
-	.4byte func_0803F8DC @ ScriptEngine::OnCall
+	.4byte func_0803F550 @ ScriptEngine::OnCall
 
 	.global vtable_unk_080E7838
 vtable_unk_080E7838:

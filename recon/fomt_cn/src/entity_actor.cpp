@@ -2,9 +2,9 @@
 
 #include <stdlib.h>
 
-extern "C" void func_0805E860(SpriteAnimator * self, u32 anim_id);
-extern "C" u32 func_08032090(void * sprite, u32 anim_id); // Sprite
-extern "C" bool func_080AC070(UnkMap & unk, Box const & box);
+extern "C" void func_0805E5A4(SpriteAnimator * self, u32 anim_id);
+extern "C" u32 func_08031E24(void * sprite, u32 anim_id); // Sprite
+extern "C" bool func_080ABAA8(UnkMap & unk, Box const & box);
 
 AActorEntity::AActorEntity(GameObject * game_object, ActorLocation const & location, u32 arg_2, u32 anim_id)
     : AEntity(game_object, location), x_speed_q16(0), y_speed_q16(0), facing(location.facing), unk_21(arg_2)
@@ -47,13 +47,13 @@ void AActorEntity::RefreshSprite(u32 sprite_anim)
 
     if (ptr != nullptr)
     {
-        func_0805E860(&ptr->sprite_animator, sprite_anim);
+        func_0805E5A4(&ptr->sprite_animator, sprite_anim);
         ptr->unk_44 = 1;
         ptr->unk_46 = 0;
         ptr->unk_47 = 1;
     }
 
-    unk_24 = func_08032090(game_object->vfunc_68(), sprite_anim);
+    unk_24 = func_08031E24(game_object->vfunc_68(), sprite_anim);
     unk_26 = unk_24;
 }
 
@@ -103,7 +103,7 @@ void AActorEntity::method_08032208()
 
     UnkMap unk = go->vfunc_34(map);
 
-    if (func_080AC070(unk, box) || !func_080AC070(unk, box.Moved(x_diff, y_diff)))
+    if (func_080ABAA8(unk, box) || !func_080ABAA8(unk, box.Moved(x_diff, y_diff)))
     {
         x_q16 = x_new_q16;
         y_q16 = y_new_q16;
@@ -115,7 +115,7 @@ UnkActorEntity28::UnkActorEntity28()
 {
 }
 
-EC void func_08032308(AActorEntity & self, u32 arg_1, i32 arg_2)
+EC void func_0803209C(AActorEntity & self, u32 arg_1, i32 arg_2)
 {
     i32 x = self.x_q16 >> 16;
 
@@ -133,7 +133,7 @@ EC void func_08032308(AActorEntity & self, u32 arg_1, i32 arg_2)
     }
 }
 
-EC void func_0803233C(AActorEntity & self, u32 arg_1, i32 arg_2)
+EC void func_080320D0(AActorEntity & self, u32 arg_1, i32 arg_2)
 {
     i32 y = self.y_q16 >> 16;
 
@@ -151,18 +151,18 @@ EC void func_0803233C(AActorEntity & self, u32 arg_1, i32 arg_2)
     }
 }
 
-EC bool func_08032370(AActorEntity & self)
+EC bool func_08032104(AActorEntity & self)
 {
     return self.unk_28.unk_00 == 0;
 }
 
-EC void func_08032384(AActorEntity & self, u32 arg_1, bool arg_2)
+EC void func_08032118(AActorEntity & self, u32 arg_1, bool arg_2)
 {
     if (self.unk_10.Get() != nullptr)
     {
         // TODO: this may be an inlined method call?
         UnknownEntityThing * ptr = self.unk_10.Get();
-        func_0805E860(&ptr->sprite_animator_70, arg_1);
+        func_0805E5A4(&ptr->sprite_animator_70, arg_1);
         ptr->unk_84 = 1;
         ptr->unk_86 = 0;
         ptr->unk_87 = 1;
@@ -170,7 +170,7 @@ EC void func_08032384(AActorEntity & self, u32 arg_1, bool arg_2)
     }
 }
 
-EC void func_080323C8(AActorEntity & self)
+EC void func_0803215C(AActorEntity & self)
 {
     if (self.unk_10.Get() != nullptr)
     {
@@ -178,7 +178,7 @@ EC void func_080323C8(AActorEntity & self)
     }
 }
 
-EC void func_080323E0(AActorEntity & self, u32 arg_1)
+EC void func_08032174(AActorEntity & self, u32 arg_1)
 {
     if (self.unk_10.Get() != nullptr)
     {
@@ -186,7 +186,7 @@ EC void func_080323E0(AActorEntity & self, u32 arg_1)
     }
 }
 
-EC void func_080323F0(AActorEntity & self, u32 arg_1)
+EC void func_08032184(AActorEntity & self, u32 arg_1)
 {
     if (self.unk_10.Get() != nullptr)
     {
@@ -194,14 +194,14 @@ EC void func_080323F0(AActorEntity & self, u32 arg_1)
     }
 }
 
-EC Box func_0803240C(AActorEntity & self)
+EC Box func_080321A0(AActorEntity & self)
 {
     return Box(self.x_q16 >> 16, self.y_q16 >> 16, 14, 9);
 }
 
 #if 0
 
-EC void func_0803242C(AActorEntity & self, u32 arg_1)
+EC void func_080321C0(AActorEntity & self, u32 arg_1)
 {
     if (self.unk_24 == 0)
     {
@@ -247,4 +247,4 @@ EC void func_0803242C(AActorEntity & self, u32 arg_1)
 
 #endif
 
-// this goes up to func_08032BB4
+// this goes up to func_08032948

@@ -4,9 +4,9 @@
 
 	.section .cn_fill_011,"a",%progbits
 
-	.global func_08003788
+	.global func_080037A8
 	.thumb_func
-func_08003788:
+func_080037A8:
 
 	.incbin "rom/HMCN_original.gba", 0x37A8, 0x398
 

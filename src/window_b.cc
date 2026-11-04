@@ -3,11 +3,11 @@
 
 struct WindowImpl;
 
-extern "C" void func_08050B3C(WindowImpl* self);   // 0x080508C8
-extern "C" void func_08050B50(WindowImpl* self);   // 0x080508DC
-extern "C" void func_08050C18(WindowImpl* self);   // 0x080509A4
-extern "C" void func_08050C2C(WindowImpl* self);   // 0x080509B8
-extern "C" void func_08050C64(WindowImpl* self);   // 0x080509F0
+extern "C" void func_080508C8(WindowImpl* self);   // 0x080508C8
+extern "C" void func_080508DC(WindowImpl* self);   // 0x080508DC
+extern "C" void func_080509A4(WindowImpl* self);   // 0x080509A4
+extern "C" void func_080509B8(WindowImpl* self);   // 0x080509B8
+extern "C" void func_080509F0(WindowImpl* self);   // 0x080509F0
 
 struct Window
 {
@@ -20,8 +20,8 @@ struct Window
     void ApiStep3();
 };
 
-void Window::ApiSetSpriteLite() { func_08050B3C(impl); }
-void Window::ApiApplySprite()   { func_08050B50(impl); }
-void Window::ApiStep1()         { func_08050C18(impl); }
-void Window::ApiStep2()         { func_08050C2C(impl); }
-void Window::ApiStep3()         { func_08050C64(impl); }
+void Window::ApiSetSpriteLite() { func_080508C8(impl); }
+void Window::ApiApplySprite()   { func_080508DC(impl); }
+void Window::ApiStep1()         { func_080509A4(impl); }
+void Window::ApiStep2()         { func_080509B8(impl); }
+void Window::ApiStep3()         { func_080509F0(impl); }

@@ -5,9 +5,13 @@ Usage:
   symbol_map.py --write <data_dir> <elf>    regenerate the map
   symbol_map.py --check <data_dir> <elf>    compare; exit 1 if drifted
 
-Why: asm/ and src/ labels keep Stan's US addresses. CN layout drifted, so the
-address inside a symbol name is usually NOT the symbol's real address.
-hm verify only checks "bytes at addr match the record", not "addr is that symbol".
+Why: asm/ and src/ labels used to keep Stan's US addresses, and because the CN
+layout drifted the address inside a symbol name was usually NOT the symbol's
+real address. In 2026-11 every `func_*`/`sub_*` label was renamed to its own
+project address, so the drift model (SEGMENTS/EXCEPTIONS) is retired: a
+mismatch now means someone re-introduced a reference-address name.
+The remaining known offenders are C++ class names (`Unk_0800BC58`,
+`Unk_Actor_0809BFE8`) and one decorated C name; see `mismatches`.
 """
 import json
 import re
@@ -17,26 +21,13 @@ from pathlib import Path
 
 ROM_SHA1 = "12671948b0aafa155237973fc709fc21348c07c7"
 
-# 分段常数归纳（由 2026-11 首次归纳；改动必须重新归纳，不能只改数字）
-# 每段: (name_addr_lo, name_addr_hi, delta)；delta = real - name
-SEGMENTS = [
-    (0x080035C0, 0x0800374C, 0x20),
-    (0x0800736C, 0x080099D4, 0x8),
-    (0x0800BC58, 0x08010158, -0x20),
-    (0x08020018, 0x0803A798, -0x26C),
-    (0x0809BFE8, 0x0809E1A4, -0x5C8),
-    (0x080D3778, 0x080D38D4, -0x848),
-]
+# Retired in 2026-11. Every `func_*`/`sub_*` label was renamed to the symbol's
+# own project address, so "real - name" is 0 across the board; the old
+# piecewise-constant drift table no longer describes anything.
+SEGMENTS = []
 
-# 不落在任何段内、或与所在段 delta 不同的散点
-EXCEPTIONS = [
-    (0x08000556, -0x2),
-    (0x08021F08, -0x2CC),
-    (0x08022224, -0xA0),
-    (0x08022454, -0x27C),
-    (0x08022490, -0x274),
-    (0x08022A74, -0x80),
-]
+# Names that still embed a reference address (C++ classes / decorated C names).
+EXCEPTIONS = []
 
 
 def collect(elf):
@@ -86,8 +77,8 @@ def main():
                 "source": "nm " + Path(elf).name,
                 "derived_from": now,
             },
-            "rule": "符号名中的地址不可作为实际地址使用；按地址定位必须用 nm 输出或查本表",
-            "derivation": "分段常数归纳：6 段 + 5 例外（见 segments / exceptions）",
+            "rule": "符号名已统一为本项目地址（2026-11 重命名）；地址与名字不一致的残留列在 mismatches",
+            "derivation": "重命名后 drift 恒为 0，旧的分段常数模型已退役（SEGMENTS/EXCEPTIONS 均为空）",
             "staleness_rule": (
                 "当 pre-commit 的 symbol_map.py --check 报告新增漂移值，"
                 "或现有段的条数变化超过 5% 时，必须重新归纳并更新此文件；"

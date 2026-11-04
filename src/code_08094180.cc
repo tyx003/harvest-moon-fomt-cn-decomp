@@ -5,10 +5,10 @@
 //
 // Two empty virtual-function stubs.
 
-EC void func_080946BC(void)
+EC void func_08094180(void)
 {
 }
 
-EC void func_080946C0(void)
+EC void func_08094184(void)
 {
 }

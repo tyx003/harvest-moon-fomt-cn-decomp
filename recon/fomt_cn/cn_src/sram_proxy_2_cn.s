@@ -49,7 +49,7 @@ func_080006A4: @ 0x080006A4
     lsls r1, r1, #0x14
     orrs r1, r4
     adds r0, r5, #0
-    bl func_080D38D4
+    bl func_080D308C
     cmp r0, #0
     beq .L080006D6
     movs r1, #0x80
@@ -81,7 +81,7 @@ func_080006E4: @ 0x080006E4
     lsls r0, r0, #0x14
     orrs r0, r4
     adds r1, r5, #0
-    bl func_080D379C
+    bl func_080D2F54
     movs r0, #1
     b .L0800070E
     .align 2, 0

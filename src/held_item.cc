@@ -7,7 +7,7 @@ HeldItem::HeldItem()
     inner.unk_k5_02 = UINT16_MAX;
 }
 
-EC bool func_0800F190(HeldItem const * self)
+EC bool func_0800F170(HeldItem const * self)
 {
     switch (self->kind)
     {
@@ -34,12 +34,12 @@ EC bool func_0800F190(HeldItem const * self)
     }
 }
 
-EC HeldItem::Kind func_0800F204(HeldItem const * self)
+EC HeldItem::Kind func_0800F1E4(HeldItem const * self)
 {
     return self->kind;
 }
 
-EC Food func_0800F20C(HeldItem const * self)
+EC Food func_0800F1EC(HeldItem const * self)
 {
     if (self->kind == HeldItem::KIND_FOOD && self->inner.food.id < FOOD_NONE)
     {
@@ -53,7 +53,7 @@ EC Food func_0800F20C(HeldItem const * self)
     return Food(FOOD_NONE);
 }
 
-EC Article func_0800F258(HeldItem const * self)
+EC Article func_0800F238(HeldItem const * self)
 {
     if (self->kind == HeldItem::KIND_ARTICLE && self->inner.article.id < ARTICLE_NONE)
     {
@@ -63,7 +63,7 @@ EC Article func_0800F258(HeldItem const * self)
     return Article(ARTICLE_NONE);
 }
 
-EC RucksackItem func_0800F294(HeldItem const * self)
+EC RucksackItem func_0800F274(HeldItem const * self)
 {
     if (self->kind == HeldItem::KIND_FOOD && self->inner.food.id < FOOD_NONE)
     {
@@ -98,7 +98,7 @@ EC RucksackItem func_0800F294(HeldItem const * self)
     return RucksackItem();
 }
 
-EC int func_0800F344(HeldItem const * self)
+EC int func_0800F324(HeldItem const * self)
 {
     if (self->kind == HeldItem::KIND_3 && self->inner.unk_k3.id < 8)
         return self->inner.unk_k3.id;
@@ -106,7 +106,7 @@ EC int func_0800F344(HeldItem const * self)
     return -1;
 }
 
-EC int func_0800F360(HeldItem const * self)
+EC int func_0800F340(HeldItem const * self)
 {
     if (self->kind == HeldItem::KIND_5 && self->inner.unk_k5_02 < 0xFFFF)
         return self->inner.unk_k5_02;
@@ -114,19 +114,19 @@ EC int func_0800F360(HeldItem const * self)
     return -1;
 }
 
-EC bool func_0800F388(HeldItem const * self)
+EC bool func_0800F368(HeldItem const * self)
 {
     return self->wrapped;
 }
 
-EC void func_0800F390(HeldItem * self)
+EC void func_0800F370(HeldItem * self)
 {
     self->kind = HeldItem::KIND_5;
     self->wrapped = 0;
     self->inner.unk_k5_02 = UINT16_MAX;
 }
 
-EC void func_0800F3B0(HeldItem * self, Food food)
+EC void func_0800F390(HeldItem * self, Food food)
 {
     self->kind = HeldItem::KIND_FOOD;
     self->wrapped = 0;
@@ -135,14 +135,14 @@ EC void func_0800F3B0(HeldItem * self, Food food)
     self->inner.food.fatigue_bonus = food.GetFatigueBonus();
 }
 
-EC void func_0800F3E8(HeldItem * self, Article article)
+EC void func_0800F3C8(HeldItem * self, Article article)
 {
     self->kind = HeldItem::KIND_ARTICLE;
     self->wrapped = 0;
     self->inner.food.id = article.GetId();
 }
 
-EC void func_0800F418(HeldItem * self, RucksackItem rucksack_item)
+EC void func_0800F3F8(HeldItem * self, RucksackItem rucksack_item)
 {
     switch (rucksack_item.GetKind())
     {
@@ -172,33 +172,33 @@ EC void func_0800F418(HeldItem * self, RucksackItem rucksack_item)
     }
 }
 
-EC void func_0800F4C0(HeldItem * self)
+EC void func_0800F4A0(HeldItem * self)
 {
     self->kind = HeldItem::KIND_2;
     self->wrapped = 0;
 }
 
-EC void func_0800F4D8(HeldItem * self)
+EC void func_0800F4B8(HeldItem * self)
 {
     self->kind = HeldItem::KIND_4;
     self->wrapped = 0;
 }
 
-EC void func_0800F4F0(HeldItem * self, fu8 arg_1)
+EC void func_0800F4D0(HeldItem * self, fu8 arg_1)
 {
     self->kind = HeldItem::KIND_3;
     self->wrapped = 0;
     self->inner.unk_k3.id = arg_1 % 8;
 }
 
-EC void func_0800F510(HeldItem * self, int arg_1)
+EC void func_0800F4F0(HeldItem * self, int arg_1)
 {
     self->kind = HeldItem::KIND_5;
     self->wrapped = 0;
     self->inner.unk_k5_02 = arg_1;
 }
 
-EC bool func_0800F528(HeldItem * self)
+EC bool func_0800F508(HeldItem * self)
 {
     bool can_be_wrapped = false;
 

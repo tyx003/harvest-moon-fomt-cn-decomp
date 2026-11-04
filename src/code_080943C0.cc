@@ -22,32 +22,32 @@ struct Unk080943C0
     u32 unk_14;
 };
 
-EC void * func_080948FC(Unk080943C0 * self)
+EC void * func_080943C0(Unk080943C0 * self)
 {
     return &self->unk_0C;
 }
 
-EC u32 func_08094900(Unk080943C0 const * self)
+EC u32 func_080943C4(Unk080943C0 const * self)
 {
     return self->unk_04;
 }
 
-EC u32 func_08094904(Unk080943C0 const * self)
+EC u32 func_080943C8(Unk080943C0 const * self)
 {
     return 28;
 }
 
-EC u32 func_08094908(Unk080943C0 const * self)
+EC u32 func_080943CC(Unk080943C0 const * self)
 {
     return self->unk_08;
 }
 
-EC u32 func_0809490C(Unk080943C0 const * self)
+EC u32 func_080943D0(Unk080943C0 const * self)
 {
     return 32;
 }
 
-EC u32 func_08094910(Unk080943C0 const * self)
+EC u32 func_080943D4(Unk080943C0 const * self)
 {
     return self->unk_14;
 }

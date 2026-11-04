@@ -8,8 +8,8 @@ extern "C"
 extern u32 func_03000958[];
 extern u32 func_03000A1C[];
 
-void func_080D100C(u32 a, u32 b);
-u16 func_080D101C(u32 a, u16 b);
+void func_080D07C4(u32 a, u32 b);
+u16 func_080D07D4(u32 a, u16 b);
 void func_080D2F0C(u32 a, u16 b);
 u32 func_080005D4(void);
 void func_08000608(void);
@@ -27,7 +27,7 @@ void func_080004C4(void)
     *(u32 *)0x03007FFC = (u32)func_03000958;
 
     for (u32 i = 0; i <= 0xD; i++)
-        func_080D100C(i, 0);
+        func_080D07C4(i, 0);
 }
 
 u16 func_080004F4(u16 a)
@@ -48,7 +48,7 @@ u16 func_08000528(u16 a)
 
 u16 func_08000540(u32 a, u16 b)
 {
-    return func_080D101C(a, b);
+    return func_080D07D4(a, b);
 }
 
 void func_08000556(u16 a)

@@ -3,13 +3,13 @@
 @ labels follow the Stan (US) naming; "ours" is this ROM address
 
 @ ============================================================
-@ func_080D3778   stan 0x080D3778   ours 0x080D2F30 (rom 0x0D2F30)
+@ func_080D2F30   stan 0x080D3778   ours 0x080D2F30 (rom 0x0D2F30)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_080D3778
-	.type func_080D3778, %function
-func_080D3778:
+	.global func_080D2F30
+	.type func_080D2F30, %function
+func_080D2F30:
 	push	{r4, lr}
 	adds	r4, r0, #0
 	subs	r3, r2, #1
@@ -29,16 +29,16 @@ func_080D3778:
 	pop	{r4}
 	pop	{r0}
 	bx	r0
-	.size func_080D3778, .-func_080D3778
+	.size func_080D2F30, .-func_080D2F30
 
 @ ============================================================
-@ func_080D379C   stan 0x080D379C   ours 0x080D2F54 (rom 0x0D2F54)
+@ func_080D2F54   stan 0x080D379C   ours 0x080D2F54 (rom 0x0D2F54)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_080D379C
-	.type func_080D379C, %function
-func_080D379C:
+	.global func_080D2F54
+	.type func_080D2F54, %function
+func_080D2F54:
 	push	{r4, r5, r6, lr}
 	sub	sp, #0x80
 	adds	r4, r0, #0
@@ -87,16 +87,16 @@ func_080D379C:
 	pop	{r4, r5, r6}
 	pop	{r0}
 	bx	r0
-	.size func_080D379C, .-func_080D379C
+	.size func_080D2F54, .-func_080D2F54
 
 @ ============================================================
-@ func_080D3800   stan 0x080D3800   ours 0x080D2FB8 (rom 0x0D2FB8)
+@ func_080D2FB8   stan 0x080D3800   ours 0x080D2FB8 (rom 0x0D2FB8)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_080D3800
-	.type func_080D3800, %function
-func_080D3800:
+	.global func_080D2FB8
+	.type func_080D2FB8, %function
+func_080D2FB8:
 	push	{r4, r5, lr}
 	adds	r5, r0, #0
 	adds	r4, r1, #0
@@ -128,16 +128,16 @@ func_080D3800:
 	bx	r0
 	.word	0x04000204
 	.word	0x0000FFFC
-	.size func_080D3800, .-func_080D3800
+	.size func_080D2FB8, .-func_080D2FB8
 
 @ ============================================================
-@ func_080D3840   stan 0x080D3840   ours 0x080D2FF8 (rom 0x0D2FF8)
+@ func_080D2FF8   stan 0x080D3840   ours 0x080D2FF8 (rom 0x0D2FF8)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_080D3840
-	.type func_080D3840, %function
-func_080D3840:
+	.global func_080D2FF8
+	.type func_080D2FF8, %function
+func_080D2FF8:
 	push	{r4, r5, lr}
 	adds	r5, r0, #0
 	adds	r3, r1, #0
@@ -165,16 +165,16 @@ func_080D3840:
 	pop	{r4, r5}
 	pop	{r1}
 	bx	r1
-	.size func_080D3840, .-func_080D3840
+	.size func_080D2FF8, .-func_080D2FF8
 
 @ ============================================================
-@ func_080D3870   stan 0x080D3870   ours 0x080D3028 (rom 0x0D3028)
+@ func_080D3028   stan 0x080D3870   ours 0x080D3028 (rom 0x0D3028)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_080D3870
-	.type func_080D3870, %function
-func_080D3870:
+	.global func_080D3028
+	.type func_080D3028, %function
+func_080D3028:
 	push	{r4, r5, r6, lr}
 	sub	sp, #0xc0
 	adds	r4, r0, #0
@@ -223,16 +223,16 @@ func_080D3870:
 	pop	{r4, r5, r6}
 	pop	{r1}
 	bx	r1
-	.size func_080D3870, .-func_080D3870
+	.size func_080D3028, .-func_080D3028
 
 @ ============================================================
-@ func_080D38D4   stan 0x080D38D4   ours 0x080D308C (rom 0x0D308C)
+@ func_080D308C   stan 0x080D38D4   ours 0x080D308C (rom 0x0D308C)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_080D38D4
-	.type func_080D38D4, %function
-func_080D38D4:
+	.global func_080D308C
+	.type func_080D308C, %function
+func_080D308C:
 	push	{r4, r5, r6, r7, lr}
 	adds	r6, r0, #0
 	adds	r5, r1, #0
@@ -249,11 +249,11 @@ func_080D38D4:
 	adds	r0, r6, #0
 	adds	r1, r5, #0
 	adds	r2, r4, #0
-	bl	func_080D3800
+	bl	func_080D2FB8
 	adds	r0, r6, #0
 	adds	r1, r5, #0
 	adds	r2, r4, #0
-	bl	func_080D3870
+	bl	func_080D3028
 	adds	r3, r0, #0
 	cmp	r3, #0
 	bne	.L080D3098
@@ -277,4 +277,4 @@ func_080D38D4:
 	.word	0x46C04760
 	.word	0x46C04768
 	.word	0x46C04770
-	.size func_080D38D4, .-func_080D38D4
+	.size func_080D308C, .-func_080D308C

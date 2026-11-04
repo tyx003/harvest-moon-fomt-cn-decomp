@@ -4,10 +4,10 @@
 	.align	2, 0
 .text
 	.align	2, 0
-	.globl	func_0800E2E4
-	.type	 func_0800E2E4,function
+	.globl	func_0800E2C4
+	.type	 func_0800E2C4,function
 	.thumb_func
-func_0800E2E4:
+func_0800E2C4:
 .LFB1:
 .LM1:
 
@@ -45,13 +45,13 @@ func_0800E2E4:
 	.word	gUnk_080F04EE
 .LFE1:
 .Lfe1:
-	.size	 func_0800E2E4,.Lfe1-func_0800E2E4
+	.size	 func_0800E2C4,.Lfe1-func_0800E2C4
 	.align	2, 0
 	.align	2, 0
-	.globl	func_0800E304
-	.type	 func_0800E304,function
+	.globl	func_0800E2E4
+	.type	 func_0800E2E4,function
 	.thumb_func
-func_0800E304:
+func_0800E2E4:
 .LFB2:
 .LM6:
 
@@ -89,13 +89,13 @@ func_0800E304:
 	.word	gUnk_080F050F
 .LFE2:
 .Lfe2:
-	.size	 func_0800E304,.Lfe2-func_0800E304
+	.size	 func_0800E2E4,.Lfe2-func_0800E2E4
 	.align	2, 0
 	.align	2, 0
-	.globl	func_0800E324
-	.type	 func_0800E324,function
+	.globl	func_0800E304
+	.type	 func_0800E304,function
 	.thumb_func
-func_0800E324:
+func_0800E304:
 .LFB3:
 .LM11:
 
@@ -177,7 +177,7 @@ func_0800E324:
 	bx	r1
 .LFE3:
 .Lfe3:
-	.size	 func_0800E324,.Lfe3-func_0800E324
+	.size	 func_0800E304,.Lfe3-func_0800E304
 
 	.section	.text
 .Letext0:
@@ -1549,7 +1549,7 @@ func_0800E324:
 	.byte	0x12
 	.4byte	0x6c6
 	.byte	0x1
-	.ascii	"func_0800E2E4\000"
+	.ascii	"func_0800E2C4\000"
 
 	.byte	0x2
 	.byte	0x14
@@ -1580,7 +1580,7 @@ func_0800E324:
 	.byte	0x12
 	.4byte	0x710
 	.byte	0x1
-	.ascii	"func_0800E304\000"
+	.ascii	"func_0800E2E4\000"
 
 	.byte	0x2
 	.byte	0x1e
@@ -1601,7 +1601,7 @@ func_0800E324:
 	.byte	0x12
 	.4byte	0x7c0
 	.byte	0x1
-	.ascii	"func_0800E324\000"
+	.ascii	"func_0800E304\000"
 
 	.byte	0x2
 	.byte	0x2f
@@ -3793,13 +3793,13 @@ func_0800E324:
 	.4byte	.debug_info
 	.4byte	0x2023
 	.4byte	0x691
-	.ascii	"func_0800E2E4\000"
+	.ascii	"func_0800E2C4\000"
 
 	.4byte	0x6d9
-	.ascii	"func_0800E304\000"
+	.ascii	"func_0800E2E4\000"
 
 	.4byte	0x710
-	.ascii	"func_0800E324\000"
+	.ascii	"func_0800E304\000"
 
 	.4byte	0x0
 

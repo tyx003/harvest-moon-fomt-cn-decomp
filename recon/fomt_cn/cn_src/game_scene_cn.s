@@ -1,14 +1,14 @@
     .INCLUDE "asm/macro.inc"
     .SYNTAX UNIFIED
 
-    thumb_func_start func_0801004C
-func_0801004C: @ 0x0801004C
+    thumb_func_start func_0801002C
+func_0801002C: @ 0x0801004C
     push {r4, r5, r6, r7, lr}
     sub sp, #0x1c
     adds r7, r0, #0
     adds r5, r1, #0
     mov r0, sp
-    bl func_08008980
+    bl func_08008988
     movs r1, #0
     str r1, [sp, #4]
     movs r2, #0xd9
@@ -29,7 +29,7 @@ func_0801004C: @ 0x0801004C
     bl __builtin_new
     ldr r1, [r5, #4]
     adds r2, r4, #0
-    bl func_08011DC4
+    bl func_08011DA4
     adds r5, r0, #0
     ldr r1, [sp, #4]
     adds r6, r4, #0
@@ -76,7 +76,7 @@ func_0801004C: @ 0x0801004C
 .L080100DE:
     mov r0, sp
     movs r1, #2
-    bl func_08008A68
+    bl func_08008A70
     adds r0, r7, #0
     add sp, #0x1c
     pop {r4, r5, r6, r7}
@@ -91,8 +91,8 @@ func_0801004C: @ 0x0801004C
     .byte 0x40, 0x18, 0x70, 0x47, 0x0C, 0x04, 0x00, 0x03, 0x19, 0x20, 0x70, 0x47, 0x01, 0x48, 0x00, 0x68
     .byte 0x08, 0x30, 0x70, 0x47, 0x0C, 0x04, 0x00, 0x03
 
-    thumb_func_start func_08010158
-func_08010158: @ 0x08010158
+    thumb_func_start func_08010138
+func_08010138: @ 0x08010158
     push {r4, r5, lr}
     adds r4, r0, #0
     adds r5, r1, #0
@@ -105,7 +105,7 @@ func_08010158: @ 0x08010158
     lsls r1, r1, #2
     adds r0, r4, r1
     movs r1, #2
-    bl func_080D7E64
+    bl func_080D761C
     adds r0, r4, #0
     adds r0, #8
     movs r1, #2
@@ -114,7 +114,7 @@ func_08010158: @ 0x08010158
     cmp r0, #0
     beq .L0801018A
     movs r1, #3
-    bl func_080D4480
+    bl func_080D3C38
 .L0801018A:
     adds r0, r4, #0
     adds r1, r5, #0

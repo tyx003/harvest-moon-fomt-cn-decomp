@@ -11,13 +11,13 @@ union Unk_hardware_ent_080D6D98
     } params;
 };
 
-EC Unk_hardware_ent_080D6D98 * func_080D6D98(Unk_hardware_ent_080D6D98 * self, int num, int val);
+EC Unk_hardware_ent_080D6D98 * func_080D6550(Unk_hardware_ent_080D6D98 * self, int num, int val);
 
 struct Unk_hardware_03000404
 {
     Unk_hardware_03000404()
     {
-        unk_00 = func_080D6D98(unk_04, 0x10, 0);
+        unk_00 = func_080D6550(unk_04, 0x10, 0);
         unk_44 = 0;
         unk_48 = 0;
         unk_4C = 0;
@@ -77,7 +77,7 @@ struct Unk_hardware_H
     ~Unk_hardware_H();
 };
 
-EC Unk_hardware_H * func_08007128(Unk_hardware_H * self)
+EC Unk_hardware_H * func_08007130(Unk_hardware_H * self)
 {
     if (gUnk_03000404 == nullptr)
     {
@@ -89,7 +89,7 @@ EC Unk_hardware_H * func_08007128(Unk_hardware_H * self)
     return self;
 }
 
-EC Unk_hardware_H * func_08007174(Unk_hardware_H * self, Unk_hardware_H const & other)
+EC Unk_hardware_H * func_0800717C(Unk_hardware_H * self, Unk_hardware_H const & other)
 {
     gUnk_03000404->unk_4C++;
 
@@ -109,9 +109,9 @@ Unk_hardware_H::~Unk_hardware_H()
     }
 }
 
-EC void func_08007184(Unk_hardware_H * self) ALIAS(_._14Unk_hardware_H);
+EC void func_0800718C(Unk_hardware_H * self) ALIAS(_._14Unk_hardware_H);
 
-EC void func_080071BC(Unk_hardware_H * self, unsigned int from, unsigned int count)
+EC void func_080071C4(Unk_hardware_H * self, unsigned int from, unsigned int count)
 {
     // https://decomp.me/scratch/e4deE (solved, but messy)
 

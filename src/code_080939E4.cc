@@ -11,12 +11,12 @@ struct Unk080939E4
     u32 unk_10;
 };
 
-EC u32 func_08093F20(Unk080939E4 const * self)
+EC u32 func_080939E4(Unk080939E4 const * self)
 {
     return self->unk_0D;
 }
 
-EC u32 func_08093F24(Unk080939E4 const * self)
+EC u32 func_080939E8(Unk080939E4 const * self)
 {
     return self->unk_10;
 }

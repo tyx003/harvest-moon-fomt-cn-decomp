@@ -3,13 +3,13 @@
 @ labels follow the Stan (US) naming; "ours" is this ROM address
 
 @ ============================================================
-@ func_0803242C   stan 0x0803242C   ours 0x080321C0 (rom 0x0321C0)
+@ func_080321C0   stan 0x0803242C   ours 0x080321C0 (rom 0x0321C0)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_0803242C
-	.type func_0803242C, %function
-func_0803242C:
+	.global func_080321C0
+	.type func_080321C0, %function
+func_080321C0:
 	push	{r4, r5, r6, r7, lr}
 	mov	r7, r8
 	push	{r7}
@@ -92,16 +92,16 @@ func_0803242C:
 	pop	{r0}
 	bx	r0
 	.word	0x47702000
-	.size func_0803242C, .-func_0803242C
+	.size func_080321C0, .-func_080321C0
 
 @ ============================================================
-@ func_080324BC   stan 0x080324BC   ours 0x08032250 (rom 0x032250)
+@ func_08032250   stan 0x080324BC   ours 0x08032250 (rom 0x032250)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_080324BC
-	.type func_080324BC, %function
-func_080324BC:
+	.global func_08032250
+	.type func_08032250, %function
+func_08032250:
 	push	{r4, r5, r6, r7, lr}
 	mov	r7, sb
 	mov	r6, r8
@@ -136,7 +136,7 @@ func_080324BC:
 	add	r5, sp, #8
 	mov	r6, r8
 	strb	r6, [r5]
-	bl	func_080A4A00
+	bl	func_080A4438
 	ldr	r0, [r4]
 	ldr	r1, [r0]
 	ldr	r1, [r1, #0x6c]
@@ -152,7 +152,7 @@ func_080324BC:
 	movs	r2, #0
 	strb	r2, [r5]
 	movs	r2, #0
-	bl	func_080A4A00
+	bl	func_080A4438
 	adds	r0, r7, #0
 	adds	r0, #0x88
 	movs	r1, #0
@@ -178,16 +178,16 @@ func_080324BC:
 	pop	{r1}
 	bx	r1
 	.word	0x080E5CF4
-	.size func_080324BC, .-func_080324BC
+	.size func_08032250, .-func_08032250
 
 @ ============================================================
-@ func_08032560   stan 0x08032560   ours 0x080322F4 (rom 0x0322F4)
+@ func_080322F4   stan 0x08032560   ours 0x080322F4 (rom 0x0322F4)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08032560
-	.type func_08032560, %function
-func_08032560:
+	.global func_080322F4
+	.type func_080322F4, %function
+func_080322F4:
 	push	{r4, r5, r6, r7, lr}
 	mov	r7, sb
 	mov	r6, r8
@@ -224,7 +224,7 @@ func_08032560:
 	add	r4, sp, #0xc
 	mov	r6, r8
 	strb	r6, [r4]
-	bl	func_080A49A0
+	bl	func_080A43D8
 	ldr	r0, [r5]
 	ldr	r1, [r0]
 	ldr	r1, [r1, #0x6c]
@@ -241,7 +241,7 @@ func_08032560:
 	movs	r2, #0
 	strb	r2, [r4]
 	movs	r2, #0
-	bl	func_080A4A00
+	bl	func_080A4438
 	adds	r0, r7, #0
 	adds	r0, #0x88
 	movs	r1, #0
@@ -268,16 +268,16 @@ func_08032560:
 	pop	{r1}
 	bx	r1
 	.word	0x080E5CF4
-	.size func_08032560, .-func_08032560
+	.size func_080322F4, .-func_080322F4
 
 @ ============================================================
-@ func_0803260C   stan 0x0803260C   ours 0x080323A0 (rom 0x0323A0)
+@ func_080323A0   stan 0x0803260C   ours 0x080323A0 (rom 0x0323A0)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_0803260C
-	.type func_0803260C, %function
-func_0803260C:
+	.global func_080323A0
+	.type func_080323A0, %function
+func_080323A0:
 	push	{r4, r5, r6, r7, lr}
 	adds	r4, r0, #0
 	adds	r1, r4, #0
@@ -287,7 +287,7 @@ func_0803260C:
 	bne	.L080323C4
 	adds	r0, r4, #0
 	adds	r0, #0x30
-	bl	func_0805E8F0
+	bl	func_0805E634
 	lsls	r0, r0, #0x1e
 	cmp	r0, #0
 	bge	.L080323C8
@@ -315,7 +315,7 @@ func_0803260C:
 	bne	.L080323FE
 	adds	r0, r4, #0
 	adds	r0, #0x70
-	bl	func_0805E8F0
+	bl	func_0805E634
 	adds	r2, r0, #0
 	lsls	r0, r2, #0x1e
 	cmp	r0, #0
@@ -350,16 +350,16 @@ func_0803260C:
 	pop	{r4, r5, r6, r7}
 	pop	{r0}
 	bx	r0
-	.size func_0803260C, .-func_0803260C
+	.size func_080323A0, .-func_080323A0
 
 @ ============================================================
-@ func_08032690   stan 0x08032690   ours 0x08032424 (rom 0x032424)
+@ func_08032424   stan 0x08032690   ours 0x08032424 (rom 0x032424)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08032690
-	.type func_08032690, %function
-func_08032690:
+	.global func_08032424
+	.type func_08032424, %function
+func_08032424:
 	push	{r4, r5, r6, r7, lr}
 	mov	r7, sl
 	mov	r6, sb
@@ -481,7 +481,7 @@ func_08032690:
 	adds	r2, r7, #0
 	adds	r2, #8
 	adds	r0, r5, #0
-	bl	func_080A480C
+	bl	func_080A4244
 	adds	r0, r5, #0
 	adds	r0, #0x3d
 	ldrb	r0, [r0]
@@ -491,7 +491,7 @@ func_08032690:
 	adds	r1, #0x10
 	adds	r0, r5, #0
 	movs	r2, #1
-	bl	func_080A4944
+	bl	func_080A437C
 	b	.L08032550
 .L08032536:
 	adds	r4, r5, #0
@@ -503,7 +503,7 @@ func_08032690:
 	adds	r1, #0x10
 	adds	r0, r5, #0
 	movs	r2, #1
-	bl	func_080A4944
+	bl	func_080A437C
 	movs	r0, #1
 	strb	r0, [r4]
 .L08032550:
@@ -597,7 +597,7 @@ func_08032690:
 	adds	r2, r7, #0
 	adds	r2, #8
 	adds	r0, r5, #0
-	bl	func_080A480C
+	bl	func_080A4244
 	adds	r0, r5, #0
 	adds	r0, #0x3d
 	ldrb	r0, [r0]
@@ -607,7 +607,7 @@ func_08032690:
 	adds	r1, #0x10
 	adds	r0, r5, #0
 	movs	r2, #1
-	bl	func_080A4944
+	bl	func_080A437C
 	b	.L08032632
 .L08032618:
 	adds	r4, r5, #0
@@ -619,7 +619,7 @@ func_08032690:
 	adds	r1, #0x10
 	adds	r0, r5, #0
 	movs	r2, #1
-	bl	func_080A4944
+	bl	func_080A437C
 	movs	r0, #1
 	strb	r0, [r4]
 .L08032632:
@@ -667,7 +667,7 @@ func_08032690:
 	adds	r3, r2, r3
 	str	r4, [sp]
 	ldr	r2, [sp, #0x40]
-	bl	func_0803AE58
+	bl	func_0803ABEC
 .L08032684:
 	add	sp, #0x50
 	pop	{r3, r4, r5}
@@ -677,16 +677,16 @@ func_08032690:
 	pop	{r4, r5, r6, r7}
 	pop	{r0}
 	bx	r0
-	.size func_08032690, .-func_08032690
+	.size func_08032424, .-func_08032424
 
 @ ============================================================
-@ func_08032900   stan 0x08032900   ours 0x08032694 (rom 0x032694)
+@ func_08032694   stan 0x08032900   ours 0x08032694 (rom 0x032694)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08032900
-	.type func_08032900, %function
-func_08032900:
+	.global func_08032694
+	.type func_08032694, %function
+func_08032694:
 	push	{lr}
 	cmp	r0, #2
 	bne	.L080326C0
@@ -714,16 +714,16 @@ func_08032900:
 .L080326C2:
 	pop	{r1}
 	bx	r1
-	.size func_08032900, .-func_08032900
+	.size func_08032694, .-func_08032694
 
 @ ============================================================
-@ func_08032934   stan 0x08032934   ours 0x080326C8 (rom 0x0326C8)
+@ func_080326C8   stan 0x08032934   ours 0x080326C8 (rom 0x0326C8)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08032934
-	.type func_08032934, %function
-func_08032934:
+	.global func_080326C8
+	.type func_080326C8, %function
+func_080326C8:
 	push	{r4, r5, lr}
 	sub	sp, #4
 	adds	r5, r0, #0
@@ -774,7 +774,7 @@ func_08032934:
 	.word	0x00004770
 	.word	0x81416B00
 	.word	0x00004770
-	.size func_08032934, .-func_08032934
+	.size func_080326C8, .-func_080326C8
 
 @ ============================================================
 @ sub_08032770   no stan match   ours 0x08032770 (rom 0x032770)
@@ -804,13 +804,13 @@ sub_08032770:
 	.size sub_08032770, .-sub_08032770
 
 @ ============================================================
-@ func_08032A00   stan 0x08032A00   ours 0x08032794 (rom 0x032794)
+@ func_08032794   stan 0x08032A00   ours 0x08032794 (rom 0x032794)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08032A00
-	.type func_08032A00, %function
-func_08032A00:
+	.global func_08032794
+	.type func_08032794, %function
+func_08032794:
 	push	{r4, lr}
 	sub	sp, #0x10
 	adds	r4, r0, #0
@@ -824,7 +824,7 @@ func_08032A00:
 	adds	r0, r4, #0
 	movs	r2, #6
 	movs	r3, #0x20
-	bl	func_080324BC
+	bl	func_08032250
 	ldr	r0, [pc, #0xc]
 	str	r0, [r4, #4]
 	adds	r0, r4, #0
@@ -833,16 +833,16 @@ func_08032A00:
 	pop	{r1}
 	bx	r1
 	.word	0x080E5CA4
-	.size func_08032A00, .-func_08032A00
+	.size func_08032794, .-func_08032794
 
 @ ============================================================
-@ func_08032A30   stan 0x08032A30   ours 0x080327C4 (rom 0x0327C4)
+@ func_080327C4   stan 0x08032A30   ours 0x080327C4 (rom 0x0327C4)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08032A30
-	.type func_08032A30, %function
-func_08032A30:
+	.global func_080327C4
+	.type func_080327C4, %function
+func_080327C4:
 	push	{lr}
 	adds	r1, r0, #0
 	ldrh	r0, [r1, #0x24]
@@ -864,7 +864,7 @@ func_08032A30:
 .L080327E6:
 	pop	{r0}
 	bx	r0
-	.size func_08032A30, .-func_08032A30
+	.size func_080327C4, .-func_080327C4
 
 @ ============================================================
 @ sub_080327EC   no stan match   ours 0x080327EC (rom 0x0327EC)
@@ -876,7 +876,7 @@ func_08032A30:
 sub_080327EC:
 	push	{lr}
 	adds	r0, #0x30
-	bl	func_0805E894
+	bl	func_0805E5D8
 	pop	{r1}
 	bx	r1
 	.word	0x1C01B500
@@ -914,7 +914,7 @@ sub_08032848:
 	lsls	r4, r2, #0x18
 	lsrs	r4, r4, #0x18
 	adds	r0, #0x70
-	bl	func_0805E860
+	bl	func_0805E5A4
 	adds	r0, r5, #0
 	adds	r0, #0x84
 	movs	r2, #0
@@ -957,7 +957,7 @@ sub_08032898:
 	push	{r4, lr}
 	adds	r4, r0, #0
 	adds	r0, #0x30
-	bl	func_0805E860
+	bl	func_0805E5A4
 	adds	r0, r4, #0
 	adds	r0, #0x44
 	movs	r2, #0
@@ -1053,13 +1053,13 @@ sub_080328FC:
 	.size sub_080328FC, .-sub_080328FC
 
 @ ============================================================
-@ func_08032BB4   stan 0x08032BB4   ours 0x08032948 (rom 0x032948)
+@ func_08032948   stan 0x08032BB4   ours 0x08032948 (rom 0x032948)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08032BB4
-	.type func_08032BB4, %function
-func_08032BB4:
+	.global func_08032948
+	.type func_08032948, %function
+func_08032948:
 	push	{r4, r5, r6, r7, lr}
 	mov	r7, sl
 	mov	r6, sb
@@ -1167,7 +1167,7 @@ func_08032BB4:
 	strb	r6, [r4, #1]
 	ldr	r0, [sp, #0x70]
 	adds	r1, r4, #0
-	bl	func_0809E968
+	bl	func_0809E3A0
 	lsls	r0, r0, #0x18
 	cmp	r0, #0
 	bne	.L08032A34
@@ -1644,7 +1644,7 @@ func_08032BB4:
 	strb	r0, [r4, #1]
 	ldr	r0, [sp, #0x70]
 	adds	r1, r4, #0
-	bl	func_0809E968
+	bl	func_0809E3A0
 	lsls	r0, r0, #0x18
 	cmp	r0, #0
 	bne	.L08032DCE
@@ -1722,7 +1722,7 @@ func_08032BB4:
 	strb	r0, [r4, #1]
 	ldr	r0, [sp, #0x70]
 	adds	r1, r4, #0
-	bl	func_0809E968
+	bl	func_0809E3A0
 	lsls	r0, r0, #0x18
 	cmp	r0, #0
 	bne	.L08032E68
@@ -1748,16 +1748,16 @@ func_08032BB4:
 	pop	{r4, r5, r6, r7}
 	pop	{r1}
 	bx	r1
-	.size func_08032BB4, .-func_08032BB4
+	.size func_08032948, .-func_08032948
 
 @ ============================================================
-@ func_080330F4   stan 0x080330F4   ours 0x08032E88 (rom 0x032E88)
+@ func_08032E88   stan 0x080330F4   ours 0x08032E88 (rom 0x032E88)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_080330F4
-	.type func_080330F4, %function
-func_080330F4:
+	.global func_08032E88
+	.type func_08032E88, %function
+func_08032E88:
 	push	{r4, r5, r6, r7, lr}
 	mov	r7, sl
 	mov	r6, sb
@@ -1942,7 +1942,7 @@ func_080330F4:
 	strb	r3, [r4, #2]
 	ldr	r0, [sp, #0x90]
 	adds	r1, r4, #0
-	bl	func_0809E968
+	bl	func_0809E3A0
 	lsls	r0, r0, #0x18
 	cmp	r0, #0
 	bne	.L08033006
@@ -2039,7 +2039,7 @@ func_080330F4:
 	ldr	r0, [sp, #0x90]
 	adds	r1, r4, #0
 	str	r2, [sp, #0x68]
-	bl	func_0809E968
+	bl	func_0809E3A0
 	lsls	r0, r0, #0x18
 	ldr	r2, [sp, #0x68]
 	cmp	r0, #0
@@ -2112,7 +2112,7 @@ func_080330F4:
 	adds	r1, r5, #0
 	adds	r2, r7, #0
 	movs	r3, #2
-	bl	func_08032BB4
+	bl	func_08032948
 	add	r1, sp, #0xc
 	adds	r0, r4, #0
 	ldm	r0!, {r2, r3}
@@ -2183,7 +2183,7 @@ func_080330F4:
 	adds	r1, r5, #0
 	adds	r2, r7, #0
 	movs	r3, #0x11
-	bl	func_08032BB4
+	bl	func_08032948
 	add	r1, sp, #0xc
 	adds	r0, r4, #0
 	ldm	r0!, {r2, r6}
@@ -2221,7 +2221,7 @@ func_080330F4:
 	adds	r1, r5, #0
 	adds	r2, r7, #0
 	movs	r3, #0x25
-	bl	func_08032BB4
+	bl	func_08032948
 	add	r1, sp, #0xc
 	adds	r0, r4, #0
 	ldm	r0!, {r2, r3}
@@ -2245,7 +2245,7 @@ func_080330F4:
 	adds	r2, r7, #0
 	movs	r3, #2
 .L08033240:
-	bl	func_08032BB4
+	bl	func_08032948
 	add	r1, sp, #0xc
 	adds	r0, r4, #0
 	ldm	r0!, {r2, r6}
@@ -2269,7 +2269,7 @@ func_080330F4:
 	adds	r2, r7, #0
 	movs	r3, #0x11
 .L08033270:
-	bl	func_08032BB4
+	bl	func_08032948
 	add	r1, sp, #0xc
 	adds	r0, r4, #0
 	ldm	r0!, {r3, r4}
@@ -2287,7 +2287,7 @@ func_080330F4:
 	adds	r1, r5, #0
 	adds	r2, r7, #0
 	movs	r3, #0x11
-	bl	func_08032BB4
+	bl	func_08032948
 	add	r1, sp, #0xc
 	adds	r0, r4, #0
 	ldm	r0!, {r2, r3}
@@ -2309,7 +2309,7 @@ func_080330F4:
 	adds	r1, r5, #0
 	adds	r2, r7, #0
 	movs	r3, #2
-	bl	func_08032BB4
+	bl	func_08032948
 	add	r1, sp, #0xc
 	adds	r0, r4, #0
 	ldm	r0!, {r3, r6}
@@ -2332,7 +2332,7 @@ func_080330F4:
 	adds	r1, r5, #0
 	adds	r2, r7, #0
 	movs	r3, #0x25
-	bl	func_08032BB4
+	bl	func_08032948
 	add	r1, sp, #0xc
 	adds	r0, r4, #0
 	ldm	r0!, {r2, r3}
@@ -2351,16 +2351,16 @@ func_080330F4:
 	pop	{r4, r5, r6, r7}
 	pop	{r1}
 	bx	r1
-	.size func_080330F4, .-func_080330F4
+	.size func_08032E88, .-func_08032E88
 
 @ ============================================================
-@ func_08033584   stan 0x08033584   ours 0x08033318 (rom 0x033318)
+@ func_08033318   stan 0x08033584   ours 0x08033318 (rom 0x033318)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08033584
-	.type func_08033584, %function
-func_08033584:
+	.global func_08033318
+	.type func_08033318, %function
+func_08033318:
 	push	{r4, r5, r6, lr}
 	sub	sp, #0x10
 	adds	r4, r0, #0
@@ -2503,16 +2503,16 @@ func_08033584:
 	pop	{r4, r5, r6}
 	pop	{r1}
 	bx	r1
-	.size func_08033584, .-func_08033584
+	.size func_08033318, .-func_08033318
 
 @ ============================================================
-@ func_08033784   stan 0x08033784   ours 0x08033518 (rom 0x033518)
+@ func_08033518   stan 0x08033784   ours 0x08033518 (rom 0x033518)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08033784
-	.type func_08033784, %function
-func_08033784:
+	.global func_08033518
+	.type func_08033518, %function
+func_08033518:
 	push	{r4, lr}
 	adds	r3, r0, #0
 	adds	r4, r2, #0
@@ -2559,16 +2559,16 @@ func_08033784:
 	pop	{r4}
 	pop	{r1}
 	bx	r1
-	.size func_08033784, .-func_08033784
+	.size func_08033518, .-func_08033518
 
 @ ============================================================
-@ func_08033800   stan 0x08033800   ours 0x08033594 (rom 0x033594)
+@ func_08033594   stan 0x08033800   ours 0x08033594 (rom 0x033594)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08033800
-	.type func_08033800, %function
-func_08033800:
+	.global func_08033594
+	.type func_08033594, %function
+func_08033594:
 	push	{r4, lr}
 	adds	r4, r0, #0
 	adds	r0, r1, #0
@@ -2593,16 +2593,16 @@ func_08033800:
 	pop	{r4}
 	pop	{r1}
 	bx	r1
-	.size func_08033800, .-func_08033800
+	.size func_08033594, .-func_08033594
 
 @ ============================================================
-@ func_08033830   stan 0x08033830   ours 0x080335C4 (rom 0x0335C4)
+@ func_080335C4   stan 0x08033830   ours 0x080335C4 (rom 0x0335C4)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08033830
-	.type func_08033830, %function
-func_08033830:
+	.global func_080335C4
+	.type func_080335C4, %function
+func_080335C4:
 	push	{r4, r5, lr}
 	adds	r5, r0, #0
 	adds	r4, r1, #0
@@ -2664,21 +2664,21 @@ func_08033830:
 	pop	{r4, r5}
 	pop	{r1}
 	bx	r1
-	.size func_08033830, .-func_08033830
+	.size func_080335C4, .-func_080335C4
 
 @ ============================================================
-@ func_080338F0   stan 0x080338F0   ours 0x08033684 (rom 0x033684)
+@ func_08033684   stan 0x080338F0   ours 0x08033684 (rom 0x033684)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_080338F0
-	.type func_080338F0, %function
-func_080338F0:
+	.global func_08033684
+	.type func_08033684, %function
+func_08033684:
 	push	{r4, lr}
 	adds	r4, r0, #0
 	movs	r0, #0x80
 	lsls	r0, r0, #2
-	bl	func_080AB788
+	bl	func_080AB1C0
 	movs	r1, #0
 	movs	r2, #0x80
 	lsls	r2, r2, #1
@@ -2691,16 +2691,16 @@ func_080338F0:
 	pop	{r4}
 	pop	{r1}
 	bx	r1
-	.size func_080338F0, .-func_080338F0
+	.size func_08033684, .-func_08033684
 
 @ ============================================================
-@ func_08033914   stan 0x08033914   ours 0x080336A8 (rom 0x0336A8)
+@ func_080336A8   stan 0x08033914   ours 0x080336A8 (rom 0x0336A8)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08033914
-	.type func_08033914, %function
-func_08033914:
+	.global func_080336A8
+	.type func_080336A8, %function
+func_080336A8:
 	movs	r1, #0xc0
 	lsls	r1, r1, #9
 	adds	r0, #1
@@ -2711,16 +2711,16 @@ func_08033914:
 	adds	r0, r0, r1
 	bx	lr
 	movs	r0, r0
-	.size func_08033914, .-func_08033914
+	.size func_080336A8, .-func_080336A8
 
 @ ============================================================
-@ func_08033928   stan 0x08033928   ours 0x080336BC (rom 0x0336BC)
+@ func_080336BC   stan 0x08033928   ours 0x080336BC (rom 0x0336BC)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08033928
-	.type func_08033928, %function
-func_08033928:
+	.global func_080336BC
+	.type func_080336BC, %function
+func_080336BC:
 	push	{r4, r5, r6, r7, lr}
 	mov	r7, r8
 	push	{r7}
@@ -2735,7 +2735,7 @@ func_08033928:
 	ldr	r2, [r0]
 	add	r0, sp, #4
 	adds	r1, r4, #0
-	bl	func_080A03B8
+	bl	func_0809FDF0
 	ldr	r1, [pc, #0x5c]
 	lsls	r0, r6, #1
 	adds	r0, r0, r1
@@ -2754,7 +2754,7 @@ func_08033928:
 	strb	r6, [r0]
 	adds	r0, r4, #0
 	adds	r1, r6, #0
-	bl	func_080A099C
+	bl	func_080A03D4
 	str	r0, [r7, #0x34]
 	movs	r0, #0x87
 	lsls	r0, r0, #3
@@ -2815,7 +2815,7 @@ func_08033928:
 	adds	r0, r7, #0
 	adds	r1, r5, #0
 	mov	r3, r8
-	bl	func_08034180
+	bl	func_08033F14
 	adds	r0, r7, #0
 	add	sp, #0x14
 	pop	{r3}
@@ -2869,7 +2869,7 @@ func_08033928:
 	.word	0x1C287018
 	.word	0xBC02BC30
 	.word	0x00004708
-	.size func_08033928, .-func_08033928
+	.size func_080336BC, .-func_080336BC
 
 @ ============================================================
 @ sub_08033878   no stan match   ours 0x08033878 (rom 0x033878)
@@ -2886,7 +2886,7 @@ sub_08033878:
 	adds	r2, #0x42
 	movs	r1, #1
 	strb	r1, [r2]
-	bl	func_08033B7C
+	bl	func_08033910
 	pop	{r0}
 	bx	r0
 	.word	0x30304903
@@ -2902,13 +2902,13 @@ sub_08033878:
 	.size sub_08033878, .-sub_08033878
 
 @ ============================================================
-@ func_08033B24   stan 0x08033B24   ours 0x080338B8 (rom 0x0338B8)
+@ func_080338B8   stan 0x08033B24   ours 0x080338B8 (rom 0x0338B8)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08033B24
-	.type func_08033B24, %function
-func_08033B24:
+	.global func_080338B8
+	.type func_080338B8, %function
+func_080338B8:
 	push	{r4, r5, r6, lr}
 	sub	sp, #0x18
 	adds	r6, r0, #0
@@ -2938,7 +2938,7 @@ func_08033B24:
 	add	r0, sp, #8
 	adds	r2, r5, #0
 	adds	r3, r4, #0
-	bl	func_080330F4
+	bl	func_08032E88
 	add	r0, sp, #8
 	movs	r1, #0
 	ldrb	r0, [r0]
@@ -2953,35 +2953,35 @@ func_08033B24:
 	pop	{r4, r5, r6}
 	pop	{r1}
 	bx	r1
-	.size func_08033B24, .-func_08033B24
+	.size func_080338B8, .-func_080338B8
 
 @ ============================================================
-@ func_08033B7C   stan 0x08033B7C   ours 0x08033910 (rom 0x033910)
+@ func_08033910   stan 0x08033B7C   ours 0x08033910 (rom 0x033910)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08033B7C
-	.type func_08033B7C, %function
-func_08033B7C:
+	.global func_08033910
+	.type func_08033910, %function
+func_08033910:
 	adds	r0, #0x41
 	movs	r1, #0
 	strb	r1, [r0]
 	bx	lr
-	.size func_08033B7C, .-func_08033B7C
+	.size func_08033910, .-func_08033910
 
 @ ============================================================
-@ func_08033B84   stan 0x08033B84   ours 0x08033918 (rom 0x033918)
+@ func_08033918   stan 0x08033B84   ours 0x08033918 (rom 0x033918)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08033B84
-	.type func_08033B84, %function
-func_08033B84:
+	.global func_08033918
+	.type func_08033918, %function
+func_08033918:
 	push	{lr}
 	ldr	r0, [r0, #0x10]
 	cmp	r0, #0
 	beq	.L08033924
-	bl	func_08034BFC
+	bl	func_08034990
 .L08033924:
 	pop	{r0}
 	bx	r0
@@ -3364,22 +3364,22 @@ func_08033B84:
 	.word	0x46AA46A1
 	.word	0xBC01BCF0
 	.word	0x00004700
-	.size func_08033B84, .-func_08033B84
+	.size func_08033918, .-func_08033918
 
 @ ============================================================
-@ func_08034180   stan 0x08034180   ours 0x08033F14 (rom 0x033F14)
+@ func_08033F14   stan 0x08034180   ours 0x08033F14 (rom 0x033F14)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08034180
-	.type func_08034180, %function
-func_08034180:
+	.global func_08033F14
+	.type func_08033F14, %function
+func_08033F14:
 	push	{r4, r5, r6, r7, lr}
 	adds	r4, r0, #0
 	adds	r7, r1, #0
 	adds	r5, r2, #0
 	adds	r6, r3, #0
-	bl	func_08034248
+	bl	func_08033FDC
 	adds	r1, r0, #0
 	ldrh	r0, [r4, #0x22]
 	cmp	r0, r1
@@ -3487,16 +3487,16 @@ func_08034180:
 	pop	{r4, r5, r6, r7}
 	pop	{r0}
 	bx	r0
-	.size func_08034180, .-func_08034180
+	.size func_08033F14, .-func_08033F14
 
 @ ============================================================
-@ func_08034248   stan 0x08034248   ours 0x08033FDC (rom 0x033FDC)
+@ func_08033FDC   stan 0x08034248   ours 0x08033FDC (rom 0x033FDC)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08034248
-	.type func_08034248, %function
-func_08034248:
+	.global func_08033FDC
+	.type func_08033FDC, %function
+func_08033FDC:
 	ldr	r3, [pc, #0x10]
 	adds	r0, #0x30
 	ldrb	r2, [r0]
@@ -3508,16 +3508,16 @@ func_08034248:
 	ldrh	r0, [r0]
 	bx	lr
 	.word	0x080F0CB0
-	.size func_08034248, .-func_08034248
+	.size func_08033FDC, .-func_08033FDC
 
 @ ============================================================
-@ func_08034260   stan 0x08034260   ours 0x08033FF4 (rom 0x033FF4)
+@ func_08033FF4   stan 0x08034260   ours 0x08033FF4 (rom 0x033FF4)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08034260
-	.type func_08034260, %function
-func_08034260:
+	.global func_08033FF4
+	.type func_08033FF4, %function
+func_08033FF4:
 	push	{r4, r5, r6, r7, lr}
 	sub	sp, #0x1c
 	adds	r6, r0, #0
@@ -3543,7 +3543,7 @@ func_08034260:
 	add	r0, sp, #8
 	adds	r2, r5, #0
 	adds	r3, r4, #0
-	bl	func_080330F4
+	bl	func_08032E88
 	add	r0, sp, #8
 	ldrb	r0, [r0]
 	lsls	r0, r0, #0x1c
@@ -3559,7 +3559,7 @@ func_08034260:
 	adds	r1, #0x30
 	ldrb	r1, [r1]
 	add	r2, sp, #8
-	bl	func_0809E988
+	bl	func_0809E3C0
 	ldr	r1, [pc, #0x18]
 	ldr	r0, [sp, #0x18]
 	ands	r0, r1
@@ -3574,33 +3574,33 @@ func_08034260:
 	pop	{r1}
 	bx	r1
 	.word	0xFFFF0000
-	.size func_08034260, .-func_08034260
+	.size func_08033FF4, .-func_08033FF4
 
 @ ============================================================
-@ func_080342D8   stan 0x080342D8   ours 0x0803406C (rom 0x03406C)
+@ func_0803406C   stan 0x080342D8   ours 0x0803406C (rom 0x03406C)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_080342D8
-	.type func_080342D8, %function
-func_080342D8:
+	.global func_0803406C
+	.type func_0803406C, %function
+func_0803406C:
 	push	{r4, r5, lr}
 	sub	sp, #4
 	adds	r5, r0, #0
 	ldr	r0, [r5, #0x34]
 	bl	sub_0809DD74
-	bl	func_080338F0
+	bl	func_08033684
 	lsls	r0, r0, #0x18
 	cmp	r0, #0
 	beq	.L0803408E
 	adds	r0, r5, #0
-	bl	func_08034260
+	bl	func_08033FF4
 	lsls	r0, r0, #0x18
 	cmp	r0, #0
 	bne	.L080340EA
 .L0803408E:
 	movs	r0, #0xb4
-	bl	func_080AB788
+	bl	func_080AB1C0
 	lsls	r0, r0, #0x10
 	lsrs	r0, r0, #0x10
 	ldr	r2, [pc, #0x58]
@@ -3620,7 +3620,7 @@ func_080342D8:
 	movs	r0, #0x80
 	lsls	r0, r0, #1
 	subs	r0, r0, r1
-	bl	func_080AB788
+	bl	func_080AB1C0
 	lsrs	r0, r0, #6
 	adds	r0, #2
 	lsls	r0, r0, #0x18
@@ -3638,7 +3638,7 @@ func_080342D8:
 	adds	r0, r5, #0
 	movs	r1, #0
 	movs	r3, #0
-	bl	func_08034180
+	bl	func_08033F14
 .L080340EA:
 	add	sp, #4
 	pop	{r4, r5}
@@ -3647,16 +3647,16 @@ func_080342D8:
 	.word	0xFFFF0000
 	.word	0xFF00FFFF
 	.word	0x00FFFFFF
-	.size func_080342D8, .-func_080342D8
+	.size func_0803406C, .-func_0803406C
 
 @ ============================================================
-@ func_0803436C   stan 0x0803436C   ours 0x08034100 (rom 0x034100)
+@ func_08034100   stan 0x0803436C   ours 0x08034100 (rom 0x034100)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_0803436C
-	.type func_0803436C, %function
-func_0803436C:
+	.global func_08034100
+	.type func_08034100, %function
+func_08034100:
 	push	{r4, r5, r6, r7, lr}
 	mov	r7, sl
 	mov	r6, sb
@@ -3677,12 +3677,12 @@ func_0803436C:
 	ldm	r1!, {r4, r5}
 	stm	r2!, {r4, r5}
 	ldrb	r1, [r3]
-	bl	func_0809E994
+	bl	func_0809E3CC
 	ldr	r0, [sp, #0x24]
 	ldr	r1, [r0, #0x3c]
 	mov	r0, sp
 	ldr	r2, [sp, #0x28]
-	bl	func_08033584
+	bl	func_08033318
 	lsls	r0, r0, #0x18
 	cmp	r0, #0
 	bne	.L08034140
@@ -3697,7 +3697,7 @@ func_0803436C:
 	adds	r0, r4, #0
 	mov	r1, sp
 	ldr	r3, [sp, #0x28]
-	bl	func_08033830
+	bl	func_080335C4
 	mov	r0, sp
 	ldrb	r0, [r0]
 	lsls	r0, r0, #0x1c
@@ -3747,7 +3747,7 @@ func_0803436C:
 	movs	r4, #2
 	ldrsh	r3, [r0, r4]
 	adds	r0, r5, #0
-	bl	func_08034BFC
+	bl	func_08034990
 .L080341AE:
 	mov	r0, sp
 	ldrb	r0, [r0]
@@ -4094,16 +4094,16 @@ func_0803436C:
 	pop	{r1}
 	bx	r1
 	.word	0x080F0CF6
-	.size func_0803436C, .-func_0803436C
+	.size func_08034100, .-func_08034100
 
 @ ============================================================
-@ func_08034940   stan 0x08034940   ours 0x080346D4 (rom 0x0346D4)
+@ func_080346D4   stan 0x08034940   ours 0x080346D4 (rom 0x0346D4)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08034940
-	.type func_08034940, %function
-func_08034940:
+	.global func_080346D4
+	.type func_080346D4, %function
+func_080346D4:
 	push	{r4, r5, lr}
 	sub	sp, #0xc
 	adds	r5, r0, #0
@@ -4172,7 +4172,7 @@ func_08034940:
 	adds	r1, r5, #0
 	adds	r1, #0x30
 	ldrb	r1, [r1]
-	bl	func_0809E994
+	bl	func_0809E3CC
 	ldr	r0, [r5, #0x34]
 	add	r1, sp, #8
 	bl	sub_0809E234
@@ -4195,7 +4195,7 @@ func_08034940:
 	lsls	r3, r3, #8
 	adds	r0, r5, #0
 	movs	r1, #1
-	bl	func_08034180
+	bl	func_08033F14
 	movs	r0, #1
 	b	.L0803479E
 	.word	0x01670000
@@ -4208,16 +4208,16 @@ func_08034940:
 	pop	{r4, r5}
 	pop	{r1}
 	bx	r1
-	.size func_08034940, .-func_08034940
+	.size func_080346D4, .-func_080346D4
 
 @ ============================================================
-@ func_08034A14   stan 0x08034A14   ours 0x080347A8 (rom 0x0347A8)
+@ func_080347A8   stan 0x08034A14   ours 0x080347A8 (rom 0x0347A8)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08034A14
-	.type func_08034A14, %function
-func_08034A14:
+	.global func_080347A8
+	.type func_080347A8, %function
+func_080347A8:
 	push	{r4, r5, r6, lr}
 	mov	r6, sb
 	mov	r5, r8
@@ -4242,7 +4242,7 @@ func_08034A14:
 	strb	r6, [r0]
 	mov	r0, r8
 	movs	r2, #3
-	bl	func_080324BC
+	bl	func_08032250
 	ldr	r0, [pc, #0x4c]
 	mov	r1, r8
 	str	r0, [r1, #4]
@@ -4267,7 +4267,7 @@ func_08034A14:
 	str	r4, [sp, #4]
 	add	r4, sp, #8
 	strb	r6, [r4]
-	bl	func_080A4A00
+	bl	func_080A4438
 	mov	r0, r8
 	adds	r0, #0xd0
 	strh	r6, [r0]
@@ -4300,7 +4300,7 @@ func_08034A14:
 	.word	0x80083801
 	.word	0xBC01BC10
 	.word	0x00004700
-	.size func_08034A14, .-func_08034A14
+	.size func_080347A8, .-func_080347A8
 
 @ ============================================================
 @ sub_0803487C   no stan match   ours 0x0803487C (rom 0x03487C)
@@ -4318,7 +4318,7 @@ sub_0803487C:
 	sub	sp, #0x3c
 	adds	r5, r0, #0
 	adds	r4, r1, #0
-	bl	func_08032690
+	bl	func_08032424
 	adds	r0, r5, #0
 	adds	r0, #0xd0
 	ldrh	r0, [r0]
@@ -4409,7 +4409,7 @@ sub_0803487C:
 	adds	r2, r7, #0
 	adds	r2, #8
 	adds	r0, r6, #0
-	bl	func_080A480C
+	bl	func_080A4244
 	adds	r0, r6, #0
 	adds	r0, #0x3d
 	ldrb	r0, [r0]
@@ -4419,7 +4419,7 @@ sub_0803487C:
 	adds	r1, #0x10
 	adds	r0, r6, #0
 	movs	r2, #1
-	bl	func_080A4944
+	bl	func_080A437C
 	b	.L0803497A
 .L08034960:
 	adds	r4, r6, #0
@@ -4431,7 +4431,7 @@ sub_0803487C:
 	adds	r1, #0x10
 	adds	r0, r6, #0
 	movs	r2, #1
-	bl	func_080A4944
+	bl	func_080A437C
 	movs	r0, #1
 	strb	r0, [r4]
 .L0803497A:
@@ -4449,13 +4449,13 @@ sub_0803487C:
 	.size sub_0803487C, .-sub_0803487C
 
 @ ============================================================
-@ func_08034BFC   stan 0x08034BFC   ours 0x08034990 (rom 0x034990)
+@ func_08034990   stan 0x08034BFC   ours 0x08034990 (rom 0x034990)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08034BFC
-	.type func_08034BFC, %function
-func_08034BFC:
+	.global func_08034990
+	.type func_08034990, %function
+func_08034990:
 	push	{r4, r5, r6, lr}
 	adds	r6, r0, #0
 	adds	r4, r2, #0
@@ -4466,7 +4466,7 @@ func_08034BFC:
 	ldrh	r1, [r1]
 	adds	r0, r6, #0
 	adds	r0, #0xb4
-	bl	func_0805E860
+	bl	func_0805E5A4
 	adds	r0, r6, #0
 	adds	r0, #0xc8
 	movs	r2, #0
@@ -4491,7 +4491,7 @@ func_08034BFC:
 	.word	0x78003030
 	.word	0x00004770
 	.word	0x47706900
-	.size func_08034BFC, .-func_08034BFC
+	.size func_08034990, .-func_08034990
 
 @ ============================================================
 @ sub_080349E0   no stan match   ours 0x080349E0 (rom 0x0349E0)
@@ -4508,20 +4508,20 @@ sub_080349E0:
 	adds	r1, #0x30
 	ldrb	r1, [r1]
 	adds	r2, r4, #0
-	bl	func_08033B84
+	bl	func_08033918
 	pop	{r4}
 	pop	{r0}
 	bx	r0
 	.size sub_080349E0, .-sub_080349E0
 
 @ ============================================================
-@ func_08034C64   stan 0x08034C64   ours 0x080349F8 (rom 0x0349F8)
+@ func_080349F8   stan 0x08034C64   ours 0x080349F8 (rom 0x0349F8)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08034C64
-	.type func_08034C64, %function
-func_08034C64:
+	.global func_080349F8
+	.type func_080349F8, %function
+func_080349F8:
 	push	{r4, r5, r6, lr}
 	sub	sp, #8
 	adds	r6, r1, #0
@@ -4558,7 +4558,7 @@ func_08034C64:
 	adds	r0, r4, #0
 	add	r2, sp, #4
 	movs	r3, #0
-	bl	func_080D7ECC
+	bl	func_080D7684
 	subs	r0, r0, r4
 	asrs	r0, r0, #3
 	subs	r0, #1
@@ -4590,7 +4590,7 @@ func_08034C64:
 	pop	{r4, r5, r6}
 	pop	{r1}
 	bx	r1
-	.size func_08034C64, .-func_08034C64
+	.size func_080349F8, .-func_080349F8
 
 @ ============================================================
 @ sub_08034A80   no stan match   ours 0x08034A80 (rom 0x034A80)
@@ -4868,7 +4868,7 @@ sub_08034C94:
 	str	r5, [sp]
 	adds	r0, r4, #0
 	movs	r3, #0
-	bl	func_080D7ECC
+	bl	func_080D7684
 	subs	r0, r0, r4
 	asrs	r0, r0, #3
 	subs	r0, #1
@@ -4951,7 +4951,7 @@ sub_08034C94:
 	str	r3, [sp]
 	adds	r0, r4, #0
 	movs	r3, #0
-	bl	func_080DC96C
+	bl	func_080DC120
 	subs	r0, r0, r4
 	asrs	r0, r0, #3
 	mov	r4, sb

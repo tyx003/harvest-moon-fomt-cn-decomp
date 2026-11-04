@@ -47,10 +47,10 @@ struct HeldItem
     Inner inner;
 };
 
-EC bool func_0800F190(HeldItem const * self);
-EC HeldItem::Kind func_0800F204(HeldItem const * self);
-EC RucksackItem func_0800F294(HeldItem const * self);
-EC void func_0800F390(HeldItem * self);
-EC void func_0800F418(HeldItem * self, RucksackItem rucksack_item);
+EC bool func_0800F170(HeldItem const * self);
+EC HeldItem::Kind func_0800F1E4(HeldItem const * self);
+EC RucksackItem func_0800F274(HeldItem const * self);
+EC void func_0800F370(HeldItem * self);
+EC void func_0800F3F8(HeldItem * self, RucksackItem rucksack_item);
 
 #endif // HELD_ITEM_HH

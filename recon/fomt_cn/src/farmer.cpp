@@ -20,64 +20,64 @@ Farmer::Farmer(char const * arg_1, GameDate const & arg_2)
 {
 }
 
-EC char const * func_0800E4E0(Farmer const & self)
+EC char const * func_0800E4C0(Farmer const & self)
 {
     return self.unk_00;
 }
 
-EC char const * func_0800E4E4(Farmer const & self)
+EC char const * func_0800E4C4(Farmer const & self)
 {
     return self.unk_10;
 }
 
-EC GameDate func_0800E4E8(Farmer const & self)
+EC GameDate func_0800E4C8(Farmer const & self)
 {
     return self.unk_20;
 }
 
-EC unsigned int func_0800E4F0(Farmer const & self)
+EC unsigned int func_0800E4D0(Farmer const & self)
 {
     return self.stamina;
 }
 
-EC unsigned int func_0800E4FC(Farmer const & self)
+EC unsigned int func_0800E4DC(Farmer const & self)
 {
     return self.unk_44_0F / 2;
 }
 
-EC bool func_0800E504(Farmer const & self)
+EC bool func_0800E4E4(Farmer const & self)
 {
     return self.unk_44_0F >= 200;
 }
 
-EC unsigned int func_0800E51C(Farmer const & self)
+EC unsigned int func_0800E4FC(Farmer const & self)
 {
     return self.num_power_berries * 10 + 150;
 }
 
-EC unsigned int func_0800E530(Farmer const & self)
+EC unsigned int func_0800E510(Farmer const & self)
 {
     return self.num_power_berries;
 }
 
-EC bool func_0800E53C(Farmer const & self)
+EC bool func_0800E51C(Farmer const & self)
 {
     return self.unk_44_04;
 }
 
-EC Farmer::ToolLevel const & func_0800E548(Farmer const & self, unsigned int idx)
+EC Farmer::ToolLevel const & func_0800E528(Farmer const & self, unsigned int idx)
 {
     return self.unk_2C[idx];
 }
 
-EC Tool func_0800E550(Farmer const & self, Tool tool)
+EC Tool func_0800E530(Farmer const & self, Tool tool)
 {
     Tool result(tool);
 
     switch (result.GetId())
     {
         case TOOL_IRON_SICKLE:
-            switch (func_0800EF6C(self.unk_2C[1]))
+            switch (func_0800EF4C(self.unk_2C[1]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(TOOL_COPPER_SICKLE);
@@ -94,7 +94,7 @@ EC Tool func_0800E550(Farmer const & self, Tool tool)
             break;
 
         case TOOL_IRON_HOE:
-            switch (func_0800EF6C(self.unk_2C[0]))
+            switch (func_0800EF4C(self.unk_2C[0]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(TOOL_COPPER_HOE);
@@ -111,7 +111,7 @@ EC Tool func_0800E550(Farmer const & self, Tool tool)
             break;
 
         case TOOL_IRON_AXE:
-            switch (func_0800EF6C(self.unk_2C[2]))
+            switch (func_0800EF4C(self.unk_2C[2]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(TOOL_COPPER_AXE);
@@ -128,7 +128,7 @@ EC Tool func_0800E550(Farmer const & self, Tool tool)
             break;
 
         case TOOL_IRON_HAMMER:
-            switch (func_0800EF6C(self.unk_2C[3]))
+            switch (func_0800EF4C(self.unk_2C[3]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(TOOL_COPPER_HAMMER);
@@ -145,7 +145,7 @@ EC Tool func_0800E550(Farmer const & self, Tool tool)
             break;
 
         case TOOL_WATERING_CAN:
-            switch (func_0800EF6C(self.unk_2C[4]))
+            switch (func_0800EF4C(self.unk_2C[4]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(TOOL_COPPER_WATERING_CAN);
@@ -162,7 +162,7 @@ EC Tool func_0800E550(Farmer const & self, Tool tool)
             break;
 
         case TOOL_FISHING_ROD:
-            switch (func_0800EF6C(self.unk_2C[5]))
+            switch (func_0800EF4C(self.unk_2C[5]))
             {
                 case Farmer::ToolLevel::LEVEL_1:
                     return Tool(TOOL_COPPER_FISHING_ROD);
@@ -182,61 +182,61 @@ EC Tool func_0800E550(Farmer const & self, Tool tool)
     return result;
 }
 
-EC ActorLocation func_0800E924(Farmer const & self)
+EC ActorLocation func_0800E904(Farmer const & self)
 {
     return self.location;
 }
 
-EC bool func_0800E934(Farmer const & self)
+EC bool func_0800E914(Farmer const & self)
 {
     return self.unk_44_05;
 }
 
-EC bool func_0800E940(Farmer const & self)
+EC bool func_0800E920(Farmer const & self)
 {
     return self.unk_44_06;
 }
 
-EC unsigned int func_0800E94C(Farmer const & self)
+EC unsigned int func_0800E92C(Farmer const & self)
 {
     return self.unk_44_17;
 }
 
-EC unsigned int func_0800E958(Farmer const & self)
+EC unsigned int func_0800E938(Farmer const & self)
 {
     return self.step_count;
 }
 
-EC unsigned int func_0800E970(Farmer const & self)
+EC unsigned int func_0800E950(Farmer const & self)
 {
     return self.unk_4C_00;
 }
 
-EC unsigned int func_0800E97C(Farmer const & self)
+EC unsigned int func_0800E95C(Farmer const & self)
 {
     return self.unk_4C_07;
 }
 
-EC unsigned int func_0800E988(Farmer const & self)
+EC unsigned int func_0800E968(Farmer const & self)
 {
     return self.unk_4C_0F;
 }
 
-EC unsigned int func_0800E9A0(Farmer const & self)
+EC unsigned int func_0800E980(Farmer const & self)
 {
     return self.unk_50_0D;
 }
 
-EC void func_0800E9A8(Farmer & self, char const * arg_1)
+EC void func_0800E988(Farmer & self, char const * arg_1)
 {
     self.unk_10 = FixedStr<12>(arg_1);
 }
 
-EC void func_0800E9E4(Farmer & self, int increase)
+EC void func_0800E9C4(Farmer & self, int increase)
 {
     if ((int)self.stamina + increase > 0)
     {
-        self.stamina = min_inl<u32 const &>(self.stamina + increase, func_0800E51C(self));
+        self.stamina = min_inl<u32 const &>(self.stamina + increase, func_0800E4FC(self));
     }
     else
     {
@@ -244,17 +244,17 @@ EC void func_0800E9E4(Farmer & self, int increase)
     }
 }
 
-EC void func_0800EA38(Farmer & self, int decrease)
+EC void func_0800EA18(Farmer & self, int decrease)
 {
-    return func_0800E9E4(self, -decrease);
+    return func_0800E9C4(self, -decrease);
 }
 
-EC void func_0800EA44(Farmer & self)
+EC void func_0800EA24(Farmer & self)
 {
-    self.stamina = func_0800E51C(self);
+    self.stamina = func_0800E4FC(self);
 }
 
-EC void func_0800EA68(Farmer & self, int arg_1)
+EC void func_0800EA48(Farmer & self, int arg_1)
 {
     if (arg_1 > 0)
     {
@@ -274,58 +274,58 @@ EC void func_0800EA68(Farmer & self, int arg_1)
     }
 }
 
-EC void func_0800EAD4(Farmer & self, int decrease)
+EC void func_0800EAB4(Farmer & self, int decrease)
 {
-    return func_0800EA68(self, -decrease);
+    return func_0800EA48(self, -decrease);
 }
 
-EC void func_0800EAE0(Farmer & self)
+EC void func_0800EAC0(Farmer & self)
 {
     self.unk_44_0F = 0;
 }
 
-EC void func_0800EAF0(Farmer & self)
+EC void func_0800EAD0(Farmer & self)
 {
     self.unk_44_04 = true;
 }
 
-EC void func_0800EAFC(Farmer & self)
+EC void func_0800EADC(Farmer & self)
 {
     if (self.num_power_berries < 10)
     {
         self.num_power_berries++;
-        func_0800E9E4(self, 10);
+        func_0800E9C4(self, 10);
     }
 }
 
-EC Farmer::ToolLevel & func_0800EB2C(Farmer & self, int idx)
+EC Farmer::ToolLevel & func_0800EB0C(Farmer & self, int idx)
 {
     return self.unk_2C[idx];
 }
 
-EC void func_0800EB34(Farmer & self, ActorLocation const & location)
+EC void func_0800EB14(Farmer & self, ActorLocation const & location)
 {
     self.location = location;
 }
 
-EC unsigned int func_0800EB3C(Farmer & self)
+EC unsigned int func_0800EB1C(Farmer & self)
 {
     if (self.rucksack.HasNoItems())
         return 0;
 
     RucksackItem item;
 
-    if (!func_0800F190(&self.unk_54))
+    if (!func_0800F170(&self.unk_54))
     {
-        switch (func_0800F204(&self.unk_54))
+        switch (func_0800F1E4(&self.unk_54))
         {
             default:
                 return 0;
 
             case HeldItem::KIND_FOOD:
             case HeldItem::KIND_ARTICLE:
-                item = func_0800F294(&self.unk_54);
-                func_0800F390(&self.unk_54);
+                item = func_0800F274(&self.unk_54);
+                func_0800F370(&self.unk_54);
                 break;
         }
     }
@@ -338,12 +338,12 @@ EC unsigned int func_0800EB3C(Farmer & self)
         num_cycles++;
     } while (item.IsEmpty());
 
-    func_0800F418(&self.unk_54, item);
+    func_0800F3F8(&self.unk_54, item);
 
     return num_cycles;
 }
 
-EC unsigned int func_0800EBC4(Farmer & self)
+EC unsigned int func_0800EBA4(Farmer & self)
 {
     /* same as previous func but in reverse order (CycleItemFront rather than CycleItemBack) */
 
@@ -352,17 +352,17 @@ EC unsigned int func_0800EBC4(Farmer & self)
 
     RucksackItem item;
 
-    if (!func_0800F190(&self.unk_54))
+    if (!func_0800F170(&self.unk_54))
     {
-        switch (func_0800F204(&self.unk_54))
+        switch (func_0800F1E4(&self.unk_54))
         {
             default:
                 return 0;
 
             case HeldItem::KIND_FOOD:
             case HeldItem::KIND_ARTICLE:
-                item = func_0800F294(&self.unk_54);
-                func_0800F390(&self.unk_54);
+                item = func_0800F274(&self.unk_54);
+                func_0800F370(&self.unk_54);
                 break;
         }
     }
@@ -375,12 +375,12 @@ EC unsigned int func_0800EBC4(Farmer & self)
         num_cycles++;
     } while (item.IsEmpty());
 
-    func_0800F418(&self.unk_54, item);
+    func_0800F3F8(&self.unk_54, item);
 
     return num_cycles;
 }
 
-EC unsigned int func_0800EC4C(Farmer & self)
+EC unsigned int func_0800EC2C(Farmer & self)
 {
     if (self.rucksack.HasNoTools())
         return 0;
@@ -396,7 +396,7 @@ EC unsigned int func_0800EC4C(Farmer & self)
     return num_cycles;
 }
 
-EC unsigned int func_0800ECB0(Farmer & self)
+EC unsigned int func_0800EC90(Farmer & self)
 {
     if (self.rucksack.HasNoTools())
         return 0;
@@ -412,27 +412,27 @@ EC unsigned int func_0800ECB0(Farmer & self)
     return num_cycles;
 }
 
-EC void func_0800ED14(Farmer & self)
+EC void func_0800ECF4(Farmer & self)
 {
     self.unk_44_05 = true;
 }
 
-EC void func_0800ED20(Farmer & self)
+EC void func_0800ED00(Farmer & self)
 {
     self.unk_44_06 = true;
 }
 
-EC void func_0800ED2C(Farmer & self)
+EC void func_0800ED0C(Farmer & self)
 {
     self.unk_44_06 = false;
 }
 
-EC void func_0800ED3C(Farmer & self, unsigned int arg_1)
+EC void func_0800ED1C(Farmer & self, unsigned int arg_1)
 {
     self.unk_44_17 = arg_1;
 }
 
-EC void func_0800ED54(Farmer & self, int arg_1)
+EC void func_0800ED34(Farmer & self, int arg_1)
 {
     int r2 = self.unk_44_17 - arg_1;
 
@@ -444,7 +444,7 @@ EC void func_0800ED54(Farmer & self, int arg_1)
     self.unk_44_17 = r2;
 }
 
-EC void func_0800ED8C(Farmer & self)
+EC void func_0800ED6C(Farmer & self)
 {
     if (self.step_count < Farmer::MAX_COUNT_STEPS)
     {
@@ -458,7 +458,7 @@ EC void func_0800ED8C(Farmer & self)
     }
 }
 
-EC bool func_0800EE2C(Farmer & self)
+EC bool func_0800EE0C(Farmer & self)
 {
     bool wrap_around = (++self.unk_48_1D) > 4;
 
@@ -468,7 +468,7 @@ EC bool func_0800EE2C(Farmer & self)
     return wrap_around;
 }
 
-EC void func_0800EE60(Farmer & self)
+EC void func_0800EE40(Farmer & self)
 {
     if (self.unk_44_0F == 0)
     {
@@ -491,7 +491,7 @@ EC void func_0800EE60(Farmer & self)
     }
 }
 
-EC bool func_0800EECC(Farmer & self, unsigned int arg_1)
+EC bool func_0800EEAC(Farmer & self, unsigned int arg_1)
 {
     if (self.unk_4C_07 < arg_1)
     {
@@ -502,7 +502,7 @@ EC bool func_0800EECC(Farmer & self, unsigned int arg_1)
     return false;
 }
 
-EC void func_0800EEF8(Farmer & self)
+EC void func_0800EED8(Farmer & self)
 {
     if (self.unk_4C_0F < 1000000000)
     {
@@ -515,27 +515,27 @@ Farmer::ToolLevel::ToolLevel()
 {
 }
 
-EC unsigned int func_0800EF68(Farmer::ToolLevel const & self)
+EC unsigned int func_0800EF48(Farmer::ToolLevel const & self)
 {
     return self.unk_000;
 }
 
-EC unsigned int func_0800EF6C(Farmer::ToolLevel const & self)
+EC unsigned int func_0800EF4C(Farmer::ToolLevel const & self)
 {
     return self.unk_010;
 }
 
-EC bool func_0800EF74(Farmer::ToolLevel const & self)
+EC bool func_0800EF54(Farmer::ToolLevel const & self)
 {
     return self.unk_013 != self.unk_010;
 }
 
-EC void func_0800EF88(Farmer::ToolLevel & self, int arg_1)
+EC void func_0800EF68(Farmer::ToolLevel & self, int arg_1)
 {
     self.unk_000 = min_inl<u32 const &>(self.unk_000 + arg_1, 0xFFFF);
 }
 
-EC void func_0800EFB4(Farmer::ToolLevel & self, unsigned int arg_1)
+EC void func_0800EF94(Farmer::ToolLevel & self, unsigned int arg_1)
 {
     if (self.unk_010 != arg_1)
     {
@@ -543,7 +543,7 @@ EC void func_0800EFB4(Farmer::ToolLevel & self, unsigned int arg_1)
     }
 }
 
-EC void func_0800EFD8(Farmer::ToolLevel & self)
+EC void func_0800EFB8(Farmer::ToolLevel & self)
 {
     self.unk_010 = self.unk_013;
 }

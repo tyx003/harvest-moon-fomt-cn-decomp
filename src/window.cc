@@ -6,8 +6,8 @@
 
 struct WindowImpl;
 
-// 0x08050864 的实现目前还在填充段里（符号名 func_08050AD8）
-extern "C" void func_08050AD8(WindowImpl* self, int id);
+// 0x08050864 的实现目前还在填充段里（符号名 func_08050864）
+extern "C" void func_08050864(WindowImpl* self, int id);
 
 struct Window
 {
@@ -18,5 +18,5 @@ struct Window
 
 void Window::SetSprite(int id)
 {
-    func_08050AD8(impl, id);
+    func_08050864(impl, id);
 }

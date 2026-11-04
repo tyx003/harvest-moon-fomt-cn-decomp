@@ -13,12 +13,12 @@ struct Unk08093E80
     u32 unk_10;
 };
 
-EC u32 func_080943BC(Unk08093E80 const * self)
+EC u32 func_08093E80(Unk08093E80 const * self)
 {
     return self->unk_0D;
 }
 
-EC u32 func_080943C0(Unk08093E80 const * self)
+EC u32 func_08093E84(Unk08093E80 const * self)
 {
     return self->unk_10;
 }

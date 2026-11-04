@@ -3,13 +3,13 @@
 @ labels follow the Stan (US) naming; "ours" is this ROM address
 
 @ ============================================================
-@ func_0800FF8C   stan 0x0800FF8C   ours 0x0800FF6C (rom 0x00FF6C)
+@ func_0800FF6C   stan 0x0800FF8C   ours 0x0800FF6C (rom 0x00FF6C)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_0800FF8C
-	.type func_0800FF8C, %function
-func_0800FF8C:
+	.global func_0800FF6C
+	.type func_0800FF6C, %function
+func_0800FF6C:
 	push	{r4, r5, lr}
 	movs	r1, #0
 	str	r1, [r0]
@@ -44,30 +44,30 @@ func_0800FF8C:
 	.word	0xFFFFFC00
 	.word	0x47706800
 	.word	0x47703004
-	.size func_0800FF8C, .-func_0800FF8C
+	.size func_0800FF6C, .-func_0800FF6C
 
 @ ============================================================
-@ func_0800FFD8   stan 0x0800FFD8   ours 0x0800FFB8 (rom 0x00FFB8)
+@ func_0800FFB8   stan 0x0800FFD8   ours 0x0800FFB8 (rom 0x00FFB8)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_0800FFD8
-	.type func_0800FFD8, %function
-func_0800FFD8:
+	.global func_0800FFB8
+	.type func_0800FFB8, %function
+func_0800FFB8:
 	ldr	r1, [r0]
 	adds	r1, #4
 	adds	r0, r0, r1
 	bx	lr
-	.size func_0800FFD8, .-func_0800FFD8
+	.size func_0800FFB8, .-func_0800FFB8
 
 @ ============================================================
-@ func_0800FFE0   stan 0x0800FFE0   ours 0x0800FFC0 (rom 0x00FFC0)
+@ func_0800FFC0   stan 0x0800FFE0   ours 0x0800FFC0 (rom 0x00FFC0)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_0800FFE0
-	.type func_0800FFE0, %function
-func_0800FFE0:
+	.global func_0800FFC0
+	.type func_0800FFC0, %function
+func_0800FFC0:
 	push	{r4, lr}
 	adds	r4, r0, #0
 	adds	r1, #0x24
@@ -77,16 +77,16 @@ func_0800FFE0:
 	pop	{r4}
 	pop	{r1}
 	bx	r1
-	.size func_0800FFE0, .-func_0800FFE0
+	.size func_0800FFC0, .-func_0800FFC0
 
 @ ============================================================
-@ func_0800FFF4   stan 0x0800FFF4   ours 0x0800FFD4 (rom 0x00FFD4)
+@ func_0800FFD4   stan 0x0800FFF4   ours 0x0800FFD4 (rom 0x00FFD4)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_0800FFF4
-	.type func_0800FFF4, %function
-func_0800FFF4:
+	.global func_0800FFD4
+	.type func_0800FFD4, %function
+func_0800FFD4:
 	push	{lr}
 	adds	r2, r0, #0
 	ldr	r0, [r2]
@@ -104,32 +104,32 @@ func_0800FFF4:
 .L0800FFEE:
 	pop	{r0}
 	bx	r0
-	.size func_0800FFF4, .-func_0800FFF4
+	.size func_0800FFD4, .-func_0800FFD4
 
 @ ============================================================
-@ func_08010014   stan 0x08010014   ours 0x0800FFF4 (rom 0x00FFF4)
+@ func_0800FFF4   stan 0x08010014   ours 0x0800FFF4 (rom 0x00FFF4)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08010014
-	.type func_08010014, %function
-func_08010014:
+	.global func_0800FFF4
+	.type func_0800FFF4, %function
+func_0800FFF4:
 	push	{lr}
 	adds	r0, #0x24
 	movs	r2, #6
 	bl	memcpy
 	pop	{r0}
 	bx	r0
-	.size func_08010014, .-func_08010014
+	.size func_0800FFF4, .-func_0800FFF4
 
 @ ============================================================
-@ func_08010024   stan 0x08010024   ours 0x08010004 (rom 0x010004)
+@ func_08010004   stan 0x08010024   ours 0x08010004 (rom 0x010004)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08010024
-	.type func_08010024, %function
-func_08010024:
+	.global func_08010004
+	.type func_08010004, %function
+func_08010004:
 	push	{r4, r5, lr}
 	adds	r3, r0, #0
 	adds	r5, r3, #4
@@ -152,4 +152,4 @@ func_08010024:
 	pop	{r4, r5}
 	pop	{r0}
 	bx	r0
-	.size func_08010024, .-func_08010024
+	.size func_08010004, .-func_08010004

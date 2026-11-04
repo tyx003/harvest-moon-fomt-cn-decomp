@@ -13,7 +13,7 @@ func_080004C4: @ 0x080004C4
 .L080004D4:
     adds r0, r4, #0
     movs r1, #0
-    bl func_080D100C
+    bl func_080D07C4
     adds r4, #1
     cmp r4, #0xd
     bls .L080004D4
@@ -72,7 +72,7 @@ func_08000540: @ 0x08000540
     push {lr}
     lsls r1, r1, #0x10
     lsrs r1, r1, #0x10
-    bl func_080D101C
+    bl func_080D07D4
     lsls r0, r0, #0x10
     lsrs r0, r0, #0x10
     pop {r1}

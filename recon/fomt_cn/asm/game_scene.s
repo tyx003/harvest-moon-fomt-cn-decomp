@@ -3,19 +3,19 @@
 @ labels follow the Stan (US) naming; "ours" is this ROM address
 
 @ ============================================================
-@ func_0801004C   stan 0x0801004C   ours 0x0801002C (rom 0x01002C)
+@ func_0801002C   stan 0x0801004C   ours 0x0801002C (rom 0x01002C)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_0801004C
-	.type func_0801004C, %function
-func_0801004C:
+	.global func_0801002C
+	.type func_0801002C, %function
+func_0801002C:
 	push	{r4, r5, r6, r7, lr}
 	sub	sp, #0x1c
 	adds	r7, r0, #0
 	adds	r5, r1, #0
 	mov	r0, sp
-	bl	func_08008980
+	bl	func_08008988
 	movs	r1, #0
 	str	r1, [sp, #4]
 	movs	r2, #0xd9
@@ -36,7 +36,7 @@ func_0801004C:
 	bl	sub_080005D4
 	ldr	r1, [r5, #4]
 	adds	r2, r4, #0
-	bl	func_08011DC4
+	bl	func_08011DA4
 	adds	r5, r0, #0
 	ldr	r1, [sp, #4]
 	adds	r6, r4, #0
@@ -83,7 +83,7 @@ func_0801004C:
 .L080100BE:
 	mov	r0, sp
 	movs	r1, #2
-	bl	func_08008A68
+	bl	func_08008A70
 	adds	r0, r7, #0
 	add	sp, #0x1c
 	pop	{r4, r5, r6, r7}
@@ -115,16 +115,16 @@ func_0801004C:
 	.word	0x68004801
 	.word	0x47703008
 	.word	0x0300040C
-	.size func_0801004C, .-func_0801004C
+	.size func_0801002C, .-func_0801002C
 
 @ ============================================================
-@ func_08010158   stan 0x08010158   ours 0x08010138 (rom 0x010138)
+@ func_08010138   stan 0x08010158   ours 0x08010138 (rom 0x010138)
 @ ============================================================
 	.thumb
 	.thumb_func
-	.global func_08010158
-	.type func_08010158, %function
-func_08010158:
+	.global func_08010138
+	.type func_08010138, %function
+func_08010138:
 	push	{r4, r5, lr}
 	adds	r4, r0, #0
 	adds	r5, r1, #0
@@ -137,7 +137,7 @@ func_08010158:
 	lsls	r1, r1, #2
 	adds	r0, r4, r1
 	movs	r1, #2
-	bl	func_080D7E64
+	bl	func_080D761C
 	adds	r0, r4, #0
 	adds	r0, #8
 	movs	r1, #2
@@ -146,7 +146,7 @@ func_08010158:
 	cmp	r0, #0
 	beq	.L0801016A
 	movs	r1, #3
-	bl	func_080D4480
+	bl	func_080D3C38
 .L0801016A:
 	adds	r0, r4, #0
 	adds	r1, r5, #0
@@ -262,4 +262,4 @@ func_08010158:
 	.word	0x000004DC
 	.word	0x00000524
 	.word	0x0300040C
-	.size func_08010158, .-func_08010158
+	.size func_08010138, .-func_08010138

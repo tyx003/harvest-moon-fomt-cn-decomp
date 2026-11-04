@@ -80,7 +80,7 @@ AgbMain:
 	bl	func_080004C4
 	ldr	r1, [pc, #0x90]
 	movs	r0, #0xd
-	bl	func_080D100C
+	bl	func_080D07C4
 	movs	r0, #0x80
 	lsls	r0, r0, #6
 	bl	func_0800050C
@@ -97,7 +97,7 @@ AgbMain:
 .L080001C6:
 	ldr	r1, [pc, #0x6c]
 	movs	r0, #0xc
-	bl	func_080D100C
+	bl	func_080D07C4
 	ldr	r1, [pc, #0x68]
 	ldr	r2, [pc, #0x68]
 	adds	r0, r2, #0
@@ -105,12 +105,12 @@ AgbMain:
 	movs	r0, #0x80
 	lsls	r0, r0, #5
 	bl	func_0800050C
-	bl	func_08008AFC
+	bl	func_08008B04
 	mov	r0, sp
-	bl	func_08008980
+	bl	func_08008988
 	movs	r0, #8
 	bl	sub_080005D4
-	bl	func_080036F8
+	bl	func_08003718
 	add	r1, sp, #8
 	str	r1, [sp, #0x14]
 	str	r0, [sp, #0x18]
@@ -130,7 +130,7 @@ AgbMain:
 .L08000216:
 	mov	r0, sp
 	movs	r1, #2
-	bl	func_08008A68
+	bl	func_08008A70
 	add	sp, #0x1c
 	pop	{r4}
 	pop	{r0}

@@ -16,7 +16,7 @@ extern char const gUnk_080F050F[][5];
 
 #endif
 
-EC char const * func_0800E2E4(Season season)
+EC char const * func_0800E2C4(Season season)
 {
     if (season < NUM_SEASONS)
     {
@@ -26,7 +26,7 @@ EC char const * func_0800E2E4(Season season)
     return gUnk_080F050C;
 }
 
-EC char const * func_0800E304(unsigned int week_day)
+EC char const * func_0800E2E4(unsigned int week_day)
 {
     if (week_day < 7)
     {
@@ -43,7 +43,7 @@ struct Unk_0800E324
     GameTime time;
 };
 
-EC u32 func_0800E324(Unk_0800E324 const & arg_0)
+EC u32 func_0800E304(Unk_0800E324 const & arg_0)
 {
     GameDate const & date = arg_0.date;
     GameTime const & time = arg_0.time;

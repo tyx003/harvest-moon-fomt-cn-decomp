@@ -1,4 +1,4 @@
-// func_080204CC (Dog 每帧更新) 翻译草稿
+// func_08020260 (Dog 每帧更新) 翻译草稿
 // CN 地址 0x08020260，code_entities 对象内偏移 0x46C
 #include "prelude.h"
 
@@ -30,28 +30,28 @@ struct DogEnt : public AActorEntity
     /* +40 */ bool unk_40;
 };
 
-EC void func_080200C4(DogEnt * self, u32 arg);
-EC bool func_08020130(DogEnt * self);
-EC void func_08020170(DogEnt * self, void * bounds);
-EC void func_080211E4(DogEnt * self, u32 anim, u32 facing);
-EC u32 func_08021264(DogEnt * self);
-EC void func_080212C0(DogEnt * self);
-EC void func_08020410(DogEnt * self, u32 arg);
+EC void func_0801FE58(DogEnt * self, u32 arg);
+EC bool func_0801FEC4(DogEnt * self);
+EC void func_0801FF04(DogEnt * self, void * bounds);
+EC void func_08020F78(DogEnt * self, u32 anim, u32 facing);
+EC u32 func_08020FF8(DogEnt * self);
+EC void func_08021054(DogEnt * self);
+EC void func_080201A4(DogEnt * self, u32 arg);
 
 EC u8 gUnk_080F0838[];
-EC void func_080ABA90(SearchArea * area, Box const * box, u32 flag);
-EC void * func_080ABC40(i32 a, i32 b, i32 c, i32 d, SearchArea * area, u32 facing);
-EC void * func_080ABE58(i32 a, i32 b, i32 c, i32 d, SearchArea * area, u32 facing);
-EC u32 func_080AB788(u32 max);
-EC u32 func_080AB7A4(u32 a);
-EC u32 func_080AB82C(u32 a, u32 b);
-EC void func_080323C8(DogEnt * self);
-EC void func_08038398(void * entity, u32 anim, u32 facing);
-EC void func_08038374(void * entity, i32 x, i32 y, u32 anim, u32 facing);
-EC void func_080AB85C(SearchArea * area);
-EC void func_080AB8D0(SearchArea * area);
-EC void func_080AB948(SearchArea * area);
-EC void func_080AB9C4(SearchArea * area);
+EC void func_080AB4C8(SearchArea * area, Box const * box, u32 flag);
+EC void * func_080AB678(i32 a, i32 b, i32 c, i32 d, SearchArea * area, u32 facing);
+EC void * func_080AB890(i32 a, i32 b, i32 c, i32 d, SearchArea * area, u32 facing);
+EC u32 func_080AB1C0(u32 max);
+EC u32 func_080AB1DC(u32 a);
+EC u32 func_080AB264(u32 a, u32 b);
+EC void func_0803215C(DogEnt * self);
+EC void func_0803812C(void * entity, u32 anim, u32 facing);
+EC void func_08038108(void * entity, i32 x, i32 y, u32 anim, u32 facing);
+EC void func_080AB294(SearchArea * area);
+EC void func_080AB308(SearchArea * area);
+EC void func_080AB380(SearchArea * area);
+EC void func_080AB3FC(SearchArea * area);
 
 #define VF40(go, arg) ((void * (*)(GameObject *, u32))(*(void ***)(go))[0x40 / 4])((go), (arg))
 #define VF14(go) ((u32 (*)(GameObject *))(*(void ***)(go))[0x14 / 4])(go)
@@ -74,7 +74,7 @@ static inline void InitArea(SearchArea * area, UnkMap const & map, Box const & b
     area->h = h;
 }
 
-EC void func_080204CC(DogEnt * self)
+EC void func_08020260(DogEnt * self)
 {
     GameObject * game_object = self->game_object;
     Dog * dog = self->dog;
@@ -128,16 +128,16 @@ EC void func_080204CC(DogEnt * self)
     if (e0 != 0 && *(u16 *)((char *)e0 + 4) == map_id)
     {
         Box box = ((AEntity *)e0)->GetBox();
-        func_080ABA90(&area, &box, 1);
+        func_080AB4C8(&area, &box, 1);
     }
 
     if (e1 != 0 && *(u16 *)((char *)e1 + 4) == map_id)
     {
         Box box = ((AEntity *)e1)->GetBox();
-        func_080ABA90(&area, &box, 0);
+        func_080AB4C8(&area, &box, 0);
     }
 
-    func_080211E4(self, func_08021264(self), self->facing);
+    func_08020F78(self, func_08020FF8(self), self->facing);
 
     if (dog->unk_20 != 5)
         goto L_080210A0;
@@ -152,7 +152,7 @@ EC void func_080204CC(DogEnt * self)
     if (*(u16 *)((char *)found + 4) != map_id)
         goto L_080210A0;
 
-    func_08038398(found, self->anim_id, self->facing);
+    func_0803812C(found, self->anim_id, self->facing);
     goto L_080210A0;
 
 L_080206EE:
@@ -160,13 +160,13 @@ L_080206EE:
     if (e0 != 0 && *(u16 *)((char *)e0 + 4) == map_id)
     {
         Box box = ((AEntity *)e0)->GetBox();
-        func_080ABA90(&area, &box, 1);
+        func_080AB4C8(&area, &box, 1);
     }
 
     if (e1 != 0 && *(u16 *)((char *)e1 + 4) == map_id)
     {
         Box box = ((AEntity *)e1)->GetBox();
-        func_080ABA90(&area, &box, 0);
+        func_080AB4C8(&area, &box, 0);
     }
 
     if (*flag)
@@ -188,7 +188,7 @@ L_080206EE:
         i32 v;
         if (area.x1 > area.limit)
         {
-            func_080AB85C(&area);
+            func_080AB294(&area);
             v = area.x1;
         }
         else
@@ -198,7 +198,7 @@ L_080206EE:
         if (v == 0)
         {
             if (area.x1 > area.limit)
-                func_080AB85C(&area);
+                func_080AB294(&area);
             if (area.flag_10)
                 ny += h;
         }
@@ -209,7 +209,7 @@ L_080206EE:
         i32 v;
         if (area.y1 < -area.limit)
         {
-            func_080AB8D0(&area);
+            func_080AB308(&area);
             v = area.y1;
         }
         else
@@ -219,7 +219,7 @@ L_080206EE:
         if (v == 0)
         {
             if (area.y1 < -area.limit)
-                func_080AB8D0(&area);
+                func_080AB308(&area);
             if (area.flag_11)
                 ny -= h;
         }
@@ -230,7 +230,7 @@ L_080206EE:
         i32 v;
         if (area.x2 < -area.limit)
         {
-            func_080AB948(&area);
+            func_080AB380(&area);
             v = area.x2;
         }
         else
@@ -240,7 +240,7 @@ L_080206EE:
         if (v == 0)
         {
             if (area.x2 < -area.limit)
-                func_080AB948(&area);
+                func_080AB380(&area);
             if (area.flag_12)
                 nx -= w;
         }
@@ -251,7 +251,7 @@ L_080206EE:
         i32 v;
         if (area.y2 > area.limit)
         {
-            func_080AB9C4(&area);
+            func_080AB3FC(&area);
             v = area.y2;
         }
         else
@@ -261,7 +261,7 @@ L_080206EE:
         if (v == 0)
         {
             if (area.y2 > area.limit)
-                func_080AB9C4(&area);
+                func_080AB3FC(&area);
             if (area.flag_13)
                 nx += w;
         }
@@ -273,7 +273,7 @@ L_080206EE:
     self->unk_3C = nx;
     self->unk_3E = ny;
     *(u8 *)flag = 1;
-    func_080211E4(self, 0xC, self->facing);
+    func_08020F78(self, 0xC, self->facing);
 
     if (dog->unk_20 != 5)
         goto L_0802089A;
@@ -288,7 +288,7 @@ L_080206EE:
     if (*(u16 *)((char *)found + 4) != map_id)
         goto L_0802089A;
 
-    func_08038398(found, self->anim_id, self->facing);
+    func_0803812C(found, self->anim_id, self->facing);
     goto L_0802089A;
 
 L_0802089A:
@@ -311,28 +311,28 @@ L_0802089A:
             if (vx < 0)
             {
                 if (area.x2 < -area.limit)
-                    func_080AB948(&area);
+                    func_080AB380(&area);
                 if (area.x2 > -0x10)
                     hit = true;
             }
             if (vx > 0)
             {
                 if (area.y2 > area.limit)
-                    func_080AB9C4(&area);
+                    func_080AB3FC(&area);
                 if (area.y2 > 0xF)
                     hit = true;
             }
             if (vy < 0)
             {
                 if (area.y1 < -area.limit)
-                    func_080AB8D0(&area);
+                    func_080AB308(&area);
                 if (area.y1 > -0x10)
                     hit = true;
             }
             if (vy > 0)
             {
                 if (area.x1 > area.limit)
-                    func_080AB85C(&area);
+                    func_080AB294(&area);
                 if (area.x1 > 0xF)
                     hit = true;
             }
@@ -342,7 +342,7 @@ L_0802089A:
             else
                 v--;
         }
-        else if (!*flag && func_08020130(self))
+        else if (!*flag && func_0801FEC4(self))
         {
             if (dog->GetGrowthStage() == 1)
             {
@@ -352,7 +352,7 @@ L_0802089A:
                 {
                     UnkBarnAnimal2C p;
 
-                    func_080200C4(self, 0xA9);
+                    func_0801FE58(self, 0xA9);
                     p.unk_00 = 0;
                     p.unk_02 = 0;
                     dog->method_0809BB9C(&p);
@@ -366,17 +366,17 @@ L_0802089A:
                 u32 k = ((idx - 6) <= 0xE) ? 0 : 1;
                 u32 g = dog->GetGrowthStage();
                 u8 * base = &gUnk_080F0838[g * 0x34 + k * 0x68];
-                i32 r = func_080AB82C((u32)base, 0xD);
+                i32 r = func_080AB264((u32)base, 0xD);
                 u8 * entry = base + r * 4;
-                i32 delay = entry[1] * 0x3C + func_080AB788(entry[2] * 0x3C);
+                i32 delay = entry[1] * 0x3C + func_080AB1C0(entry[2] * 0x3C);
                 u32 facing = self->facing;
-                u32 rnd = func_080AB788(4);
+                u32 rnd = func_080AB1C0(4);
 
                 if (rnd != 0 && rnd != 3)
-                    facing = func_080AB7A4(facing);
+                    facing = func_080AB1DC(facing);
 
                 u->a.unk_02 = (u8)r;
-                func_080211E4(self, r, facing);
+                func_08020F78(self, r, facing);
                 v = (u16)delay;
             }
         }
@@ -424,10 +424,10 @@ L_0802089A:
 
             {
                 u32 facing = self->facing;
-                u32 ret = (u32)func_080ABC40(sx, sy, ex, ey, &area, facing);
+                u32 ret = (u32)func_080AB678(sx, sy, ex, ey, &area, facing);
 
-                func_080211E4(self, 2, ret);
-                t2 = (i32)func_080AB788(0x1E) + 1;
+                func_08020F78(self, 2, ret);
+                t2 = (i32)func_080AB1C0(0x1E) + 1;
                 *(u16 *)((char *)u + 4) = (u16)ex;
                 *(u16 *)((char *)u + 6) = (u16)ey;
             }
@@ -489,10 +489,10 @@ L_0802089A:
                 i32 ex = *(i16 *)((char *)e + 0xA);
                 i32 ey = *(i16 *)((char *)e + 0xE);
                 u32 facing = self->facing;
-                u32 ret = (u32)func_080ABE58(sx, sy, ex, ey, &area, facing);
+                u32 ret = (u32)func_080AB890(sx, sy, ex, ey, &area, facing);
 
-                func_080211E4(self, 2, ret);
-                t3 = (u8)(func_080AB788(0x1E) + 1);
+                func_08020F78(self, 2, ret);
+                t3 = (u8)(func_080AB1C0(0x1E) + 1);
             }
 
             u->a.unk_00 = t0;
@@ -507,7 +507,7 @@ L_0802089A:
         {
             UnkBarnAnimal2C p;
 
-            func_080323C8(self);
+            func_0803215C(self);
             p.unk_00 = 0xB4;
             p.unk_02 = 0;
             dog->method_0809BB48(&p);
@@ -559,10 +559,10 @@ L_0802089A:
 
             {
                 u32 facing = self->facing;
-                u32 ret = (u32)func_080ABC40(sx, sy, ex, ey, &area, facing);
+                u32 ret = (u32)func_080AB678(sx, sy, ex, ey, &area, facing);
 
-                func_080211E4(self, 2, ret);
-                t2 = (i32)func_080AB788(0x1E) + 1;
+                func_08020F78(self, 2, ret);
+                t2 = (i32)func_080AB1C0(0x1E) + 1;
                 *(u16 *)((char *)u + 4) = (u16)ex;
                 *(u16 *)((char *)u + 6) = (u16)ey;
             }
@@ -576,7 +576,7 @@ L_0802089A:
             {
                 UnkBarnAnimal2C p;
 
-                p.unk_00 = (u16)func_080AB788(0x78);
+                p.unk_00 = (u16)func_080AB1C0(0x78);
                 dog->method_0809BB80(&p);
             }
             goto L_08020FD6;
@@ -590,7 +590,7 @@ L_0802089A:
             goto L_080210A0;
         }
 
-        func_080200C4(self, 0xAA);
+        func_0801FE58(self, 0xAA);
 
     L_case3_param:
         {
@@ -619,7 +619,7 @@ L_0802089A:
         if (t0 != 0)
             goto L_case4_store;
 
-        func_080200C4(self, 0xA9);
+        func_0801FE58(self, 0xA9);
 
         {
             UnkBarnAnimal2C_x2 p;
@@ -630,8 +630,8 @@ L_0802089A:
             dog->method_0809BB8C(&p);
         }
 
-        func_080211E4(self, func_08021264(self), self->facing);
-        func_08038374(found, self->x_q16, self->y_q16, self->anim_id, self->facing);
+        func_08020F78(self, func_08020FF8(self), self->facing);
+        func_08038108(found, self->x_q16, self->y_q16, self->anim_id, self->facing);
         goto L_080210A0;
 
     L_case4_store:
@@ -642,7 +642,7 @@ L_0802089A:
         {
             UnkBarnAnimal2C p;
 
-            func_080200C4(self, 0xAA);
+            func_0801FE58(self, 0xAA);
             p.unk_00 = 0xB4;
             p.unk_02 = 0;
             dog->method_0809BB48(&p);
@@ -696,11 +696,11 @@ L_0802089A:
 
             {
                 u32 facing = self->facing;
-                u32 ret = (u32)func_080ABC40(sx, sy, ex, ey, &area, facing);
+                u32 ret = (u32)func_080AB678(sx, sy, ex, ey, &area, facing);
 
-                func_080211E4(self, 2, ret);
-                func_08038398(found, self->anim_id, self->facing);
-                t2 = (i32)func_080AB788(0x1E) + 1;
+                func_08020F78(self, 2, ret);
+                func_0803812C(found, self->anim_id, self->facing);
+                t2 = (i32)func_080AB1C0(0x1E) + 1;
                 *(u16 *)((char *)u + 4) = (u16)ex;
                 *(u16 *)((char *)u + 6) = (u16)ey;
             }
@@ -711,7 +711,7 @@ L_0802089A:
             goto L_080210A0;
 
         L_case5_close:
-            func_080200C4(self, 0xA9);
+            func_0801FE58(self, 0xA9);
             goto L_case5_param;
         }
 
@@ -723,13 +723,13 @@ L_0802089A:
             goto L_080210A0;
         }
 
-        func_080200C4(self, 0xAA);
+        func_0801FE58(self, 0xAA);
 
     L_case5_param:
         {
             UnkBarnAnimal2C p;
 
-            func_080212C0(self);
+            func_08021054(self);
             p.unk_00 = 0xB4;
             p.unk_02 = 0;
             dog->method_0809BB48(&p);
@@ -779,14 +779,14 @@ L_0802089A:
                 }
 
                 {
-                    u32 r = func_080AB788(0xFB);
+                    u32 r = func_080AB1C0(0xFB);
                     u32 adeq = dog->GetAdequacy();
 
                     if (r < 0xFB - adeq)
                     {
                         UnkBarnAnimal2C p;
 
-                        p.unk_00 = (u16)func_080AB788(0xB4);
+                        p.unk_00 = (u16)func_080AB1C0(0xB4);
                         p.unk_02 = 0;
                         dog->method_0809BB48(&p);
                         goto L_08020FD6;
@@ -794,7 +794,7 @@ L_0802089A:
                 }
 
                 u->a.unk_02 = 0;
-                t0 = (u16)(func_080AB788(0x1E) + 1);
+                t0 = (u16)(func_080AB1C0(0x1E) + 1);
                 u->a.unk_00 = t0;
                 goto L_080210A0;
             }
@@ -808,10 +808,10 @@ L_0802089A:
 
             {
                 u32 facing = self->facing;
-                u32 ret = (u32)func_080ABC40(sx, sy, ex, ey, &area, facing);
+                u32 ret = (u32)func_080AB678(sx, sy, ex, ey, &area, facing);
 
-                func_080211E4(self, 2, ret);
-                t0 = (u16)(func_080AB788(0x1E) + 1);
+                func_08020F78(self, 2, ret);
+                t0 = (u16)(func_080AB1C0(0x1E) + 1);
             }
 
         L_case6_store:
@@ -819,8 +819,8 @@ L_0802089A:
             goto L_080210A0;
 
         L_case6_close:
-            func_080200C4(self, 0xD2);
-            func_080211E4(self, 0xB, self->facing);
+            func_0801FE58(self, 0xD2);
+            func_08020F78(self, 0xB, self->facing);
             u->a.unk_02 = 1;
             u->a.unk_00 = 0x24;
             goto L_080210A0;
@@ -839,7 +839,7 @@ L_0802089A:
     }
 
 L_08020FD6:
-    func_080211E4(self, func_08021264(self), self->facing);
+    func_08020F78(self, func_08020FF8(self), self->facing);
     goto L_080210A0;
 
 L_080210A0:
@@ -847,7 +847,7 @@ L_080210A0:
     {
         if (map_id == 2 || VF14(game_object) == map_id)
         {
-            func_08020170(self, *flag ? 0 : &area);
+            func_0801FF04(self, *flag ? 0 : &area);
         }
     }
 

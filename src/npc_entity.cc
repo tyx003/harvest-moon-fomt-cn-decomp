@@ -25,8 +25,8 @@ struct ANpcEntity : public AActorEntity
     /* +44 */ u16 unk_46; /* frozen anim? */
 };
 
-EC void func_08034F00(ANpcEntity * self, int arg_unk_1);
-EC void func_08035380(ANpcEntity & self);
+EC void func_08034C94(ANpcEntity * self, int arg_unk_1);
+EC void func_08035114(ANpcEntity & self);
 
 static inline void TMP_ChangeAnim(ANpcEntity & self, u32 new_anim_id)
 {
@@ -57,7 +57,7 @@ ANpcEntity::ANpcEntity(GameObject * game_object, Npc * npc, u32 arg_3, void cons
 {
     if (this->npc->anim_id == NO_ANIM)
     {
-        func_08034F00(this, true);
+        func_08034C94(this, true);
     }
     else
     {
@@ -88,21 +88,21 @@ ANpcEntity::~ANpcEntity()
     }
 }
 
-EC void func_08034E8C(ANpcEntity & self)
+EC void func_08034C20(ANpcEntity & self)
 {
     self.AActorEntity::vfunc_14();
     self.npc->SetChangedLocation();
 }
 
-EC void func_08034EA0(ANpcEntity & self)
+EC void func_08034C34(ANpcEntity & self)
 {
     self.unk_06 = false;
     self.vfunc_3C(1);
 }
 
-EC void func_08034EB4(ANpcEntity & self)
+EC void func_08034C48(ANpcEntity & self)
 {
-    func_08035380(self);
+    func_08035114(self);
 
     if (self.unk_24 != 0)
         self.unk_24--;
@@ -115,7 +115,7 @@ EC void func_08034EB4(ANpcEntity & self)
     }
 }
 
-EC u32 func_08034EE0(ANpcEntity & self)
+EC u32 func_08034C74(ANpcEntity & self)
 {
     if (self.npc->unk_10 == 0)
         return self.unk_42;
@@ -123,12 +123,12 @@ EC u32 func_08034EE0(ANpcEntity & self)
     return self.npc->unk_10;
 }
 
-EC void func_08034EF8(ANpcEntity & self, u32 unk_arg_1)
+EC void func_08034C8C(ANpcEntity & self, u32 unk_arg_1)
 {
     self.npc->unk_10 = unk_arg_1;
 }
 
-EC NAKED void func_08034F00(ANpcEntity * self, int unk_arg_1)
+EC NAKED void func_08034C94(ANpcEntity * self, int unk_arg_1)
 {
     // https://decomp.me/scratch/hL2sP
 
@@ -211,7 +211,7 @@ EC NAKED void func_08034F00(ANpcEntity * self, int unk_arg_1)
         str r5, [sp]\n\
         adds r0, r4, #0\n\
         movs r3, #0\n\
-        bl func_080D7ECC\n\
+        bl func_080D7684\n\
         subs r0, r0, r4\n\
         asrs r0, r0, #3\n\
         subs r0, #1\n\
@@ -294,7 +294,7 @@ EC NAKED void func_08034F00(ANpcEntity * self, int unk_arg_1)
         str r3, [sp]\n\
         adds r0, r4, #0\n\
         movs r3, #0\n\
-        bl func_080DC96C\n\
+        bl func_080DC120\n\
         subs r0, r0, r4\n\
         asrs r0, r0, #3\n\
         mov r4, sb\n\

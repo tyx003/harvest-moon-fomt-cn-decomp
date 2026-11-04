@@ -12,7 +12,7 @@ AgbMain: @ 0x0800018C
     bl func_080004C4
     ldr r1, .L08000230 @ =func_03000490
     movs r0, #0xd
-    bl func_080D100C
+    bl func_080D07C4
     movs r0, #0x80
     lsls r0, r0, #6
     bl func_0800050C
@@ -29,7 +29,7 @@ AgbMain: @ 0x0800018C
 .L080001C6:
     ldr r1, .L08000234 @ =func_08000240
     movs r0, #0xc
-    bl func_080D100C
+    bl func_080D07C4
     ldr r1, .L08000238 @ =0x04000132
     ldr r2, .L0800023C @ =0x0000C00F
     adds r0, r2, #0
@@ -37,12 +37,12 @@ AgbMain: @ 0x0800018C
     movs r0, #0x80
     lsls r0, r0, #5
     bl func_0800050C
-    bl func_08008AFC
+    bl func_08008B04
     mov r0, sp
-    bl func_08008980
+    bl func_08008988
     movs r0, #8
     bl __builtin_new
-    bl func_080036F8
+    bl func_08003718
     add r1, sp, #8
     str r1, [sp, #0x14]
     str r0, [sp, #0x18]
@@ -62,7 +62,7 @@ AgbMain: @ 0x0800018C
 .L08000216:
     mov r0, sp
     movs r1, #2
-    bl func_08008A68
+    bl func_08008A70
     add sp, #0x1c
     pop {r4}
     pop {r0}
