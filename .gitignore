@@ -47,3 +47,6 @@ analysis/palcmp/
 analysis/*.txt
 analysis/*.bin
 analysis/.diff.txt
+
+# DSH 操作锁文件（不应入库）
+src/.dsh-ops-update-*.lock
