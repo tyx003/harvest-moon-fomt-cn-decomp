@@ -16,20 +16,64 @@ SHA1       12671948b0aafa155237973fc709fc21348c07c7
 
 ## 快速开始
 
+### ⚠ 先准备这三样（都不在仓库里）
+
+仓库只放**源码**。执行 `make` 之前，下面三样必须自备：
+
+| 需要 | 放哪里 | 为什么 |
+|---|---|---|
+| ARM GNU Toolchain + GNU Make | 加进 `PATH` | `arm-none-eabi-as / ld / objcopy` |
+| agbcc 工具链（约 21 MB） | `vendor/` | Makefile 里 `TOOLS := ../../vendor`，C/C++ 编译器在这 |
+| **中文版原版 ROM** | `recon/fomt_cn/rom/HMCN_original.gba` | **构建输入，不是只用来比对**（见下） |
+
+**ROM 为什么是必需输入，而不是可选的对拍样本**
+
+`recon/fomt_cn/assets/*.s` 里有 **4,235 条**
+`.incbin "rom/HMCN_original.gba", <offset>, <length>`，合计从 ROM 直接拷入
+**8,316,472 字节 —— 占整颗 ROM 的 99.1%**。
+
+也就是说：这个仓库目前只有约 **72 KB** 是由源码（C++ / 汇编）真正生成并链接出来的，
+其余全部是从原版逐块搬运。**没有 ROM，汇编器连 assets 都过不了。**
+
+`make compare` 只是顺带用它校验产物（`check-rom` 先比 SHA1，构建后再比一次）。
+所以它同时承担两个角色：**输入** 和 **基准**。
+
 ```bash
+# 1) 把 ROM 放好（SHA1 必须是 12671948b0aafa155237973fc709fc21348c07c7）
+sha1sum recon/fomt_cn/rom/HMCN_original.gba
+
+# 2) 把工具链放到 vendor/，并确保 arm-none-eabi-* 在 PATH 里
+
+# 3) 构建
 cd recon/fomt_cn
 make compare          # 期望输出: hmcn.gba: OK
 ```
 
-只跑账本校验（不需要 ROM）：
+任何一步缺失，`make` 会在 `check-rom` 或汇编阶段直接报错退出，不会产出错误的 ROM。
 
-```bash
-cd analysis
-hm verify             # calls.json 锚点校验
-hm gen --only scripts --check
+---
+
+## 仓库边界
+
+这个仓库**只放能构建出 ROM 的东西**（171 个文件）：
+
+```
+src/  asm/  include/                    参与编译的源码
+recon/fomt_cn/{Makefile,fomt_cn.lds}    构建入口
+recon/fomt_cn/assets/                   4,235 条 incbin 原始字节块
+analysis/{splice_cn_blobs.py,field_cn_blobs.bin,barn_cn_blobs.bin}   混编依赖
+README.md  .gitignore
 ```
 
-工具手册见 [`SKILL.md`](SKILL.md)；反编译操作手册见 [`analysis/METHODOLOGY.md`](analysis/METHODOLOGY.md)。
+**不在仓库里**（本地保留 / 需自备）：
+
+| 内容 | 原因 |
+|---|---|
+| `vendor/` | agbcc 工具链，21 MB 第三方 |
+| `recon/fomt_cn/rom/HMCN_original.gba` | 版权 ROM，构建输入 |
+| `analysis/` 的其余部分 | hm 工具链、数据表、逆向笔记 |
+| `map_editor/` | 独立的地图编辑器工程 |
+| `SKILL.md`、`workingon.md`、`TODO/` | 工具手册与工作记录 |
 
 ---
 
@@ -78,7 +122,7 @@ incbin（`.cn_fill_066`），分界暂时只是 ROM 事实，没有反映到链�
 | `0x080E7A50` | 第一段 ≥8 字符 ASCII | 实测为 `"bad_alloc"`（C++ 运行库串） |
 | `0x080E8AE0` | 英文串区 | 实测含 `"Broken Article"` 等 |
 | `0x080EA2B8` | **物品名区**（kind 0 表第 0 项指向此处） | 解出 `羌普 / 马铃薯 / 黄瓜 / …` |
-| `0x080ED3D8` | 物品表 kind 0：171 项 × 16 B | 代码常量，见 `hm/gen.py` 与 `workingon.md §8.11` |
+| `0x080ED3D8` | 物品表 kind 0：171 项 × 16 B | 由本项目逆向确定 |
 | `0x080EF738` | 物品表 kind 1：95 项 × 12 B | 同上 |
 | `0x080F8230` | 脚本指针表，1329 项 | 代码常量 `hm/gen.py: SCRIPT_TABLE` |
 | `0x08105A24` | 地图表，66 项 × 0x28 | 代码常量 `hm/gen.py: MAP_TABLE` |
@@ -112,17 +156,22 @@ incbin（`.cn_fill_066`），分界暂时只是 ROM 事实，没有反映到链�
 ## 仓库结构
 
 ```
-analysis/          hm 工具链 + 人工数据 + 逆向笔记
-  tools/hm.py      CLI: disasm / show / anchor / diff / stuck / verify / gen
-  hm/              库：rom / disasm / arm / show / diff / gen / text / verify
-  data/curated/    人工维护并带证据的数据（calls.json）
-  data/generated/  由 ROM 重新生成的数据（scripts / maps / glyphs / syscalls）
-  METHODOLOGY.md   反编译操作手册（先读这个）
-recon/fomt_cn/     构建树（Makefile / lds / assets / 编译产物）
-  rom/             构建硬依赖 HMCN_original.gba（不入库）
-src/ include/      参与编译的 C/C++ 源码与头文件
-SKILL.md           工具手册
+src/                         参与编译的 C/C++ 源码（60）
+asm/                         参与编译的汇编（26，含 asm/data/）
+include/                     头文件（47，含 utility/ 与 asm/）
+recon/fomt_cn/
+  Makefile                   构建入口（TOOLS := ../../vendor）
+  fomt_cn.lds                链接脚本，按地址固定每个 .o
+  assets/*.s                 4,235 条 incbin 原始字节块（30）
+analysis/
+  splice_cn_blobs.py         混编脚本（Makefile 会调用）
+  {field,barn}_cn_blobs.bin  混编用的 CN 原始字节块
+README.md  .gitignore
 ```
+
+本地开发还有一批**不入库**的东西：`analysis/` 的其余部分（`hm` 工具链、
+`data/curated`、`data/generated`、逆向笔记）、`map_editor/`、`SKILL.md`、
+`workingon.md`。它们不属于「构建出 ROM」的最小组，所以没有推上去。
 
 ### 当前进度
 
@@ -134,16 +183,18 @@ SKILL.md           工具手册
 | 手写汇编 | 142,620 | 15.2% |
 | 原始二进制 incbin | 751,668 | **80.2%** |
 
-统计方法与口径见 [`analysis/METHODOLOGY.md`](analysis/METHODOLOGY.md) 与
-`workingon.md §8.15`。
+这与上文「只有约 72 KB 由源码生成」是一致的两种口径：
+前者按代码区（`0x08000000..0x080E4E80`）统计，后者按整颗 ROM 统计。
 
 ---
 
 ## 构建依赖
 
-- ARM GNU Toolchain（`arm-none-eabi-as` / `ld` / `objcopy`）
-- GNU Make
-- `vendor/agbcc/`（agbcc，GCC 2.95 系）
-- 合法持有的中文版 ROM，放在 `recon/fomt_cn/rom/HMCN_original.gba`
+| 依赖 | 说明 |
+|---|---|
+| ARM GNU Toolchain | `arm-none-eabi-as` / `ld` / `objcopy`，需在 `PATH` |
+| GNU Make | |
+| agbcc（GCC 2.95 系） | 放在 `vendor/`，约 21 MB，**不入库** |
+| 中文版原版 ROM | 放在 `recon/fomt_cn/rom/HMCN_original.gba`，**不入库** |
 
-构建会先校验 ROM 的 SHA1，不符即拒绝构建（`makefile: check-rom`）。
+构建会先校验 ROM 的 SHA1，不符即拒绝构建（`Makefile: check-rom`）。
