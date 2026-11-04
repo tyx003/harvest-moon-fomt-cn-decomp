@@ -120,7 +120,11 @@ ifeq ($(OS),Windows_NT)
   EXE := .exe
 endif
 AGBCC    := $(TOOLS)/agbcc/bin
-CC1      := $(AGBCC)/old_agbcc$(EXE)
+# Aligned with the reference project (ref/fomt_orig/Makefile:43-46,133):
+#   default C front end = agbcc (new), with a per-file override to old_agbcc
+#   for m4a.c only. This project used to default to old_agbcc for every .c file.
+CC1      := $(AGBCC)/agbcc$(EXE)
+OLD_CC1  := $(AGBCC)/old_agbcc$(EXE)
 CC1PLUS  := $(AGBCC)/agbcp$(EXE)
 CPP      := $(PREFIX)cpp
 INCFLAGS := -I "$(TOOLS)/agbcc/include" -I "$(TOOLS)/libagbc++" -I "$(TOOLS)/libsix/include"
@@ -135,6 +139,9 @@ $(BUILD)/src/%.o: $(ROM_DIR)/src/%.c
 	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS) -o $(BUILD)/src/$*.s
 	@$(TOOLS)/align_sections.sh $(BUILD)/src/$*.s
 	@$(AS) $(ASFLAGS) $(BUILD)/src/$*.s -o $@
+
+# m4a.c is the one file the reference project still builds with the old compiler.
+$(BUILD)/src/m4a.o: CC1 := $(OLD_CC1)
 
 # 混编：C++ 编译 + CN 原始字节拼接（函数清单见 analysis/splice_cn_blobs.py）
 $(BUILD)/src/field.o: $(ROM_DIR)/src/field.cc $(ROM_DIR)/analysis/field_cn_blobs.bin
