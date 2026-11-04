@@ -507,6 +507,43 @@ for off in range(0, len(rom)-4, 2):
 n = sum(1 for a in range(h, next_h, 2) if u16(a) == 0x1E50)
 ```
 
+## §8b 匹配差异（`hm diff`）与卡点记录（`hm stuck`）
+
+### 8b.1 `hm diff --addr <A> [--end <B>]`
+
+把**已构建的 ROM** 与**原始 ROM** 在同一地址区间逐指令对齐，按四类输出差异配色：
+
+```
+kind   指令种类或立即数不同      -> 改 C 写法（类型/控制流/中间变量）
+reg    指令相同、寄存器不同      -> 改变量声明/表达式顺序（或上 permuter）
+order  指令相同、顺序不同        -> 拆表达式、调整依赖顺序
+len    一侧多/少指令             -> 查内联、static、参数个数、函数边界
+```
+
+```bash
+hm diff --addr 0x08050864 --end 0x080508DC            # 彩色
+hm diff --addr 0x080943C0 --no-color                  # 无 ANSI
+```
+
+默认 `--end` = 起始 + 0x100。输出末尾给出一句结论（该改写法还是该调顺序）。
+四类全 0 表示字节一致。
+
+### 8b.2 `hm stuck --unit <片段> [--kind <k>] [--tried <写法>]`
+
+把「为什么卡住」写进 `analysis/data/progress.json` 的 `units[].stuck_kind`
+与 `units[].tried`，避免下次重复试同样的写法。
+
+```bash
+hm stuck --unit '0x08050864' --kind shape --tried '&= ~1'
+hm stuck --unit '0x08050864' --tried 'volatile u8'
+```
+
+`--kind` 取值：`shape` / `alloc` / `sched` / `boundary` / `barrier` / `unknown`。
+`barrier` = 指令种类不同但任何 C 写法都试不出来（当前 `0x080508C8` 属这类）。
+`--unit` 用子串匹配；匹配到多个会报错并列出候选。
+
+> 操作流程、六步落地recipe、编译器事实见 `analysis/METHODOLOGY.md`。
+
 ## §9 排错
 
 ### 9.1 构建红了

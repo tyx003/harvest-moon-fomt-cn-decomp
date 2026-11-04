@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE))
 from hm.rom import Rom
 from hm import disasm as D
 from hm import arm as A
+from hm import diff as DIFF
 from hm.verify import verify_calls
 from hm import gen as GEN
 from hm import render as RENDER
@@ -485,6 +486,80 @@ def cmd_gen(args):
     return rc
 
 
+def _project_build():
+    """Paths to the built ROM and the original, both as hm.rom.Rom."""
+    root = DATA.parent.parent          # DATA = <repo>/analysis/data -> <repo>
+    built = root / "recon" / "fomt_cn" / "hmcn.gba"
+    orig = root / "recon" / "fomt_cn" / "rom" / "HMCN_original.gba"
+    return built, orig
+
+
+def cmd_diff(args):
+    addr = int(args.addr, 0)
+    end = int(args.end, 0) if args.end else None
+    built_p, orig_p = _project_build()
+    if not built_p.exists():
+        print("error: %s missing (build first)" % built_p, file=sys.stderr)
+        return 3
+    if not orig_p.exists():
+        print("error: %s missing" % orig_p, file=sys.stderr)
+        return 3
+    built = Rom(str(built_p))
+    orig = Rom(str(orig_p))
+    if end is None:
+        # default: to the next function start, capped at 0x100 bytes
+        end = addr + 0x100
+    lines, summary = DIFF.compare(built, orig, addr, end, colour=not args.no_color)
+    print("# diff 0x%08X..0x%08X   W = original (target)   B = built" % (addr, end))
+    print("# classes: kind=指令种类/立即数  reg=寄存器分配  order=顺序  len=多/少指令")
+    print()
+    for l in lines:
+        print(l)
+    print()
+    print(("%-8s" + "%6s" * 4) % ("summary", "kind", "reg", "order", "len"))
+    print(("%-8s" + "%6d" * 4) % ("", summary["kind"], summary["reg"],
+                                  summary["order"], summary["len"]))
+    print()
+    print("=> " + DIFF.verdict(summary))
+    return 0
+
+
+def cmd_stuck(args):
+    """Record a stuck reason (and what was tried) for one unit in progress.json."""
+    KINDS = ("shape", "alloc", "sched", "boundary", "barrier", "unknown")
+    if args.kind and args.kind not in KINDS:
+        print("error: --kind must be one of " + "/".join(KINDS), file=sys.stderr)
+        return 3
+    path = DATA / "progress.json"
+    if not path.exists():
+        print("error: %s missing" % path, file=sys.stderr)
+        return 3
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    units = doc.get("units") or []
+    # unit ids look like "func:_call_via_fp@0x080D30F0"; accept any unique substring
+    cands = [u for u in units if args.unit in u.get("unit", "")]
+    if not cands:
+        print("error: no unit contains %r" % args.unit, file=sys.stderr)
+        return 3
+    if len(cands) > 1:
+        print("error: %r matches %d units; be more specific:" % (args.unit, len(cands)),
+              file=sys.stderr)
+        for u in cands[:8]:
+            print("   " + u["unit"], file=sys.stderr)
+        return 3
+    hit = cands[0]
+    if args.kind:
+        hit["stuck_kind"] = args.kind
+    if args.tried:
+        tried = hit.setdefault("tried", [])
+        if args.tried not in tried:
+            tried.append(args.tried)
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("stuck: %s  kind=%s  tried=%s"
+          % (hit["unit"], hit.get("stuck_kind", "-"), len(hit.get("tried", []))))
+    return 0
+
+
 def cmd_verify(args):
     # --todo 不需要 ROM（B1 CI 无 ROM 环境用）
     if args.todo:
@@ -547,6 +622,18 @@ def main(argv=None):
     s = sub.add_parser("verify", help="verify curated/calls.json anchors")
     s.add_argument("--todo", action="store_true", help="list entries needing review")
     s.set_defaults(func=cmd_verify)
+
+    s = sub.add_parser("diff", help="instruction-level diff: built vs original, one function")
+    s.add_argument("--addr", required=True, help="function start address")
+    s.add_argument("--end", help="stop address (default: start + 0x100)")
+    s.add_argument("--no-color", action="store_true", help="plain output, no ANSI colours")
+    s.set_defaults(func=cmd_diff)
+
+    s = sub.add_parser("stuck", help="record why a unit is stuck (progress.json)")
+    s.add_argument("--unit", required=True, help="unit id (suffix match allowed)")
+    s.add_argument("--kind", help="shape | alloc | sched | boundary | barrier | unknown")
+    s.add_argument("--tried", help="a source shape already tried, e.g. '&= ~1'")
+    s.set_defaults(func=cmd_stuck)
 
     args = p.parse_args(argv)
     return args.func(args)

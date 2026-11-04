@@ -1161,6 +1161,10 @@ npc  bachelorette  harvest_sprite  m4a  interrupt  new  scene
 
 ### 8.16 反编译落地流程（已端到端验证）
 
+> 操作细节已整理进 `analysis/METHODOLOGY.md`（单一入口，含 `hm diff` 四类判读）。
+> 本节保留当时的验证记录。
+
+
 以 `0x080943C0..0x080943D8`（6 个 getter，24 字节）为例走通了一遍：
 `make compare` → `hmcn.gba: OK`，ROM SHA1 未变。**首次尝试即字节一致。**
 
