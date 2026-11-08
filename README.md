@@ -102,8 +102,8 @@ README.md  .gitignore
 
 | 生产方式 | 字节 | 占比 |
 |---|---:|---:|
-| C++ 反编译 | 34,636 | 3.7% |
-| 汇编（源码生成） | 127,776 | 13.6% |
+| C++ 反编译 | 34,956 | 3.7% |
+| 汇编（源码生成） | 127,456 | 13.6% |
 | 原始二进制 incbin | **775,188** | **82.7%** |
 
 **由源码生成的合计 162,412 字节**，其中 **21.1% 已反编译成 C++**，其余仍是汇编。
@@ -120,6 +120,7 @@ README.md  .gitignore
 | `src/code_entities/code_entities.cc` | 175 | 21,484 |
 | `src/intro_scene_08000D64.cc` | 1 | 184 |
 | `src/intro_scene_08000F5C.cc` | 1 | 156 |
+| `src/intro_scene_08000E1C.cc` | 1 | 320 |
 
 逐文件说明：
 
@@ -133,6 +134,7 @@ README.md  .gitignore
 | `src/code_entities/code_entities.cc` | `code_entities` 区域的全部 C++ 函数（含 14×14 包围盒 `GetBox`）|
 | `src/intro_scene_08000D64.cc` | `IntroScene_Step`：`switch (ctx->unk_6D28)` 状态机，返回 `SmartPtr` 命令对象 |
 | `src/intro_scene_08000F5C.cc` | `IntroScene_LoadGraphics`：2 次 DMA 填充 + 2 次 LZ 解压 + 4 次写 LCD 影子寄存器 |
+| `src/intro_scene_08000E1C.cc` | `IntroScene_StepLoad`：复位引擎 → 装载图形 → 建子节点挂链表 → 启动 BGM → 每帧 tick 循环 |
 
 另有 `asm/more_items.s`（192 B）位域结构已解出，卡在寄存器分配。
 
@@ -206,7 +208,7 @@ func_08035114:
 |---|---:|---|
 | `0x08000914` | 1104 | 构造函数（纯直线，69 次调用）|
 | `0x08000D64` | 184 | 步进主体 |
-| `0x08000E1C` | 320 | 子步骤 |
+| `0x08000E1C` | 320 | ✅ 装载（`StepLoad`）|
 | `0x08000F5C` | 156 | 子步骤 |
 | `0x08000FF8` | 2528 | 含内部入口 `sub_080010BE`（非对齐）|
 | `0x080019D8` | 2824 | 大函数，96 次调用 |
@@ -250,7 +252,7 @@ func_08035114:
 | `0x0800082C` | 232 | `src/scene_main.cc` | C++ |
 | `0x08000914` | 1104 | `asm/intro_scene_08000914.s` | 汇编（完成度 99%）|
 | `0x08000D64` | 184 | `src/intro_scene_08000D64.cc` | C++ |
-| `0x08000E1C` | 320 | `asm/intro_scene_08000E1C.s` | 汇编 |
+| `0x08000E1C` | 320 | `src/intro_scene_08000E1C.cc` | C++ |
 | `0x08000F5C` | 156 | `src/intro_scene_08000F5C.cc` | C++ |
 | `0x08000FF8` | 2528 | `asm/intro_scene_08000FF8.s` | 汇编 |
 | `0x080019D8` | 2824 | `asm/intro_scene_080019D8.s` | 汇编 |
