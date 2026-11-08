@@ -48,7 +48,17 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/field.o \
               $(BUILD)/game_scene_cn.o \
               $(BUILD)/hardware_cn.o \
-              $(BUILD)/intro_scene_cn.o \
+              $(BUILD)/intro_scene_08000914.o \
+              $(BUILD)/intro_scene_08000D64.o \
+              $(BUILD)/intro_scene_08000E1C.o \
+              $(BUILD)/intro_scene_08000F5C.o \
+              $(BUILD)/intro_scene_08000FF8.o \
+              $(BUILD)/intro_scene_080019D8.o \
+              $(BUILD)/intro_scene_080024E0.o \
+              $(BUILD)/intro_scene_080035E0.o \
+              $(BUILD)/intro_scene_08003718.o \
+              $(BUILD)/intro_scene_0800373C.o \
+              $(BUILD)/intro_scene_0800376C.o \
               $(BUILD)/asm/call_via.o \
               $(BUILD)/src/script_engine.o \
               $(BUILD)/src/sram_proxy_2.o \
