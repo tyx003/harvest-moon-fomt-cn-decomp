@@ -50,7 +50,6 @@ make compare          # 期望输出: hmcn.gba: OK
 src/  asm/  include/                     参与编译的源码
 recon/fomt_cn/{Makefile,fomt_cn.lds}     构建入口
 recon/fomt_cn/assets/                    4,235 条 incbin 原始字节块
-recon/fomt_cn/cn_src/                    11 个 CN 汇编源（尚未拆分的区域，构建必需）
 analysis/{splice_cn_blobs.py,*.bin}      混编依赖
 README.md  .gitignore
 ```

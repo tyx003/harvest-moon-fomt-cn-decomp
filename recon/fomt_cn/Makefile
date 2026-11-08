@@ -41,7 +41,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/scene_main.o \
               $(BUILD)/src/sram_proxy_1.o \
               $(BUILD)/src/barn.o \
-              $(BUILD)/code_actor_0809BFE8_cn.o \
+              $(BUILD)/asm/code_actor_0809BFE8.o \
               $(BUILD)/src/code_entities_080320DC/ce320DC.o \
               $(BUILD)/src/code_entities_08034CEC/f_08035114.o \
               $(BUILD)/src/code_entities_08034CEC/f_0803569C.o \
@@ -269,16 +269,16 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/code_entities/ce_0802D740.o \
               $(BUILD)/src/code_entities/code_entities.o \
               $(BUILD)/src/field.o \
-              $(BUILD)/game_scene_cn.o \
-              $(BUILD)/hardware_cn.o \
-              $(BUILD)/intro_scene_08000914.o \
-              $(BUILD)/intro_scene_08000D64.o \
-              $(BUILD)/intro_scene_08000E1C.o \
-              $(BUILD)/intro_scene_08000F5C.o \
-              $(BUILD)/intro_scene_08000FF8.o \
-              $(BUILD)/intro_scene_080019D8.o \
-              $(BUILD)/intro_scene_080024E0.o \
-              $(BUILD)/intro_scene_080035E0.o \
+              $(BUILD)/asm/game_scene.o \
+              $(BUILD)/asm/hardware.o \
+              $(BUILD)/asm/intro_scene_08000914.o \
+              $(BUILD)/asm/intro_scene_08000D64.o \
+              $(BUILD)/asm/intro_scene_08000E1C.o \
+              $(BUILD)/asm/intro_scene_08000F5C.o \
+              $(BUILD)/asm/intro_scene_08000FF8.o \
+              $(BUILD)/asm/intro_scene_080019D8.o \
+              $(BUILD)/asm/intro_scene_080024E0.o \
+              $(BUILD)/asm/intro_scene_080035E0.o \
               $(BUILD)/src/intro_scene_iface.o \
               $(BUILD)/asm/call_via.o \
               $(BUILD)/src/script_engine.o \

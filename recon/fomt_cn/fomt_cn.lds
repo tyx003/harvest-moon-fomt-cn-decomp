@@ -19,18 +19,18 @@ SECTIONS
     .cn_obj_007 0x0800063C : { */src/sram_proxy_2.o(.text) }
     .cn_obj_008 0x080007EC : { */src/scene.o(.text) }
     .cn_obj_009 0x0800082C : { */src/scene_main.o(.text) }
-    .cn_obj_010_00 0x08000914 : { */intro_scene_08000914.o(.text) }
-    .cn_obj_010_01 0x08000D64 : { */intro_scene_08000D64.o(.text) }
-    .cn_obj_010_02 0x08000E1C : { */intro_scene_08000E1C.o(.text) }
-    .cn_obj_010_03 0x08000F5C : { */intro_scene_08000F5C.o(.text) }
-    .cn_obj_010_04 0x08000FF8 : { */intro_scene_08000FF8.o(.text) }
-    .cn_obj_010_05 0x080019D8 : { */intro_scene_080019D8.o(.text) }
-    .cn_obj_010_06 0x080024E0 : { */intro_scene_080024E0.o(.text) }
-    .cn_obj_010_07 0x080035E0 : { */intro_scene_080035E0.o(.text) }
+    .cn_obj_010_00 0x08000914 : { */asm/intro_scene_08000914.o(.text) }
+    .cn_obj_010_01 0x08000D64 : { */asm/intro_scene_08000D64.o(.text) }
+    .cn_obj_010_02 0x08000E1C : { */asm/intro_scene_08000E1C.o(.text) }
+    .cn_obj_010_03 0x08000F5C : { */asm/intro_scene_08000F5C.o(.text) }
+    .cn_obj_010_04 0x08000FF8 : { */asm/intro_scene_08000FF8.o(.text) }
+    .cn_obj_010_05 0x080019D8 : { */asm/intro_scene_080019D8.o(.text) }
+    .cn_obj_010_06 0x080024E0 : { */asm/intro_scene_080024E0.o(.text) }
+    .cn_obj_010_07 0x080035E0 : { */asm/intro_scene_080035E0.o(.text) }
     .cn_obj_010_08 0x08003718 : { */src/intro_scene_iface.o(.text) }
     .cn_fill_011 0x080037A8 : { *(.cn_fill_011) }
     .cn_obj_012 0x08007130 : { */hw_08007130.o(.text) }
-    .cn_obj_013 0x08007374 : { */hardware_cn.o(.text) }
+    .cn_obj_013 0x08007374 : { */asm/hardware.o(.text) }
     .cn_obj_014 0x08009A50 : { */src/farm.o(.text) }
     .cn_obj_015 0x08009F94 : { */src/field.o(.text) }
     .cn_obj_016 0x0800B0BC : { */src/shipping_bin.o(.text) }
@@ -49,7 +49,7 @@ SECTIONS
     .cn_obj_029 0x0800F150 : { */src/held_item.o(.text) }
     .cn_obj_030 0x0800F554 : { */src/rucksack.o(.text) }
     .cn_obj_031 0x0800FF6C : { */asm/more_items.o(.text) }
-    .cn_obj_032 0x0801002C : { */game_scene_cn.o(.text) }
+    .cn_obj_032 0x0801002C : { */asm/game_scene.o(.text) }
     .cn_fill_033 0x08010328 : { *(.cn_fill_033) }
     .cn_obj_034 0x0801FB0C : { */src/entity.o(.text) }
     .cn_obj_035 0x0801FDAC : { */src/code_entity_08020018.o(.text) }
@@ -333,7 +333,7 @@ SECTIONS
     .cn_obj_052 0x0809B780 : { */src/cow.o(.text) }
     .cn_obj_053 0x0809B8CC : { */src/sheep.o(.text) }
     .cn_obj_054 0x0809BA20 : { */src/code_actor_0809BFE8.o(.text) }
-    .cn_obj_055 0x0809BAD8 : { */code_actor_0809BFE8_cn.o(.text) }
+    .cn_obj_055 0x0809BAD8 : { */asm/code_actor_0809BFE8.o(.text) }
     .cn_obj_056 0x0809DD0C : { */src/npc.o(.text) }
     .cn_obj_057 0x0809DE90 : { */src/bachelorette.o(.text) }
     .cn_obj_058 0x0809E060 : { */src/harvest_sprite.o(.text) }
