@@ -51,7 +51,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/intro_scene_cn.o \
               $(BUILD)/asm/call_via.o \
               $(BUILD)/src/script_engine.o \
-              $(BUILD)/sram_proxy_2_cn.o \
+              $(BUILD)/src/sram_proxy_2.o \
               $(BUILD)/src/actor.o \
               $(BUILD)/src/animal.o \
               $(BUILD)/src/bachelorette.o \

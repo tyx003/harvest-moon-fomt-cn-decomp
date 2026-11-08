@@ -21,9 +21,9 @@ extern "C"
 extern u16 gSramAccessError;    // SRAM 访问错误标志
 extern u8 gSaveMagic[];   // 存档头魔数（0x20 字节）
 
-// 底层 SRAM 读写（在 src/interrupt.cc 里实现）
-void func_080006E4(u8 * save, void * dst, u32 offset, u32 size);       // 读
-void func_080006A4(u8 * save, u32 offset, const void * src, u32 size); // 写
+// 底层 SRAM 读写（在 src/sram_proxy_2.cc 里实现）
+bool func_080006E4(u8 * save, void * dst, u32 offset, u32 size);       // 读
+bool func_080006A4(u8 * save, u32 offset, const void * src, u32 size); // 写
 
 // 下面的函数用可读名字书写，但符号名必须保持原样（其它文件按 func_xxxxxxxx 调用）
 bool SaveSlot_Validate(u8 * save) asm("func_080002E0");
