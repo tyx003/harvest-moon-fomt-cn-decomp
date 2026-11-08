@@ -104,7 +104,7 @@ SECTIONS
     .cn_obj_ce_0802DC28 0x0802DC28 : { */src/code_entities/code_entities.o(.ce_0802DC28) }
     .cn_obj_ce_0802DE90 0x0802DE90 : { */src/code_entities/code_entities.o(.text) }
     .cn_obj_037 0x08031E70 : { */src/entity_actor.o(.text) }
-    .cn_obj_038 0x080321C0 : { */src/code_entities_080320DC.o(.text) }
+    .cn_obj_038 0x080321C0 : { */src/code_entities_080320DC/ce320DC.o(.text) }
     .cn_obj_039 0x08034A80 : { */src/npc_entity.o(.text) }
     .cn_obj_040 0x08035114 : { */src/code_entities_08034CEC.o(.text) }
     .cn_fill_041 0x0803A638 : { *(.cn_fill_041) }

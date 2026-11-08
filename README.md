@@ -211,7 +211,7 @@ incbin（`.cn_fill_066`），分界暂时只是 ROM 事实，没有反映到链�
 | `0x0802D740` | 1256 | `src/code_entities/ce_0802D740.s` | 汇编 |
 | `0x0802DC28` | 616 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802DE90` | 16352 | `src/code_entities/code_entities.cc` | C++ |
-| `0x080321C0` | 10432 | `src/code_entities_080320DC.cc` | 混合 0/1 |
+| `0x080321C0` | 10432 | `src/code_entities_080320DC/ce320DC.s` | 汇编 |
 | `0x08034A80` | 1684 | `src/npc_entity.cc` | C++ |
 | `0x08035114` | 21796 | `src/code_entities_08034CEC.cc` | 混合 0/1 |
 | `0x0803EB08` | 2632 | `src/script_engine.cc` | C++ |
