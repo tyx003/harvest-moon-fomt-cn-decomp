@@ -7,6 +7,7 @@
 //   SoftResetHandler @ 0x08000240..0x080002C4  (132 B)  软复位处理
 //
 // 被调函数的符号名用 asm() 标签保留 func_080XXXXX；这里一律用语义名。
+// 名字的置信度见每处的注释。
 
 extern "C"
 {
@@ -16,15 +17,20 @@ void IrqSetHandler(u32 irq, u32 fn) asm("func_080D07C4");
 u16 IrqAcknowledge(u16 mask) asm("func_0800050C");
 u16 IrqDisableMask(u16 mask) asm("func_08000528");
 
-// --- 按键状态对象 -------------------------------------------------------
-void KeyState_Init(void * keys) asm("func_08000640");
-bool KeyState_IsReady(void * keys) asm("func_080002E0");
-void KeyState_InitDefault(void * keys) asm("func_08000358");
+// --- 存档（定义在 src/sram_proxy_1.cc / sram_proxy_2.cc）----------------
+u8 * SaveSram_Init(u8 * save) asm("func_08000640");
+bool SaveSlot_Validate(u8 * save) asm("func_080002E0");
+void SaveSlot_InitHeader(u8 * save) asm("func_08000358");
 
-// --- 图形 / 主对象 ------------------------------------------------------
-void GfxInit(void) asm("func_08008B04");
-void MainObj_Construct(void * self) asm("func_08008988");
-void MainObj_Shutdown(void * self, u32 mode) asm("func_08008A70");
+// --- 声音（实现在 asm/hardware.s，未反编译）-----------------------------
+//   ＊ 高置信度：内部调用 m4aSoundInit / m4aSoundVSyncOff
+void SoundInit(void) asm("func_08008B04");
+
+// --- 引擎主对象（实现在 asm/hardware.s，未反编译）-----------------------
+//   ＊ 中置信度：0x08008988 用 __builtin_new(0x6C) 建对象存进 *self；
+//     0x08008A70 按 mode 拆掉它
+void Engine_Construct(void * self) asm("func_08008988");
+void Engine_Destroy(void * self, u32 mode) asm("func_08008A70");
 
 // --- 场景 ---------------------------------------------------------------
 void SceneMain_Run(void * ptr) asm("func_0800082C");
@@ -55,10 +61,10 @@ static void SoftResetHandler(void) asm("func_08000240");
 // 拆开会导致槽位顺序错乱，且 back/self 未被本函数读取会被优化掉。
 struct MainCtx
 {
-    u32 owner;      // +00  主对象本体
+    u32 owner;      // +00  引擎主对象本体
     void * keep;    // +04  智能指针（持有任务对象）
     void * zero;    // +08  智能指针（初始为空，结尾释放）
-    u32 obj[2];     // +0C  按键状态对象
+    u8 save[8];     // +0C  存档槽缓冲（交给 SaveSram_* / SaveSlot_* 处理）
     void * back;    // +14  指向 zero，供回调回写
     void * self;    // +18  任务对象的第二份引用
 };
@@ -75,16 +81,17 @@ void AgbMain(void)
     IrqSetHandler(0xD, (u32)VBlankHandler);   // VBlank → 13 号
     IrqAcknowledge(0x2000);
 
-    KeyState_Init(ctx.obj);
-    if (!KeyState_IsReady(ctx.obj))
-        KeyState_InitDefault(ctx.obj);
+    // 存档系统开机流程：把存档区初始化出来，校验；坏了就重写头
+    SaveSram_Init(ctx.save);
+    if (!SaveSlot_Validate(ctx.save))
+        SaveSlot_InitHeader(ctx.save);
 
     IrqSetHandler(0xC, (u32)SoftResetHandler); // 软复位 → 12 号
     REG_KEYCNT = 0xC00F;                       // L+R+Select+Start，全按下才触发
     IrqAcknowledge(0x1000);
-    GfxInit();
+    SoundInit();
 
-    MainObj_Construct(&ctx.owner);
+    Engine_Construct(&ctx.owner);
 
     obj = IntroScene_Create(__builtin_new(8));
     ctx.back = &ctx.zero;
@@ -98,7 +105,7 @@ void AgbMain(void)
     if (ctx.zero != nullptr)
         ((void (*)(void *, u32)) * (void **)(*(u32 *)ctx.zero + 8))(ctx.zero, 3);
 
-    MainObj_Shutdown(&ctx.owner, 2);
+    Engine_Destroy(&ctx.owner, 2);
 }
 
 static void SoftResetHandler(void)

@@ -363,6 +363,9 @@ INCFLAGS := -I "$(TOOLS)/agbcc/include" -I "$(TOOLS)/libagbc++" -I "$(TOOLS)/lib
 CPPFLAGS := $(INCFLAGS) -iquote $(ROM_DIR) -iquote $(ROM_DIR)/include -Wno-trigraphs -fno-exceptions
 CFLAGS   := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm
 CXXFLAGS := -quiet -fno-exceptions -fno-rtti -fvtable-thunks $(CFLAGS)
+# 合并后的 .cc 需要 -fpermissive（跨文件声明统一成 void* 会产生大量
+# "隐式 void* 转换" 警告），且不能 -Werror。代码生成不受影响。
+CXXFLAGS_LENIENT := $(subst -Werror,,$(CXXFLAGS)) -fpermissive
 ASFLAGS  := $(INCFLAGS) -I $(ROM_DIR) -I $(ROM_DIR)/include -mcpu=arm7tdmi
 
 $(BUILD)/src/%.o: $(ROM_DIR)/src/%.c
@@ -391,6 +394,16 @@ $(BUILD)/src/barn.o: $(ROM_DIR)/src/barn.cc $(ROM_DIR)/analysis/barn_cn_blobs.bi
 	@$(TOOLS)/align_sections.sh $(BUILD)/src/barn_raw.s
 	@python $(ROM_DIR)/analysis/splice_cn_blobs.py barn $(BUILD)/src/barn_raw.s $(BUILD)/src/barn.s $(ROM_DIR)/analysis/barn_cn_blobs.bin
 	@$(AS) $(ASFLAGS) $(BUILD)/src/barn.s -o $@
+
+
+# code_entities_08034CEC：同一目标名可能来自 .s（占位）或 .cc（已反编译），
+# 两个模式规则并存时 make 会按 .s 优先（先定义者），所以这里显式指定 .cc 优先。
+$(BUILD)/src/code_entities_08034CEC/%.o: $(ROM_DIR)/src/code_entities_08034CEC/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/code_entities_08034CEC/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_entities_08034CEC/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_entities_08034CEC/$*.s -o $@
 
 $(BUILD)/src/%.o: $(ROM_DIR)/src/%.cc
 	@mkdir -p $(dir $@)

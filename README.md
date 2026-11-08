@@ -102,11 +102,11 @@ README.md  .gitignore
 
 | 生产方式 | 字节 | 占比 |
 |---|---:|---:|
-| C++ 反编译 | 34,956 | 3.7% |
-| 汇编（源码生成） | 127,456 | 13.6% |
+| C++ 反编译 | 42,216 | 4.5% |
+| 汇编（源码生成） | 120,196 | 12.8% |
 | 原始二进制 incbin | **775,188** | **82.7%** |
 
-**由源码生成的合计 162,412 字节**，其中 **21.1% 已反编译成 C++**，其余仍是汇编。
+**由源码生成的合计 162,412 字节**，其中 **26.0% 已反编译成 C++**，其余仍是汇编。
 
 ### 已反编译并逐字节匹配
 
@@ -121,6 +121,7 @@ README.md  .gitignore
 | `src/intro_scene_08000D64.cc` | 1 | 184 |
 | `src/intro_scene_08000F5C.cc` | 1 | 156 |
 | `src/intro_scene_08000E1C.cc` | 1 | 320 |
+| `src/code_entities_08034CEC/f_*.cc` | 151 | 7,260 |
 
 逐文件说明：
 
@@ -153,10 +154,10 @@ README.md  .gitignore
 |---|---:|---:|---|
 | `src/code_entities/` | 23 | 38 | 已按段拆开，逐个可替换 |
 | `src/code_entities_080320DC/` | 1 | 31 | 整段一个对象 |
-| `src/code_entities_08034CEC/` | 201 | 201 | 已按 ROM 字节切成函数块 |
+| `src/code_entities_08034CEC/` | 50 | 50 | 已切成 201 块，**151 块已转 C++** |
 | `asm/` | 17 | 15 | hardware / code_actor / intro_scene 等 |
 
-**汇编剩余合计 285 个函数。**
+**汇编剩余合计 134 个函数。**
 
 ## 区域拆分
 
@@ -336,7 +337,7 @@ func_08035114:
 | `0x0802DE90` | 16352 | `src/code_entities/code_entities.cc` | C++ |
 | `0x080321C0` | 10432 | `src/code_entities_080320DC/ce320DC.s` | 汇编 |
 | `0x08034A80` | 1684 | `src/npc_entity.cc` | C++ |
-| `0x08035114` | 21796 | `src/code_entities_08034CEC/` | 汇编（201 个块）|
+| `0x08035114` | 21796 | `src/code_entities_08034CEC/` | 混合（151 C++ / 50 汇编）|
 | `0x0803EB08` | 2632 | `src/script_engine.cc` | C++ |
 | `0x08050AE8` | 48 | `src/window_a.cc` | C++ |
 | `0x08050BDC` | 12 | `src/window.cc` | C++ |

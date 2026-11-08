@@ -7833,3 +7833,85 @@
 	.set vtable_unk_080E85DC, 0x080E7A7C
 	.global vtable_unk_080E85E8
 	.set vtable_unk_080E85E8, 0x080E7A88
+
+@ --- 反编译批次钉住的 ROM 真地址（analysis/out/collect_set2.py 生成）---
+	.global d_080F12DC
+	.set d_080F12DC, 0x080F12DC
+	.global d_080F181C
+	.set d_080F181C, 0x080F181C
+	.global d_080F2068
+	.set d_080F2068, 0x080F2068
+	.global d_080F421C
+	.set d_080F421C, 0x080F421C
+	.global d_080F45D0
+	.set d_080F45D0, 0x080F45D0
+	.global d_080F4D9C
+	.set d_080F4D9C, 0x080F4D9C
+	.global d_080F5BCC
+	.set d_080F5BCC, 0x080F5BCC
+	.global d_080F5F20
+	.set d_080F5F20, 0x080F5F20
+	.global d_080F6AF0
+	.set d_080F6AF0, 0x080F6AF0
+	.global d_080F7058
+	.set d_080F7058, 0x080F7058
+	.global d_080F7A18
+	.set d_080F7A18, 0x080F7A18
+	.global d_080F7ED4
+	.set d_080F7ED4, 0x080F7ED4
+	.global gUnk_080F0F0E
+	.set gUnk_080F0F0E, 0x080F0F0E
+	.global gUnk_080F0F22
+	.set gUnk_080F0F22, 0x080F0F22
+	.global gUnk_080F0F32
+	.set gUnk_080F0F32, 0x080F0F32
+	.global vtable_080E62D8
+	.set vtable_080E62D8, 0x080E62D8
+	.global vtable_080E6318
+	.set vtable_080E6318, 0x080E6318
+	.global vtable_080E6358
+	.set vtable_080E6358, 0x080E6358
+	.global vtable_080E6398
+	.set vtable_080E6398, 0x080E6398
+	.global vtable_080E63D8
+	.set vtable_080E63D8, 0x080E63D8
+	.global vtable_080E6418
+	.set vtable_080E6418, 0x080E6418
+	.global vtable_080E6458
+	.set vtable_080E6458, 0x080E6458
+	.global vtable_080E6498
+	.set vtable_080E6498, 0x080E6498
+	.global vtable_080E64D8
+	.set vtable_080E64D8, 0x080E64D8
+	.global vtable_080E6518
+	.set vtable_080E6518, 0x080E6518
+	.global vtable_080E6558
+	.set vtable_080E6558, 0x080E6558
+	.global vtable_080E6598
+	.set vtable_080E6598, 0x080E6598
+	.global vtable_080E65D8
+	.set vtable_080E65D8, 0x080E65D8
+
+@ --- 自动补齐的地址别名 ---
+	.global func_080200C4
+	.set func_080200C4, 0x080200C4
+	.global func_08031F44
+	.set func_08031F44, 0x08031F44
+	.global func_08032384
+	.set func_08032384, 0x08032384
+	.global func_08034A80
+	.set func_08034A80, 0x08034A80
+	.global func_0809C068
+	.set func_0809C068, 0x0809C068
+	.global func_0809C0C8
+	.set func_0809C0C8, 0x0809C0C8
+	.global func_080A47B4
+	.set func_080A47B4, 0x080A47B4
+	.global func_080AB788
+	.set func_080AB788, 0x080AB788
+	.global func_080D30C8
+	.set func_080D30C8, 0x080D30C8
+
+@ --- 自动补齐的地址别名 ---
+	.global func_08031E70
+	.set func_08031E70, 0x08031E70

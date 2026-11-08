@@ -1,0 +1,11 @@
+#include "prelude.h"
+
+// 0x080371F0 (20 bytes)
+EC void vfunc_14__7AEntity(void * self);
+
+EC void func_080371F0(void * self)
+{
+    vfunc_14__7AEntity(self);
+
+    *(u8 *)((char *)self + 64) = 0;
+}
