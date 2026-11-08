@@ -161,8 +161,56 @@ incbin（`.cn_fill_066`），分界暂时只是 ROM 事实，没有反映到链�
 | `0x0801002C` | 764 | `asm/game_scene_cn.s` | 汇编 |
 | `0x0801FB0C` | 672 | `src/entity.cc` | C++ |
 | `0x0801FDAC` | 72 | `src/code_entity_08020018.cc` | C++ |
-| `0x0801FDF4` | 73852 | `src/code_entities.cc` | 混合 26/51 |
-| `0x08031E70` | 848 | `src/entity_actor.cc` | C++ |
+| `0x0801FDF4` | 576 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08020034` | 36 | `src/code_entities/ce_08020034.s` | 汇编 |
+| `0x08020058` | 520 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08020260` | 3136 | `src/code_entities/ce_08020260.s` | 汇编 |
+| `0x08020EA0` | 5080 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08022278` | 976 | `src/code_entities/ce_08022278.s` | 汇编 |
+| `0x08022648` | 2892 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08023194` | 368 | `src/code_entities/ce_08023194.s` | 汇编 |
+| `0x08023304` | 660 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08023598` | 164 | `src/code_entities/ce_08023598.s` | 汇编 |
+| `0x0802363C` | 2068 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08023E50` | 360 | `src/code_entities/ce_08023E50.s` | 汇编 |
+| `0x08023FB8` | 1280 | `src/code_entities/code_entities.cc` | C++ |
+| `0x080244B8` | 592 | `src/code_entities/ce_080244B8.s` | 汇编 |
+| `0x08024708` | 860 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08024A64` | 840 | `src/code_entities/ce_08024A64.s` | 汇编 |
+| `0x08024DAC` | 852 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08025100` | 1124 | `src/code_entities/ce_08025100.s` | 汇编 |
+| `0x08025564` | 832 | `src/code_entities/code_entities.cc` | C++ |
+| `0x080258A4` | 808 | `src/code_entities/ce_080258A4.s` | 汇编 |
+| `0x08025BCC` | 1300 | `src/code_entities/code_entities.cc` | C++ |
+| `0x080260E0` | 11568 | `src/code_entities/ce_080260E0.s` | 汇编 |
+| `0x08028E10` | 88 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08028E68` | 2300 | `src/code_entities/ce_08028E68.s` | 汇编 |
+| `0x08029764` | 28 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08029780` | 2580 | `src/code_entities/ce_08029780.s` | 汇编 |
+| `0x0802A194` | 392 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802A31C` | 592 | `src/code_entities/ce_0802A31C.s` | 汇编 |
+| `0x0802A56C` | 8 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802A574` | 676 | `src/code_entities/ce_0802A574.s` | 汇编 |
+| `0x0802A818` | 424 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802A9C0` | 340 | `src/code_entities/ce_0802A9C0.s` | 汇编 |
+| `0x0802AB14` | 292 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802AC38` | 432 | `src/code_entities/ce_0802AC38.s` | 汇编 |
+| `0x0802ADE8` | 524 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802AFF4` | 340 | `src/code_entities/ce_0802AFF4.s` | 汇编 |
+| `0x0802B148` | 184 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802B200` | 1152 | `src/code_entities/ce_0802B200.s` | 汇编 |
+| `0x0802B680` | 392 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802B808` | 468 | `src/code_entities/ce_0802B808.s` | 汇编 |
+| `0x0802B9DC` | 924 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802BD78` | 760 | `src/code_entities/ce_0802BD78.s` | 汇编 |
+| `0x0802C070` | 4 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802C074` | 1408 | `src/code_entities/ce_0802C074.s` | 汇编 |
+| `0x0802C5F4` | 292 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802C718` | 3776 | `src/code_entities/ce_0802C718.s` | 汇编 |
+| `0x0802D5D8` | 360 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802D740` | 1256 | `src/code_entities/ce_0802D740.s` | 汇编 |
+| `0x0802DC28` | 616 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802DE90` | 16352 | `src/code_entities/code_entities.cc` | C++ |
 | `0x080321C0` | 10432 | `src/code_entities_080320DC.cc` | 混合 0/1 |
 | `0x08034A80` | 1684 | `src/npc_entity.cc` | C++ |
 | `0x08035114` | 21796 | `src/code_entities_08034CEC.cc` | 混合 0/1 |
@@ -202,57 +250,6 @@ incbin（`.cn_fill_066`），分界暂时只是 ROM 事实，没有反映到链�
 
 | 起始地址 | 大小 | 状态 |
 |---|---:|:---:|
-| `0x0801FDF4` | 576 | ✅ C++ |
-| `0x08020034` | 36 | ⬜ 汇编 |
-| `0x08020058` | 520 | ✅ C++ |
-| `0x08020260` | 3136 | ⬜ 汇编 |
-| `0x08020EA0` | 5080 | ✅ C++ |
-| `0x08022278` | 976 | ⬜ 汇编 |
-| `0x08022648` | 2892 | ✅ C++ |
-| `0x08023194` | 368 | ⬜ 汇编 |
-| `0x08023304` | 660 | ✅ C++ |
-| `0x08023598` | 164 | ⬜ 汇编 |
-| `0x0802363C` | 2068 | ✅ C++ |
-| `0x08023E50` | 360 | ⬜ 汇编 |
-| `0x08023FB8` | 1280 | ✅ C++ |
-| `0x080244B8` | 592 | ⬜ 汇编 |
-| `0x08024708` | 860 | ✅ C++ |
-| `0x08024A64` | 840 | ⬜ 汇编 |
-| `0x08024DAC` | 852 | ✅ C++ |
-| `0x08025100` | 1124 | ⬜ 汇编 |
-| `0x08025564` | 832 | ✅ C++ |
-| `0x080258A4` | 808 | ⬜ 汇编 |
-| `0x08025BCC` | 1300 | ✅ C++ |
-| `0x080260E0` | 11568 | ⬜ 汇编 |
-| `0x08028E10` | 88 | ✅ C++ |
-| `0x08028E68` | 2300 | ⬜ 汇编 |
-| `0x08029764` | 28 | ✅ C++ |
-| `0x08029780` | 2580 | ⬜ 汇编 |
-| `0x0802A194` | 392 | ✅ C++ |
-| `0x0802A31C` | 592 | ⬜ 汇编 |
-| `0x0802A56C` | 8 | ✅ C++ |
-| `0x0802A574` | 676 | ⬜ 汇编 |
-| `0x0802A818` | 424 | ✅ C++ |
-| `0x0802A9C0` | 340 | ⬜ 汇编 |
-| `0x0802AB14` | 292 | ✅ C++ |
-| `0x0802AC38` | 432 | ⬜ 汇编 |
-| `0x0802ADE8` | 524 | ✅ C++ |
-| `0x0802AFF4` | 340 | ⬜ 汇编 |
-| `0x0802B148` | 184 | ✅ C++ |
-| `0x0802B200` | 1152 | ⬜ 汇编 |
-| `0x0802B680` | 392 | ✅ C++ |
-| `0x0802B808` | 468 | ⬜ 汇编 |
-| `0x0802B9DC` | 924 | ✅ C++ |
-| `0x0802BD78` | 760 | ⬜ 汇编 |
-| `0x0802C070` | 4 | ✅ C++ |
-| `0x0802C074` | 1408 | ⬜ 汇编 |
-| `0x0802C5F4` | 292 | ✅ C++ |
-| `0x0802C718` | 3776 | ⬜ 汇编 |
-| `0x0802D5D8` | 360 | ✅ C++ |
-| `0x0802D740` | 1256 | ⬜ 汇编 |
-| `0x0802DC28` | 616 | ✅ C++ |
-| `0x0802DE90` | 6912 | ⬜ 汇编 |
-| `0x0802F990` | 9440 | ✅ C++ |
 
 </details>
 
