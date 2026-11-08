@@ -27,9 +27,7 @@ SECTIONS
     .cn_obj_010_05 0x080019D8 : { */intro_scene_080019D8.o(.text) }
     .cn_obj_010_06 0x080024E0 : { */intro_scene_080024E0.o(.text) }
     .cn_obj_010_07 0x080035E0 : { */intro_scene_080035E0.o(.text) }
-    .cn_obj_010_08 0x08003718 : { */intro_scene_08003718.o(.text) }
-    .cn_obj_010_09 0x0800373C : { */intro_scene_0800373C.o(.text) }
-    .cn_obj_010_10 0x0800376C : { */intro_scene_0800376C.o(.text) }
+    .cn_obj_010_08 0x08003718 : { */src/intro_scene_iface.o(.text) }
     .cn_fill_011 0x080037A8 : { *(.cn_fill_011) }
     .cn_obj_012 0x08007130 : { */hw_08007130.o(.text) }
     .cn_obj_013 0x08007374 : { */hardware_cn.o(.text) }

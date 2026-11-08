@@ -346,8 +346,8 @@ README.md  .gitignore
 
 | 生产方式 | 字节 | 占比 |
 |---|---:|---:|
-| C++ 反编译 | **78,724** | **8.4%** |
-| 手写汇编（源码生成） | 108,500 | 11.6% |
+| C++ 反编译 | **78,868** | **8.4%** |
+| 手写汇编（源码生成） | 108,356 | 11.6% |
 | 原始二进制 incbin | 750,376 | **80.0%** |
 
 其中「由源码生成」的部分合计 187,224 字节，**42.0% 已反编译成 C++**，
@@ -400,6 +400,26 @@ func_0800376C  Run
 > 注意：`sub_080010BE` 是 `func_08000FF8` **内部的入口标签**（它的字面量池在它之后），
 > 不能作为拆分边界 —— 单独切开会让汇编器报 `invalid offset`。
 
+#### 语义命名（置信度）
+
+| 地址 | 建议名 | 置信度 | 依据 |
+|---|---|---|---|
+| `0x08003718` | `IntroScene_Create` | 高 | 工厂：设虚表 + 构造上下文；`AgbMain` 调它 ✅已实现 |
+| `0x0800373C` | `IntroScene_Destructor` | 高 | 虚表槽 +8；释放 ctx 后调 `func_080007EC` ✅已实现 |
+| `0x0800376C` | `IntroScene_Run` | 高 | 虚表槽 +0xC；返回 `SmartPtr` ✅已实现 |
+| `0x08000914` | `IntroScene_Constructor` | 高 | 工厂里调用；设 `ctx->vtable = 0x080E4E4C` |
+| `0x08000D64` | `IntroScene_Step` | 高 | `Run` 唯一调用者；状态机，状态字在 `ctx+0x6D34` |
+| `0x08000E1C` | `IntroScene_StepLoad` | 中高 | `Step` 的 `case 0`：装载 |
+| `0x08000FF8` | `IntroScene_StepPlay` | 中高 | `Step` 的 `case 1`：演出，返回 1 = 结束 |
+| `0x08000F5C` | `IntroScene_LoadGraphics` | 中 | 被 `StepLoad` 调；`Unpack` 2 次 |
+| `0x080019D8` | `IntroScene_ExecutePhase` | 中 | 被 `StepPlay` 调；`memcpy` 14 次 |
+| `0x080024E0` | `IntroScene_RunSegment` | 中 | 被 `ExecutePhase` 调；`memcpy` 12 次 |
+| `0x080035E0` | `IntroScene_DrawPart` | 低（推测）| 被 `RunSegment` 调 7 次 |
+
+`IntroScene_Constructor` 的 **`ctx` 字段表已完全还原**（27,444 字节：0x6A00 解包缓冲 +
+3×0x30 SprRes + 14×0x20 Anim + 22×8 精灵槽），字面池 45 个字与 ROM 逐字同序；
+但字节匹配卡在编译器常量代价（见 `decSkill.md` §8.2），暂保持汇编。
+
 **拆分方式**：`asm/intro_scene_cn.s` → `cn_src/intro_scene_<地址>.s` × 11，
 Makefile 与链接脚本各改成 11 条，`make compare` 仍逐字节一致。
 
@@ -411,6 +431,7 @@ Makefile 与链接脚本各改成 11 条，`make compare` 仍逐字节一致。
 | ✅ | `src/sram_proxy_1.cc` | 484 | 存档槽校验 / 读写 / 标志位（8 函数）|
 | ✅ | `src/sram_proxy_2.cc` | 432 | SRAM 底层读写 / 擦除 / 中断注册（7 函数）|
 | ✅ | `src/scene_main.cc` | 232 | `SceneMain` 场景主循环 |
+| ✅ | `src/intro_scene_iface.cc` | 144 | `IntroScene` 的 Create / Destructor / Run |
 | ⬜ | `asm/more_items.s` | 192 | 位域结构已解出，卡在寄存器分配 |
 
 ### 对 `include/` 的改动
