@@ -116,138 +116,160 @@ incbin（`.cn_fill_066`），分界暂时只是 ROM 事实，没有反映到链�
 
 ### 代码区按地址分布（逐段）
 
-按地址顺序列出代码区里已经由**源码生成**的段。✅ = 已反编译成 C/C++，⬜ = 仍是汇编。
+代码区里**由源码生成**的段，按地址顺序列出。✅ = 已反编译成 C/C++，⬜ = 仍是汇编，「混合」= 同一文件里两种都有（点开展开）。
 
 | 起始地址 | 大小 | 来源 | 状态 |
-
 |---|---:|---|:---:|
-| `0x0800018C` | 340 | `asm/main.s` | ⬜ |
-| `0x080002E0` | 484 | `asm/sram_proxy_1.s` | ⬜ |
-| `0x080004C4` | 216 | `src/interrupt.cc` | ✅ |
-| `0x0800059C` | 156 | `src/new.cc` | ✅ |
-| `0x0800063C` | 432 | `asm/sram_proxy_2_cn.s` | ⬜ |
-| `0x080007EC` | 64 | `src/scene.cc` | ✅ |
-| `0x0800082C` | 232 | `asm/scene.s` | ⬜ |
-| `0x08000914` | 11924 | `asm/intro_scene_cn.s` | ⬜ |
-| `0x08007130` | 580 | `asm/hw_08007130.s` | ⬜ |
-| `0x08007374` | 9948 | `asm/hardware_cn.s` | ⬜ |
-| `0x08009A50` | 1348 | `src/farm.cc` | ✅ |
-| `0x08009F94` | 4392 | `src/field.cc` | ✅ |
-| `0x0800B0BC` | 528 | `src/shipping_bin.cc` | ✅ |
-| `0x0800B2CC` | 884 | `src/tool_chest.cc` | ✅ |
-| `0x0800B640` | 644 | `src/fridge.cc` | ✅ |
-| `0x0800B8C4` | 636 | `src/shelf.cc` | ✅ |
-| `0x0800BB40` | 248 | `src/record_player.cc` | ✅ |
-| `0x0800BC38` | 536 | `src/code_0800BC58.cc` | ✅ |
-| `0x0800BE50` | 1504 | `src/farm_house.cc` | ✅ |
-| `0x0800C430` | 2412 | `src/coop.cc` | ✅ |
-| `0x0800CD9C` | 3440 | `src/barn.cc` | ✅ |
-| `0x0800DB0C` | 1976 | `src/item.cc` | ✅ |
-| `0x0800E2C4` | 112 | `src/code_0800E2E4.cc` | ✅ |
-| `0x0800E334` | 3224 | `src/farmer.cc` | ✅ |
-| `0x0800EFCC` | 388 | `src/rucksack_item.cc` | ✅ |
-| `0x0800F150` | 1028 | `src/held_item.cc` | ✅ |
-| `0x0800F554` | 2584 | `src/rucksack.cc` | ✅ |
-| `0x0800FF6C` | 192 | `asm/more_items.s` | ⬜ |
-| `0x0801002C` | 764 | `asm/game_scene_cn.s` | ⬜ |
-| `0x0801FB0C` | 672 | `src/entity.cc` | ✅ |
-| `0x0801FDAC` | 72 | `src/code_entity_08020018.cc` | ✅ |
-| `0x0801FDF4` | 73852 | `src/code_entities.cc` | **混合** |
-| &nbsp;&nbsp;`0x0801FDF4` | 576 | | ✅ |
-| &nbsp;&nbsp;`0x08020034` | 36 | | ⬜ |
-| &nbsp;&nbsp;`0x08020058` | 520 | | ✅ |
-| &nbsp;&nbsp;`0x08020260` | 3136 | | ⬜ |
-| &nbsp;&nbsp;`0x08020EA0` | 5080 | | ✅ |
-| &nbsp;&nbsp;`0x08022278` | 976 | | ⬜ |
-| &nbsp;&nbsp;`0x08022648` | 2892 | | ✅ |
-| &nbsp;&nbsp;`0x08023194` | 368 | | ⬜ |
-| &nbsp;&nbsp;`0x08023304` | 660 | | ✅ |
-| &nbsp;&nbsp;`0x08023598` | 164 | | ⬜ |
-| &nbsp;&nbsp;`0x0802363C` | 2068 | | ✅ |
-| &nbsp;&nbsp;`0x08023E50` | 360 | | ⬜ |
-| &nbsp;&nbsp;`0x08023FB8` | 1280 | | ✅ |
-| &nbsp;&nbsp;`0x080244B8` | 592 | | ⬜ |
-| &nbsp;&nbsp;`0x08024708` | 860 | | ✅ |
-| &nbsp;&nbsp;`0x08024A64` | 840 | | ⬜ |
-| &nbsp;&nbsp;`0x08024DAC` | 852 | | ✅ |
-| &nbsp;&nbsp;`0x08025100` | 1124 | | ⬜ |
-| &nbsp;&nbsp;`0x08025564` | 832 | | ✅ |
-| &nbsp;&nbsp;`0x080258A4` | 808 | | ⬜ |
-| &nbsp;&nbsp;`0x08025BCC` | 1300 | | ✅ |
-| &nbsp;&nbsp;`0x080260E0` | 11568 | | ⬜ |
-| &nbsp;&nbsp;`0x08028E10` | 88 | | ✅ |
-| &nbsp;&nbsp;`0x08028E68` | 2300 | | ⬜ |
-| &nbsp;&nbsp;`0x08029764` | 28 | | ✅ |
-| &nbsp;&nbsp;`0x08029780` | 2580 | | ⬜ |
-| &nbsp;&nbsp;`0x0802A194` | 392 | | ✅ |
-| &nbsp;&nbsp;`0x0802A31C` | 592 | | ⬜ |
-| &nbsp;&nbsp;`0x0802A56C` | 8 | | ✅ |
-| &nbsp;&nbsp;`0x0802A574` | 676 | | ⬜ |
-| &nbsp;&nbsp;`0x0802A818` | 424 | | ✅ |
-| &nbsp;&nbsp;`0x0802A9C0` | 340 | | ⬜ |
-| &nbsp;&nbsp;`0x0802AB14` | 292 | | ✅ |
-| &nbsp;&nbsp;`0x0802AC38` | 432 | | ⬜ |
-| &nbsp;&nbsp;`0x0802ADE8` | 524 | | ✅ |
-| &nbsp;&nbsp;`0x0802AFF4` | 340 | | ⬜ |
-| &nbsp;&nbsp;`0x0802B148` | 184 | | ✅ |
-| &nbsp;&nbsp;`0x0802B200` | 1152 | | ⬜ |
-| &nbsp;&nbsp;`0x0802B680` | 392 | | ✅ |
-| &nbsp;&nbsp;`0x0802B808` | 468 | | ⬜ |
-| &nbsp;&nbsp;`0x0802B9DC` | 924 | | ✅ |
-| &nbsp;&nbsp;`0x0802BD78` | 760 | | ⬜ |
-| &nbsp;&nbsp;`0x0802C070` | 4 | | ✅ |
-| &nbsp;&nbsp;`0x0802C074` | 1408 | | ⬜ |
-| &nbsp;&nbsp;`0x0802C5F4` | 292 | | ✅ |
-| &nbsp;&nbsp;`0x0802C718` | 3776 | | ⬜ |
-| &nbsp;&nbsp;`0x0802D5D8` | 360 | | ✅ |
-| &nbsp;&nbsp;`0x0802D740` | 1256 | | ⬜ |
-| &nbsp;&nbsp;`0x0802DC28` | 616 | | ✅ |
-| &nbsp;&nbsp;`0x0802DE90` | 6912 | | ⬜ |
-| &nbsp;&nbsp;`0x0802F990` | 9440 | | ✅ |
-| `0x08031E70` | 848 | `src/entity_actor.cc` | ✅ |
-| `0x080321C0` | 10432 | `src/code_entities_080320DC.cc` | **混合** |
-| &nbsp;&nbsp;`0x080321C0` | 10432 | | ⬜ |
-| `0x08034A80` | 1684 | `src/npc_entity.cc` | ✅ |
-| `0x08035114` | 21796 | `src/code_entities_08034CEC.cc` | **混合** |
-| &nbsp;&nbsp;`0x08035114` | 21796 | | ⬜ |
-| `0x0803EB08` | 2632 | `src/script_engine.cc` | ✅ |
-| `0x08050AE8` | 48 | `src/window_a.cc` | ✅ |
-| `0x08050BDC` | 12 | `src/window.cc` | ✅ |
-| `0x08050BE8` | 60 | `src/window_b.cc` | ✅ |
-| `0x080939E4` | 8 | `src/code_080939E4.cc` | ✅ |
-| `0x08093E80` | 8 | `src/code_08093E80.cc` | ✅ |
-| `0x08094180` | 8 | `src/code_08094180.cc` | ✅ |
-| `0x080943C0` | 24 | `src/code_080943C0.cc` | ✅ |
-| `0x0809AB3C` | 40 | `src/actor.cc` | ✅ |
-| `0x0809AB64` | 512 | `src/animal.cc` | ✅ |
-| `0x0809AD64` | 296 | `src/pet.cc` | ✅ |
-| `0x0809AE8C` | 980 | `src/livestock.cc` | ✅ |
-| `0x0809B260` | 428 | `src/barn_animal.cc` | ✅ |
-| `0x0809B40C` | 508 | `src/dog.cc` | ✅ |
-| `0x0809B608` | 148 | `src/horse.cc` | ✅ |
-| `0x0809B69C` | 228 | `src/chicken.cc` | ✅ |
-| `0x0809B780` | 332 | `src/cow.cc` | ✅ |
-| `0x0809B8CC` | 340 | `src/sheep.cc` | ✅ |
-| `0x0809BA20` | 184 | `src/code_actor_0809BFE8.cc` | ✅ |
-| `0x0809BAD8` | 8756 | `asm/code_actor_0809BFE8_cn.s` | ⬜ |
-| `0x0809DD0C` | 388 | `src/npc.cc` | ✅ |
-| `0x0809DE90` | 464 | `src/bachelorette.cc` | ✅ |
-| `0x0809E060` | 476 | `src/harvest_sprite.cc` | ✅ |
-| `0x080D0D4C` | 3100 | `src/m4a_1.cc` | ✅ |
-| `0x080D1968` | 5528 | `src/m4a.cc` | ✅ |
-| `0x080D2F00` | 48 | `asm/code_lib_syscall.s` | ⬜ |
-| `0x080D2F30` | 404 | `asm/code_lib_sram.s` | ⬜ |
-| `0x080D30C4` | 60 | `asm/call_via.s` | ⬜ |
-| `0x080D3100` | 632 | `asm/code_libc_string.s` | ⬜ |
+| `0x0800018C` | 340 | `asm/main.s` | 汇编 |
+| `0x080002E0` | 484 | `asm/sram_proxy_1.s` | 汇编 |
+| `0x080004C4` | 216 | `src/interrupt.cc` | C++ |
+| `0x0800059C` | 156 | `src/new.cc` | C++ |
+| `0x0800063C` | 432 | `asm/sram_proxy_2_cn.s` | 汇编 |
+| `0x080007EC` | 64 | `src/scene.cc` | C++ |
+| `0x0800082C` | 232 | `asm/scene.s` | 汇编 |
+| `0x08000914` | 11924 | `asm/intro_scene_cn.s` | 汇编 |
+| `0x08007130` | 580 | `asm/hw_08007130.s` | 汇编 |
+| `0x08007374` | 9948 | `asm/hardware_cn.s` | 汇编 |
+| `0x08009A50` | 1348 | `src/farm.cc` | C++ |
+| `0x08009F94` | 4392 | `src/field.cc` | C++ |
+| `0x0800B0BC` | 528 | `src/shipping_bin.cc` | C++ |
+| `0x0800B2CC` | 884 | `src/tool_chest.cc` | C++ |
+| `0x0800B640` | 644 | `src/fridge.cc` | C++ |
+| `0x0800B8C4` | 636 | `src/shelf.cc` | C++ |
+| `0x0800BB40` | 248 | `src/record_player.cc` | C++ |
+| `0x0800BC38` | 536 | `src/code_0800BC58.cc` | C++ |
+| `0x0800BE50` | 1504 | `src/farm_house.cc` | C++ |
+| `0x0800C430` | 2412 | `src/coop.cc` | C++ |
+| `0x0800CD9C` | 3440 | `src/barn.cc` | C++ |
+| `0x0800DB0C` | 1976 | `src/item.cc` | C++ |
+| `0x0800E2C4` | 112 | `src/code_0800E2E4.cc` | C++ |
+| `0x0800E334` | 3224 | `src/farmer.cc` | C++ |
+| `0x0800EFCC` | 388 | `src/rucksack_item.cc` | C++ |
+| `0x0800F150` | 1028 | `src/held_item.cc` | C++ |
+| `0x0800F554` | 2584 | `src/rucksack.cc` | C++ |
+| `0x0800FF6C` | 192 | `asm/more_items.s` | 汇编 |
+| `0x0801002C` | 764 | `asm/game_scene_cn.s` | 汇编 |
+| `0x0801FB0C` | 672 | `src/entity.cc` | C++ |
+| `0x0801FDAC` | 72 | `src/code_entity_08020018.cc` | C++ |
+| `0x0801FDF4` | 73852 | `src/code_entities.cc` | 混合 26/51 |
+| `0x08031E70` | 848 | `src/entity_actor.cc` | C++ |
+| `0x080321C0` | 10432 | `src/code_entities_080320DC.cc` | 混合 0/1 |
+| `0x08034A80` | 1684 | `src/npc_entity.cc` | C++ |
+| `0x08035114` | 21796 | `src/code_entities_08034CEC.cc` | 混合 0/1 |
+| `0x0803EB08` | 2632 | `src/script_engine.cc` | C++ |
+| `0x08050AE8` | 48 | `src/window_a.cc` | C++ |
+| `0x08050BDC` | 12 | `src/window.cc` | C++ |
+| `0x08050BE8` | 60 | `src/window_b.cc` | C++ |
+| `0x080939E4` | 8 | `src/code_080939E4.cc` | C++ |
+| `0x08093E80` | 8 | `src/code_08093E80.cc` | C++ |
+| `0x08094180` | 8 | `src/code_08094180.cc` | C++ |
+| `0x080943C0` | 24 | `src/code_080943C0.cc` | C++ |
+| `0x0809AB3C` | 40 | `src/actor.cc` | C++ |
+| `0x0809AB64` | 512 | `src/animal.cc` | C++ |
+| `0x0809AD64` | 296 | `src/pet.cc` | C++ |
+| `0x0809AE8C` | 980 | `src/livestock.cc` | C++ |
+| `0x0809B260` | 428 | `src/barn_animal.cc` | C++ |
+| `0x0809B40C` | 508 | `src/dog.cc` | C++ |
+| `0x0809B608` | 148 | `src/horse.cc` | C++ |
+| `0x0809B69C` | 228 | `src/chicken.cc` | C++ |
+| `0x0809B780` | 332 | `src/cow.cc` | C++ |
+| `0x0809B8CC` | 340 | `src/sheep.cc` | C++ |
+| `0x0809BA20` | 184 | `src/code_actor_0809BFE8.cc` | C++ |
+| `0x0809BAD8` | 8756 | `asm/code_actor_0809BFE8_cn.s` | 汇编 |
+| `0x0809DD0C` | 388 | `src/npc.cc` | C++ |
+| `0x0809DE90` | 464 | `src/bachelorette.cc` | C++ |
+| `0x0809E060` | 476 | `src/harvest_sprite.cc` | C++ |
+| `0x080D0D4C` | 3100 | `src/m4a_1.cc` | C++ |
+| `0x080D1968` | 5528 | `src/m4a.cc` | C++ |
+| `0x080D2F00` | 48 | `asm/code_lib_syscall.s` | 汇编 |
+| `0x080D2F30` | 404 | `asm/code_lib_sram.s` | 汇编 |
+| `0x080D30C4` | 60 | `asm/call_via.s` | 汇编 |
+| `0x080D3100` | 632 | `asm/code_libc_string.s` | 汇编 |
 
-> 上表只覆盖**由源码生成**的部分（合计 **187,224 字节 = 代码区的 20.0%**）。其余 **732.8 KB（80.0%）** 是整块 `.incbin` 从原版搬运的，不出现在链接映射里。
+
+<details>
+<summary><code>src/code_entities.cc</code> —— 按函数切分（51 段）</summary>
+
+| 起始地址 | 大小 | 状态 |
+|---|---:|:---:|
+| `0x0801FDF4` | 576 | ✅ C++ |
+| `0x08020034` | 36 | ⬜ 汇编 |
+| `0x08020058` | 520 | ✅ C++ |
+| `0x08020260` | 3136 | ⬜ 汇编 |
+| `0x08020EA0` | 5080 | ✅ C++ |
+| `0x08022278` | 976 | ⬜ 汇编 |
+| `0x08022648` | 2892 | ✅ C++ |
+| `0x08023194` | 368 | ⬜ 汇编 |
+| `0x08023304` | 660 | ✅ C++ |
+| `0x08023598` | 164 | ⬜ 汇编 |
+| `0x0802363C` | 2068 | ✅ C++ |
+| `0x08023E50` | 360 | ⬜ 汇编 |
+| `0x08023FB8` | 1280 | ✅ C++ |
+| `0x080244B8` | 592 | ⬜ 汇编 |
+| `0x08024708` | 860 | ✅ C++ |
+| `0x08024A64` | 840 | ⬜ 汇编 |
+| `0x08024DAC` | 852 | ✅ C++ |
+| `0x08025100` | 1124 | ⬜ 汇编 |
+| `0x08025564` | 832 | ✅ C++ |
+| `0x080258A4` | 808 | ⬜ 汇编 |
+| `0x08025BCC` | 1300 | ✅ C++ |
+| `0x080260E0` | 11568 | ⬜ 汇编 |
+| `0x08028E10` | 88 | ✅ C++ |
+| `0x08028E68` | 2300 | ⬜ 汇编 |
+| `0x08029764` | 28 | ✅ C++ |
+| `0x08029780` | 2580 | ⬜ 汇编 |
+| `0x0802A194` | 392 | ✅ C++ |
+| `0x0802A31C` | 592 | ⬜ 汇编 |
+| `0x0802A56C` | 8 | ✅ C++ |
+| `0x0802A574` | 676 | ⬜ 汇编 |
+| `0x0802A818` | 424 | ✅ C++ |
+| `0x0802A9C0` | 340 | ⬜ 汇编 |
+| `0x0802AB14` | 292 | ✅ C++ |
+| `0x0802AC38` | 432 | ⬜ 汇编 |
+| `0x0802ADE8` | 524 | ✅ C++ |
+| `0x0802AFF4` | 340 | ⬜ 汇编 |
+| `0x0802B148` | 184 | ✅ C++ |
+| `0x0802B200` | 1152 | ⬜ 汇编 |
+| `0x0802B680` | 392 | ✅ C++ |
+| `0x0802B808` | 468 | ⬜ 汇编 |
+| `0x0802B9DC` | 924 | ✅ C++ |
+| `0x0802BD78` | 760 | ⬜ 汇编 |
+| `0x0802C070` | 4 | ✅ C++ |
+| `0x0802C074` | 1408 | ⬜ 汇编 |
+| `0x0802C5F4` | 292 | ✅ C++ |
+| `0x0802C718` | 3776 | ⬜ 汇编 |
+| `0x0802D5D8` | 360 | ✅ C++ |
+| `0x0802D740` | 1256 | ⬜ 汇编 |
+| `0x0802DC28` | 616 | ✅ C++ |
+| `0x0802DE90` | 6912 | ⬜ 汇编 |
+| `0x0802F990` | 9440 | ✅ C++ |
+
+</details>
+
+<details>
+<summary><code>src/code_entities_080320DC.cc</code> —— 按函数切分（1 段）</summary>
+
+| 起始地址 | 大小 | 状态 |
+|---|---:|:---:|
+| `0x080321C0` | 10432 | ⬜ 汇编 |
+
+</details>
+
+<details>
+<summary><code>src/code_entities_08034CEC.cc</code> —— 按函数切分（1 段）</summary>
+
+| 起始地址 | 大小 | 状态 |
+|---|---:|:---:|
+| `0x08035114` | 21796 | ⬜ 汇编 |
+
+</details>
+
+> 上表只覆盖**由源码生成**的部分（合计 **187,224 字节 = 代码区的 20.0%**）。其余 **732.8 KB（80.0%）** 是整块 `.incbin` 从原版搬运，不出现在链接映射里。
 
 **在「由源码生成」的 187,224 字节里**：
 
 - 已反编译成 C/C++：**77,236 字节（41.3%）**
 - 仍是汇编：**109,988 字节（58.7%）**
-
-换算到整个代码区（937,600 字节）：C++ 占 **8.2%**，汇编源码占 11.7%，原样搬运占 80.0%。
 
 ### 数据区主要表（已核对）
 

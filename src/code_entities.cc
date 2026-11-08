@@ -14,6 +14,11 @@
 
 #include "sheep.hh"
 
+#include "held_item.hh"
+
+/* Farmer 在 0x08028E10 里被解引用（func_0800ED0C(*self->unk_38)），需要完整定义。 */
+#include "farmer.hh"
+
 // 反编译自 recon/fomt_cn/cn_src/code_entities_cn.s（0x0801FDF4..0x08032070）
 
 EC bool func_0801FDF4(AActorEntity * a)
@@ -2030,98 +2035,55 @@ EC u32 func_08020EA0(Entity_080E64C8 * a, u32 idx)
 // gcc 给我们的是
 //     表 -> case1 -> case2 -> case12 -> default
 // 于是 bhi 的偏移是 0x20 与 0x4a 的差别。先冻结为字节（详见分析文档第 40 节）。
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08020EC4\n"
-    ".thumb_func\n"
-    "func_08020EC4:\n"
-    "push {r4, lr}\n"
-    "sub sp, #0x10\n"
-    "adds r4, r0, #0\n"
-    "cmp r1, #0xc\n"
-    "bhi .L0802117C\n"
-    "lsls r0, r1, #2\n"
-    "ldr r1, .L08021144 @ =.L08021148\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".L08021144: .4byte .L08021148\n"
-    ".L08021148: @ jump table\n"
-    ".4byte .L0802117C @ case 0\n"
-    ".4byte .L08021180 @ case 1\n"
-    ".4byte .L08021186 @ case 2\n"
-    ".4byte .L0802117C @ case 3\n"
-    ".4byte .L0802117C @ case 4\n"
-    ".4byte .L0802117C @ case 5\n"
-    ".4byte .L0802117C @ case 6\n"
-    ".4byte .L0802117C @ case 7\n"
-    ".4byte .L0802117C @ case 8\n"
-    ".4byte .L0802117C @ case 9\n"
-    ".4byte .L0802117C @ case 10\n"
-    ".4byte .L0802117C @ case 11\n"
-    ".4byte .L0802118C @ case 12\n"
-    ".L0802117C:\n"
-    "movs r0, #0\n"
-    "b .L080211DA\n"
-    ".L08021180:\n"
-    "movs r0, #0x80\n"
-    "lsls r0, r0, #8\n"
-    "b .L080211DA\n"
-    ".L08021186:\n"
-    "movs r0, #0x80\n"
-    "lsls r0, r0, #9\n"
-    "b .L080211DA\n"
-    ".L0802118C:\n"
-    "ldr r1, [r4, #0x14]\n"
-    "mov r0, sp\n"
-    "ldr r2, [r1, #0xc]\n"
-    "adds r1, r4, #0\n"
-    "bl _call_via_r2\n"
-    "ldr r0, [sp]\n"
-    "ldr r1, [sp, #4]\n"
-    "str r0, [sp, #8]\n"
-    "str r1, [sp, #0xc]\n"
-    "add r1, sp, #8\n"
-    "movs r2, #0x10\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "adds r3, r1, #0\n"
-    "cmp r0, #0\n"
-    "blt .L080211D2\n"
-    "cmp r0, #1\n"
-    "ble .L080211BA\n"
-    "cmp r0, #3\n"
-    "ble .L080211C4\n"
-    "b .L080211D2\n"
-    ".L080211BA:\n"
-    "movs r1, #6\n"
-    "ldrsh r0, [r3, r1]\n"
-    "movs r2, #2\n"
-    "ldrsh r1, [r3, r2]\n"
-    "b .L080211CC\n"
-    ".L080211C4:\n"
-    "movs r2, #4\n"
-    "ldrsh r0, [r1, r2]\n"
-    "movs r2, #0\n"
-    "ldrsh r1, [r1, r2]\n"
-    ".L080211CC:\n"
-    "subs r0, r0, r1\n"
-    "adds r2, r0, #0\n"
-    "adds r2, #0x10\n"
-    ".L080211D2:\n"
-    "lsls r0, r2, #0x10\n"
-    "movs r1, #0x1e\n"
-    "bl __divsi3\n"
-    ".L080211DA:\n"
-    "add sp, #0x10\n"
-    "pop {r4}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".syntax divided\n"
-);
+// 0x08020EC4（object 0x0E24，180 字节）：按 idx 返回一个值，idx==12 时用包围盒算宽度
+EC i32 func_08020EC4(Entity_080E64C8 * a, u32 idx)
+{
+    switch (idx)
+    {
+    default:
+    case 0:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+        return 0;
+    case 1:
+        return 0x8000;
+    case 2:
+        return 0x10000;
+    case 12:
+    {
+        Box box;
+        box = a->GetBox();
+        Box * pb = &box;
+
+        i32 v = 16;
+
+        switch (a->facing)
+        {
+        default:
+            break;
+        case 0:
+        case 1:
+            v = (pb->y2 - pb->y1) + 16;
+            break;
+        case 2:
+        case 3:
+            v = (pb->x2 - pb->x1) + 16;
+            break;
+        }
+
+        return (v << 16) / 30;
+    }
+    }
+
+    return 0;
+}
 
 // ---------------------------------------------------------------------------
 // 0x080211E4（object 0x1184）：设置动画与朝向，并通知随从/物品系统
@@ -2310,117 +2272,72 @@ EC void func_080211D8(Entity_080E64C8 * self, Location const * loc)
     self->dog->SetHasTalkedToday();
 }
 
+// 0x080212B0（**真实代码 0xE0 字节**，0x08021390 起是另一个函数）
+//
+// ★ `hmcn.elf` 的尺寸 0x100 虚高：0x08021390 那个函数在 asm 块里是冻结的
+//   `.byte`，ELF 里没有符号，所以「下一个符号 − 本符号」算成了 0x100。
+//   真正的下一个函数在 0x08021390（`push {r4,lr}`），故本函数 0x080212B0..
+//   0x0802138F = 0xE0（含末尾 4 字节字面量池 0x000003FF）。
+//
+// "玩耍"版，骨架与已 MATCH 的 func_080211D8 同形：
+//   GetGrowthStage() == 1 才继续 → map 相同 → GetAdequacy() →
+//   reach = func_0801FDAC(adq) → dx/dy 位域解码 + 距离平方比较 →
+//   func_0801FE58(self, 0xA9) → dog->unk_20 == 5 时 func_08021054(self) →
+//   (adq*15*64)/0xFB + 0x1E0 写进 UnkBarnAnimal2C_x2 再 method_0809BB70 →
+//   unk_40 == 0 时 func_08020F78(self, func_08020FF8(self), facing) →
+//   SetHasPlayedToday()。
+//
+// 要点：
+//  * adq 必须**存下来**（ROM 里 `mov r8, r0`）。
+//  * 参数写 `*(u32 *)&param.a = (u16)(...)` 才得到 ROM 的整字 `str r0,[sp]`。
+//  * Location 的 map/x/y 是 PACKED 位域（map:10 / x:16 / y:16）。
+//  * 写 `!= 1` 而**不是** `!= Dog::STAGE_1`：后者在独立 TU 里是 cmp，并入大 TU
+//    后变成 movs/eors/negs/orrs/cmp/blt（+8 字节）。这是 integ --verify 抓出来的。
+//  * bl 目标核对（8 个，全部 const 且无重载歧义）：
+//        GetGrowthStage__C3Dog / GetAdequacy__C3Pet / SetHasPlayedToday__3Pet
+//        method_0809BB70__3DogPC18UnkBarnAnimal2C_x2
+//        func_0801FDAC / func_0801FE58 / func_08021054 / func_08020FF8 / func_08020F78
+
+
+
+EC void func_080212B0(Entity_080E64C8 * self, Location const * loc)
+{
+    if (self->dog->GetGrowthStage() != 1)
+        return;
+
+    if (loc->map != self->location_map)
+        return;
+
+    u32 adq = self->dog->GetAdequacy();
+    u32 reach = func_0801FDAC(adq);
+
+    i32 sx = (i16)(self->x_q16 >> 16);
+    i32 dx = loc->x - sx;
+    i32 sy = (i16)(self->y_q16 >> 16);
+    i32 dy = loc->y - sy;
+
+    if (dx * dx + dy * dy > (i32)(reach * reach))
+        return;
+
+    func_0801FE58(self, 0xA9);
+
+    if (self->dog->unk_20 == 5)
+        func_08021054(self);
+
+    UnkBarnAnimal2C_x2 param;
+    *(u32 *)&param.a = (u16)(adq * 15 * 64 / 0xFB + 0x1E0);
+    self->dog->method_0809BB70(&param);
+
+    if (!self->unk_40)
+        func_08020F78(self, func_08020FF8(self), self->facing);
+
+    self->dog->SetHasPlayedToday();
+}
+
+// ==== 冻结尾巴（0x08021390 那个函数，0x20 字节）====
+// 同上：整块替换时不带上它，这 0x20 字节会被删掉，后续函数整体错位。
 asm(".syntax unified\n"
     ".align 2, 0\n"
-    ".globl func_080212B0\n"
-    ".thumb_func\n"
-    "func_080212B0:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "sub sp, #8\n"
-    "adds r6, r0, #0\n"
-    "adds r7, r1, #0\n"
-    "ldr r0, [r6, #0x34]\n"
-    "bl GetGrowthStage__C3Dog\n"
-    "cmp r0, #1\n"
-    "bne .L080215EC\n"
-    "ldrh r0, [r7]\n"
-    "lsls r0, r0, #0x16\n"
-    "lsrs r0, r0, #0x16\n"
-    "ldrh r1, [r6, #4]\n"
-    "cmp r0, r1\n"
-    "bne .L080215EC\n"
-    "ldr r0, [r6, #0x34]\n"
-    "bl GetAdequacy__C3Pet\n"
-    "mov r8, r0\n"
-    "bl func_0801FDAC\n"
-    "movs r1, #0xa\n"
-    "ldrsh r3, [r6, r1]\n"
-    "ldrb r1, [r7, #1]\n"
-    "lsrs r1, r1, #2\n"
-    "ldrh r2, [r7, #2]\n"
-    "ldr r4, .L080215F8 @ =0x000003FF\n"
-    "ands r2, r4\n"
-    "lsls r2, r2, #6\n"
-    "orrs r2, r1\n"
-    "lsls r2, r2, #0x10\n"
-    "asrs r2, r2, #0x10\n"
-    "subs r2, r2, r3\n"
-    "movs r3, #0xe\n"
-    "ldrsh r5, [r6, r3]\n"
-    "ldrb r3, [r7, #3]\n"
-    "lsrs r3, r3, #2\n"
-    "ldrh r1, [r7, #4]\n"
-    "ands r1, r4\n"
-    "lsls r1, r1, #6\n"
-    "orrs r1, r3\n"
-    "lsls r1, r1, #0x10\n"
-    "asrs r1, r1, #0x10\n"
-    "subs r1, r1, r5\n"
-    "adds r3, r2, #0\n"
-    "muls r3, r2, r3\n"
-    "adds r2, r3, #0\n"
-    "adds r3, r1, #0\n"
-    "muls r3, r1, r3\n"
-    "adds r1, r3, #0\n"
-    "adds r2, r2, r1\n"
-    "adds r1, r0, #0\n"
-    "muls r1, r0, r1\n"
-    "adds r0, r1, #0\n"
-    "cmp r2, r0\n"
-    "bgt .L080215EC\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #0xa9\n"
-    "bl func_0801FE58\n"
-    "ldr r0, [r6, #0x34]\n"
-    "ldr r0, [r0, #0x20]\n"
-    "cmp r0, #5\n"
-    "bne .L080215A6\n"
-    "adds r0, r6, #0\n"
-    "bl func_08021054\n"
-    ".L080215A6:\n"
-    "mov r3, r8\n"
-    "lsls r0, r3, #4\n"
-    "subs r0, r0, r3\n"
-    "lsls r0, r0, #6\n"
-    "movs r1, #0xfb\n"
-    "bl __udivsi3\n"
-    "movs r1, #0xf0\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r0, r1\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r0, r0, #0x10\n"
-    "str r0, [sp]\n"
-    "ldr r0, [r6, #0x34]\n"
-    "mov r1, sp\n"
-    "bl method_0809BB70__3DogPC18UnkBarnAnimal2C_x2\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x40\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .L080215E6\n"
-    "adds r0, r6, #0\n"
-    "bl func_08020FF8\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r2, [r0]\n"
-    "adds r0, r6, #0\n"
-    "bl func_08020F78\n"
-    ".L080215E6:\n"
-    "ldr r0, [r6, #0x34]\n"
-    "bl SetHasPlayedToday__3Pet\n"
-    ".L080215EC:\n"
-    "add sp, #8\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".L080215F8: .4byte 0x000003FF\n"
-    ".L080215FC:\n"
     ".byte 0x10, 0xB5, 0x0A, 0x23\n"
     ".byte 0xCA, 0x5E, 0x0E, 0x24, 0x0B, 0x5F, 0xD1, 0x1F, 0x01, 0x80, 0x19, 0x1F, 0x41, 0x80, 0x07, 0x32\n"
     ".byte 0x82, 0x80, 0x05, 0x33, 0xC3, 0x80, 0x10, 0xBC, 0x04, 0xBC, 0x10, 0x47\n"
@@ -2486,9 +2403,58 @@ EC u32 func_080213B4(u32 v)
 //       func_08021DDC(self, func_08021E68(self), self->facing);
 //   其余是无符号的辅助函数（含 0x70 0xB5 / 0x30 0xB5 开头的小例程）。
 // 构造函数牵涉基类调用 + 虚表写入，按本文件惯例先冻结。
+// 0x08021450（0x80）—— Entity_080E6428 的构造函数（干净版）
+//
+// 语义：
+//   Actor tmp(*(Actor *)arg2);                  // __5ActorRC5Actor，栈上临时
+//   func_0801FDCC(self, game_object, &tmp, 0x782);
+//   self->[0x14] = vtable_unk_080E6428;         // = 0x080E5868
+//   self->[0x34] = arg2;                        // Dog*
+//   self->[0x3D] = 0;
+//   e = game_object->vfunc_40(0);
+//   self->[0x3E] = e ? (e->vfunc_40() != 0) : 0;  // 布尔化结果必须直接存 u8 字段
+//   func_08021DDC(self, func_08021E68(self), self->[0x20]);
+//
+// 关键写法：虚调用结果的布尔化**直接存进 u8 字段**。写成
+//     u32 v = other && ...; self->unk_3E = v;
+// 会让 gcc 生成 `negs r1,r0; orrs r1,r0; lsrs r1,#31`（3 条）而不是 ROM 的
+// `negs r0,r0; lsrs r0,#31`（2 条），且 false 分支初值落到 r1 而非 r0。
+//
+// ★ 为什么必须带上下面这段「冻结前缀」：
+//   源码里 func_08021450 所在的 asm 块（原 .globl 那个块）在函数**前面**还粘着
+//   0x88 字节的无符号冻结函数（ROM 0x080213C8..0x08021450）。merge 是「整块替换」，
+//   只写函数本体会把这段一起删掉 → 后面所有函数整体前移 0x88。
+//   首个可见差异是 0x080213CA：前缀前 2 字节 `70 B5` 与本函数 `push {r4,r5,r6,lr}`
+//   恰好相同，第 3 字节起才暴露（want 46 46 / got 82 B0）。
+//   `integ.py --verify` 只比 func_08021450 自己那段 [0x08021450, next symbol)，
+//   看不到前缀被删（这是它的盲区），所以必须用整 ROM 重链接才能验证。
+
+
+struct GameObject;
+
+extern void * vtable_unk_080E6428[];
+EC void func_0801FDCC(void * self, GameObject * game_object,
+                      ActorLocation const & location, u32 anim_id);
+EC u32 func_08021E68(AActorEntity * self);
+EC void func_08021DDC(AActorEntity * self, u32 anim, u32 facing);
+
+struct UnkEntity_080E6428
+{
+    STRUCT_PAD(0x00, 0x14);
+    /* +14 */ void * vtable;
+    STRUCT_PAD(0x18, 0x20);
+    /* +20 */ u8 facing;
+    STRUCT_PAD(0x21, 0x34);
+    /* +34 */ void * dog;
+    STRUCT_PAD(0x38, 0x3D);
+    /* +3D */ u8 unk_3D;
+    /* +3E */ u8 unk_3E;
+};
+
+// ==== 冻结前缀（ROM 0x080213C8..0x08021450，0x88 字节，无 ELF 符号）====
+// 原样照抄源码块里的 .byte 序列；删掉会让后续函数整体错位。
 asm(".syntax unified\n"
     ".align 2, 0\n"
-    ".L08021634:\n"
     ".byte 0x70, 0xB5, 0x46, 0x46, 0x40, 0xB4, 0x84, 0xB0, 0x05, 0x1C, 0x68, 0x6B\n"
     ".byte 0x7A, 0xF0, 0xCA, 0xF8, 0x06, 0x1C, 0x8C, 0x20, 0xDF, 0xF7, 0xFA, 0xF8, 0x80, 0x46, 0x30, 0x1C\n"
     ".byte 0xFF, 0xF7, 0xE4, 0xFF, 0x04, 0x1C, 0x30, 0x1C, 0xFF, 0xF7, 0xE2, 0xFF, 0x00, 0x94, 0x01, 0x90\n"
@@ -2498,68 +2464,28 @@ asm(".syntax unified\n"
     ".byte 0x01, 0x70, 0x02, 0x30, 0x06, 0x70, 0x01, 0x30, 0x01, 0x70, 0x22, 0x1C, 0x8A, 0x32, 0x02, 0x23\n"
     ".byte 0x11, 0x78, 0x04, 0x20, 0x40, 0x42, 0x08, 0x40, 0x18, 0x43, 0x10, 0x70, 0x40, 0x46, 0x04, 0xB0\n"
     ".byte 0x08, 0xBC, 0x98, 0x46, 0x70, 0xBC, 0x02, 0xBC, 0x08, 0x47, 0x00, 0x00\n"
-    ".globl func_08021450\n"
-    ".thumb_func\n"
-    "func_08021450:\n"
-    "push {r4, r5, r6, lr}\n"
-    "sub sp, #8\n"
-    "adds r6, r0, #0\n"
-    "adds r4, r1, #0\n"
-    "adds r5, r2, #0\n"
-    "mov r0, sp\n"
-    "adds r1, r5, #0\n"
-    "bl __5ActorRC5Actor\n"
-    "ldr r3, .L08021734 @ =0x00000782\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r4, #0\n"
-    "mov r2, sp\n"
-    "bl func_0801FDCC\n"
-    "ldr r0, .L08021738 @ =vtable_unk_080E6428\n"
-    "str r0, [r6, #0x14]\n"
-    "str r5, [r6, #0x34]\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x3d\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "ldr r0, [r4]\n"
-    "ldr r2, [r0, #0x40]\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #0\n"
-    "bl _call_via_r2\n"
-    "adds r2, r0, #0\n"
-    "movs r0, #0\n"
-    "cmp r2, #0\n"
-    "beq .L0802170E\n"
-    "ldr r0, [r2, #0x14]\n"
-    "ldr r1, [r0, #0x40]\n"
-    "adds r0, r2, #0\n"
-    "bl _call_via_r1\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "rsbs r0, r0, #0\n"
-    "lsrs r0, r0, #0x1f\n"
-    ".L0802170E:\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x3e\n"
-    "strb r0, [r1]\n"
-    "adds r0, r6, #0\n"
-    "bl func_08021E68\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r2, [r0]\n"
-    "adds r0, r6, #0\n"
-    "bl func_08021DDC\n"
-    "adds r0, r6, #0\n"
-    "add sp, #8\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L08021734: .4byte 0x00000782\n"
-    ".L08021738: .4byte vtable_unk_080E6428\n"
-    ".L0802173C:\n"
     ".syntax divided\n");
+
+EC UnkEntity_080E6428 * func_08021450(UnkEntity_080E6428 * self,
+                                      GameObject * game_object, Actor * actor)
+{
+    Actor location(*(Actor const *)actor);
+
+    func_0801FDCC(self, game_object, *(ActorLocation const *)&location, 0x782);
+
+    self->vtable = vtable_unk_080E6428;
+    self->dog = actor;
+    self->unk_3D = 0;
+
+    void * other =
+        ((void * (*)(GameObject *, u32))(*(void ***)game_object)[0x40 / 4])(game_object, 0);
+
+    self->unk_3E = other && ((u8 (*)(void *))(*(void ***)((char *)other + 0x14))[0x40 / 4])(other);
+
+    func_08021DDC((AActorEntity *)self, func_08021E68((AActorEntity *)self), self->facing);
+
+    return self;
+}
 // object 0x16DC（CN 0x08021570，US 0x0802173C，108 字节）：实体析构（删除版，带坐标回写）
 EC void sub_080214D0(void * self, u32 arg)
 {
@@ -2751,91 +2677,61 @@ EC void sub_08021C3C(Entity_080E64C8 * self, u32 arg)
 
     func_080321C0(self, arg);
 }
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08021C74\n"
-    ".thumb_func\n"
-    "func_08021C74:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #4\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r4, #0x34]\n"
-    "bl GetGrowthStage__C5Horse\n"
-    "adds r5, r0, #0\n"
-    "cmp r5, #1\n"
-    "bne .L08021F2A\n"
-    "ldr r1, .L08021F34 @ =0xFFFF0000\n"
-    "ldr r0, [sp]\n"
-    "ands r0, r1\n"
-    "movs r1, #0x78\n"
-    "orrs r0, r1\n"
-    "ldr r1, .L08021F38 @ =0xFF00FFFF\n"
-    "ands r0, r1\n"
-    "str r0, [sp]\n"
-    "ldr r0, [r4, #0x34]\n"
-    "mov r1, sp\n"
-    "bl method_0809BC24__5HorsePC15UnkBarnAnimal2C\n"
-    "adds r0, r4, #0\n"
-    "bl func_08021E68\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r2, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl func_08021DDC\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x3e\n"
-    "strb r5, [r0]\n"
-    "ldr r0, [r4, #0x34]\n"
-    "bl SetHasPlayedToday__3Pet\n"
-    ".L08021F2A:\n"
-    "add sp, #4\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".L08021F34: .4byte 0xFFFF0000\n"
-    ".L08021F38: .4byte 0xFF00FFFF\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08021CD0\n"
-    ".thumb_func\n"
-    "func_08021CD0:\n"
-    "push {r4, lr}\n"
-    "sub sp, #4\n"
-    "adds r4, r0, #0\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x3e\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "ldr r1, .L08021F80 @ =0xFFFF0000\n"
-    "ldr r0, [sp]\n"
-    "ands r0, r1\n"
-    "movs r1, #0x78\n"
-    "orrs r0, r1\n"
-    "ldr r1, .L08021F84 @ =0xFF00FFFF\n"
-    "ands r0, r1\n"
-    "str r0, [sp]\n"
-    "ldr r0, [r4, #0x34]\n"
-    "mov r1, sp\n"
-    "bl method_0809BC24__5HorsePC15UnkBarnAnimal2C\n"
-    "adds r0, r4, #0\n"
-    "bl func_08021E68\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r2, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl func_08021DDC\n"
-    "add sp, #4\n"
-    "pop {r4}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".L08021F80: .4byte 0xFFFF0000\n"
-    ".L08021F84: .4byte 0xFF00FFFF\n"
-    ".syntax divided\n");
+struct UnkBits_08021C74
+{
+    /* bit  0 */ u32 a : 16;
+    /* bit 16 */ u32 b : 8;
+    /* bit 24 */ u32 c : 8;
+};
+
+EC void func_08021DDC(AActorEntity * self, u32 anim, u32 facing);
+EC u32 func_08021E68(AActorEntity * self);
+
+EC void func_08021C74(Entity_080E64C8 * self)
+{
+    u32 stage = ((Horse *)self->dog)->GetGrowthStage();
+
+    if (stage == 1)
+    {
+        UnkBits_08021C74 p;
+        p.a = 0x78;
+        p.b = 0;
+
+        ((Horse *)self->dog)->method_0809BC24((UnkBarnAnimal2C const *)&p);
+
+        func_08021DDC(self, func_08021E68(self), self->facing);
+
+        *(u8 *)((char *)self + 0x3E) = stage;
+
+        ((Horse *)self->dog)->SetHasPlayedToday();
+    }
+}
+// Layout-identical to UnkBits4 (u32 a : 16; u32 b : 8; u32 c : 8;), which is
+// defined further down in src/code_entities.cc; a distinct name is used so this
+// function can be placed anywhere in that file.
+struct UnkBits_08021CD0
+{
+    /* bit  0 */ u32 a : 16;
+    /* bit 16 */ u32 b : 8;
+    /* bit 24 */ u32 c : 8;
+};
+
+// Match the existing declarations in src/code_entities.cc.
+EC void func_08021DDC(AActorEntity * self, u32 anim, u32 facing);
+EC u32 func_08021E68(AActorEntity * self);
+
+EC void func_08021CD0(Entity_080E64C8 * self)
+{
+    *(u8 *)((char *)self + 0x3E) = 0;
+
+    UnkBits_08021CD0 p;
+    p.a = 0x78;
+    p.b = 0;
+
+    ((Horse *)self->dog)->method_0809BC24((UnkBarnAnimal2C const *)&p);
+
+    func_08021DDC(self, func_08021E68(self), self->facing);
+}
 // 0x08021F88（object 0x1F28，36 字节）：gUnk_080F09AC[成长阶段 * 7 + idx]
 extern u16 const gUnk_080F09AC[];
 
@@ -2844,201 +2740,135 @@ EC u32 func_08021D1C(Entity_080E64C8 * self, u32 idx)
     return gUnk_080F09AC[((Horse *)self->dog)->GetGrowthStage() * 7 + idx];
 }
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08021D40\n"
-    ".thumb_func\n"
-    "func_08021D40:\n"
-    "push {r4, lr}\n"
-    "sub sp, #0x10\n"
-    "adds r4, r0, #0\n"
-    "cmp r1, #6\n"
-    "bhi .L08021FE0\n"
-    "lsls r0, r1, #2\n"
-    "ldr r1, .L08021FC0 @ =.L08021FC4\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".L08021FC0: .4byte .L08021FC4\n"
-    ".L08021FC4: @ jump table\n"
-    ".4byte .L08021FE0 @ case 0\n"
-    ".4byte .L08021FE4 @ case 1\n"
-    ".4byte .L08021FEA @ case 2\n"
-    ".4byte .L08021FE0 @ case 3\n"
-    ".4byte .L08021FE0 @ case 4\n"
-    ".4byte .L08021FE0 @ case 5\n"
-    ".4byte .L08021FF0 @ case 6\n"
-    ".L08021FE0:\n"
-    "movs r0, #0\n"
-    "b .L0802203E\n"
-    ".L08021FE4:\n"
-    "movs r0, #0x80\n"
-    "lsls r0, r0, #8\n"
-    "b .L0802203E\n"
-    ".L08021FEA:\n"
-    "movs r0, #0x80\n"
-    "lsls r0, r0, #9\n"
-    "b .L0802203E\n"
-    ".L08021FF0:\n"
-    "ldr r1, [r4, #0x14]\n"
-    "mov r0, sp\n"
-    "ldr r2, [r1, #0xc]\n"
-    "adds r1, r4, #0\n"
-    "bl _call_via_r2\n"
-    "ldr r0, [sp]\n"
-    "ldr r1, [sp, #4]\n"
-    "str r0, [sp, #8]\n"
-    "str r1, [sp, #0xc]\n"
-    "add r1, sp, #8\n"
-    "movs r2, #0x10\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "adds r3, r1, #0\n"
-    "cmp r0, #0\n"
-    "blt .L08022036\n"
-    "cmp r0, #1\n"
-    "ble .L0802201E\n"
-    "cmp r0, #3\n"
-    "ble .L08022028\n"
-    "b .L08022036\n"
-    ".L0802201E:\n"
-    "movs r1, #6\n"
-    "ldrsh r0, [r3, r1]\n"
-    "movs r2, #2\n"
-    "ldrsh r1, [r3, r2]\n"
-    "b .L08022030\n"
-    ".L08022028:\n"
-    "movs r2, #4\n"
-    "ldrsh r0, [r1, r2]\n"
-    "movs r2, #0\n"
-    "ldrsh r1, [r1, r2]\n"
-    ".L08022030:\n"
-    "subs r0, r0, r1\n"
-    "adds r2, r0, #0\n"
-    "adds r2, #0x10\n"
-    ".L08022036:\n"
-    "lsls r0, r2, #0x10\n"
-    "movs r1, #0xc\n"
-    "bl __divsi3\n"
-    ".L0802203E:\n"
-    "add sp, #0x10\n"
-    "pop {r4}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08021DDC\n"
-    ".thumb_func\n"
-    "func_08021DDC:\n"
-    "push {r4, r5, r6, lr}\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "adds r6, r2, #0\n"
-    "cmp r5, #6\n"
-    "beq .L0802205E\n"
-    "adds r0, #0x3d\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .L0802205E\n"
-    "movs r5, #6\n"
-    ".L0802205E:\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "bl func_08021D1C\n"
-    "adds r1, r0, #0\n"
-    "ldrh r0, [r4, #0x22]\n"
-    "cmp r0, r1\n"
-    "beq .L08022074\n"
-    "adds r0, r4, #0\n"
-    "bl SetAnim__12AActorEntityUi\n"
-    ".L08022074:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, r6\n"
-    "beq .L08022086\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r6, #0\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    ".L08022086:\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "bl func_08021D40\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0801FE14\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x3c\n"
-    "adds r6, r0, #0\n"
-    "ldrb r0, [r6]\n"
-    "cmp r5, r0\n"
-    "beq .L080220CA\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x3e\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .L080220CA\n"
-    "movs r1, #1\n"
-    "rsbs r1, r1, #0\n"
-    "cmp r5, #4\n"
-    "bne .L080220B6\n"
-    "movs r1, #8\n"
-    ".L080220B6:\n"
-    "cmp r1, #0\n"
-    "blt .L080220C4\n"
-    "adds r0, r4, #0\n"
-    "movs r2, #1\n"
-    "bl func_08032118\n"
-    "b .L080220CA\n"
-    ".L080220C4:\n"
-    "adds r0, r4, #0\n"
-    "bl func_0803215C\n"
-    ".L080220CA:\n"
-    "strb r5, [r6]\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08021E68\n"
-    ".thumb_func\n"
-    "func_08021E68:\n"
-    "push {lr}\n"
-    "ldr r0, [r0, #0x34]\n"
-    "ldr r1, [r0, #0x20]\n"
-    "cmp r1, #1\n"
-    "beq .L080220F6\n"
-    "cmp r1, #1\n"
-    "bgt .L080220E8\n"
-    "cmp r1, #0\n"
-    "beq .L080220F0\n"
-    "b .L080220EC\n"
-    ".L080220E8:\n"
-    "cmp r1, #2\n"
-    "beq .L080220FA\n"
-    ".L080220EC:\n"
-    "movs r0, #0\n"
-    "b .L080220FC\n"
-    ".L080220F0:\n"
-    "adds r0, #0x26\n"
-    "ldrb r0, [r0]\n"
-    "b .L080220FC\n"
-    ".L080220F6:\n"
-    "movs r0, #2\n"
-    "b .L080220FC\n"
-    ".L080220FA:\n"
-    "movs r0, #1\n"
-    ".L080220FC:\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".L08022100:\n"
-    ".syntax divided\n");
+// 0x08021D40 — 干净版（逐字节 MATCH；钉桩版见 ../f_08021D40.cc）
+//
+// 外层 switch：ROM 用 7 项跳转表（case 0..6），所以源码必须显式列出
+// 0/3/4/5（都返回 0）——只写 1/2/6 时 agbcc 会退化成比较树。
+// `default:` 写在 switch 体最前面才会生成「默认块在表后、case 体外置」的布局。
+//
+// 内层 facing switch：`default: break;` 也必须写在最前面，否则 agbcc 会把
+// case 0/1 的块内联成 fall-through，树尾少一条 `b`，块序与 ROM 不符。
+// `Box *pb = &box;` 这个显式指针是必需的：它让 &box 在 switch 前就进 r1，
+// 于是 v 落到 r2、y 分支再拷一份进 r3 —— 与 ROM 的寄存器分配逐条一致。
+// `Box box; box = self->GetBox();`（先声明再赋值）才会产生 ROM 里
+// sp→sp+8 的 8 字节整体拷贝。
+
+struct Entity_080E64C8;
+
+EC u32 func_08021D40(Entity_080E64C8 * self, u32 idx)
+{
+    switch (idx)
+    {
+    default:
+    case 0:
+    case 3:
+    case 4:
+    case 5:
+        return 0;
+    case 1:
+        return 0x8000;
+    case 2:
+        return 0x10000;
+    case 6:
+    {
+        Box box;
+        box = self->GetBox();
+        Box * pb = &box;
+
+        i32 v = 16;
+
+        switch (self->facing)
+        {
+        default:
+            break;
+        case 0:
+        case 1:
+            v = (pb->y2 - pb->y1) + 16;
+            break;
+        case 2:
+        case 3:
+            v = (pb->x2 - pb->x1) + 16;
+            break;
+        }
+
+        return (v << 16) / 12;
+    }
+    }
+
+    return 0;
+}
+struct Entity_080E64C8;
+
+EC void func_08032118(Entity_080E64C8 * a, u32 v, u32 flag);
+EC void func_0803215C(Entity_080E64C8 * a);
+EC u32 func_08021D1C(Entity_080E64C8 * self, u32 idx);
+EC u32 func_08021D40(Entity_080E64C8 * self, u32 anim);
+EC void func_0801FE14(AActorEntity * a, u32 v);
+
+EC void func_08021DDC(AActorEntity * self, u32 anim, u32 facing)
+{
+    if (anim != 6 && *(u8 *)((char *)self + 0x3D) != 0)
+        anim = 6;
+
+    u32 id = func_08021D1C((Entity_080E64C8 *)self, anim);
+
+    if (self->anim_id != id)
+        self->SetAnim(id);
+
+    if (self->facing != facing)
+        self->SetAnimFacing(facing);
+
+    func_0801FE14(self, func_08021D40((Entity_080E64C8 *)self, anim));
+
+    if (anim != *(u8 *)((char *)self + 0x3C) && *(u8 *)((char *)self + 0x3E) == 0)
+    {
+        i32 v = -1;
+
+        if (anim == 4)
+            v = 8;
+
+        if (v >= 0)
+            func_08032118((Entity_080E64C8 *)self, v, 1);
+        else
+            func_0803215C((Entity_080E64C8 *)self);
+    }
+
+    *(u8 *)((char *)self + 0x3C) = anim;
+}
+struct Unk_08021E68_Sub
+{
+    u8 pad_00[0x20];
+    i32 unk_20;
+    u8 pad_22[0x26 - 0x20 - sizeof(i32)];
+    u8 unk_26;
+};
+
+struct Unk_08021E68_Top
+{
+    u8 pad_00[0x34];
+    Unk_08021E68_Sub * unk_34;
+};
+
+EC u32 func_08021E68(AActorEntity * self)
+{
+    /* 既有前置声明是 AActorEntity *；按 +34 的原始偏移取指针，字节不变。 */
+    Unk_08021E68_Sub * p = ((Unk_08021E68_Top *)self)->unk_34;
+
+    switch (p->unk_20)
+    {
+    default:
+        return 0;
+
+    case 0:
+        return p->unk_26;
+
+    case 1:
+        return 2;
+
+    case 2:
+        return 1;
+    }
+}
 // object 0x20A0（CN 0x08022094，US 0x08022100，84 字节）
 EC void func_08021DDC(AActorEntity * self, u32 anim, u32 facing);
 EC u32 func_08021E68(AActorEntity * self);
@@ -3108,139 +2938,69 @@ EC void sub_08021F30(Entity_080E64C8 * self, u32 facing, u32 limit)
     if (*(u8 *)((char *)self + 0x3D) == 0)
         func_08021DDC(self, func_08021E68(self), self->facing);
 }
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08021F84\n"
-    ".thumb_func\n"
-    "func_08021F84:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "sub sp, #8\n"
-    "adds r6, r0, #0\n"
-    "adds r7, r1, #0\n"
-    "ldrh r0, [r7]\n"
-    "lsls r0, r0, #0x16\n"
-    "lsrs r0, r0, #0x16\n"
-    "ldrh r1, [r6, #4]\n"
-    "cmp r0, r1\n"
-    "bne .L0802229A\n"
-    "ldr r0, [r6, #0x34]\n"
-    "bl GetAffection__C6Animal\n"
-    "bl func_0801FDAC\n"
-    "movs r1, #0xa\n"
-    "ldrsh r3, [r6, r1]\n"
-    "ldrb r1, [r7, #1]\n"
-    "lsrs r1, r1, #2\n"
-    "ldrh r2, [r7, #2]\n"
-    "ldr r4, .L080222A4 @ =0x000003FF\n"
-    "ands r2, r4\n"
-    "lsls r2, r2, #6\n"
-    "orrs r2, r1\n"
-    "lsls r2, r2, #0x10\n"
-    "asrs r2, r2, #0x10\n"
-    "subs r2, r2, r3\n"
-    "movs r3, #0xe\n"
-    "ldrsh r5, [r6, r3]\n"
-    "ldrb r3, [r7, #3]\n"
-    "lsrs r3, r3, #2\n"
-    "ldrh r1, [r7, #4]\n"
-    "ands r1, r4\n"
-    "lsls r1, r1, #6\n"
-    "orrs r1, r3\n"
-    "lsls r1, r1, #0x10\n"
-    "asrs r1, r1, #0x10\n"
-    "subs r1, r1, r5\n"
-    "adds r3, r2, #0\n"
-    "muls r3, r2, r3\n"
-    "adds r2, r3, #0\n"
-    "adds r3, r1, #0\n"
-    "muls r3, r1, r3\n"
-    "adds r1, r3, #0\n"
-    "adds r2, r2, r1\n"
-    "adds r1, r0, #0\n"
-    "muls r1, r0, r1\n"
-    "adds r0, r1, #0\n"
-    "cmp r2, r0\n"
-    "bgt .L0802229A\n"
-    "ldr r0, [r6, #0x34]\n"
-    "bl GetAffection__C6Animal\n"
-    "lsls r1, r0, #4\n"
-    "subs r1, r1, r0\n"
-    "lsls r1, r1, #6\n"
-    "lsrs r1, r1, #8\n"
-    "movs r3, #0xf0\n"
-    "lsls r3, r3, #1\n"
-    "adds r1, r1, r3\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "str r1, [sp]\n"
-    "ldr r0, [r6, #0x34]\n"
-    "mov r1, sp\n"
-    "bl method_0809BC30__5HorsePC18UnkBarnAnimal2C_x2\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x3d\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .L08022294\n"
-    "adds r0, r6, #0\n"
-    "bl func_08021E68\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r2, [r0]\n"
-    "adds r0, r6, #0\n"
-    "bl func_08021DDC\n"
-    ".L08022294:\n"
-    "ldr r0, [r6, #0x34]\n"
-    "bl SetHasTalkedToday__3Pet\n"
-    ".L0802229A:\n"
-    "add sp, #8\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".L080222A4: .4byte 0x000003FF\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802203C\n"
-    ".thumb_func\n"
-    "func_0802203C:\n"
-    "push {r4, r5, r6, lr}\n"
-    "mov r6, r8\n"
-    "push {r6}\n"
-    "sub sp, #0x10\n"
-    "adds r6, r0, #0\n"
-    "mov r8, r1\n"
-    "adds r4, r2, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_080220B4\n"
-    "adds r5, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_080220C8\n"
-    "str r5, [sp]\n"
-    "str r0, [sp, #4]\n"
-    "movs r1, #0\n"
-    "str r1, [sp, #8]\n"
-    "add r0, sp, #0xc\n"
-    "strb r1, [r0]\n"
-    "adds r0, r6, #0\n"
-    "mov r1, r8\n"
-    "movs r2, #5\n"
-    "movs r3, #0xd\n"
-    "bl func_08032250\n"
-    "ldr r0, .L080222F0 @ =vtable_unk_080E64B4\n"
-    "str r0, [r6, #4]\n"
-    "adds r0, r6, #0\n"
-    "add sp, #0x10\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L080222F0: .4byte vtable_unk_080E64B4\n"
-    ".L080222F4:\n"
-    ".syntax divided\n");
+// 0x08021F84 (0xB8) —— 逐字节 MATCH（干净版）
+//
+// 骨架与已 MATCH 的 func_080211D8 完全同形：
+//   map 比较 → reach = func_0801FDAC(dog->GetAffection()) → dx/dy 的
+//   Location 位域解码 → 距离平方比较 → 构造 UnkBarnAnimal2C_x2 参数并调用
+//   Horse::method_0809BC30 → unk_3D == 0 时刷动画 → SetHasTalkedToday()。
+//
+// 要点：亲密度公式第二次是**重新调用** GetAffection（ROM 里没有 r8 保存，
+// 与 func_080212B0 不同）；参数必须写成 *(u32 *)&param.a = (u16)(...)，才会
+// 得到 ROM 的整字 str r1,[sp]。
+
+
+EC u32 func_0801FDAC(u32 value);
+EC void func_08021DDC(AActorEntity * self, u32 anim, u32 facing);
+EC u32 func_08021E68(AActorEntity * self);
+
+EC void func_08021F84(Entity_080E64C8 * self, Location const * loc)
+{
+    if (loc->map != self->location_map)
+        return;
+
+    u32 reach = func_0801FDAC(self->dog->GetAffection());
+
+    i32 sx = (i16)(self->x_q16 >> 16);
+    i32 dx = loc->x - sx;
+    i32 sy = (i16)(self->y_q16 >> 16);
+    i32 dy = loc->y - sy;
+
+    if (dx * dx + dy * dy > (i32)(reach * reach))
+        return;
+
+    UnkBarnAnimal2C_x2 param;
+    *(u32 *)&param.a = (u16)(self->dog->GetAffection() * 15 * 64 / 0x100 + 0x1E0);
+    ((Horse *)self->dog)->method_0809BC30(&param);
+
+    if (*(u8 *)((char *)self + 0x3D) == 0)
+        func_08021DDC(self, func_08021E68(self), self->facing);
+
+    self->dog->SetHasTalkedToday();
+}
+// CN 0x0802203C（US 0x080222A8，76 字节）
+//
+// Entity_080E64B4 家族的构造：
+//   1. 调基类构造 func_08032250（object 0x324BC，8 个实参，后 4 个走栈）；
+//   2. 把本类虚表写进 *(self + 4)。
+//
+// 注意：第 8 个形参必须是 bool。ROM 中该栈参数是按字节写的
+// （`strb r1,[r0]`），声明成 u8 时 agbcc 会生成整字 `str`。
+
+EC u32 func_080220B4(u32 v);
+EC u32 func_080220C8(u32 v);
+EC void func_08032250(void * self, u32 game_object, u32 a2, u32 a3,
+                      u32 a4, u32 a5, u32 a6, bool a7);
+extern void * vtable_unk_080E64B4[];
+
+EC void * func_0802203C(void * self, u32 game_object, u32 kind)
+{
+    func_08032250(self, game_object, 5, 0xD, func_080220B4(kind), func_080220C8(kind), 0, false);
+
+    *(void **)((char *)self + 4) = vtable_unk_080E64B4;
+
+    return self;
+}
 // object 0x2294（CN 0x0802228C，US 0x080222F4，44 字节）
 EC u32 func_08032694(u32 map, i32 x, i32 y);
 EC void func_08032424(Entity_080E64C8 * self, u32 arg);
@@ -3296,45 +3056,26 @@ asm(".syntax unified\n"
     ".byte 0x70, 0xBC, 0x02, 0xBC, 0x08, 0x47, 0x00, 0x00\n"
     ".syntax divided\n");
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802213C\n"
-    ".thumb_func\n"
-    "func_0802213C:\n"
-    "push {r4, r5, r6, lr}\n"
-    "sub sp, #8\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "adds r6, r2, #0\n"
-    "mov r0, sp\n"
-    "adds r1, r6, #0\n"
-    "bl __5ActorRC5Actor\n"
-    "movs r3, #0xe4\n"
-    "lsls r3, r3, #3\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "mov r2, sp\n"
-    "bl func_0801FDCC\n"
-    "ldr r0, .L080223EC @ =vtable_unk_080E639C\n"
-    "str r0, [r4, #0x14]\n"
-    "str r6, [r4, #0x34]\n"
-    "adds r0, r4, #0\n"
-    "bl func_080226E4\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r2, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl func_08022648\n"
-    "adds r0, r4, #0\n"
-    "add sp, #8\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L080223EC: .4byte vtable_unk_080E639C\n"
-    ".L080223F0:\n"
-    ".syntax divided\n");
+// Entity_080E64C8 / AActorEntity / GameObject are already defined in
+// src/code_entities.cc; only the declarations used by this function are repeated
+// here (they match the existing ones in that file verbatim).
+EC void func_0801FDCC(void * self, GameObject * game_object, ActorLocation const & location, u32 anim_id);
+EC void func_08022648(AActorEntity * self, u32 a, u32 facing);
+EC u32 func_080226E4(Entity_080E64C8 * self);
+
+EC Entity_080E64C8 * func_0802213C(Entity_080E64C8 * self, GameObject * game_object, void * actor)
+{
+    Actor location(*(Actor *)actor);
+
+    func_0801FDCC(self, game_object, *(ActorLocation *)&location, 0x720);
+
+    *(void **)((char *)self + 0x14) = (void *)0x080E57DC;
+    *(void **)((char *)self + 0x34) = actor;
+
+    func_08022648(self, func_080226E4(self), self->facing);
+
+    return self;
+}
 // object 0x2390（CN 0x08022224，US 0x080223F0?，84 字节）：实体析构（删除版）
 EC void sub_08022184(void * self, u32 arg)
 {
@@ -3887,87 +3628,89 @@ asm(".syntax unified\n"
     ".L080228AC: .4byte 0xFFFF0000\n"
     ".L080228B0: .4byte 0xFF00FFFF\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08022648\n"
-    ".thumb_func\n"
-    "func_08022648:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "adds r6, r2, #0\n"
-    "bl func_08022714\n"
-    "adds r1, r0, #0\n"
-    "ldrh r0, [r4, #0x22]\n"
-    "cmp r0, r1\n"
-    "beq .L080228CE\n"
-    "adds r0, r4, #0\n"
-    "bl SetAnim__12AActorEntityUi\n"
-    ".L080228CE:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, r6\n"
-    "beq .L080228E0\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r6, #0\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    ".L080228E0:\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "bl func_08022738\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0801FE14\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x38\n"
-    "adds r7, r0, #0\n"
-    "ldrb r0, [r7]\n"
-    "cmp r5, r0\n"
-    "beq .L08022946\n"
-    "movs r6, #1\n"
-    "rsbs r6, r6, #0\n"
-    "ldr r0, [r4, #0x34]\n"
-    "bl GetGrowthStage__C7Chicken\n"
-    "movs r1, #0\n"
-    "cmp r0, #0\n"
-    "beq .L0802290E\n"
-    "movs r1, #3\n"
-    ".L0802290E:\n"
-    "cmp r5, r1\n"
-    "bne .L08022930\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa2\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldrb r0, [r0, #0xa]\n"
-    "lsls r0, r0, #0x1b\n"
-    "lsrs r0, r0, #0x1b\n"
-    "subs r0, #6\n"
-    "cmp r0, #0xe\n"
-    "bls .L08022930\n"
-    "movs r6, #8\n"
-    ".L08022930:\n"
-    "cmp r6, #0\n"
-    "blt .L08022940\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r6, #0\n"
-    "movs r2, #1\n"
-    "bl func_08032118\n"
-    "b .L08022946\n"
-    ".L08022940:\n"
-    "adds r0, r4, #0\n"
-    "bl func_0803215C\n"
-    ".L08022946:\n"
-    "strb r5, [r7]\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
+// 0x08022648 — 干净版（逐字节 MATCH；钉桩版见 ../f_08022648.cc）
+//
+// Entity_080E64C8 已在 src/code_entities.cc 里定义（+34 dog / +38 unk_38），
+// 这里不重复定义。+38 在 ROM 里按字节读写，而该字段被建模成 u32，所以用同地址的
+// u8 视图强转；并且**每次访问都写强转表达式**——提成局部指针会少掉 ROM 里的
+// `adds r0,r4,#0 / adds r0,#0x38 / adds r7,r0,#0` 这组拷贝，多出 2 字节差异。
+//
+// obj+0x0A 的 5 位字段必须用位域视图：位域才会生成 `lsls #27 / lsrs #27`，
+// 手写 `& 0x1F` 会变成 `movs r0,#31 / ands`。
+//
+// 成长阶段判断必须写成 `u32 c; if (grown) c = 3; else c = 0;`：
+//  · 三目式 `? 3 : 0` 会被直接折进后面的 `if (anim == ...)`，比较形态全变；
+//  · `u32 c = 0; if (grown) c = 3;` 虽然比较形态对了，但 c 会抢到 r6、
+//    把 &unk_38 挤到 r8，多压一次栈（164 字节）。
+//  写成 if/else 两条赋值才得到 ROM 的 r7=&unk_38 / r6=n / r1=c 分配。
+
+struct Entity_080E64C8;
+
+struct Unk_08022648_Self
+{
+    STRUCT_PAD(0x00, 0x34);
+    /* +34 */ void * dog;
+};
+
+struct Unk_08022648_38
+{
+    STRUCT_PAD(0x00, 0x38);
+    /* +38 */ u8 unk_38;
+};
+
+struct Unk_08022648_Obj
+{
+    STRUCT_PAD(0x00, 0x0A);
+    /* +0A */ u8 unk_0A_0 : 5;
+    /* +0A */ u8 unk_0A_5 : 3;
+};
+
+EC u32 func_08022714(Entity_080E64C8 * self, u32 idx);
+EC u32 func_08022738(u32 unused, u32 flag);
+EC void func_0801FE14(AActorEntity * a, u32 v);
+EC void func_08032118(Entity_080E64C8 * a, u32 v, u32 flag);
+EC void func_0803215C(Entity_080E64C8 * a);
+
+EC void func_08022648(AActorEntity * self, u32 anim, u32 facing)
+{
+    u32 anim_id = func_08022714((Entity_080E64C8 *)self, anim);
+
+    if (self->anim_id != anim_id)
+        self->SetAnim(anim_id);
+
+    if (self->facing != facing)
+        self->SetAnimFacing(facing);
+
+    func_0801FE14(self, func_08022738((u32)self, anim));
+
+    if (anim != ((Unk_08022648_38 *)self)->unk_38)
+    {
+        i32 n = -1;
+        u32 c;
+
+        if (((Chicken *)((Unk_08022648_Self *)self)->dog)->GetGrowthStage() != 0)
+            c = 3;
+        else
+            c = 0;
+
+        if (anim == c)
+        {
+            // game_object 虚表槽 0x144（无参），返回对象 +0x0A 低 5 位
+            void * obj = ((void * (*)(GameObject *))(*(void ***)self->game_object)[0x144 / 4])(self->game_object);
+            u32 v = ((Unk_08022648_Obj *)obj)->unk_0A_0;
+
+            if ((u32)(v - 6) > 14)
+                n = 8;
+        }
+
+        if (n >= 0)
+            func_08032118((Entity_080E64C8 *)self, n, 1);
+        else
+            func_0803215C((Entity_080E64C8 *)self);
+    }
+
+    ((Unk_08022648_38 *)self)->unk_38 = anim;
+}
 // 0x08022950（object 0x28F0，48 字节）
 EC u32 func_080226E4(Entity_080E64C8 * self)
 {
@@ -3992,25 +3735,13 @@ EC u32 func_08022714(Entity_080E64C8 * self, u32 idx)
     return gUnk_080F0A68[((Chicken *)self->dog)->GetGrowthStage() * 5 + idx];
 }
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08022738\n"
-    ".thumb_func\n"
-    "func_08022738:\n"
-    "push {lr}\n"
-    "cmp r1, #1\n"
-    "beq .L080229AE\n"
-    "movs r0, #0\n"
-    "b .L080229B2\n"
-    ".L080229AE:\n"
-    "movs r0, #0x80\n"
-    "lsls r0, r0, #8\n"
-    ".L080229B2:\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L080229B8:\n"
-    ".syntax divided\n");
+EC u32 func_08022738(u32 unused, u32 flag)
+{
+    if (flag == 1)
+        return 0x8000;
+
+    return 0;
+}
 // object 0x2958（CN 0x080228F0，US 0x080229B8，4 字节）
 EC u32 sub_0802274C()
 {
@@ -4116,45 +3847,26 @@ asm(".syntax unified\n"
     ".byte 0x04, 0xB0, 0xF0, 0xBC, 0x02, 0xBC, 0x08, 0x47\n"
     ".syntax divided\n");
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_080229AC\n"
-    ".thumb_func\n"
-    "func_080229AC:\n"
-    "push {r4, r5, r6, lr}\n"
-    "sub sp, #8\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "adds r6, r2, #0\n"
-    "mov r0, sp\n"
-    "adds r1, r6, #0\n"
-    "bl __5ActorRC5Actor\n"
-    "movs r3, #0xac\n"
-    "lsls r3, r3, #2\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "mov r2, sp\n"
-    "bl func_0801FDCC\n"
-    "ldr r0, .L08022C5C @ =vtable_unk_080E6310\n"
-    "str r0, [r4, #0x14]\n"
-    "str r6, [r4, #0x34]\n"
-    "adds r0, r4, #0\n"
-    "bl func_0802310C\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r2, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl func_0802309C\n"
-    "adds r0, r4, #0\n"
-    "add sp, #8\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L08022C5C: .4byte vtable_unk_080E6310\n"
-    ".L08022C60:\n"
-    ".syntax divided\n");
+// Entity_080E64C8 / AActorEntity / GameObject are already defined in
+// src/code_entities.cc; only the declarations used by this function are repeated
+// here (they match the existing ones in that file verbatim).
+EC void func_0801FDCC(void * self, GameObject * game_object, ActorLocation const & location, u32 anim_id);
+EC void func_0802309C(Entity_080E64C8 * self, u32 anim, u32 facing);
+EC u32 func_0802310C(Entity_080E64C8 * self);
+
+EC Entity_080E64C8 * func_080229AC(Entity_080E64C8 * self, GameObject * game_object, void * actor)
+{
+    Actor location(*(Actor *)actor);
+
+    func_0801FDCC(self, game_object, *(ActorLocation *)&location, 0x2B0);
+
+    *(void **)((char *)self + 0x14) = (void *)0x080E5750;
+    *(void **)((char *)self + 0x34) = actor;
+
+    func_0802309C(self, func_0802310C(self), self->facing);
+
+    return self;
+}
 // object 0x2C00（CN 0x08022A74，US 0x08022C60，84 字节）：实体析构（删除版）
 EC void sub_080229F4(void * self, u32 arg)
 {
@@ -4310,152 +4022,116 @@ asm(".syntax unified\n"
     ".byte 0xC1, 0x68, 0x10, 0x1C, 0xB0, 0xF0, 0x1E, 0xF8, 0x28, 0xB0, 0x38, 0xBC\n"
     ".byte 0x98, 0x46, 0xA1, 0x46, 0xAA, 0x46, 0xF0, 0xBC, 0x01, 0xBC, 0x00, 0x47\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802309C\n"
-    ".thumb_func\n"
-    "func_0802309C:\n"
-    "push {r4, r5, r6, lr}\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "adds r6, r2, #0\n"
-    "bl func_08023148\n"
-    "adds r1, r0, #0\n"
-    "ldrh r0, [r4, #0x22]\n"
-    "cmp r0, r1\n"
-    "beq .L08023322\n"
-    "adds r0, r4, #0\n"
-    "bl SetAnim__12AActorEntityUi\n"
-    ".L08023322:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, r6\n"
-    "beq .L08023334\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r6, #0\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    ".L08023334:\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "bl func_08023194\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0801FE14\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x38\n"
-    "adds r6, r0, #0\n"
-    "ldrb r0, [r6]\n"
-    "cmp r5, r0\n"
-    "beq .L0802336E\n"
-    "movs r1, #1\n"
-    "rsbs r1, r1, #0\n"
-    "cmp r5, #4\n"
-    "bne .L0802335A\n"
-    "movs r1, #8\n"
-    ".L0802335A:\n"
-    "cmp r1, #0\n"
-    "blt .L08023368\n"
-    "adds r0, r4, #0\n"
-    "movs r2, #1\n"
-    "bl func_08032118\n"
-    "b .L0802336E\n"
-    ".L08023368:\n"
-    "adds r0, r4, #0\n"
-    "bl func_0803215C\n"
-    ".L0802336E:\n"
-    "strb r5, [r6]\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802310C\n"
-    ".thumb_func\n"
-    "func_0802310C:\n"
-    "push {lr}\n"
-    "ldr r0, [r0, #0x34]\n"
-    "ldr r1, [r0, #0x28]\n"
-    "cmp r1, #1\n"
-    "beq .L0802339A\n"
-    "cmp r1, #1\n"
-    "bgt .L0802338C\n"
-    "cmp r1, #0\n"
-    "beq .L08023394\n"
-    "b .L08023390\n"
-    ".L0802338C:\n"
-    "cmp r1, #3\n"
-    "ble .L080233AE\n"
-    ".L08023390:\n"
-    "movs r0, #0\n"
-    "b .L080233B0\n"
-    ".L08023394:\n"
-    "adds r0, #0x2e\n"
-    "ldrb r0, [r0]\n"
-    "b .L080233B0\n"
-    ".L0802339A:\n"
-    "adds r0, #0x2e\n"
-    "ldrb r1, [r0]\n"
-    "movs r0, #0x7f\n"
-    "ands r0, r1\n"
-    "movs r1, #1\n"
-    "cmp r0, #0\n"
-    "beq .L080233AA\n"
-    "movs r1, #6\n"
-    ".L080233AA:\n"
-    "adds r0, r1, #0\n"
-    "b .L080233B0\n"
-    ".L080233AE:\n"
-    "movs r0, #1\n"
-    ".L080233B0:\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08023148\n"
-    ".thumb_func\n"
-    "func_08023148:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "movs r6, #0\n"
-    "ldr r0, [r4, #0x34]\n"
-    "bl IsPregnant__C10BarnAnimal\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L080233D4\n"
-    "ldr r0, [r4, #0x34]\n"
-    "bl GetDaysPregnant__C10BarnAnimal\n"
-    "rsbs r1, r0, #0\n"
-    "orrs r1, r0\n"
-    "lsrs r6, r1, #0x1f\n"
-    ".L080233D4:\n"
-    "ldr r7, .L080233E4 @ =gUnk_080F0C3C\n"
-    "lsls r5, r5, #1\n"
-    "cmp r6, #0\n"
-    "beq .L080233E8\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x2a\n"
-    "b .L080233F6\n"
-    ".align 2, 0\n"
-    ".L080233E4: .4byte gUnk_080F0C3C\n"
-    ".L080233E8:\n"
-    "ldr r0, [r4, #0x34]\n"
-    "bl GetGrowthStage__C3Cow\n"
-    "lsls r1, r0, #3\n"
-    "subs r1, r1, r0\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r5, r1\n"
-    ".L080233F6:\n"
-    "adds r0, r7, r0\n"
-    "ldrh r0, [r0]\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".syntax divided\n");
+// 干净版 0x0802309C（110 字节，逐字节 MATCH；钉桩版见 ..\/f_0802309C.cc）
+//
+// Entity_080E6554 / Entity_080E64C8 在本文件前面已有定义，这里不再重复。
+// 与 src/code_entities.cc 中已有的声明完全一致
+EC void func_0801FE14(AActorEntity * a, u32 v);
+EC void func_08032118(Entity_080E64C8 * a, u32 v, u32 flag);
+EC void func_0803215C(Entity_080E64C8 * a);
+
+struct Unk_08023148;
+EC u32 func_08023148(Unk_08023148 * self, u32 anim);
+EC u32 func_08023194(void * self, u32 anim);
+
+// 原版 +0x38 是按字节读写的（ldrb / strb），而 Entity_080E64C8 把它写成了 u32，
+// 所以这里用「同地址、u8 字段」的视图强转访问（强转零开销，字节不变）。
+// 注意必须每次访问都写强转表达式，不能提出成局部指针，否则 agbcc 会少掉
+// `adds r0,r4,#0 / adds r0,#0x38 / adds r6,r0,#0` 里的拷贝、位置对不上。
+struct Unk_0802309C_38
+{
+    STRUCT_PAD(0x00, 0x38);
+    /* +38 */ u8 unk_38;
+};
+
+EC void func_0802309C(Entity_080E64C8 * self, u32 anim, u32 facing)
+{
+    u32 anim_id = func_08023148((Unk_08023148 *)self, anim);
+
+    if (self->anim_id != anim_id)
+        self->SetAnim(anim_id);
+
+    if (self->facing != facing)
+        self->SetAnimFacing(facing);
+
+    func_0801FE14(self, func_08023194(self, anim));
+
+    if (anim != ((Unk_0802309C_38 *)self)->unk_38)
+    {
+        i32 n = (anim == 4) ? 8 : -1;
+
+        if (n >= 0)
+            func_08032118(self, n, 1);
+        else
+            func_0803215C(self);
+    }
+
+    ((Unk_0802309C_38 *)self)->unk_38 = anim;
+}
+struct Unk_0802310C_Sub
+{
+    /* +00 */ u8 pad_00[0x28];
+    /* +28 */ i32 unk_28;
+    /* +2C */ u8 pad_2C[2];
+    /* +2E */ u8 unk_2E;
+};
+
+struct Unk_0802310C
+{
+    /* +00 */ u8 pad_00[0x34];
+    /* +34 */ Unk_0802310C_Sub * unk_34;
+};
+
+EC u32 func_0802310C(Entity_080E64C8 * self)
+{
+    /* 既有前置声明要求 Entity_080E64C8 *；按 +34 的原始偏移取指针，字节不变。 */
+    Unk_0802310C_Sub * p = ((Unk_0802310C *)self)->unk_34;
+    u32 n;
+
+    switch (p->unk_28)
+    {
+    default:
+        return 0;
+
+    case 0:
+        return p->unk_2E;
+
+    case 1:
+        n = (p->unk_2E & 0x7F) ? 6 : 1;
+        return n;
+
+    case 2:
+    case 3:
+        return 1;
+    }
+}
+// CN 0x08023148（US 0x080233B4，76 字节）
+//
+// 动画号查询：返回 gUnk_080F0C3C[row][idx]（u16）。
+//   preg = cow->IsPregnant() ? (cow->GetDaysPregnant() != 0) : false
+//   row  = preg ? 3 : cow->GetGrowthStage()
+//
+// gUnk_080F0C3C 是 u16[4][7] 动画号表（0x080F049C；第 3 行 = 孕期）。
+// IsPregnant / GetDaysPregnant / GetGrowthStage 的直接调用在 ROM 里编译成
+// `bl IsPregnant__C10BarnAnimal` 等真实 C++ 符号。
+
+struct Unk_08023148
+{
+    STRUCT_PAD(0x00, 0x34);
+    /* +34 */ Cow * cow;
+};
+
+extern u16 gUnk_080F0C3C[4][7];
+
+EC u32 func_08023148(Unk_08023148 * self, u32 idx)
+{
+    bool preg = false;
+
+    if (self->cow->IsPregnant())
+        preg = self->cow->GetDaysPregnant();
+
+    return gUnk_080F0C3C[preg ? 3 : self->cow->GetGrowthStage()][idx];
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_08023194\n"
@@ -4705,45 +4381,49 @@ asm(".syntax unified\n"
     ".byte 0x40, 0x42, 0x08, 0x40, 0x18, 0x43, 0x10, 0x70, 0x40, 0x46, 0x04, 0xB0, 0x08, 0xBC, 0x98, 0x46\n"
     ".byte 0x70, 0xBC, 0x02, 0xBC, 0x08, 0x47, 0x00, 0x00\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802363C\n"
-    ".thumb_func\n"
-    "func_0802363C:\n"
-    "push {r4, r5, r6, lr}\n"
-    "sub sp, #8\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "adds r6, r2, #0\n"
-    "mov r0, sp\n"
-    "adds r1, r6, #0\n"
-    "bl __5ActorRC5Actor\n"
-    "ldr r3, .L080238EC @ =0x00000921\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "mov r2, sp\n"
-    "bl func_0801FDCC\n"
-    "ldr r0, .L080238F0 @ =vtable_unk_080E6284\n"
-    "str r0, [r4, #0x14]\n"
-    "str r6, [r4, #0x34]\n"
-    "adds r0, r4, #0\n"
-    "bl func_08023DB4\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r2, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl func_08023D44\n"
-    "adds r0, r4, #0\n"
-    "add sp, #8\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L080238EC: .4byte 0x00000921\n"
-    ".L080238F0: .4byte vtable_unk_080E6284\n"
-    ".L080238F4:\n"
-    ".syntax divided\n");
+// CN 0x0802363C（US 0x080238A8，76 字节）
+//
+// Entity_080E6284 家族的构造（和 func_0802213C / func_080229AC 同一模板）：
+//   Actor tmp(*(Actor *)actor);                 // __5ActorRC5Actor
+//   func_0801FDCC(self, game_object, tmp, 0x921);
+//   *(void **)((char *)self + 0x14) = vtable_unk_080E6284;
+//   *(void **)((char *)self + 0x34) = actor;
+//   func_08023D44(self, func_08023DB4(self), self->facing);
+//
+// Entity_080E64C8 / AActorEntity / GameObject 已经在 src/code_entities.cc 里定义，
+// 这里只重复本函数用到的声明（与文件里的现有声明一致）。
+
+struct Unk_0802363C
+{
+    STRUCT_PAD(0x00, 0x14);
+    /* +14 */ void * vtable;
+    STRUCT_PAD(0x18, 0x20);
+    /* +20 */ u8 facing;
+    STRUCT_PAD(0x21, 0x34);
+    /* +34 */ void * actor;
+};
+
+struct GameObject;
+
+EC void func_0801FDCC(void * self, GameObject * game_object, ActorLocation const & location, u32 anim_id);
+EC u32 func_08023DB4(Entity_080E64C8 * self);
+EC void func_08023D44(Entity_080E64C8 * self, u32 anim, u32 facing);
+extern void * vtable_unk_080E6284[];
+
+EC Unk_0802363C * func_0802363C(Unk_0802363C * self, GameObject * game_object, void * actor)
+{
+    Actor location(*(Actor *)actor);
+
+    func_0801FDCC(self, game_object, *(ActorLocation *)&location, 0x921);
+
+    self->vtable = vtable_unk_080E6284;
+    self->actor = actor;
+
+    func_08023D44((Entity_080E64C8 *)self,
+                  func_08023DB4((Entity_080E64C8 *)self), self->facing);
+
+    return self;
+}
 // object 0x3894（CN 0x080?，US 0x080238F4，84 字节）：实体析构（删除版）
 EC void sub_08023688(void * self, u32 arg)
 {
@@ -4901,162 +4581,117 @@ asm(".syntax unified\n"
     ".byte 0xAF, 0xF0, 0xCA, 0xF9, 0x28, 0xB0, 0x38, 0xBC, 0x98, 0x46, 0xA1, 0x46\n"
     ".byte 0xAA, 0x46, 0xF0, 0xBC, 0x01, 0xBC, 0x00, 0x47\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08023D44\n"
-    ".thumb_func\n"
-    "func_08023D44:\n"
-    "push {r4, r5, r6, lr}\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "adds r6, r2, #0\n"
-    "bl func_08023DF0\n"
-    "adds r1, r0, #0\n"
-    "ldrh r0, [r4, #0x22]\n"
-    "cmp r0, r1\n"
-    "beq .L08023FCA\n"
-    "adds r0, r4, #0\n"
-    "bl SetAnim__12AActorEntityUi\n"
-    ".L08023FCA:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, r6\n"
-    "beq .L08023FDC\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r6, #0\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    ".L08023FDC:\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "bl func_08023E50\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0801FE14\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x38\n"
-    "adds r6, r0, #0\n"
-    "ldrb r0, [r6]\n"
-    "cmp r5, r0\n"
-    "beq .L08024016\n"
-    "movs r1, #1\n"
-    "rsbs r1, r1, #0\n"
-    "cmp r5, #4\n"
-    "bne .L08024002\n"
-    "movs r1, #8\n"
-    ".L08024002:\n"
-    "cmp r1, #0\n"
-    "blt .L08024010\n"
-    "adds r0, r4, #0\n"
-    "movs r2, #1\n"
-    "bl func_08032118\n"
-    "b .L08024016\n"
-    ".L08024010:\n"
-    "adds r0, r4, #0\n"
-    "bl func_0803215C\n"
-    ".L08024016:\n"
-    "strb r5, [r6]\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08023DB4\n"
-    ".thumb_func\n"
-    "func_08023DB4:\n"
-    "push {lr}\n"
-    "ldr r0, [r0, #0x34]\n"
-    "ldr r1, [r0, #0x28]\n"
-    "cmp r1, #1\n"
-    "beq .L08024042\n"
-    "cmp r1, #1\n"
-    "bgt .L08024034\n"
-    "cmp r1, #0\n"
-    "beq .L0802403C\n"
-    "b .L08024038\n"
-    ".L08024034:\n"
-    "cmp r1, #3\n"
-    "ble .L08024056\n"
-    ".L08024038:\n"
-    "movs r0, #0\n"
-    "b .L08024058\n"
-    ".L0802403C:\n"
-    "adds r0, #0x2e\n"
-    "ldrb r0, [r0]\n"
-    "b .L08024058\n"
-    ".L08024042:\n"
-    "adds r0, #0x2e\n"
-    "ldrb r1, [r0]\n"
-    "movs r0, #0x7f\n"
-    "ands r0, r1\n"
-    "movs r1, #1\n"
-    "cmp r0, #0\n"
-    "beq .L08024052\n"
-    "movs r1, #6\n"
-    ".L08024052:\n"
-    "adds r0, r1, #0\n"
-    "b .L08024058\n"
-    ".L08024056:\n"
-    "movs r0, #1\n"
-    ".L08024058:\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08023DF0\n"
-    ".thumb_func\n"
-    "func_08023DF0:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "adds r5, r0, #0\n"
-    "adds r4, r1, #0\n"
-    "movs r6, #0\n"
-    "ldr r0, [r5, #0x34]\n"
-    "bl IsPregnant__C10BarnAnimal\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802407C\n"
-    "ldr r0, [r5, #0x34]\n"
-    "bl GetDaysPregnant__C10BarnAnimal\n"
-    "rsbs r1, r0, #0\n"
-    "orrs r1, r0\n"
-    "lsrs r6, r1, #0x1f\n"
-    ".L0802407C:\n"
-    "ldr r7, .L0802408C @ =gUnk_080F0E34\n"
-    "lsls r4, r4, #1\n"
-    "cmp r6, #0\n"
-    "beq .L08024090\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x2a\n"
-    "b .L080240B0\n"
-    ".align 2, 0\n"
-    ".L0802408C: .4byte gUnk_080F0E34\n"
-    ".L08024090:\n"
-    "ldr r0, [r5, #0x34]\n"
-    "bl IsSheared__C5Sheep\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L080240A2\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x1c\n"
-    "b .L080240B0\n"
-    ".L080240A2:\n"
-    "ldr r0, [r5, #0x34]\n"
-    "bl GetGrowthStage__C5Sheep\n"
-    "lsls r1, r0, #3\n"
-    "subs r1, r1, r0\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r4, r1\n"
-    ".L080240B0:\n"
-    "adds r0, r7, r0\n"
-    "ldrh r0, [r0]\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
+// 干净版 0x08023D44（110 字节，逐字节 MATCH；钉桩版见 ..\/f_08023D44.cc）
+//
+// Entity_080E6554 / Entity_080E64C8 在本文件前面已有定义，这里不再重复。
+// 与 src/code_entities.cc 中已有的声明完全一致
+EC void func_0801FE14(AActorEntity * a, u32 v);
+EC void func_08032118(Entity_080E64C8 * a, u32 v, u32 flag);
+EC void func_0803215C(Entity_080E64C8 * a);
+EC u32 func_08023DF0(void * self, u32 arg);
+
+EC u32 func_08023E50(void * self, u32 anim);
+
+// 原版 +0x38 是按字节读写的（ldrb / strb），而 Entity_080E64C8 把它写成了 u32，
+// 所以这里用「同地址、u8 字段」的视图强转访问（强转零开销，字节不变）。
+// 注意必须每次访问都写强转表达式，不能提出成局部指针，否则 agbcc 会少掉
+// `adds r0,r4,#0 / adds r0,#0x38 / adds r6,r0,#0` 里的拷贝、位置对不上。
+struct Unk_08023D44_38
+{
+    STRUCT_PAD(0x00, 0x38);
+    /* +38 */ u8 unk_38;
+};
+
+EC void func_08023D44(Entity_080E64C8 * self, u32 anim, u32 facing)
+{
+    u32 anim_id = func_08023DF0(self, anim);
+
+    if (self->anim_id != anim_id)
+        self->SetAnim(anim_id);
+
+    if (self->facing != facing)
+        self->SetAnimFacing(facing);
+
+    func_0801FE14(self, func_08023E50(self, anim));
+
+    if (anim != ((Unk_08023D44_38 *)self)->unk_38)
+    {
+        i32 n = (anim == 4) ? 8 : -1;
+
+        if (n >= 0)
+            func_08032118(self, n, 1);
+        else
+            func_0803215C(self);
+    }
+
+    ((Unk_08023D44_38 *)self)->unk_38 = anim;
+}
+struct Unk_08023DB4_Sub
+{
+    /* +00 */ u8 pad_00[0x28];
+    /* +28 */ i32 unk_28;
+    /* +2C */ u8 pad_2C[2];
+    /* +2E */ u8 unk_2E;
+};
+
+struct Unk_08023DB4
+{
+    /* +00 */ u8 pad_00[0x34];
+    /* +34 */ Unk_08023DB4_Sub * unk_34;
+};
+
+EC u32 func_08023DB4(Entity_080E64C8 * self)
+{
+    /* 既有前置声明要求 Entity_080E64C8 *；按 +34 的原始偏移取指针，字节不变。 */
+    Unk_08023DB4_Sub * p = ((Unk_08023DB4 *)self)->unk_34;
+    u32 n;
+
+    switch (p->unk_28)
+    {
+    default:
+        return 0;
+
+    case 0:
+        return p->unk_2E;
+
+    case 1:
+        n = (p->unk_2E & 0x7F) ? 6 : 1;
+        return n;
+
+    case 2:
+    case 3:
+        return 1;
+    }
+}
+struct Unk_08023DF0
+{
+    /* +00 */ STRUCT_PAD(0x00, 0x34);
+    /* +34 */ void * animal; // BarnAnimal * / Sheep *
+};
+
+extern u16 const gUnk_080F0E34[];
+
+EC u32 func_08023DF0(void * self, u32 arg)
+{
+    Unk_08023DF0 * p = (Unk_08023DF0 *)self;
+    bool pregnant = false;
+
+    if (((BarnAnimal *)p->animal)->IsPregnant())
+        pregnant = ((BarnAnimal *)p->animal)->GetDaysPregnant() != 0;
+
+    u16 const * table = gUnk_080F0E34;
+    u32 col = arg * 2;
+    u32 n;
+
+    if (pregnant)
+        n = col + 0x2A;
+    else if (((Sheep *)p->animal)->IsSheared())
+        n = col + 0x1C;
+    else
+        n = col + ((Sheep *)p->animal)->GetGrowthStage() * 14;
+
+    return *(u16 const *)((char const *)table + n);
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_08023E50\n"
@@ -5286,128 +4921,70 @@ asm(".syntax unified\n"
     ".byte 0x13, 0x1C, 0x09, 0x3B, 0x43, 0x80, 0x07, 0x31, 0x81, 0x80, 0x05, 0x32, 0xC2, 0x80, 0x70, 0x47\n"
     ".syntax divided\n");
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08024374\n"
-    ".thumb_func\n"
-    "func_08024374:\n"
-    "push {lr}\n"
-    "subs r0, #0x32\n"
-    "cmp r0, #0x13\n"
-    "bhi .L080246B6\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .L080245F4 @ =.L080245F8\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".L080245F4: .4byte .L080245F8\n"
-    ".L080245F8: @ jump table\n"
-    ".4byte .L08024648 @ case 0\n"
-    ".4byte .L0802464C @ case 1\n"
-    ".4byte .L08024650 @ case 2\n"
-    ".4byte .L08024654 @ case 3\n"
-    ".4byte .L08024658 @ case 4\n"
-    ".4byte .L0802465C @ case 5\n"
-    ".4byte .L08024660 @ case 6\n"
-    ".4byte .L08024664 @ case 7\n"
-    ".4byte .L08024668 @ case 8\n"
-    ".4byte .L0802466C @ case 9\n"
-    ".4byte .L08024670 @ case 10\n"
-    ".4byte .L08024674 @ case 11\n"
-    ".4byte .L08024678 @ case 12\n"
-    ".4byte .L0802467C @ case 13\n"
-    ".4byte .L08024680 @ case 14\n"
-    ".4byte .L08024684 @ case 15\n"
-    ".4byte .L08024688 @ case 16\n"
-    ".4byte .L0802468C @ case 17\n"
-    ".4byte .L08024690 @ case 18\n"
-    ".4byte .L080246B2 @ case 19\n"
-    ".L08024648:\n"
-    "movs r0, #0\n"
-    "b .L080246B8\n"
-    ".L0802464C:\n"
-    "movs r0, #1\n"
-    "b .L080246B8\n"
-    ".L08024650:\n"
-    "movs r0, #2\n"
-    "b .L080246B8\n"
-    ".L08024654:\n"
-    "movs r0, #3\n"
-    "b .L080246B8\n"
-    ".L08024658:\n"
-    "movs r0, #4\n"
-    "b .L080246B8\n"
-    ".L0802465C:\n"
-    "movs r0, #5\n"
-    "b .L080246B8\n"
-    ".L08024660:\n"
-    "movs r0, #6\n"
-    "b .L080246B8\n"
-    ".L08024664:\n"
-    "movs r0, #7\n"
-    "b .L080246B8\n"
-    ".L08024668:\n"
-    "movs r0, #8\n"
-    "b .L080246B8\n"
-    ".L0802466C:\n"
-    "movs r0, #9\n"
-    "b .L080246B8\n"
-    ".L08024670:\n"
-    "movs r0, #0xa\n"
-    "b .L080246B8\n"
-    ".L08024674:\n"
-    "movs r0, #0xb\n"
-    "b .L080246B8\n"
-    ".L08024678:\n"
-    "movs r0, #0xc\n"
-    "b .L080246B8\n"
-    ".L0802467C:\n"
-    "movs r0, #0xd\n"
-    "b .L080246B8\n"
-    ".L08024680:\n"
-    "movs r0, #0xe\n"
-    "b .L080246B8\n"
-    ".L08024684:\n"
-    "movs r0, #0x14\n"
-    "b .L080246B8\n"
-    ".L08024688:\n"
-    "movs r0, #0xf\n"
-    "b .L080246B8\n"
-    ".L0802468C:\n"
-    "movs r0, #0x10\n"
-    "b .L080246B8\n"
-    ".L08024690:\n"
-    "bl rand\n"
-    "movs r1, #0xfa\n"
-    "lsls r1, r1, #2\n"
-    "bl __modsi3\n"
-    "movs r1, #0xa\n"
-    "bl __divsi3\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #4\n"
-    "bhi .L080246AE\n"
-    "movs r0, #0x12\n"
-    "b .L080246B8\n"
-    ".L080246AE:\n"
-    "movs r0, #0x11\n"
-    "b .L080246B8\n"
-    ".L080246B2:\n"
-    "movs r0, #0x13\n"
-    "b .L080246B8\n"
-    ".L080246B6:\n"
-    "movs r0, #0x15\n"
-    ".L080246B8:\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".syntax divided\n");
-// 0x080246BC（object 0x465C，104 字节）：工具等级 → 需求等级
-struct Tool
-{
-    u32 GetId() const;
-};
+// 0x08024374 (0xDC) —— 干净版（逐字节 MATCH，见钉桩版 ../f_08024374.cc）
+//
+// 工具 id（0x32..0x45）→ 等级。20 个 case 稠密，agbcc 生成 Thumb `mov pc` 跳转表；
+// 表项的绝对地址由链接器填写，所以干净版不需要任何钉桩。
+// 0x44 是随机分支：rand()%1000/10 取 u8 后 <=4 → 18，否则 17。
+//
+// rand 的声明：文件里没有，这里补一个（与 libc 的 int rand(void) 一致）。
+// 返回值只看 r0（收尾 `pop {r1}; bx r1` 保住 r0），所以是 u32 标量返回。
 
+
+EC int rand(void);
+
+EC u32 func_08024374(u32 id)
+{
+    switch (id)
+    {
+    case 0x32:
+        return 0;
+    case 0x33:
+        return 1;
+    case 0x34:
+        return 2;
+    case 0x35:
+        return 3;
+    case 0x36:
+        return 4;
+    case 0x37:
+        return 5;
+    case 0x38:
+        return 6;
+    case 0x39:
+        return 7;
+    case 0x3A:
+        return 8;
+    case 0x3B:
+        return 9;
+    case 0x3C:
+        return 10;
+    case 0x3D:
+        return 11;
+    case 0x3E:
+        return 12;
+    case 0x3F:
+        return 13;
+    case 0x40:
+        return 14;
+    case 0x41:
+        return 20;
+    case 0x42:
+        return 15;
+    case 0x43:
+        return 16;
+    case 0x44:
+        if ((u8)(rand() % 1000 / 10) <= 4)
+            return 18;
+        return 17;
+    case 0x45:
+        return 19;
+    }
+
+    return 21;
+}
+// 0x080246BC（object 0x465C，104 字节）：工具等级 → 需求等级
+// Tool 由 item.hh 提供（本文件因 held_item.hh 而间接引入）。
 EC u32 func_08024450(u32 level, Tool * tool)
 {
     u32 need;
@@ -5753,313 +5330,359 @@ asm(".syntax unified\n"
     "bx r1\n"
     ".align 2, 0\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08024708\n"
-    ".thumb_func\n"
-    "func_08024708:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "adds r7, r0, #0\n"
-    "adds r4, r2, #0\n"
-    "bl func_0802B69C\n"
-    "ldr r0, .L08024A70 @ =vtable_unk_080E6658\n"
-    "str r0, [r7, #0x14]\n"
-    "str r4, [r7, #0x34]\n"
-    "ldr r0, .L08024A74 @ =0x00001BD8\n"
-    "adds r4, r4, r0\n"
-    "str r4, [r7, #0x38]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x3c\n"
-    "movs r4, #0\n"
-    "strb r4, [r0]\n"
-    "adds r0, #1\n"
-    "strb r4, [r0]\n"
-    "adds r0, #1\n"
-    "strb r4, [r0]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #0x3f\n"
-    "movs r0, #0xf\n"
-    "strb r0, [r1]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x40\n"
-    "strb r4, [r0]\n"
-    "adds r0, #1\n"
-    "strb r4, [r0]\n"
-    "adds r0, #1\n"
-    "strb r4, [r0]\n"
-    "adds r0, #2\n"
-    "movs r5, #0\n"
-    "strh r4, [r0]\n"
-    "adds r6, r7, #0\n"
-    "adds r6, #0x60\n"
-    "ldr r0, .L08024A78 @ =gUnk_080F0E80\n"
-    "str r0, [r7, #0x60]\n"
-    "strh r4, [r6, #4]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x68\n"
-    "bl __12RucksackItem\n"
-    "strb r5, [r6, #0xc]\n"
-    "strb r5, [r6, #0xd]\n"
-    "movs r0, #0x3b\n"
-    "str r0, [r6, #0x10]\n"
-    "strb r5, [r6, #0x14]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x78\n"
-    "strb r5, [r0]\n"
-    "adds r0, #1\n"
-    "strb r5, [r0]\n"
-    "adds r0, #1\n"
-    "strb r5, [r0]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #0x7c\n"
-    "ldr r0, .L08024A7C @ =0x0000FFFF\n"
-    "strh r0, [r1]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0x80\n"
-    "str r4, [r0]\n"
-    "adds r0, #8\n"
-    "strb r5, [r0]\n"
-    "strb r5, [r0, #1]\n"
-    "str r4, [r0, #4]\n"
-    "str r4, [r0, #8]\n"
-    "str r4, [r0, #0xc]\n"
-    "str r4, [r0, #0x10]\n"
-    "str r4, [r0, #0x14]\n"
-    "str r4, [r0, #0x18]\n"
-    "adds r1, #0x28\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xa6\n"
-    "strh r4, [r0]\n"
-    "adds r0, #2\n"
-    "movs r1, #1\n"
-    "rsbs r1, r1, #0\n"
-    "str r1, [r0]\n"
-    "adds r0, #4\n"
-    "str r1, [r0]\n"
-    "adds r0, #4\n"
-    "strb r5, [r0]\n"
-    "adds r0, #1\n"
-    "strb r5, [r0]\n"
-    "adds r1, r7, #0\n"
-    "adds r1, #0xb2\n"
-    "movs r0, #0x64\n"
-    "strb r0, [r1]\n"
-    "adds r0, r7, #0\n"
-    "adds r0, #0xb3\n"
-    "strb r5, [r0]\n"
-    "adds r0, #1\n"
-    "strb r5, [r0]\n"
-    "adds r0, #0xc\n"
-    "strb r5, [r0]\n"
-    "adds r0, #1\n"
-    "strb r5, [r0]\n"
-    "adds r0, #1\n"
-    "strb r5, [r0]\n"
-    "adds r0, #1\n"
-    "strb r5, [r0]\n"
-    "adds r0, #1\n"
-    "strb r5, [r0]\n"
-    "adds r0, #1\n"
-    "strb r5, [r0]\n"
-    "adds r0, r7, #0\n"
-    "bl func_0802C070\n"
-    "adds r0, r7, #0\n"
-    "bl func_0802CEEC\n"
-    "lsls r0, r0, #0x10\n"
-    "lsrs r1, r0, #0x10\n"
-    "ldrh r0, [r7, #0x22]\n"
-    "cmp r0, r1\n"
-    "beq .L08024A66\n"
-    "adds r0, r7, #0\n"
-    "bl SetAnim__12AActorEntityUi\n"
-    ".L08024A66:\n"
-    "adds r0, r7, #0\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L08024A70: .4byte vtable_unk_080E6658\n"
-    ".L08024A74: .4byte 0x00001BD8\n"
-    ".L08024A78: .4byte gUnk_080F0E80\n"
-    ".L08024A7C: .4byte 0x0000FFFF\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08024814\n"
-    ".thumb_func\n"
-    "func_08024814:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "sub sp, #0xc\n"
-    "adds r5, r0, #0\n"
-    "adds r7, r1, #0\n"
-    "ldr r0, .L08024AC4 @ =vtable_unk_080E6658\n"
-    "str r0, [r5, #0x14]\n"
-    "ldr r4, [r5, #0x38]\n"
-    "mov r0, sp\n"
-    "adds r1, r5, #0\n"
-    "bl GetLocation__C12AActorEntity\n"
-    "adds r0, r4, #0\n"
-    "mov r1, sp\n"
-    "bl func_0800EB14\n"
-    "ldr r0, [r5, #0x38]\n"
-    "adds r6, r0, #0\n"
-    "adds r6, #0x54\n"
-    "adds r0, r6, #0\n"
-    "bl func_0800F170\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L08024B6A\n"
-    "adds r0, r6, #0\n"
-    "bl func_0800F1E4\n"
-    "cmp r0, #5\n"
-    "bhi .L08024B6A\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .L08024AC8 @ =.L08024ACC\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".L08024AC4: .4byte vtable_unk_080E6658\n"
-    ".L08024AC8: .4byte .L08024ACC\n"
-    ".L08024ACC: @ jump table\n"
-    ".4byte .L08024B6A @ case 0\n"
-    ".4byte .L08024AE4 @ case 1\n"
-    ".4byte .L08024B18 @ case 2\n"
-    ".4byte .L08024B24 @ case 3\n"
-    ".4byte .L08024B52 @ case 4\n"
-    ".4byte .L08024B6A @ case 5\n"
-    ".L08024AE4:\n"
-    "adds r0, r6, #0\n"
-    "bl func_0800F238\n"
-    "adds r1, r0, #0\n"
-    "add r0, sp, #8\n"
-    "strb r1, [r0]\n"
-    "bl GetId__C7Article\n"
-    "cmp r0, #0x35\n"
-    "bne .L08024B6A\n"
-    "ldr r4, [r5, #0x34]\n"
-    "ldr r0, .L08024B14 @ =0x00001CCC\n"
-    "adds r4, r4, r0\n"
-    "mov r0, sp\n"
-    "adds r1, r5, #0\n"
-    "bl GetLocation__C7AEntity\n"
-    "adds r0, r4, #0\n"
-    "mov r1, sp\n"
-    "movs r2, #6\n"
-    "bl memcpy\n"
-    "b .L08024B6A\n"
-    ".align 2, 0\n"
-    ".L08024B14: .4byte 0x00001CCC\n"
-    ".L08024B18:\n"
-    "ldr r4, [r5, #0x34]\n"
-    "ldr r0, .L08024B20 @ =0x00001C70\n"
-    "adds r4, r4, r0\n"
-    "b .L08024B40\n"
-    ".align 2, 0\n"
-    ".L08024B20: .4byte 0x00001C70\n"
-    ".L08024B24:\n"
-    "ldr r4, [r5, #0x34]\n"
-    "movs r0, #0x82\n"
-    "lsls r0, r0, #3\n"
-    "adds r4, r4, r0\n"
-    "adds r0, r6, #0\n"
-    "bl func_0800F324\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl GetChicken__4CoopUi\n"
-    "adds r4, r0, #0\n"
-    "cmp r4, #0\n"
-    "beq .L08024B6A\n"
-    ".L08024B40:\n"
-    "mov r0, sp\n"
-    "adds r1, r5, #0\n"
-    "bl GetLocation__C12AActorEntity\n"
-    "adds r0, r4, #0\n"
-    "mov r1, sp\n"
-    "bl SetLocation__5ActorRC13ActorLocation\n"
-    "b .L08024B6A\n"
-    ".L08024B52:\n"
-    "ldr r4, [r5, #0x34]\n"
-    "movs r0, #0xe5\n"
-    "lsls r0, r0, #5\n"
-    "adds r4, r4, r0\n"
-    "mov r0, sp\n"
-    "adds r1, r5, #0\n"
-    "bl GetLocation__C7AEntity\n"
-    "adds r0, r4, #0\n"
-    "mov r1, sp\n"
-    "bl func_0800FFF4\n"
-    ".L08024B6A:\n"
-    "ldr r0, .L08024B98 @ =__vt_7AEntity\n"
-    "str r0, [r5, #0x14]\n"
-    "ldr r1, [r5, #0x10]\n"
-    "cmp r1, #0\n"
-    "beq .L08024B80\n"
-    "ldr r0, [r1, #4]\n"
-    "ldr r2, [r0, #8]\n"
-    "adds r0, r1, #0\n"
-    "movs r1, #3\n"
-    "bl _call_via_r2\n"
-    ".L08024B80:\n"
-    "movs r0, #1\n"
-    "ands r0, r7\n"
-    "cmp r0, #0\n"
-    "beq .L08024B8E\n"
-    "adds r0, r5, #0\n"
-    "bl __builtin_delete\n"
-    ".L08024B8E:\n"
-    "add sp, #0xc\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".L08024B98: .4byte __vt_7AEntity\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08024930\n"
-    ".thumb_func\n"
-    "func_08024930:\n"
-    "push {r4, r5, lr}\n"
-    "adds r4, r0, #0\n"
-    "movs r5, #2\n"
-    "ldrh r0, [r4, #4]\n"
-    "cmp r0, #0x13\n"
-    "bne .L08024BCA\n"
-    "ldr r1, [r4, #0x34]\n"
-    "ldr r2, .L08024BE4 @ =0x00002171\n"
-    "adds r0, r1, r2\n"
-    "ldrb r0, [r0]\n"
-    "lsls r0, r0, #0x1b\n"
-    "lsrs r0, r0, #0x1e\n"
-    "cmp r0, #1\n"
-    "beq .L08024BC8\n"
-    "subs r2, #0x25\n"
-    "adds r0, r1, r2\n"
-    "movs r1, #0x4a\n"
-    "bl func_0809C0CC\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08024BCA\n"
-    ".L08024BC8:\n"
-    "movs r5, #1\n"
-    ".L08024BCA:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x21\n"
-    "strb r5, [r0]\n"
-    "movs r0, #0xa1\n"
-    "lsls r0, r0, #2\n"
-    "bl __builtin_new\n"
-    "adds r1, r4, #0\n"
-    "bl func_0802AFF4\n"
-    "pop {r4, r5}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L08024BE4: .4byte 0x00002171\n"
-    ".syntax divided\n");
+// 0x08024708（0x10C 字节）：RucksackItem 持有者的初始化（构造函数体）
+//
+//   func_08024708(self, game_object, farmer)
+//   {
+//       基类构造(self, game_object, farmer);
+//       self->vtable = &0x080E5A98;          // +0x14
+//       self->unk_34 = farmer;               // +0x34
+//       self->unk_38 = farmer + 0x1BD8;      // +0x38
+//       self->unk_3C..0x44 = 0 / 0x0F;       // +0x3C 一小组 u8 + u16
+//       self->unk_60 = ...;                  // +0x60 起是 RucksackItem 子对象
+//       ...
+//       func_0802C070(self);
+//       anim = func_0802CEEC((AActorEntity *)self);
+//       if (self->anim_id != anim) self->SetAnim(anim);
+//       return self;
+//   }
+//
+// 实现要点（都是逐字节匹配的关键，别改）：
+//  * +0x88 起的 8 个字段必须经过一个**显式局部结构指针**访问：这样基址停在
+//    self+0x88，后续走 [r0,#4]..[r0,#24] 立即数位移。写成 self->unk_8C = 0
+//    这种直接字段访问，agbcc 会改成 adds 递增链（多 7 条指令）。
+//  * +0x88 块的形状还顺带决定了 r5/r6 的分配：把这段换回字段访问，
+//    0x60 子对象的基址指针就会落到 r5 而不是 r6，整段寄存器轮换一格。
+//  * RucksackItem 的默认构造在 ROM 里是一条 bl __12RucksackItem，
+//    写成 sub->unk_08 = RucksackItem() 会改变寄存器分配，所以用 asm 别名调用。
+//  * 返回类型 u32（既有声明），不能写指针。
+
+
+
+struct Unk_08024708_Sub
+{
+    /* +00 */ u32 unk_00;
+    /* +04 */ u16 unk_04;
+    STRUCT_PAD(0x06, 0x08);
+    /* +08 */ RucksackItem unk_08;
+    /* +0C */ u8 unk_0C;
+    /* +0D */ u8 unk_0D;
+    STRUCT_PAD(0x0E, 0x10);
+    /* +10 */ u32 unk_10;
+    /* +14 */ u8 unk_14;
+};
+
+struct Unk_08024708_Tail
+{
+    /* +00 */ u8 f00;
+    /* +01 */ u8 f01;
+    STRUCT_PAD(0x02, 0x04);
+    /* +04 */ u32 f04;
+    /* +08 */ u32 f08;
+    /* +0C */ u32 f0C;
+    /* +10 */ u32 f10;
+    /* +14 */ u32 f14;
+    /* +18 */ u32 f18;
+};
+
+struct Unk_08024708_Self
+{
+    STRUCT_PAD(0x00, 0x14);
+    /* +14 */ void * vtable;
+    STRUCT_PAD(0x18, 0x22);
+    /* +22 */ u16 anim_id;
+    STRUCT_PAD(0x24, 0x34);
+    /* +34 */ u32 unk_34;
+    /* +38 */ u32 unk_38;
+    /* +3C */ u8 unk_3C;
+    /* +3D */ u8 unk_3D;
+    /* +3E */ u8 unk_3E;
+    /* +3F */ u8 unk_3F;
+    /* +40 */ u8 unk_40;
+    /* +41 */ u8 unk_41;
+    /* +42 */ u8 unk_42;
+    STRUCT_PAD(0x43, 0x44);
+    /* +44 */ u16 unk_44;
+    STRUCT_PAD(0x46, 0x60);
+    /* +60 */ Unk_08024708_Sub unk_60;
+    /* +78 */ u8 unk_78;
+    /* +79 */ u8 unk_79;
+    /* +7A */ u8 unk_7A;
+    STRUCT_PAD(0x7B, 0x7C);
+    /* +7C */ u16 unk_7C;
+    STRUCT_PAD(0x7E, 0x80);
+    /* +80 */ u32 unk_80;
+    STRUCT_PAD(0x84, 0x88);
+    /* +88 */ Unk_08024708_Tail unk_Tail;
+    /* +A4 */ u8 unk_A4;
+    STRUCT_PAD(0xA5, 0xA6);
+    /* +A6 */ u16 unk_A6;
+    /* +A8 */ u32 unk_A8;
+    /* +AC */ u32 unk_AC;
+    /* +B0 */ u8 unk_B0;
+    /* +B1 */ u8 unk_B1;
+    /* +B2 */ u8 unk_B2;
+    /* +B3 */ u8 unk_B3;
+    /* +B4 */ u8 unk_B4;
+    STRUCT_PAD(0xB5, 0xC0);
+    /* +C0 */ u8 unk_C0;
+    /* +C1 */ u8 unk_C1;
+    /* +C2 */ u8 unk_C2;
+    /* +C3 */ u8 unk_C3;
+    /* +C4 */ u8 unk_C4;
+    /* +C5 */ u8 unk_C5;
+};
+
+EC void * func_0802B69C(void * self, GameObject * game_object, u32 arg);
+EC u32 func_0802CEEC(AActorEntity * self);
+EC void func_0802C070(void * self);
+EC void c_RucksackItem_ctor(void * p) asm("__12RucksackItem");
+
+EC u32 func_08024708(u32 a, u32 b, u32 c)
+{
+    Unk_08024708_Self * self = (Unk_08024708_Self *)a;
+
+    func_0802B69C(self, (GameObject *)b, c);
+
+    self->vtable = (void *)0x080E5A98;
+    self->unk_34 = c;
+    self->unk_38 = c + 0x1BD8;
+
+    Unk_08024708_Sub * sub;
+
+    self->unk_3C = 0;
+    self->unk_3D = 0;
+    self->unk_3E = 0;
+    self->unk_3F = 0x0F;
+    self->unk_40 = 0;
+    self->unk_41 = 0;
+    self->unk_42 = 0;
+    self->unk_44 = 0;
+
+    sub = &self->unk_60;
+
+    sub->unk_00 = 0x080F06E0;
+    sub->unk_04 = 0;
+    c_RucksackItem_ctor(&sub->unk_08);
+    sub->unk_0C = 0;
+    sub->unk_0D = 0;
+    sub->unk_10 = 59;
+    sub->unk_14 = 0;
+
+    self->unk_78 = 0;
+    self->unk_79 = 0;
+    self->unk_7A = 0;
+    self->unk_7C = 0xFFFF;
+    self->unk_80 = 0;
+
+    Unk_08024708_Tail * tail = &self->unk_Tail;
+
+    tail->f00 = 0;
+    tail->f01 = 0;
+    tail->f04 = 0;
+    tail->f08 = 0;
+    tail->f0C = 0;
+    tail->f10 = 0;
+    tail->f14 = 0;
+    tail->f18 = 0;
+
+    self->unk_A4 = 1;
+    self->unk_A6 = 0;
+    self->unk_A8 = 0xFFFFFFFF;
+    self->unk_AC = 0xFFFFFFFF;
+    self->unk_B0 = 0;
+    self->unk_B1 = 0;
+    self->unk_B2 = 100;
+    self->unk_B3 = 0;
+    self->unk_B4 = 0;
+
+    self->unk_C0 = 0;
+    self->unk_C1 = 0;
+    self->unk_C2 = 0;
+    self->unk_C3 = 0;
+    self->unk_C4 = 0;
+    self->unk_C5 = 0;
+
+    func_0802C070(self);
+
+    u16 v = (u16)func_0802CEEC((AActorEntity *)self);
+
+    if (self->anim_id != v)
+        ((AActorEntity *)self)->SetAnim(v);
+
+    return (u32)self;
+}
+// 0x08024814（0x11C）—— 干净版（钉桩版见 ../f_08024814.cc）
+//
+// 某实体类的 deleting destructor：
+//   vtable = vtable_unk_080E6658;  func_0800EB14(self->unk_38, AActorEntity::GetLocation(self));
+//   switch (held_item.kind) { 6 case }        // case 0/5 直接落尾声
+//   vtable = __vt_7AEntity;  if (self->unk_10) self->unk_10->unk_04->unk_08(self->unk_10, 3);
+//   if (flags & 1) operator delete(self);
+//
+// 形状要点：
+//   * case KIND_2 必须写成**两次赋值**（先把 self->unk_34 装进 actor，再对 actor 加常量）。
+//     合成一条 `actor = (Actor *)(self->unk_34 + 0x1C70);` 会让基址落 r0、常量落 r1，
+//     并把 case KIND_4 的常量也一起挤到 r1（+0xAC / +0xE8 各 3 条错位）。
+//   * switch 的块布局是 case 1、2、3(公共尾巴)、4 —— 与 ROM 地址顺序一致。
+//   * 0x1CCC / 0x1C70 走字面池，0x410 / 0x1CA0 走 movs+lsls（常量可写成的 imm8<<shift）。
+
+struct Unk_08024814_Sub08
+{
+    STRUCT_PAD(0x00, 0x08);
+    /* +08 */ void (*unk_08)(void * self, u32 arg);
+};
+
+struct Unk_08024814_Obj10
+{
+    STRUCT_PAD(0x00, 0x04);
+    /* +04 */ Unk_08024814_Sub08 * unk_04;
+};
+
+struct Unk_08024814_Self
+{
+    STRUCT_PAD(0x00, 0x10);
+    /* +10 */ Unk_08024814_Obj10 * unk_10;
+    /* +14 */ void * unk_14;
+    STRUCT_PAD(0x18, 0x34);
+    /* +34 */ u8 * unk_34;
+    /* +38 */ u8 * unk_38;
+};
+
+EC u32 vtable_unk_080E6658[];
+EC u32 vtbl_AEntity[] asm("__vt_7AEntity");
+
+EC ActorLocation c_08031F04(void const * self) asm("GetLocation__C12AActorEntity");
+EC Location c_0801FC28(void const * self) asm("GetLocation__C7AEntity");
+EC Chicken * c_0800C874(void * coop, u32 idx) asm("GetChicken__4CoopUi");
+EC void c_0809AB5C(Actor * actor, ActorLocation const & loc) asm("SetLocation__5ActorRC13ActorLocation");
+EC int c_0800DF34(Article const * self) asm("GetId__C7Article");
+EC bool c_0800F170(HeldItem const * self) asm("func_0800F170");
+EC HeldItem::Kind c_0800F1E4(HeldItem const * self) asm("func_0800F1E4");
+EC Article func_0800F238(HeldItem const * self);
+EC int c_0800F324(HeldItem const * self) asm("func_0800F324");
+EC void c_0800FFF4(void * self, Location const & loc) asm("func_0800FFF4");
+EC void c_0800EB14(void * self, ActorLocation const & loc) asm("func_0800EB14");
+EC void c_08000608(void * self) asm("__builtin_delete");
+EC void * c_080D314C(void * dst, void const * src, u32 n) asm("memcpy");
+
+EC void func_08024814(Unk_08024814_Self * self, u32 flags)
+{
+    self->unk_14 = vtable_unk_080E6658;
+
+    {
+        u8 * d = self->unk_38;
+        ActorLocation loc = c_08031F04(self);
+        c_0800EB14(d, loc);
+    }
+
+    HeldItem * item = (HeldItem *)(self->unk_38 + 0x54);
+
+    if (!c_0800F170(item))
+    {
+        Actor * actor;
+
+        switch (c_0800F1E4(item))
+        {
+        default:
+            break;
+
+        case HeldItem::KIND_FOOD:
+        case HeldItem::KIND_5:
+            break;
+
+        case HeldItem::KIND_ARTICLE:
+            {
+                Article a = func_0800F238(item);
+
+                if (c_0800DF34(&a) != 0x35)
+                    break;
+
+                u8 * dst = self->unk_34 + 0x1CCC;
+                Location l = c_0801FC28(self);
+                c_080D314C(dst, &l, 6);
+            }
+            break;
+
+        case HeldItem::KIND_2:
+            {
+                actor = (Actor *)self->unk_34;
+                actor = (Actor *)((u8 *)actor + 0x1C70);
+            }
+            goto set_location;
+
+        case HeldItem::KIND_3:
+            actor = c_0800C874(self->unk_34 + 0x410, c_0800F324(item));
+
+            if (actor == 0)
+                break;
+
+        set_location:
+            {
+                ActorLocation l = c_08031F04(self);
+                c_0809AB5C(actor, l);
+            }
+            break;
+
+        case HeldItem::KIND_4:
+            {
+                u8 * dst = self->unk_34 + 0x1CA0;
+                Location l = c_0801FC28(self);
+                c_0800FFF4(dst, l);
+            }
+            break;
+        }
+    }
+
+    self->unk_14 = vtbl_AEntity;
+
+    if (self->unk_10 != 0)
+        self->unk_10->unk_04->unk_08(self->unk_10, 3);
+
+    if (flags & 1)
+        c_08000608(self);
+}
+// CN 0x08024930（US 0x08024B9C，76 字节）
+//
+// 决定状态字节 *(u8 *)(self + 0x21)（2 = 默认，1 = 特殊），
+// 然后 new 一个 0x284 字节的从属对象（构造参数 self），返回构造出来的对象。
+//
+// 两个纯字节级的写法要求：
+//   * 两个条件必须用 `||` 合在一条 if 里（写成 else-if 链 agbcc 会为 0x214C
+//     单独开一个池字面量，而不是由 0x2171 - 0x25 现算）；
+//   * 函数要返回构造结果（void *），否则收尾是 pop {r0}; bx r0，
+//     而 ROM 是 pop {r1}; bx r1。
+
+struct Unk_08024930
+{
+    STRUCT_PAD(0x00, 0x04);
+    /* +04 */ u16 unk_04; // location_map
+    STRUCT_PAD(0x06, 0x21);
+    /* +21 */ u8 unk_21;
+    STRUCT_PAD(0x22, 0x34);
+    /* +34 */ u8 * unk_34;
+};
+
+EC bool func_0809C0CC(void * p, u32 v);
+EC void * __builtin_new(u32 size);
+EC void * func_0802AFF4(void * self, void * owner);
+
+EC void * func_08024930(Unk_08024930 * self)
+{
+    u32 v = 2;
+
+    if (self->unk_04 == 0x13)
+    {
+        u8 * p = self->unk_34;
+
+        if ((((u32)p[0x2171] << 27) >> 30) == 1 || func_0809C0CC(p + 0x214C, 0x4A))
+            v = 1;
+    }
+
+    *(u8 *)((char *)self + 0x21) = v;
+
+    return func_0802AFF4(__builtin_new(0x284), self);
+}
 // 0x08024BE8（object 0x4B88，20 字节）
 EC void func_0802A31C(void * self);
 
@@ -6070,56 +5693,48 @@ EC void func_0802497C(AEntity * self)
     func_0802A31C(self);
 }
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08024990\n"
-    ".thumb_func\n"
-    "func_08024990:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #0x10\n"
-    "adds r5, r0, #0\n"
-    "adds r4, r1, #0\n"
-    "ldr r0, [r4, #0x14]\n"
-    "ldr r1, [r0, #0x40]\n"
-    "adds r0, r4, #0\n"
-    "bl _call_via_r1\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08024C38\n"
-    "movs r0, #0xa\n"
-    "ldrsh r1, [r4, r0]\n"
-    "movs r0, #0xe\n"
-    "ldrsh r2, [r4, r0]\n"
-    "mov r4, sp\n"
-    "subs r3, r1, #7\n"
-    "mov r0, sp\n"
-    "strh r3, [r0]\n"
-    "adds r0, r2, #0\n"
-    "subs r0, #9\n"
-    "strh r0, [r4, #2]\n"
-    "adds r1, #7\n"
-    "strh r1, [r4, #4]\n"
-    "adds r2, #5\n"
-    "strh r2, [r4, #6]\n"
-    "ldr r0, [sp]\n"
-    "ldr r1, [sp, #4]\n"
-    "b .L08024C44\n"
-    ".L08024C38:\n"
-    "add r0, sp, #8\n"
-    "adds r1, r4, #0\n"
-    "bl func_080321A0\n"
-    "ldr r0, [sp, #8]\n"
-    "ldr r1, [sp, #0xc]\n"
-    ".L08024C44:\n"
-    "str r0, [r5]\n"
-    "str r1, [r5, #4]\n"
-    "adds r0, r5, #0\n"
-    "add sp, #0x10\n"
-    "pop {r4, r5}\n"
-    "pop {r2}\n"
-    "bx r2\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
+// The class implementing this GetBox-like method is not modelled yet; it keeps
+// a table of callbacks at +14 and its position at +0A / +0E.
+
+struct UnkCallbacks_08024990
+{
+    /* +00 */ STRUCT_PAD(0x00, 0x40);
+    /* +40 */ bool (*unk_40)(void * self);
+};
+
+struct UnkSelf_08024990
+{
+    /* +00 */ STRUCT_PAD(0x00, 0x0A);
+    /* +0A */ i16 unk_0A;
+    /* +0C */ STRUCT_PAD(0x0C, 0x0E);
+    /* +0E */ i16 unk_0E;
+    /* +10 */ STRUCT_PAD(0x10, 0x14);
+    /* +14 */ UnkCallbacks_08024990 * unk_14;
+};
+
+EC Box func_080321A0(UnkSelf_08024990 * self);
+
+EC Box func_08024990(UnkSelf_08024990 * self)
+{
+    if (self->unk_14->unk_40(self))
+    {
+        i32 x = self->unk_0A;
+        i32 y = self->unk_0E;
+
+        Box box;
+        Box * pb = &box;
+
+        pb->x1 = x - 7;
+        pb->y1 = y - 9;
+        pb->x2 = x + 7;
+        pb->y2 = y + 5;
+
+        return box;
+    }
+
+    Box r = func_080321A0(self);
+    return r;
+}
 // 0x08024C54（object 0x4BF4，16 字节）
 EC void func_080249E8(Entity_080E64C8 * self)
 {
@@ -6134,22 +5749,22 @@ EC void func_080249F8(Entity_080E64C8 * self)
     func_0803215C(self);
 }
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08024A08\n"
-    ".thumb_func\n"
-    "func_08024A08:\n"
-    "adds r2, r0, #0\n"
-    "adds r0, #0x3c\n"
-    "movs r1, #0\n"
-    "strb r1, [r0]\n"
-    "adds r0, #2\n"
-    "strb r1, [r0]\n"
-    "adds r0, #0x68\n"
-    "strh r1, [r0]\n"
-    "bx lr\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
+struct Unk24A08
+{
+    /* +000 */ u8 pad_000[0x3C];
+    /* +03C */ u8 unk_3C;
+    /* +03D */ u8 unk_3D;
+    /* +03E */ u8 unk_3E;
+    /* +03F */ u8 pad_03F[0xA6 - 0x3F];
+    /* +0A6 */ u16 unk_A6;
+};
+
+EC void func_08024A08(Unk24A08 * self)
+{
+    self->unk_3C = 0;
+    self->unk_3E = 0;
+    self->unk_A6 = 0;
+}
 // 0x08024C88（object 0x4C28，16 字节）
 EC void func_08024A1C(void * self)
 {
@@ -6163,38 +5778,40 @@ EC void func_08024A2C(void * self)
     *(u8 *)((char *)self + 0x3C) = 0;
 }
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08024A34\n"
-    ".thumb_func\n"
-    "func_08024A34:\n"
-    "push {r4, lr}\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r4, #0x14]\n"
-    "ldr r1, [r0, #0x28]\n"
-    "adds r0, r4, #0\n"
-    "@ 08024CAA bl [vfunc_28__C7AEntity]\n"
-    "bl _call_via_r1\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L08024CC6\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x3c\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0x2a\n"
-    "bgt .L08024CC6\n"
-    "cmp r0, #0x24\n"
-    "blt .L08024CC6\n"
-    "movs r0, #1\n"
-    "b .L08024CC8\n"
-    ".L08024CC6:\n"
-    "movs r0, #0\n"
-    ".L08024CC8:\n"
-    "pop {r4}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
+struct Unk_08024A34;
+
+struct Unk_08024A34_Sub
+{
+    /* +00 */ u8 pad_00[40];
+    /* +28 */ u8 (*unk_28)(Unk_08024A34 *);
+};
+
+struct Unk_08024A34
+{
+    /* +00 */ u8 pad_00[20];
+    /* +14 */ Unk_08024A34_Sub * unk_14;
+    /* +18 */ u8 pad_18[36];
+    /* +3C */ u8 unk_3C;
+};
+
+EC u32 func_08024A34(Unk_08024A34 * self)
+{
+    if (self->unk_14->unk_28(self))
+        return 0;
+
+    switch (self->unk_3C)
+    {
+    case 36:
+    case 37:
+    case 38:
+    case 39:
+    case 40:
+    case 41:
+    case 42:
+        return 1;
+    }
+    return 0;
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_08024A64\n"
@@ -6667,426 +6284,210 @@ EC void func_08024DAC(AActorEntity * self, u32 arg)
     func_080321C0(self, arg);
 }
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08024DFC\n"
-    ".thumb_func\n"
-    "func_08024DFC:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sl\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6, r7}\n"
-    "sub sp, #4\n"
-    "adds r5, r0, #0\n"
-    "adds r4, r1, #0\n"
-    "str r2, [sp]\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r1, .L080250F0 @ =0x000034C4\n"
-    "adds r0, r0, r1\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .L08025088\n"
-    "b .L080251E8\n"
-    ".L08025088:\n"
-    "ldr r1, [r5, #0x10]\n"
-    "cmp r1, #0\n"
-    "beq .L08025096\n"
-    "ldr r0, .L080250F4 @ =0x00000281\n"
-    "adds r1, r1, r0\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    ".L08025096:\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800E4D0\n"
-    "mov sl, r0\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800E4FC\n"
-    "mov r8, r0\n"
-    "ldr r0, [r5, #0x38]\n"
-    "adds r1, r4, #0\n"
-    "bl func_0800E9C4\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800E4D0\n"
-    "adds r6, r0, #0\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800E4DC\n"
-    "mov sb, r0\n"
-    "ldr r0, [r5, #0x38]\n"
-    "ldr r1, [sp]\n"
-    "bl func_0800EA48\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800E4DC\n"
-    "adds r7, r0, #0\n"
-    "cmp r4, #0\n"
-    "bgt .L080250D8\n"
-    "ldr r1, [sp]\n"
-    "cmp r1, #0\n"
-    "bge .L08025158\n"
-    ".L080250D8:\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0xc3\n"
-    "ldrb r0, [r1]\n"
-    "subs r0, #0x24\n"
-    "adds r4, r1, #0\n"
-    "cmp r0, #6\n"
-    "bhi .L08025158\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .L080250F8 @ =.L080250FC\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".L080250F0: .4byte 0x000034C4\n"
-    ".L080250F4: .4byte 0x00000281\n"
-    ".L080250F8: .4byte .L080250FC\n"
-    ".L080250FC: @ jump table\n"
-    ".4byte .L08025118 @ case 0\n"
-    ".4byte .L08025122 @ case 1\n"
-    ".4byte .L08025130 @ case 2\n"
-    ".4byte .L0802513E @ case 3\n"
-    ".4byte .L08025144 @ case 4\n"
-    ".4byte .L0802514A @ case 5\n"
-    ".4byte .L08025150 @ case 6\n"
-    ".L08025118:\n"
-    "mov r1, r8\n"
-    "lsrs r0, r1, #1\n"
-    "cmp r6, r0\n"
-    "bls .L08025158\n"
-    "b .L08025154\n"
-    ".L08025122:\n"
-    "mov r0, r8\n"
-    "movs r1, #5\n"
-    "bl __udivsi3\n"
-    "cmp r6, r0\n"
-    "bls .L08025158\n"
-    "b .L08025154\n"
-    ".L08025130:\n"
-    "mov r0, r8\n"
-    "movs r1, #0x14\n"
-    "bl __udivsi3\n"
-    "cmp r6, r0\n"
-    "bls .L08025158\n"
-    "b .L08025154\n"
-    ".L0802513E:\n"
-    "cmp r6, #0\n"
-    "beq .L08025158\n"
-    "b .L08025154\n"
-    ".L08025144:\n"
-    "cmp r7, #0x31\n"
-    "bhi .L08025158\n"
-    "b .L08025154\n"
-    ".L0802514A:\n"
-    "cmp r7, #0x4f\n"
-    "bhi .L08025158\n"
-    "b .L08025154\n"
-    ".L08025150:\n"
-    "cmp r7, #0x64\n"
-    "beq .L08025158\n"
-    ".L08025154:\n"
-    "movs r0, #0\n"
-    "strb r0, [r4]\n"
-    ".L08025158:\n"
-    "mov r0, sb\n"
-    "cmp r0, #0x64\n"
-    "beq .L0802516E\n"
-    "cmp r7, #0x64\n"
-    "bne .L0802516E\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0xc3\n"
-    "movs r0, #0x2a\n"
-    "strb r0, [r1]\n"
-    "movs r0, #1\n"
-    "b .L080251EA\n"
-    ".L0802516E:\n"
-    "mov r1, sb\n"
-    "cmp r1, #0x4f\n"
-    "bhi .L08025180\n"
-    "cmp r7, #0x4f\n"
-    "bls .L08025180\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0xc3\n"
-    "movs r0, #0x29\n"
-    "b .L080251E6\n"
-    ".L08025180:\n"
-    "mov r0, sb\n"
-    "cmp r0, #0x31\n"
-    "bhi .L08025192\n"
-    "cmp r7, #0x31\n"
-    "bls .L08025192\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0xc3\n"
-    "movs r0, #0x28\n"
-    "b .L080251E6\n"
-    ".L08025192:\n"
-    "mov r1, sl\n"
-    "cmp r1, #0\n"
-    "beq .L080251A4\n"
-    "cmp r6, #0\n"
-    "bne .L080251A4\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0xc3\n"
-    "movs r0, #0x27\n"
-    "b .L080251E6\n"
-    ".L080251A4:\n"
-    "mov r0, r8\n"
-    "movs r1, #0x14\n"
-    "bl __udivsi3\n"
-    "cmp sl, r0\n"
-    "bls .L080251BC\n"
-    "cmp r6, r0\n"
-    "bhi .L080251BC\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0xc3\n"
-    "movs r0, #0x26\n"
-    "b .L080251E6\n"
-    ".L080251BC:\n"
-    "mov r0, r8\n"
-    "movs r1, #5\n"
-    "bl __udivsi3\n"
-    "cmp sl, r0\n"
-    "bls .L080251D4\n"
-    "cmp r6, r0\n"
-    "bhi .L080251D4\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0xc3\n"
-    "movs r0, #0x25\n"
-    "b .L080251E6\n"
-    ".L080251D4:\n"
-    "mov r1, r8\n"
-    "lsrs r0, r1, #1\n"
-    "cmp sl, r0\n"
-    "bls .L080251E8\n"
-    "cmp r6, r0\n"
-    "bhi .L080251E8\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0xc3\n"
-    "movs r0, #0x24\n"
-    ".L080251E6:\n"
-    "strb r0, [r1]\n"
-    ".L080251E8:\n"
-    "movs r0, #0\n"
-    ".L080251EA:\n"
-    "add sp, #4\n"
-    "pop {r3, r4, r5}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "mov sl, r5\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08024F90\n"
-    ".thumb_func\n"
-    "func_08024F90:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "sub sp, #8\n"
-    "mov r8, r1\n"
-    "adds r6, r3, #0\n"
-    "ldr r7, [sp, #0x20]\n"
-    "ldr r0, [r2]\n"
-    "ldr r1, [r2, #4]\n"
-    "str r0, [sp]\n"
-    "str r1, [sp, #4]\n"
-    "movs r5, #1\n"
-    "cmp r5, r7\n"
-    "bhi .L0802523A\n"
-    "mov r4, sp\n"
-    ".L0802521A:\n"
-    "ldrh r0, [r4]\n"
-    "adds r0, r0, r6\n"
-    "strh r0, [r4]\n"
-    "ldrh r0, [r4, #4]\n"
-    "adds r0, r0, r6\n"
-    "strh r0, [r4, #4]\n"
-    "mov r0, r8\n"
-    "mov r1, sp\n"
-    "bl func_080ABAA8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802523A\n"
-    "adds r5, #1\n"
-    "cmp r5, r7\n"
-    "bls .L0802521A\n"
-    ".L0802523A:\n"
-    "adds r0, r5, #0\n"
-    "add sp, #8\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08024FDC\n"
-    ".thumb_func\n"
-    "func_08024FDC:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "sub sp, #8\n"
-    "mov r8, r1\n"
-    "adds r6, r3, #0\n"
-    "ldr r7, [sp, #0x20]\n"
-    "ldr r0, [r2]\n"
-    "ldr r1, [r2, #4]\n"
-    "str r0, [sp]\n"
-    "str r1, [sp, #4]\n"
-    "movs r5, #1\n"
-    "cmp r5, r7\n"
-    "bhi .L08025286\n"
-    "mov r4, sp\n"
-    ".L08025266:\n"
-    "ldrh r0, [r4, #2]\n"
-    "adds r0, r0, r6\n"
-    "strh r0, [r4, #2]\n"
-    "ldrh r0, [r4, #6]\n"
-    "adds r0, r0, r6\n"
-    "strh r0, [r4, #6]\n"
-    "mov r0, r8\n"
-    "mov r1, sp\n"
-    "bl func_080ABAA8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08025286\n"
-    "adds r5, #1\n"
-    "cmp r5, r7\n"
-    "bls .L08025266\n"
-    ".L08025286:\n"
-    "adds r0, r5, #0\n"
-    "add sp, #8\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08025028\n"
-    ".thumb_func\n"
-    "func_08025028:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "sub sp, #0x28\n"
-    "mov ip, r1\n"
-    "adds r7, r2, #0\n"
-    "mov r4, sp\n"
-    "movs r1, #0x88\n"
-    "lsls r1, r1, #1\n"
-    "subs r2, r1, #1\n"
-    "mov r0, sp\n"
-    "strh r2, [r0]\n"
-    "movs r2, #0xaf\n"
-    "strh r2, [r4, #2]\n"
-    "ldr r0, .L080252F0 @ =0x000002B1\n"
-    "adds r1, r1, r0\n"
-    "strh r1, [r4, #4]\n"
-    "subs r0, #0x70\n"
-    "strh r0, [r4, #6]\n"
-    "mov r0, sp\n"
-    "movs r1, #0\n"
-    "ldrsh r0, [r0, r1]\n"
-    "movs r6, #4\n"
-    "ldrsh r5, [r3, r6]\n"
-    "subs r0, r0, r5\n"
-    "movs r1, #0\n"
-    "ldrsh r4, [r3, r1]\n"
-    "ldr r6, .L080252F4 @ =0xFFFFFC3F\n"
-    "adds r1, r4, r6\n"
-    "ands r0, r1\n"
-    "movs r1, #6\n"
-    "ldrsh r6, [r3, r1]\n"
-    "subs r2, r2, r6\n"
-    "ands r0, r2\n"
-    "movs r2, #2\n"
-    "ldrsh r3, [r3, r2]\n"
-    "ldr r2, .L080252F8 @ =0xFFFFFDBF\n"
-    "adds r1, r3, r2\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "bge .L08025360\n"
-    "cmp r7, #1\n"
-    "beq .L0802531A\n"
-    "cmp r7, #1\n"
-    "bgt .L080252FC\n"
-    "cmp r7, #0\n"
-    "beq .L08025306\n"
-    "b .L08025360\n"
-    ".align 2, 0\n"
-    ".L080252F0: .4byte 0x000002B1\n"
-    ".L080252F4: .4byte 0xFFFFFC3F\n"
-    ".L080252F8: .4byte 0xFFFFFDBF\n"
-    ".L080252FC:\n"
-    "cmp r7, #2\n"
-    "beq .L08025330\n"
-    "cmp r7, #3\n"
-    "beq .L0802533A\n"
-    "b .L08025360\n"
-    ".L08025306:\n"
-    "subs r2, r6, r3\n"
-    "adds r2, #0x10\n"
-    "add r1, sp, #8\n"
-    "strh r4, [r1]\n"
-    "adds r0, r2, r3\n"
-    "strh r0, [r1, #2]\n"
-    "strh r5, [r1, #4]\n"
-    "adds r2, r2, r6\n"
-    "strh r2, [r1, #6]\n"
-    "b .L0802534C\n"
-    ".L0802531A:\n"
-    "subs r0, r6, r3\n"
-    "adds r0, #0x10\n"
-    "rsbs r0, r0, #0\n"
-    "add r1, sp, #0x10\n"
-    "strh r4, [r1]\n"
-    "adds r2, r0, r3\n"
-    "strh r2, [r1, #2]\n"
-    "strh r5, [r1, #4]\n"
-    "adds r0, r0, r6\n"
-    "strh r0, [r1, #6]\n"
-    "b .L0802534C\n"
-    ".L08025330:\n"
-    "subs r0, r5, r4\n"
-    "adds r0, #0x10\n"
-    "rsbs r0, r0, #0\n"
-    "add r1, sp, #0x18\n"
-    "b .L08025340\n"
-    ".L0802533A:\n"
-    "subs r0, r5, r4\n"
-    "adds r0, #0x10\n"
-    "add r1, sp, #0x20\n"
-    ".L08025340:\n"
-    "adds r2, r0, r4\n"
-    "strh r2, [r1]\n"
-    "strh r3, [r1, #2]\n"
-    "adds r0, r0, r5\n"
-    "strh r0, [r1, #4]\n"
-    "strh r6, [r1, #6]\n"
-    ".L0802534C:\n"
-    "mov r0, ip\n"
-    "bl func_080ABAA8\n"
-    "movs r1, #1\n"
-    "eors r0, r1\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08025360\n"
-    "movs r0, #1\n"
-    "b .L08025362\n"
-    ".L08025360:\n"
-    "movs r0, #0\n"
-    ".L08025362:\n"
-    "add sp, #0x28\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
+struct Unk_08024DFC
+{
+    STRUCT_PAD(0x00, 0x10);
+    /* +10 */ void * unk_10;
+    STRUCT_PAD(0x14, 0x34);
+    /* +34 */ u8 * unk_34;
+    /* +38 */ Farmer * unk_38;
+    STRUCT_PAD(0x3C, 0xC3);
+    /* +C3 */ u8 unk_C3;
+};
+
+EC u32 func_0800E4D0(Farmer const & self);
+EC u32 func_0800E4DC(Farmer const & self);
+EC u32 func_0800E4FC(Farmer const & self);
+EC void func_0800E9C4(Farmer & self, int increase);
+EC void func_0800EA48(Farmer & self, int arg_1);
+
+EC u32 func_08024DFC(Unk_08024DFC * self, i32 a, i32 b)
+{
+    if (self->unk_34[0x34C4] != 0)
+        return 0;
+
+    if (self->unk_10 != 0)
+        ((u8 *)self->unk_10)[0x281] = 1;
+
+    u32 stamina_before = func_0800E4D0(*self->unk_38);
+    u32 stamina_max = func_0800E4FC(*self->unk_38);
+
+    func_0800E9C4(*self->unk_38, a);
+
+    u32 stamina = func_0800E4D0(*self->unk_38);
+    u32 fatigue_before = func_0800E4DC(*self->unk_38);
+
+    func_0800EA48(*self->unk_38, b);
+
+    u32 fatigue = func_0800E4DC(*self->unk_38);
+
+    if (a > 0 || b < 0)
+    {
+        switch (self->unk_C3)
+        {
+        case 0x24:
+            if (stamina > stamina_max / 2)
+                self->unk_C3 = 0;
+            break;
+
+        case 0x25:
+            if (stamina > stamina_max / 5)
+                self->unk_C3 = 0;
+            break;
+
+        case 0x26:
+            if (stamina > stamina_max / 20)
+                self->unk_C3 = 0;
+            break;
+
+        case 0x27:
+            if (stamina != 0)
+                self->unk_C3 = 0;
+            break;
+
+        case 0x28:
+            if (fatigue <= 0x31)
+                self->unk_C3 = 0;
+            break;
+
+        case 0x29:
+            if (fatigue <= 0x4F)
+                self->unk_C3 = 0;
+            break;
+
+        case 0x2A:
+            if (fatigue != 0x64)
+                self->unk_C3 = 0;
+            break;
+        }
+    }
+
+    if (fatigue_before != 0x64 && fatigue == 0x64)
+    {
+        self->unk_C3 = 0x2A;
+        return 1;
+    }
+
+    if (fatigue_before <= 0x4F && fatigue > 0x4F)
+        self->unk_C3 = 0x29;
+    else if (fatigue_before <= 0x31 && fatigue > 0x31)
+        self->unk_C3 = 0x28;
+    else if (stamina_before != 0 && stamina == 0)
+        self->unk_C3 = 0x27;
+    else if (stamina_before > stamina_max / 20 && stamina <= stamina_max / 20)
+        self->unk_C3 = 0x26;
+    else if (stamina_before > stamina_max / 5 && stamina <= stamina_max / 5)
+        self->unk_C3 = 0x25;
+    else if (stamina_before > stamina_max / 2 && stamina <= stamina_max / 2)
+        self->unk_C3 = 0x24;
+
+    return 0;
+}
+// CN 0x08024F90（US 0x080251FC，76 字节）
+//
+// 沿 X 方向扫描一个 Box：把 box 拷到栈上，然后第 i 步（i=1..count）把
+// x1/x2 各平移 delta，再用 func_080ABAA8(map, box) 测试；碰到 false 就停。
+// 返回停下来的步数 i。
+//
+// 两个影响字节的细节：
+//   * `Box *p = &b;` 必须声明在循环体里 —— 循环优化会把它提到 preheader，
+//     正好落在入口 `bhi end` 之后；
+//   * 必须经指针改字段（p->x1 += delta），直接 b.x1 += delta 会生成
+//     整字 RMW（0xffff0000 掩码），而不是 ROM 的 ldrh/adds/strh。
+
+EC bool func_080ABAA8(UnkMap * map, Box const & box);
+
+EC u32 func_08024F90(u32 unused, UnkMap * map, Box const * box, i32 delta, u32 count)
+{
+    Box b = *box;
+    u32 i;
+
+    for (i = 1; i <= count; i++)
+    {
+        Box * p = &b;
+
+        p->x1 += delta;
+        p->x2 += delta;
+
+        if (!func_080ABAA8(map, b))
+            break;
+    }
+
+    return i;
+}
+// Match the existing declaration in src/code_entities.cc.
+EC bool func_080ABAA8(UnkMap * map, Box const & box);
+
+EC u32 func_08024FDC(void * self, UnkMap * map, Box const & box, i32 d, u32 n)
+{
+    Box b;
+    b = box;
+
+    u32 i = 1;
+
+    while (i <= n)
+    {
+        b.y1 += d;
+        b.y2 += d;
+
+        if (!func_080ABAA8(map, b))
+            break;
+
+        i++;
+    }
+
+    return i;
+}
+// 0x08025028 (0xD8) —— 干净版
+//
+// area 的 6 个实参折叠后为 (0x10F, 0xAF, 0x3C1, 0x241)：
+//   x_off = 0x110  -> ROM 里的 movs #0x88 / lsls #1
+//   x1    = -1     -> subs  #1
+//   x2    = 0x2B1  -> ldr 常量池 / adds
+//   y2    = 0x240 + 1 -> subs #0x70（从 0x2B1 寄存器推）
+// 用非零偏移是为了让编译器保留这串运行期算术（与 ROM 逐字节一致）。
+
+EC u32 func_08025028(void * self, UnkMap * map, i32 dir, Box const & box)
+{
+    Box area(-1, 0xAE, 0x2B1, 0x240, 0x110, 1);
+
+    if (((area.x1 - box.x2) & (box.x1 - area.x2) & (area.y1 - box.y2) & (box.y1 - area.y2)) >= 0)
+        return 0;
+
+    switch (dir)
+    {
+    case 0:
+    {
+        u8 x = func_080ABAA8(map, box.Moved(0, box.y2 - box.y1 + 0x10)) ^ 1;
+        if (!x)
+            return 0;
+        return 1;
+    }
+    case 1:
+    {
+        u8 x = func_080ABAA8(map, box.Moved(0, -(box.y2 - box.y1 + 0x10))) ^ 1;
+        if (!x)
+            return 0;
+        return 1;
+    }
+    case 2:
+    {
+        u8 x = func_080ABAA8(map, box.Moved(-(box.x2 - box.x1 + 0x10), 0)) ^ 1;
+        if (!x)
+            return 0;
+        return 1;
+    }
+    case 3:
+    {
+        u8 x = func_080ABAA8(map, box.Moved(box.x2 - box.x1 + 0x10, 0)) ^ 1;
+        if (!x)
+            return 0;
+        return 1;
+    }
+    }
+
+    return 0;
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_08025100\n"
@@ -7684,421 +7085,372 @@ asm(".syntax unified\n"
     "pop {r0}\n"
     "bx r0\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08025564\n"
-    ".thumb_func\n"
-    "func_08025564:\n"
-    "push {r4, r5, lr}\n"
-    "adds r4, r0, #0\n"
-    "lsls r1, r1, #0x18\n"
-    "cmp r1, #0\n"
-    "bne .L080257E6\n"
-    "ldr r0, [r4, #0x38]\n"
-    "bl func_0800EB1C\n"
-    "b .L080257EC\n"
-    ".L080257E2:\n"
-    "ldr r0, [r4]\n"
-    "b .L0802582C\n"
-    ".L080257E6:\n"
-    "ldr r0, [r4, #0x38]\n"
-    "bl func_0800EBA4\n"
-    ".L080257EC:\n"
-    "cmp r0, #0\n"
-    "beq .L08025832\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0x13\n"
-    "strb r0, [r1]\n"
-    "adds r0, r4, #0\n"
-    "bl func_0802A56C\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L08025828\n"
-    ".L08025816:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L080257E2\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L08025816\n"
-    ".L08025828:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L0802582C:\n"
-    "movs r1, #0x6b\n"
-    "bl func_08008B74\n"
-    ".L08025832:\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_080255CC\n"
-    ".thumb_func\n"
-    "func_080255CC:\n"
-    "push {r4, r5, lr}\n"
-    "adds r4, r0, #0\n"
-    "lsls r1, r1, #0x18\n"
-    "cmp r1, #0\n"
-    "bne .L0802584E\n"
-    "ldr r0, [r4, #0x38]\n"
-    "bl func_0800EB1C\n"
-    "b .L08025854\n"
-    ".L0802584A:\n"
-    "ldr r0, [r4]\n"
-    "b .L08025894\n"
-    ".L0802584E:\n"
-    "ldr r0, [r4, #0x38]\n"
-    "bl func_0800EBA4\n"
-    ".L08025854:\n"
-    "cmp r0, #0\n"
-    "beq .L0802589A\n"
-    "adds r0, r4, #0\n"
-    "bl func_0802A31C\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0x14\n"
-    "strb r0, [r1]\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L08025890\n"
-    ".L0802587E:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802584A\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L0802587E\n"
-    ".L08025890:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L08025894:\n"
-    "movs r1, #0x6b\n"
-    "bl func_08008B74\n"
-    ".L0802589A:\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08025634\n"
-    ".thumb_func\n"
-    "func_08025634:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #4\n"
-    "adds r4, r0, #0\n"
-    "ldr r1, [r4, #0x38]\n"
-    "adds r1, #0x54\n"
-    "mov r0, sp\n"
-    "bl func_0800F274\n"
-    "mov r0, sp\n"
-    "bl IsEmpty__C12RucksackItem\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L08025932\n"
-    "ldr r0, [r4, #0x38]\n"
-    "adds r0, #0x60\n"
-    "bl GetFirstFreeItemSlot__C8Rucksack\n"
-    "adds r1, r0, #0\n"
-    "movs r0, #1\n"
-    "rsbs r0, r0, #0\n"
-    "cmp r1, r0\n"
-    "beq .L0802592A\n"
-    "ldr r0, [r4, #0x38]\n"
-    "adds r0, #0x60\n"
-    "bl GetItemAt__8RucksackUi\n"
-    "ldr r1, [sp]\n"
-    "str r1, [r0]\n"
-    "ldr r0, [r4, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F370\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0x12\n"
-    "strb r0, [r1]\n"
-    "adds r0, r4, #0\n"
-    "bl func_0802A56C\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L0802591A\n"
-    ".L08025908:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08025926\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L08025908\n"
-    ".L0802591A:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L0802591E:\n"
-    "movs r1, #0x6b\n"
-    "bl func_08008B74\n"
-    "b .L0802593A\n"
-    ".L08025926:\n"
-    "ldr r0, [r4]\n"
-    "b .L0802591E\n"
-    ".L0802592A:\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #4\n"
-    "b .L08025938\n"
-    ".L08025932:\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0\n"
-    ".L08025938:\n"
-    "strb r0, [r1]\n"
-    ".L0802593A:\n"
-    "add sp, #4\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_080256D8\n"
-    ".thumb_func\n"
-    "func_080256D8:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #4\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r4, #0x38]\n"
-    "adds r5, r0, #0\n"
-    "adds r5, #0x5c\n"
-    "adds r0, r5, #0\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L08025A34\n"
-    "ldr r4, [r4, #0x38]\n"
-    "adds r0, r5, #0\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0800E530\n"
-    "mov r1, sp\n"
-    "strb r0, [r1]\n"
-    "mov r0, sp\n"
-    "bl GetId__C4Tool\n"
-    "subs r0, #5\n"
-    "cmp r0, #0x28\n"
-    "bhi .L08025A34\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .L08025988 @ =.L0802598C\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".L08025988: .4byte .L0802598C\n"
-    ".L0802598C: @ jump table\n"
-    ".4byte .L08025A30 @ case 0\n"
-    ".4byte .L08025A34 @ case 1\n"
-    ".4byte .L08025A34 @ case 2\n"
-    ".4byte .L08025A34 @ case 3\n"
-    ".4byte .L08025A34 @ case 4\n"
-    ".4byte .L08025A34 @ case 5\n"
-    ".4byte .L08025A34 @ case 6\n"
-    ".4byte .L08025A34 @ case 7\n"
-    ".4byte .L08025A30 @ case 8\n"
-    ".4byte .L08025A34 @ case 9\n"
-    ".4byte .L08025A34 @ case 10\n"
-    ".4byte .L08025A34 @ case 11\n"
-    ".4byte .L08025A34 @ case 12\n"
-    ".4byte .L08025A34 @ case 13\n"
-    ".4byte .L08025A34 @ case 14\n"
-    ".4byte .L08025A34 @ case 15\n"
-    ".4byte .L08025A30 @ case 16\n"
-    ".4byte .L08025A34 @ case 17\n"
-    ".4byte .L08025A34 @ case 18\n"
-    ".4byte .L08025A34 @ case 19\n"
-    ".4byte .L08025A34 @ case 20\n"
-    ".4byte .L08025A34 @ case 21\n"
-    ".4byte .L08025A34 @ case 22\n"
-    ".4byte .L08025A34 @ case 23\n"
-    ".4byte .L08025A30 @ case 24\n"
-    ".4byte .L08025A34 @ case 25\n"
-    ".4byte .L08025A34 @ case 26\n"
-    ".4byte .L08025A34 @ case 27\n"
-    ".4byte .L08025A34 @ case 28\n"
-    ".4byte .L08025A34 @ case 29\n"
-    ".4byte .L08025A34 @ case 30\n"
-    ".4byte .L08025A34 @ case 31\n"
-    ".4byte .L08025A30 @ case 32\n"
-    ".4byte .L08025A34 @ case 33\n"
-    ".4byte .L08025A34 @ case 34\n"
-    ".4byte .L08025A34 @ case 35\n"
-    ".4byte .L08025A34 @ case 36\n"
-    ".4byte .L08025A34 @ case 37\n"
-    ".4byte .L08025A34 @ case 38\n"
-    ".4byte .L08025A34 @ case 39\n"
-    ".4byte .L08025A30 @ case 40\n"
-    ".L08025A30:\n"
-    "movs r0, #1\n"
-    "b .L08025A36\n"
-    ".L08025A34:\n"
-    "movs r0, #0\n"
-    ".L08025A36:\n"
-    "add sp, #4\n"
-    "pop {r4, r5}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_080257D4\n"
-    ".thumb_func\n"
-    "func_080257D4:\n"
-    "push {r4, r5, r6, lr}\n"
-    "adds r5, r0, #0\n"
-    "lsls r1, r1, #0x18\n"
-    "lsrs r4, r1, #0x18\n"
-    "bl func_080256D8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08025A92\n"
-    "ldr r0, [r5]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r6, [r0, #4]\n"
-    "adds r5, #0x3c\n"
-    "cmp r4, r6\n"
-    "beq .L08025A7E\n"
-    ".L08025A6C:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08025A8E\n"
-    "adds r4, #4\n"
-    "cmp r4, r6\n"
-    "bne .L08025A6C\n"
-    ".L08025A7E:\n"
-    "subs r0, r6, #4\n"
-    "ldr r0, [r0]\n"
-    ".L08025A82:\n"
-    "movs r1, #0xc7\n"
-    "bl func_08008B74\n"
-    "movs r0, #0\n"
-    "strb r0, [r5]\n"
-    "b .L08025AF4\n"
-    ".L08025A8E:\n"
-    "ldr r0, [r4]\n"
-    "b .L08025A82\n"
-    ".L08025A92:\n"
-    "cmp r4, #0\n"
-    "bne .L08025AA2\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800EC2C\n"
-    "b .L08025AA8\n"
-    ".L08025A9E:\n"
-    "ldr r0, [r4]\n"
-    "b .L08025AEE\n"
-    ".L08025AA2:\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800EC90\n"
-    ".L08025AA8:\n"
-    "cmp r0, #0\n"
-    "beq .L08025AF4\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0x15\n"
-    "strb r0, [r1]\n"
-    "adds r1, #1\n"
-    "movs r0, #0x14\n"
-    "strb r0, [r1]\n"
-    "adds r0, r5, #0\n"
-    "bl func_0802A2A4\n"
-    "ldr r0, [r5]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L08025AEA\n"
-    ".L08025AD8:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08025A9E\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L08025AD8\n"
-    ".L08025AEA:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L08025AEE:\n"
-    "movs r1, #0xbc\n"
-    "bl func_08008B74\n"
-    ".L08025AF4:\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08025890\n"
-    ".thumb_func\n"
-    "func_08025890:\n"
-    "push {lr}\n"
-    "ldrh r0, [r0, #4]\n"
-    "cmp r0, #8\n"
-    "ble .L08025B08\n"
-    "movs r0, #0\n"
-    "b .L08025B0A\n"
-    ".L08025B08:\n"
-    "movs r0, #1\n"
-    ".L08025B0A:\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
+struct UnkEntity_08025564
+{
+    /* +00 */ GameObject * game_object;
+    /* +04 */ STRUCT_PAD(0x04, 0x38);
+    /* +38 */ Farmer * farmer;
+    /* +3C */ u8 unk_3C;
+};
+
+// declared in src/code_entities.cc
+EC void func_0802A56C(void * self);
+EC bool func_08008CD8(void * entity);
+EC void func_08008B74(void * entity, u16 value);
+
+EC void func_08025564(UnkEntity_08025564 * self, bool flag)
+{
+    u32 n;
+
+    if (!flag)
+        n = func_0800EB1C(*self->farmer);
+    else
+        n = func_0800EBA4(*self->farmer);
+
+    if (n == 0)
+        return;
+
+    self->unk_3C = 19;
+
+    func_0802A56C(self);
+
+    EntityList * list =
+        ((EntityList * (*)(GameObject *)) * (void **)((char *)*(void ***)self->game_object + 0x14C))(self->game_object);
+
+    void ** it = list->begin;
+    void ** end = list->end;
+
+    void * entity;
+
+    if (it != end)
+    {
+        do
+        {
+            if (func_08008CD8(*it))
+            {
+                it++;
+            }
+            else
+            {
+                entity = *it;
+                goto call;
+            }
+        } while (it != end);
+    }
+
+    entity = end[-1];
+
+call:
+    func_08008B74(entity, 107);
+}
+
+// declared in src/code_entities.cc
+EC void func_0802A31C(void * self);
+EC bool func_08008CD8(void * entity);
+EC void func_08008B74(void * entity, u16 value);
+
+EC void func_080255CC(UnkEntity_08025564 * self, bool flag)
+{
+    u32 n;
+
+    if (!flag)
+        n = func_0800EB1C(*self->farmer);
+    else
+        n = func_0800EBA4(*self->farmer);
+
+    if (n == 0)
+        return;
+
+    func_0802A31C(self);
+
+    self->unk_3C = 20;
+
+    EntityList * list =
+        ((EntityList * (*)(GameObject *)) * (void **)((char *)*(void ***)self->game_object + 0x14C))(self->game_object);
+
+    void ** it = list->begin;
+    void ** end = list->end;
+
+    void * entity;
+
+    if (it != end)
+    {
+        do
+        {
+            if (func_08008CD8(*it))
+            {
+                it++;
+            }
+            else
+            {
+                entity = *it;
+                goto call;
+            }
+        } while (it != end);
+    }
+
+    entity = end[-1];
+
+call:
+    func_08008B74(entity, 107);
+}
+// 0x08025634 — 干净版（逐字节 MATCH；钉桩版见 ../f_08025634.cc）
+//
+// 布局要点：两个简单的 `self->unk_3C = 0/4;` 必须在函数末尾合成共享尾巴
+// （ROM 里是 `adds r1,r4,#0 / adds r1,#0x3C / movs r0,#0|4` 然后共用一条
+// `strb`）。写成 `if (IsEmpty()) { ... } else if (slot == -1) { ... } else { ... }`
+// 时 agbcc 会把第一个 store 内联到分支后面；只有写成
+// `if (!item.IsEmpty()) { ...; return; } else { ... }`（长路径提前 return）
+// 才会得到 ROM 的块序。
+//
+// EntityList 与 func_08008CD8/08008B74/0802A56C 都已在 src/code_entities.cc
+// 声明/定义，这里不重复定义 EntityList。
+
+struct UnkEntity_08025634
+{
+    /* +00 */ GameObject * game_object;
+    /* +04 */ STRUCT_PAD(0x04, 0x38);
+    /* +38 */ Farmer * farmer;
+    /* +3C */ u8 unk_3C;
+};
+
+EC bool func_08008CD8(void * entity);
+EC void func_08008B74(void * entity, u16 value);
+EC void func_0802A56C(void * self);
+
+EC void func_08025634(UnkEntity_08025634 * self)
+{
+    RucksackItem item = func_0800F274(&self->farmer->unk_54);
+
+    if (!item.IsEmpty())
+    {
+        u32 slot = self->farmer->rucksack.GetFirstFreeItemSlot();
+
+        if (slot != (u32)-1)
+        {
+            self->farmer->rucksack.GetItemAt(slot) = item;
+
+            func_0800F370(&self->farmer->unk_54);
+
+            self->unk_3C = 0x12;
+
+            func_0802A56C(self);
+
+            EntityList * list =
+                ((EntityList * (*)(GameObject *)) * (void **)((char *)*(void ***)self->game_object + 0x14C))(self->game_object);
+
+            void ** it = list->begin;
+            void ** end = list->end;
+
+            void * entity;
+
+            if (it != end)
+            {
+                do
+                {
+                    if (func_08008CD8(*it))
+                    {
+                        it++;
+                    }
+                    else
+                    {
+                        entity = *it;
+                        goto call;
+                    }
+                } while (it != end);
+            }
+
+            entity = end[-1];
+
+        call:
+            func_08008B74(entity, 107);
+            return;
+        }
+
+        self->unk_3C = 4;
+    }
+    else
+    {
+        self->unk_3C = 0;
+    }
+}
+// 0x080256D8（0xFC 字节）：手持工具槽判定
+//
+//   Farmer * farmer = self->farmer;                        // +0x38
+//   if (farmer->unk_5C.IsEmpty()) return false;            // ToolStack at farmer+0x5C
+//   Tool tool = func_0800E530(*farmer, farmer->unk_5C.GetTool());
+//   switch (tool.GetId()) { case 5,13,21,29,37,45: return true; }
+//   return false;
+//
+// 实现要点：
+//  * func_0800E530 的返回类型必须是 farmer.hh 里声明的 **Tool**（1 字节结构体）。
+//    写成 u8 会让 agbcc 在赋值处插 `lsls #24 / lsrs #24` 归一化，并且改调
+//    Tool(u32) 构造函数 —— ROM 里两者都没有。
+//  * `self->farmer` 要在源码里出现两次而不是先存局部变量：ROM 在 IsEmpty 的
+//    bl 之后重新 `ldr r4,[r4,#0x38]` 加载，先用寄存器保存会多一个 callee-saved，
+//    栈帧变成 push {r4,r5,r6,lr}。
+//  * 6 个稀疏 case（5+8k）agbcc 生成 41 项 `mov pc,r0` 跳转表，与 ROM 一致。
+//
+// 合并注意：文件里 UnkSelf_080257D4（含 +38 Farmer* farmer）定义在 asm 块之后，
+// 所以这里前向声明 + 用一个只含 +38 字段的镜像结构强转取偏移（零开销）。
+// 若插入点在那段 struct 之后，可以直接写 self->farmer。
+
+
+struct UnkSelf_080257D4;
+
+struct Unk_080256D8_Self
+{
+    STRUCT_PAD(0x00, 0x38);
+    /* +38 */ Farmer * farmer;
+};
+
+EC bool func_080256D8(UnkSelf_080257D4 * self)
+{
+    ToolStack * ts = &((Unk_080256D8_Self *)self)->farmer->unk_5C;
+
+    if (ts->IsEmpty())
+        return false;
+
+    Tool tool = func_0800E530(*((Unk_080256D8_Self *)self)->farmer, ts->GetTool());
+
+    switch (tool.GetId())
+    {
+    case 5:
+    case 13:
+    case 21:
+    case 29:
+    case 37:
+    case 45:
+        return true;
+    }
+
+    return false;
+}
+// 0x080257D4 (0xBC) —— 逐字节 MATCH（干净版）
+//
+// 骨架与已 MATCH 的 func_0801FE58 / func_0802C5F4 的 list 循环一致：
+//   bool func_080256D8(self) 为真 → 清状态（func_08008B74(entity, 0xC7);
+//   self->[3C] = 0）；否则按 arg 选 func_0800EC2C/0800EC90 判定，
+//   命中则 self->[3C]=0x15; self->[3D]=0x14; func_0802A2A4(self); 再走一遍
+//   list 循环并 func_08008B74(entity, 0xBC)。
+//
+// self 的类还没建模：+00 game_object、+38 Farmer*、+3C/+3D u8。
+
+
+struct Unk_0802A2A4;
+
+struct UnkSelf_080257D4
+{
+    /* +00 */ GameObject * game_object;
+    STRUCT_PAD(0x04, 0x38);
+    /* +38 */ Farmer * farmer;
+    /* +3C */ u8 unk_3C;
+    /* +3D */ u8 unk_3D;
+};
+
+EC bool func_08008CD8(void * entity);
+EC void func_08008B74(void * entity, u16 value);
+EC void func_0802A2A4(Unk_0802A2A4 * self);
+EC bool func_080256D8(UnkSelf_080257D4 * self);
+EC unsigned int func_0800EC2C(Farmer & self);
+EC unsigned int func_0800EC90(Farmer & self);
+
+EC void func_080257D4(UnkSelf_080257D4 * self, u8 arg)
+{
+    if (func_080256D8(self))
+    {
+        void ** vtable = *(void ***)self->game_object;
+        EntityList * list =
+            ((EntityList * (*)(GameObject *)) * (void **)((char *)vtable + 0x14C))(self->game_object);
+
+        void ** it = list->begin;
+        void ** end = list->end;
+        void * entity;
+
+        if (it != end)
+        {
+            do
+            {
+                if (func_08008CD8(*it))
+                {
+                    it++;
+                }
+                else
+                {
+                    entity = *it;
+                    goto call1;
+                }
+            } while (it != end);
+        }
+
+        entity = end[-1];
+
+    call1:
+        func_08008B74(entity, 0xC7);
+
+        self->unk_3C = 0;
+    }
+    else
+    {
+        u32 found;
+
+        if (arg == 0)
+            found = func_0800EC2C(*self->farmer);
+        else
+            found = func_0800EC90(*self->farmer);
+
+        if (!found)
+            return;
+
+        self->unk_3C = 0x15;
+        self->unk_3D = 0x14;
+
+        func_0802A2A4((Unk_0802A2A4 *)self);
+
+        void ** vtable = *(void ***)self->game_object;
+        EntityList * list =
+            ((EntityList * (*)(GameObject *)) * (void **)((char *)vtable + 0x14C))(self->game_object);
+
+        void ** it = list->begin;
+        void ** end = list->end;
+        void * entity;
+
+        if (it != end)
+        {
+            do
+            {
+                if (func_08008CD8(*it))
+                {
+                    it++;
+                }
+                else
+                {
+                    entity = *it;
+                    goto call2;
+                }
+            } while (it != end);
+        }
+
+        entity = end[-1];
+
+    call2:
+        func_08008B74(entity, 0xBC);
+    }
+}
+struct Unk25890
+{
+    /* +00 */ u8 pad_00[4];
+    /* +04 */ u16 unk_04;
+};
+
+EC u32 func_08025890(Unk25890 * self)
+{
+    i32 v = self->unk_04;
+
+    if (v <= 8)
+        return 1;
+    return 0;
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_080258A4\n"
@@ -8508,614 +7860,508 @@ asm(".syntax unified\n"
     "bx r0\n"
     ".align 2, 0\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08025BCC\n"
-    ".thumb_func\n"
-    "func_08025BCC:\n"
-    "push {r4, r5, lr}\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r4, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F4A0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0802A31C\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r5, #0\n"
-    "movs r0, #0x11\n"
-    "strb r0, [r1]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r3, [r0]\n"
-    "cmp r3, #1\n"
-    "beq .L08025E9A\n"
-    "cmp r3, #1\n"
-    "bgt .L08025E68\n"
-    "cmp r3, #0\n"
-    "beq .L08025EB0\n"
-    "b .L08025EC2\n"
-    ".L08025E68:\n"
-    "cmp r3, #2\n"
-    "beq .L08025E72\n"
-    "cmp r3, #3\n"
-    "beq .L08025E88\n"
-    "b .L08025EC2\n"
-    ".L08025E72:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r1, .L08025E84 @ =0xFFF60000\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r1, [r0, #4]\n"
-    "str r5, [r0, #8]\n"
-    "b .L08025EC0\n"
-    ".align 2, 0\n"
-    ".L08025E84: .4byte 0xFFF60000\n"
-    ".L08025E88:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #0xc\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r1, [r0, #4]\n"
-    "str r5, [r0, #8]\n"
-    "b .L08025EC0\n"
-    ".L08025E9A:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r1, .L08025EA8 @ =0xFFF60000\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r5, [r0, #4]\n"
-    "b .L08025EBE\n"
-    ".align 2, 0\n"
-    ".L08025EA8: .4byte 0xFFF60000\n"
-    ".L08025EAC:\n"
-    "ldr r0, [r4]\n"
-    "b .L08025EF0\n"
-    ".L08025EB0:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #0xc\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r3, [r0, #4]\n"
-    ".L08025EBE:\n"
-    "str r1, [r0, #8]\n"
-    ".L08025EC0:\n"
-    "str r2, [r0, #0x14]\n"
-    ".L08025EC2:\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L08025EEC\n"
-    ".L08025EDA:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08025EAC\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L08025EDA\n"
-    ".L08025EEC:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L08025EF0:\n"
-    "movs r1, #0x6a\n"
-    "bl func_08008B74\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08025C90\n"
-    ".thumb_func\n"
-    "func_08025C90:\n"
-    "push {r4, r5, lr}\n"
-    "adds r4, r0, #0\n"
-    "lsls r1, r1, #0x18\n"
-    "lsrs r1, r1, #0x18\n"
-    "ldr r0, [r4, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F4D0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0802A31C\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r5, #0\n"
-    "movs r0, #0x11\n"
-    "strb r0, [r1]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r3, [r0]\n"
-    "cmp r3, #1\n"
-    "beq .L08025F62\n"
-    "cmp r3, #1\n"
-    "bgt .L08025F30\n"
-    "cmp r3, #0\n"
-    "beq .L08025F78\n"
-    "b .L08025F8A\n"
-    ".L08025F30:\n"
-    "cmp r3, #2\n"
-    "beq .L08025F3A\n"
-    "cmp r3, #3\n"
-    "beq .L08025F50\n"
-    "b .L08025F8A\n"
-    ".L08025F3A:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r1, .L08025F4C @ =0xFFF60000\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r1, [r0, #4]\n"
-    "str r5, [r0, #8]\n"
-    "b .L08025F88\n"
-    ".align 2, 0\n"
-    ".L08025F4C: .4byte 0xFFF60000\n"
-    ".L08025F50:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #0xc\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r1, [r0, #4]\n"
-    "str r5, [r0, #8]\n"
-    "b .L08025F88\n"
-    ".L08025F62:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r1, .L08025F70 @ =0xFFF60000\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r5, [r0, #4]\n"
-    "b .L08025F86\n"
-    ".align 2, 0\n"
-    ".L08025F70: .4byte 0xFFF60000\n"
-    ".L08025F74:\n"
-    "ldr r0, [r4]\n"
-    "b .L08025FB8\n"
-    ".L08025F78:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #0xc\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r3, [r0, #4]\n"
-    ".L08025F86:\n"
-    "str r1, [r0, #8]\n"
-    ".L08025F88:\n"
-    "str r2, [r0, #0x14]\n"
-    ".L08025F8A:\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L08025FB4\n"
-    ".L08025FA2:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08025F74\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L08025FA2\n"
-    ".L08025FB4:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L08025FB8:\n"
-    "movs r1, #0x6a\n"
-    "bl func_08008B74\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08025D58\n"
-    ".thumb_func\n"
-    "func_08025D58:\n"
-    "push {r4, r5, lr}\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r4, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F4B8\n"
-    "adds r0, r4, #0\n"
-    "bl func_0802A31C\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r5, #0\n"
-    "movs r0, #0x11\n"
-    "strb r0, [r1]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r3, [r0]\n"
-    "cmp r3, #1\n"
-    "beq .L08026026\n"
-    "cmp r3, #1\n"
-    "bgt .L08025FF4\n"
-    "cmp r3, #0\n"
-    "beq .L0802603C\n"
-    "b .L0802604E\n"
-    ".L08025FF4:\n"
-    "cmp r3, #2\n"
-    "beq .L08025FFE\n"
-    "cmp r3, #3\n"
-    "beq .L08026014\n"
-    "b .L0802604E\n"
-    ".L08025FFE:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r1, .L08026010 @ =0xFFF60000\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r1, [r0, #4]\n"
-    "str r5, [r0, #8]\n"
-    "b .L0802604C\n"
-    ".align 2, 0\n"
-    ".L08026010: .4byte 0xFFF60000\n"
-    ".L08026014:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #0xc\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r1, [r0, #4]\n"
-    "str r5, [r0, #8]\n"
-    "b .L0802604C\n"
-    ".L08026026:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r1, .L08026034 @ =0xFFF60000\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r5, [r0, #4]\n"
-    "b .L0802604A\n"
-    ".align 2, 0\n"
-    ".L08026034: .4byte 0xFFF60000\n"
-    ".L08026038:\n"
-    "ldr r0, [r4]\n"
-    "b .L0802607C\n"
-    ".L0802603C:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #0xc\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r3, [r0, #4]\n"
-    ".L0802604A:\n"
-    "str r1, [r0, #8]\n"
-    ".L0802604C:\n"
-    "str r2, [r0, #0x14]\n"
-    ".L0802604E:\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L08026078\n"
-    ".L08026066:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L08026038\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L08026066\n"
-    ".L08026078:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L0802607C:\n"
-    "movs r1, #0x6a\n"
-    "bl func_08008B74\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".L08026088:\n"
-    ".byte 0x30, 0xB5, 0x04, 0x1C, 0x09, 0x04, 0x09, 0x0C\n"
-    ".byte 0xA0, 0x6B, 0x54, 0x30, 0xE9, 0xF7, 0x62, 0xFB, 0x20, 0x1C, 0x04, 0xF0, 0x75, 0xFA, 0x21, 0x1C\n"
-    ".byte 0x3C, 0x31, 0x00, 0x25, 0x11, 0x20, 0x08, 0x70, 0x20, 0x1C, 0x20, 0x30, 0x03, 0x78, 0x01, 0x2B\n"
-    ".byte 0x1D, 0xD0, 0x01, 0x2B, 0x02, 0xDC, 0x00, 0x2B, 0x24, 0xD0, 0x2C, 0xE0, 0x02, 0x2B, 0x02, 0xD0\n"
-    ".byte 0x03, 0x2B, 0x0B, 0xD0, 0x27, 0xE0, 0x20, 0x1C, 0x88, 0x30, 0x03, 0x49, 0xC0, 0x22, 0x12, 0x03\n"
-    ".byte 0x41, 0x60, 0x85, 0x60, 0x1E, 0xE0, 0x00, 0x00, 0x00, 0x00, 0xF6, 0xFF, 0x20, 0x1C, 0x88, 0x30\n"
-    ".byte 0xA0, 0x21, 0x09, 0x03, 0xC0, 0x22, 0x12, 0x03, 0x41, 0x60, 0x85, 0x60, 0x12, 0xE0, 0x20, 0x1C\n"
-    ".byte 0x88, 0x30, 0x02, 0x49, 0xC0, 0x22, 0x12, 0x03, 0x45, 0x60, 0x0A, 0xE0, 0x00, 0x00, 0xF6, 0xFF\n"
-    ".byte 0x20, 0x68, 0x1F, 0xE0, 0x20, 0x1C, 0x88, 0x30, 0xA0, 0x21, 0x09, 0x03, 0xC0, 0x22, 0x12, 0x03\n"
-    ".byte 0x43, 0x60, 0x81, 0x60, 0x42, 0x61, 0x20, 0x68, 0x01, 0x68, 0xA6, 0x22, 0x52, 0x00, 0x89, 0x18\n"
-    ".byte 0x09, 0x68, 0xAD, 0xF0, 0x07, 0xF9, 0x04, 0x68, 0x45, 0x68, 0xAC, 0x42, 0x08, 0xD0, 0x20, 0x68\n"
-    ".byte 0xE2, 0xF7, 0x08, 0xFF, 0x00, 0x06, 0x00, 0x28, 0xE2, 0xD0, 0x04, 0x34, 0xAC, 0x42, 0xF6, 0xD1\n"
-    ".byte 0x28, 0x1F, 0x00, 0x68, 0x6A, 0x21, 0xE2, 0xF7, 0x4B, 0xFE, 0x30, 0xBC, 0x01, 0xBC, 0x00, 0x47\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08025EE4\n"
-    ".thumb_func\n"
-    "func_08025EE4:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, r8\n"
-    "push {r7}\n"
-    "sub sp, #0xc\n"
-    "adds r5, r0, #0\n"
-    "adds r6, r1, #0\n"
-    "lsls r2, r2, #0x18\n"
-    "lsrs r2, r2, #0x18\n"
-    "mov r8, r2\n"
-    "add r4, sp, #8\n"
-    "adds r0, r4, #0\n"
-    "bl __7Product\n"
-    "adds r0, r6, #0\n"
-    "bl GetKind__C12RucksackItem\n"
-    "adds r7, r4, #0\n"
-    "cmp r0, #0\n"
-    "beq .L0802617C\n"
-    "cmp r0, #1\n"
-    "beq .L080261A6\n"
-    "b .L080261BC\n"
-    ".L0802617C:\n"
-    "mov r4, sp\n"
-    "adds r4, #9\n"
-    "mov r0, sp\n"
-    "adds r1, r6, #0\n"
-    "bl GetFood__C12RucksackItem\n"
-    "mov r0, sp\n"
-    "ldrb r1, [r0]\n"
-    "adds r0, #1\n"
-    "ldrb r0, [r0]\n"
-    "lsls r0, r0, #8\n"
-    "orrs r0, r1\n"
-    "mov r1, sp\n"
-    "adds r1, #2\n"
-    "ldrb r1, [r1]\n"
-    "lsls r1, r1, #0x10\n"
-    "orrs r1, r0\n"
-    "adds r0, r4, #0\n"
-    "bl __7ProductG4Food\n"
-    "b .L080261B8\n"
-    ".L080261A6:\n"
-    "mov r4, sp\n"
-    "adds r4, #0xa\n"
-    "adds r0, r6, #0\n"
-    "bl GetArticle__C12RucksackItem\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl __7ProductG7Article\n"
-    ".L080261B8:\n"
-    "ldrb r0, [r4]\n"
-    "strb r0, [r7]\n"
-    ".L080261BC:\n"
-    "ldr r0, [r5, #0x34]\n"
-    "adds r4, r0, #0\n"
-    "adds r4, #0x54\n"
-    "adds r0, r7, #0\n"
-    "bl GetPrice__C7Product\n"
-    "cmp r0, #0\n"
-    "beq .L080261EE\n"
-    "adds r0, r7, #0\n"
-    "bl GetId__C7Product\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl IsDisplayEnabled__C11ShippingBini\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L080261EE\n"
-    "adds r0, r7, #0\n"
-    "bl GetId__C7Product\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl ForceEnableDisplay__11ShippingBini\n"
-    ".L080261EE:\n"
-    "ldr r0, [r5, #0x38]\n"
-    "adds r0, #0x54\n"
-    "ldr r1, [r6]\n"
-    "str r1, [sp, #4]\n"
-    "bl func_0800F3F8\n"
-    "mov r0, r8\n"
-    "cmp r0, #0\n"
-    "beq .L08026208\n"
-    "ldr r0, [r5, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F508\n"
-    ".L08026208:\n"
-    "adds r0, r5, #0\n"
-    "bl func_0802A31C\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x3c\n"
-    "movs r4, #0\n"
-    "movs r1, #0x11\n"
-    "strb r1, [r0]\n"
-    "subs r0, #0x1c\n"
-    "ldrb r3, [r0]\n"
-    "cmp r3, #1\n"
-    "beq .L0802625A\n"
-    "cmp r3, #1\n"
-    "bgt .L0802622A\n"
-    "cmp r3, #0\n"
-    "beq .L08026270\n"
-    "b .L08026282\n"
-    ".L0802622A:\n"
-    "cmp r3, #2\n"
-    "beq .L08026234\n"
-    "cmp r3, #3\n"
-    "beq .L08026248\n"
-    "b .L08026282\n"
-    ".L08026234:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r1, .L08026244 @ =0xFFF60000\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r1, [r0, #4]\n"
-    "str r4, [r0, #8]\n"
-    "b .L08026280\n"
-    ".align 2, 0\n"
-    ".L08026244: .4byte 0xFFF60000\n"
-    ".L08026248:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x88\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #0xc\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r1, [r0, #4]\n"
-    "str r4, [r0, #8]\n"
-    "b .L08026280\n"
-    ".L0802625A:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x88\n"
-    "ldr r1, .L08026268 @ =0xFFF60000\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r4, [r0, #4]\n"
-    "b .L0802627E\n"
-    ".align 2, 0\n"
-    ".L08026268: .4byte 0xFFF60000\n"
-    ".L0802626C:\n"
-    "ldr r0, [r4]\n"
-    "b .L080262B0\n"
-    ".L08026270:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x88\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #0xc\n"
-    "movs r2, #0xc0\n"
-    "lsls r2, r2, #0xc\n"
-    "str r3, [r0, #4]\n"
-    ".L0802627E:\n"
-    "str r1, [r0, #8]\n"
-    ".L08026280:\n"
-    "str r2, [r0, #0x14]\n"
-    ".L08026282:\n"
-    "ldr r0, [r5]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L080262AC\n"
-    ".L0802629A:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802626C\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L0802629A\n"
-    ".L080262AC:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L080262B0:\n"
-    "movs r1, #0x6a\n"
-    "bl func_08008B74\n"
-    "add sp, #0xc\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08026058\n"
-    ".thumb_func\n"
-    "func_08026058:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #8\n"
-    "ldr r0, [r0, #0x34]\n"
-    "ldr r1, .L080262F8 @ =0x00001C2C\n"
-    "adds r5, r0, r1\n"
-    "adds r0, r5, #0\n"
-    "bl func_0800F170\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L08026338\n"
-    "adds r0, r5, #0\n"
-    "bl func_0800F368\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L08026338\n"
-    "adds r0, r5, #0\n"
-    "bl func_0800F1E4\n"
-    "cmp r0, #0\n"
-    "beq .L080262FC\n"
-    "cmp r0, #1\n"
-    "beq .L08026324\n"
-    "b .L08026338\n"
-    ".align 2, 0\n"
-    ".L080262F8: .4byte 0x00001C2C\n"
-    ".L080262FC:\n"
-    "add r4, sp, #4\n"
-    "mov r0, sp\n"
-    "adds r1, r5, #0\n"
-    "bl func_0800F1EC\n"
-    "mov r0, sp\n"
-    "ldrb r1, [r0]\n"
-    "adds r0, #1\n"
-    "ldrb r0, [r0]\n"
-    "lsls r0, r0, #8\n"
-    "orrs r0, r1\n"
-    "mov r1, sp\n"
-    "adds r1, #2\n"
-    "ldrb r1, [r1]\n"
-    "lsls r1, r1, #0x10\n"
-    "orrs r1, r0\n"
-    "adds r0, r4, #0\n"
-    "bl __7ProductG4Food\n"
-    "b .L08026342\n"
-    ".L08026324:\n"
-    "mov r4, sp\n"
-    "adds r4, #5\n"
-    "adds r0, r5, #0\n"
-    "bl func_0800F238\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl __7ProductG7Article\n"
-    "b .L08026342\n"
-    ".L08026338:\n"
-    "mov r4, sp\n"
-    "adds r4, #6\n"
-    "adds r0, r4, #0\n"
-    "bl __7Product\n"
-    ".L08026342:\n"
-    "ldrb r0, [r4]\n"
-    "add sp, #8\n"
-    "pop {r4, r5}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".syntax divided\n");
+// 0x08025BCC（0xC4）—— 使用手持道具（HeldItem）的实体更新（干净版）
+//
+// 语义：
+//   func_0800F4A0(&self->farmer->unk_54);   // HeldItem 的方法
+//   func_0802A31C(self);
+//   self->unk_3C = 0x11;
+//   switch (self->facing)  → 设置 +0x88 的 16.16 定点速度 (x, y, 计时)
+//   取 game_object 的 vt[0x14C]（实体表），找第一个 func_08008CD8 为假的实体
+//   （找不到就用最后一个），调 func_08008B74(entity, 0x6A)。
+//
+// 形状要点：
+//   * switch 的每个 case 必须通过**三参内联成员函数** `Set(x, y, z)` 写三个字段：
+//     实参在调用前按 x → y → z 顺序物化，然后才是三次 store。这是 ROM 里
+//     「常量物化在 store 之前、且 0xC0000 在四个 case 各算一次」的唯一来源；
+//     直接按偏移写会把 0xC0000 的物化提到公共尾巴（或先算 z 再算 x/y）。
+//   * case 的书写顺序是 2,3,1,0（块序由书写顺序决定）。
+//   * 姊妹函数 0x08025C90 用同样的 Set() 写法已 MATCH。
+
+
+
+struct Unk_08025BCC_88
+{
+    STRUCT_PAD(0x00, 0x04);
+    /* +04 */ u32 unk_04;
+    /* +08 */ u32 unk_08;
+    STRUCT_PAD(0x0C, 0x14);
+    /* +14 */ u32 unk_14;
+
+    void Set(u32 x, u32 y, u32 z)
+    {
+        unk_04 = x;
+        unk_08 = y;
+        unk_14 = z;
+    }
+};
+
+struct UnkEntity_08025BCC
+{
+    /* +00 */ GameObject * game_object;
+    STRUCT_PAD(0x04, 0x20);
+    /* +20 */ u8 unk_20;
+    STRUCT_PAD(0x21, 0x38);
+    /* +38 */ Farmer * farmer;
+    /* +3C */ u8 unk_3C;
+    STRUCT_PAD(0x3D, 0x88);
+    /* +88 */ Unk_08025BCC_88 unk_88;
+};
+
+EC void func_0802A31C(void * self);
+EC bool func_08008CD8(void * entity);
+EC void func_08008B74(void * entity, u16 value);
+EC void func_0800F4A0(HeldItem * self);
+
+EC void func_08025BCC(UnkEntity_08025BCC * self)
+{
+    func_0800F4A0(&self->farmer->unk_54);
+    func_0802A31C(self);
+    self->unk_3C = 0x11;
+
+    u8 facing = self->unk_20;
+
+    switch (facing)
+    {
+    case 2:
+        self->unk_88.Set(0xFFF60000, 0, 0xC0000);
+        break;
+    case 3:
+        self->unk_88.Set(0xA0000, 0, 0xC0000);
+        break;
+    case 1:
+        self->unk_88.Set(0, 0xFFF60000, 0xC0000);
+        break;
+    case 0:
+        self->unk_88.Set(0, 0xA0000, 0xC0000);
+        break;
+    }
+
+    EntityList * list =
+        ((EntityList * (*)(GameObject *)) * (void **)((char *)*(void ***)self->game_object + 0x14C))(self->game_object);
+
+    void ** it = list->begin;
+    void ** end = list->end;
+    void * entity;
+
+    if (it != end)
+    {
+        do
+        {
+            if (func_08008CD8(*it))
+            {
+                it++;
+            }
+            else
+            {
+                entity = *it;
+                goto call;
+            }
+        } while (it != end);
+    }
+
+    entity = end[-1];
+
+call:
+    func_08008B74(entity, 0x6A);
+}
+// 0x08025C90 (0xC8) —— 干净版（逐字节 MATCH；钉桩版见 ../f_08025C90.cc）
+//
+// 形状要点（详见钉桩版注释）：
+//   * switch 的每个 case 通过**三参内联成员函数** `Set(x, y, z)` 写 +0x88 的三个字段；
+//     直接按偏移写会得到 `adds r0,#0x8c` 或把 0xC0000 的物化提到公共尾巴。
+//   * case 的书写顺序是 2,3,1,0（块序由书写顺序决定，ROM 就是这个块序）。
+//   * +0x88 的三个字段是 16.16 定点速度：x(+04) / y(+08) / 计时(+14)。
+//
+// 类型说明：self 的类还没建模（+00 game_object、+20 facing、+38 Farmer*、
+//   +3C u8、+88 速度块），这里用局部 struct 按偏移还原。
+//   EntityList / func_08008CD8 / func_08008B74 / func_0802A31C 文件里已有声明，
+//   不重复定义；func_0800F4D0 定义在 src/held_item.cc，这里只补声明（签名一致）。
+
+
+
+struct Unk_08025C90_88
+{
+    /* +00 */ u8 unk_00;
+    /* +01 */ u8 unk_01;
+    STRUCT_PAD(0x02, 0x04);
+    /* +04 */ u32 x_speed_q16;
+    /* +08 */ u32 y_speed_q16;
+    STRUCT_PAD(0x0C, 0x14);
+    /* +14 */ u32 unk_14;
+
+    void Set(u32 x, u32 y, u32 z)
+    {
+        x_speed_q16 = x;
+        y_speed_q16 = y;
+        unk_14 = z;
+    }
+};
+
+struct UnkSelf_08025C90
+{
+    /* +00 */ GameObject * game_object;
+    STRUCT_PAD(0x04, 0x20);
+    /* +20 */ u8 facing;
+    STRUCT_PAD(0x21, 0x38);
+    /* +38 */ Farmer * farmer;
+    /* +3C */ u8 unk_3C;
+    STRUCT_PAD(0x3D, 0x88);
+    /* +88 */ Unk_08025C90_88 unk_88;
+};
+
+EC void func_0800F4D0(HeldItem * self, fu8 arg_1);
+
+EC void func_08025C90(UnkSelf_08025C90 * self, fu8 arg_1)
+{
+    func_0800F4D0(&self->farmer->unk_54, arg_1);
+
+    func_0802A31C(self);
+
+    self->unk_3C = 17;
+
+    switch (self->facing)
+    {
+    case 2:
+        self->unk_88.Set(0xFFF60000, 0, 0xC0000);
+        break;
+    case 3:
+        self->unk_88.Set(0xA0000, 0, 0xC0000);
+        break;
+    case 1:
+        self->unk_88.Set(0, 0xFFF60000, 0xC0000);
+        break;
+    case 0:
+        self->unk_88.Set(0, 0xA0000, 0xC0000);
+        break;
+    }
+
+    void ** vtable = *(void ***)self->game_object;
+    EntityList * list =
+        ((EntityList * (*)(GameObject *)) * (void **)((char *)vtable + 0x14C))(self->game_object);
+
+    void ** it = list->begin;
+    void ** end = list->end;
+    void * entity;
+
+    if (it != end)
+    {
+        do
+        {
+            if (func_08008CD8(*it))
+            {
+                it++;
+            }
+            else
+            {
+                entity = *it;
+                goto call;
+            }
+        } while (it != end);
+    }
+
+    entity = end[-1];
+
+call:
+    func_08008B74(entity, 0x6A);
+}
+// 0x08025D58 (0xC4) + 0x08025E1C (0xC8) —— 均为逐字节 MATCH
+//
+// 骨架与已 MATCH 的 func_08025C90 完全一致（同一个类：+00 game_object、
+// +20 facing、+38 Farmer*、+3C u8、+88 16.16 速度块），两函数互为孪生：
+//   0x08025D58: func_0800F4B8(&farmer->unk_54)
+//   0x08025E1C: func_0800F4F0(&farmer->unk_54, arg)   ← arg 是 u16（lsls#16/lsrs#16）
+// 其余（self->unk_3C = 17、facing 四分支速度、list 循环、末尾 0x6A）完全相同。
+//
+// 类型复用文件里已有的 UnkSelf_08025C90 / Unk_08025C90_88 / EntityList，
+// 不重复定义；func_0800F4B8 / func_0800F4F0 定义在 src/held_item.cc，只需补声明。
+//
+// ⚠ 0x08025E1C 在 ELF 里没有符号（原先冻结为 .byte），这里给它补上 func_ 名字。
+
+EC void func_0800F4B8(HeldItem * self);
+EC void func_0800F4F0(HeldItem * self, int arg_1);
+
+EC void func_08025D58(UnkSelf_08025C90 * self)
+{
+    func_0800F4B8(&self->farmer->unk_54);
+
+    func_0802A31C(self);
+
+    self->unk_3C = 17;
+
+    switch (self->facing)
+    {
+    case 2:
+        self->unk_88.Set(0xFFF60000, 0, 0xC0000);
+        break;
+    case 3:
+        self->unk_88.Set(0xA0000, 0, 0xC0000);
+        break;
+    case 1:
+        self->unk_88.Set(0, 0xFFF60000, 0xC0000);
+        break;
+    case 0:
+        self->unk_88.Set(0, 0xA0000, 0xC0000);
+        break;
+    }
+
+    void ** vtable = *(void ***)self->game_object;
+    EntityList * list =
+        ((EntityList * (*)(GameObject *)) * (void **)((char *)vtable + 0x14C))(self->game_object);
+
+    void ** it = list->begin;
+    void ** end = list->end;
+    void * entity;
+
+    if (it != end)
+    {
+        do
+        {
+            if (func_08008CD8(*it))
+            {
+                it++;
+            }
+            else
+            {
+                entity = *it;
+                goto call1;
+            }
+        } while (it != end);
+    }
+
+    entity = end[-1];
+
+call1:
+    func_08008B74(entity, 0x6A);
+}
+
+EC void func_08025E1C(UnkSelf_08025C90 * self, u16 arg)
+{
+    func_0800F4F0(&self->farmer->unk_54, arg);
+
+    func_0802A31C(self);
+
+    self->unk_3C = 17;
+
+    switch (self->facing)
+    {
+    case 2:
+        self->unk_88.Set(0xFFF60000, 0, 0xC0000);
+        break;
+    case 3:
+        self->unk_88.Set(0xA0000, 0, 0xC0000);
+        break;
+    case 1:
+        self->unk_88.Set(0, 0xFFF60000, 0xC0000);
+        break;
+    case 0:
+        self->unk_88.Set(0, 0xA0000, 0xC0000);
+        break;
+    }
+
+    void ** vtable = *(void ***)self->game_object;
+    EntityList * list =
+        ((EntityList * (*)(GameObject *)) * (void **)((char *)vtable + 0x14C))(self->game_object);
+
+    void ** it = list->begin;
+    void ** end = list->end;
+    void * entity;
+
+    if (it != end)
+    {
+        do
+        {
+            if (func_08008CD8(*it))
+            {
+                it++;
+            }
+            else
+            {
+                entity = *it;
+                goto call2;
+            }
+        } while (it != end);
+    }
+
+    entity = end[-1];
+
+call2:
+    func_08008B74(entity, 0x6A);
+}
+// 0x08025EE4 (0x174) —— 逐字节 MATCH（一次命中）
+//
+// 语义：把手上道具包装成 Product，登记到出货箱的显示表；再把手持物设成该道具，
+// 最后和 func_08025D58 / func_08025C90 一样设置面向速度 + 走一遍 entity list。
+//
+// 骨架要点：
+//   * Product product; 先默认构造（__7Product），switch 里再赋值
+//     （food/article 两个 case 是 `product = Product(...)`，gcc 会各自建 1 字节临时再拷回）
+//   * 出货箱指针必须显式取局部（ShippingBin * bin = &self->unk_34->shipping_bin;），
+//     否则每次访问都会重新 ldr + adds，多出字节
+//   * 尾部 `switch (self->facing)` + list 循环与 func_08025D58 一字不差
+//
+// 类型复用文件里已有的 EntityList / Farmer / HeldItem / Product / RucksackItem。
+// 注：shipping_bin.hh 并不在本 TU 的包含链里（只有 farm.hh 用），所以这里按真实
+// 类的名字补一个"只含用到的两个成员函数"的最小声明 —— 修饰名与 ROM 里的
+// IsDisplayEnabled__C11ShippingBini / ForceEnableDisplay__11ShippingBini 完全一致。
+
+struct ShippingBin
+{
+    bool IsDisplayEnabled(int product_id) const;
+    void ForceEnableDisplay(int product_id);
+
+    /* +00 */ u32 value_shipped;
+};
+
+struct Unk_08025EE4_88
+{
+    /* +00 */ u8 unk_00;
+    /* +01 */ u8 unk_01;
+    STRUCT_PAD(0x02, 0x04);
+    /* +04 */ u32 x_speed_q16;
+    /* +08 */ u32 y_speed_q16;
+    STRUCT_PAD(0x0C, 0x14);
+    /* +14 */ u32 unk_14;
+
+    void Set(u32 x, u32 y, u32 z)
+    {
+        x_speed_q16 = x;
+        y_speed_q16 = y;
+        unk_14 = z;
+    }
+};
+
+struct Unk_08025EE4_Data
+{
+    STRUCT_PAD(0x0000, 0x54);
+    /* +54 */ ShippingBin shipping_bin;
+};
+
+struct UnkSelf_08025EE4
+{
+    /* +00 */ GameObject * game_object;
+    STRUCT_PAD(0x04, 0x20);
+    /* +20 */ u8 facing;
+    STRUCT_PAD(0x21, 0x34);
+    /* +34 */ Unk_08025EE4_Data * unk_34;
+    /* +38 */ Farmer * farmer;
+    /* +3C */ u8 unk_3C;
+    STRUCT_PAD(0x3D, 0x88);
+    /* +88 */ Unk_08025EE4_88 unk_88;
+};
+
+EC void func_0800F508(HeldItem * self);
+
+EC void func_08025EE4(UnkSelf_08025EE4 * self, RucksackItem const & item, u8 arg)
+{
+    Product product;
+
+    switch (item.GetKind())
+    {
+    case RucksackItem::KIND_FOOD:
+        product = Product(item.GetFood());
+        break;
+
+    case RucksackItem::KIND_ARTICLE:
+        product = Product(item.GetArticle());
+        break;
+    }
+
+    ShippingBin * bin = &self->unk_34->shipping_bin;
+
+    if (product.GetPrice() != 0 && !bin->IsDisplayEnabled(product.GetId()))
+        bin->ForceEnableDisplay(product.GetId());
+
+    func_0800F3F8(&self->farmer->unk_54, item);
+
+    if (arg != 0)
+        func_0800F508(&self->farmer->unk_54);
+
+    func_0802A31C(self);
+
+    self->unk_3C = 17;
+
+    switch (self->facing)
+    {
+    case 2:
+        self->unk_88.Set(0xFFF60000, 0, 0xC0000);
+        break;
+    case 3:
+        self->unk_88.Set(0xA0000, 0, 0xC0000);
+        break;
+    case 1:
+        self->unk_88.Set(0, 0xFFF60000, 0xC0000);
+        break;
+    case 0:
+        self->unk_88.Set(0, 0xA0000, 0xC0000);
+        break;
+    }
+
+    void ** vtable = *(void ***)self->game_object;
+    EntityList * list =
+        ((EntityList * (*)(GameObject *)) * (void **)((char *)vtable + 0x14C))(self->game_object);
+
+    void ** it = list->begin;
+    void ** end = list->end;
+    void * entity;
+
+    if (it != end)
+    {
+        do
+        {
+            if (func_08008CD8(*it))
+            {
+                it++;
+            }
+            else
+            {
+                entity = *it;
+                goto call;
+            }
+        } while (it != end);
+    }
+
+    entity = end[-1];
+
+call:
+    func_08008B74(entity, 0x6A);
+}
+// The class is not modelled yet; it holds a data block at +34 whose HeldItem
+// sits at +1C2C.
+struct Unk_08026058_Data
+{
+    /* +0000 */ STRUCT_PAD(0x0000, 0x1C2C);
+    /* +1C2C */ HeldItem unk_1C2C;
+};
+
+struct Entity_08026058
+{
+    /* +00 */ STRUCT_PAD(0x00, 0x34);
+    /* +34 */ Unk_08026058_Data * unk_34;
+};
+
+EC bool func_0800F368(HeldItem const * self);
+EC Food func_0800F1EC(HeldItem const * self);
+EC Article func_0800F238(HeldItem const * self);
+
+EC Product func_08026058(Entity_08026058 * self)
+{
+    HeldItem * item = &self->unk_34->unk_1C2C;
+
+    if (!func_0800F170(item) && !func_0800F368(item))
+    {
+        switch (func_0800F1E4(item))
+        {
+        case HeldItem::KIND_FOOD:
+            return Product(func_0800F1EC(item));
+
+        case HeldItem::KIND_ARTICLE:
+            return Product(func_0800F238(item));
+        }
+    }
+
+    return Product();
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_080260E0\n"
@@ -14738,50 +13984,44 @@ asm(".syntax unified\n"
     "bx r0\n"
     ".align 2, 0\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08028E10\n"
-    ".thumb_func\n"
-    "func_08028E10:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #4\n"
-    "adds r5, r0, #0\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r1, .L080290D0 @ =0x00001C2C\n"
-    "adds r4, r0, r1\n"
-    "adds r0, r4, #0\n"
-    "bl func_0800F170\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L080290C6\n"
-    "adds r0, r4, #0\n"
-    "bl func_0800F1E4\n"
-    "cmp r0, #1\n"
-    "bne .L080290B8\n"
-    "adds r0, r4, #0\n"
-    "bl func_0800F238\n"
-    "mov r1, sp\n"
-    "strb r0, [r1]\n"
-    "mov r0, sp\n"
-    "bl GetId__C7Article\n"
-    "cmp r0, #0x35\n"
-    "bne .L080290B8\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800ED0C\n"
-    ".L080290B8:\n"
-    "ldr r0, [r5, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F370\n"
-    "adds r0, r5, #0\n"
-    "bl func_0802A56C\n"
-    ".L080290C6:\n"
-    "add sp, #4\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".L080290D0: .4byte 0x00001C2C\n"
-    ".syntax divided\n");
+struct Unk_08028E10_Data
+{
+    /* +0000 */ STRUCT_PAD(0x0000, 0x1C2C);
+    /* +1C2C */ HeldItem unk_1C2C;
+};
+
+struct Entity_08028E10
+{
+    /* +00 */ STRUCT_PAD(0x00, 0x34);
+    /* +34 */ Unk_08028E10_Data * unk_34;
+    /* +38 */ Farmer * unk_38;
+};
+
+// held_item.hh declares func_0800F170/func_0800F1E4/func_0800F370 only.
+EC Article func_0800F238(HeldItem const * self);
+
+// declared in src/code_entities.cc
+EC void func_0802A56C(void * self);
+
+EC void func_08028E10(Entity_08028E10 * self)
+{
+    HeldItem * item = &self->unk_34->unk_1C2C;
+
+    if (!func_0800F170(item))
+    {
+        if (func_0800F1E4(item) == HeldItem::KIND_ARTICLE)
+        {
+            Article article = func_0800F238(item);
+
+            if (article.GetId() == 0x35)
+                func_0800ED0C(*self->unk_38);
+        }
+
+        func_0800F370(&self->unk_38->unk_54);
+
+        func_0802A56C(self);
+    }
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_08028E68\n"
@@ -17163,211 +16403,257 @@ asm(".syntax unified\n"
     "bx r0\n"
     ".align 2, 0\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802A194\n"
-    ".thumb_func\n"
-    "func_0802A194:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "adds r6, r0, #0\n"
-    "adds r7, r1, #0\n"
-    "adds r0, #0xa4\n"
-    "movs r1, #0\n"
-    "mov r8, r1\n"
-    "movs r2, #1\n"
-    "mov sb, r2\n"
-    "mov r1, sb\n"
-    "strb r1, [r0]\n"
-    "subs r0, #0x1c\n"
-    "strb r1, [r0]\n"
-    "mov r2, r8\n"
-    "strb r2, [r0, #1]\n"
-    "movs r1, #0xa8\n"
-    "lsls r1, r1, #0xd\n"
-    "mov r2, r8\n"
-    "str r2, [r0, #4]\n"
-    "str r2, [r0, #8]\n"
-    "str r1, [r0, #0x14]\n"
-    "ldr r5, [r6, #0x10]\n"
-    "cmp r5, #0\n"
-    "beq .L0802A46A\n"
-    "adds r0, r7, #0\n"
-    "bl GetIconId__C4Food\n"
-    "adds r4, r0, #0\n"
-    "lsls r4, r4, #0x10\n"
-    "lsrs r4, r4, #0x10\n"
-    "ldr r0, [r5]\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, [r0]\n"
-    "ldr r1, [r1, #0x64]\n"
-    "bl _call_via_r1\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0xb4\n"
-    "adds r2, r4, #0\n"
-    "bl func_0805E594\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0xc8\n"
-    "mov r1, sb\n"
-    "strb r1, [r0]\n"
-    "adds r0, #2\n"
-    "mov r2, r8\n"
-    "strb r2, [r0]\n"
-    "adds r0, #1\n"
-    "strb r1, [r0]\n"
-    ".L0802A46A:\n"
-    "ldr r5, [r6, #0x14]\n"
-    "adds r0, r7, #0\n"
-    "bl GetStaminaGain__C4Food\n"
-    "adds r4, r0, #0\n"
-    "adds r0, r7, #0\n"
-    "bl GetFatigueGain__C4Food\n"
-    "adds r2, r0, #0\n"
-    "ldr r3, [r5, #0x64]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r4, #0\n"
-    "bl _call_via_r3\n"
-    "adds r0, r7, #0\n"
-    "bl IsDrink__C4Food\n"
-    "cmp r0, #0\n"
-    "bne .L0802A498\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0x36\n"
-    "b .L0802A49E\n"
-    ".L0802A498:\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0x37\n"
-    ".L0802A49E:\n"
-    "strb r0, [r1]\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0xc0\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "movs r1, #0xa3\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, r6, #0\n"
-    "bl SetAnim__12AActorEntityUi\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802A254\n"
-    ".thumb_func\n"
-    "func_0802A254:\n"
-    "push {r4, r5, lr}\n"
-    "adds r3, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "adds r1, r3, #0\n"
-    "adds r1, #0x88\n"
-    "movs r0, #1\n"
-    "strb r0, [r1]\n"
-    "cmp r2, #1\n"
-    "beq .L0802A4D6\n"
-    "cmp r2, #0\n"
-    "bne .L0802A4D8\n"
-    ".L0802A4D6:\n"
-    "strb r2, [r1, #1]\n"
-    ".L0802A4D8:\n"
-    "ldr r4, [r3, #0x10]\n"
-    "cmp r4, #0\n"
-    "beq .L0802A508\n"
-    "ldr r0, [r4]\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, [r0]\n"
-    "ldr r1, [r1, #0x64]\n"
-    "bl _call_via_r1\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0xb4\n"
-    "adds r2, r5, #0\n"
-    "bl func_0805E594\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0xc8\n"
-    "movs r2, #0\n"
-    "movs r1, #1\n"
-    "strb r1, [r0]\n"
-    "adds r0, #2\n"
-    "strb r2, [r0]\n"
-    "adds r0, #1\n"
-    "strb r1, [r0]\n"
-    ".L0802A508:\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802A2A4\n"
-    ".thumb_func\n"
-    "func_0802A2A4:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "sub sp, #4\n"
-    "adds r3, r0, #0\n"
-    "adds r0, #0x88\n"
-    "movs r6, #0\n"
-    "movs r7, #1\n"
-    "strb r7, [r0]\n"
-    "strb r6, [r0, #1]\n"
-    "ldr r1, .L0802A584 @ =0xFFF80000\n"
-    "movs r2, #0x88\n"
-    "lsls r2, r2, #0xd\n"
-    "str r1, [r0, #4]\n"
-    "str r6, [r0, #8]\n"
-    "str r2, [r0, #0x14]\n"
-    "ldr r5, [r3, #0x10]\n"
-    "cmp r5, #0\n"
-    "beq .L0802A57A\n"
-    "ldr r4, [r3, #0x38]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x5c\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0800E530\n"
-    "mov r1, sp\n"
-    "strb r0, [r1]\n"
-    "mov r0, sp\n"
-    "bl GetIconId__C4Tool\n"
-    "adds r4, r0, #0\n"
-    "lsls r4, r4, #0x10\n"
-    "lsrs r4, r4, #0x10\n"
-    "ldr r0, [r5]\n"
-    "ldr r0, [r0]\n"
-    "ldr r1, [r0]\n"
-    "ldr r1, [r1, #0x64]\n"
-    "bl _call_via_r1\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0xb4\n"
-    "adds r2, r4, #0\n"
-    "bl func_0805E594\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0xc8\n"
-    "strb r7, [r0]\n"
-    "adds r0, #2\n"
-    "strb r6, [r0]\n"
-    "adds r0, #1\n"
-    "strb r7, [r0]\n"
-    ".L0802A57A:\n"
-    "add sp, #4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".L0802A584: .4byte 0xFFF80000\n"
-    ".syntax divided\n");
+// CN 0x0802A194（192 字节，逐字节 MATCH；钉桩版见 ../f_0802A194.cc）
+//
+// 实体吃到一份食物后的反应：
+//   1. 重置 +0x88 处的一组状态字段（+0xA4 的字节单独置 1）；
+//   2. 若 +0x10 挂着对象，取食物图标、走「对象 -> 对象 -> vtable -> slot 0x64」
+//      调一次虚函数，再把结果和动画号交给 func_0805E594（+0xB4 的动画器）；
+//   3. 用食物的体力/疲劳恢复值调 +0x14 虚表 slot 0x64（this = self）；
+//   4. 按 IsDrink() 写 +0x3C（54/55），置 +0xC0 = 1，最后 SetAnim(0x146)。
+//
+// 注意：+0x3C 那处必须写成「两条分支各自赋值」的 if/else（且 IsDrink() 反着判），
+// ROM 里是 `cmp; bne` 跳到 55、默认路径写 54，两条分支各自算一次 self+0x3C，
+// 汇合后才 strb。写成 `= IsDrink() ? 55 : 54;` 会得到相反的分支布局。
+//
+// 0x08031F44 = AActorEntity::SetAnim(u32)，这里按符号名声明（见 a2/f_0802B69C.cc 的先例）。
+
+struct Unk_0802A194_88
+{
+    /* +00 */ u8 unk_00;
+    /* +01 */ u8 unk_01;
+    STRUCT_PAD(0x02, 0x04);
+    /* +04 */ u32 unk_04;
+    /* +08 */ u32 unk_08;
+    STRUCT_PAD(0x0C, 0x14);
+    /* +14 */ u32 unk_14;
+};
+
+struct Unk_0802A194_Thing
+{
+    /* +000 */ void * unk_00;
+    STRUCT_PAD(0x004, 0xB4);
+    /* +0B4 */ u8 unk_B4[0x14];
+    /* +0C8 */ u8 unk_C8;
+    /* +0C9 */ u8 unk_C9;
+    /* +0CA */ u8 unk_CA;
+    /* +0CB */ u8 unk_CB;
+};
+
+struct Unk_0802A194_Vt
+{
+    STRUCT_PAD(0x00, 0x64);
+    /* +64 */ void (*unk_64)(void * self, u32 a, u32 b);
+};
+
+struct Unk_0802A194
+{
+    STRUCT_PAD(0x00, 0x10);
+    /* +10 */ Unk_0802A194_Thing * unk_10;
+    /* +14 */ Unk_0802A194_Vt * unk_14;
+    STRUCT_PAD(0x18, 0x3C);
+    /* +3C */ u8 unk_3C;
+    STRUCT_PAD(0x3D, 0x88);
+    /* +88 */ Unk_0802A194_88 unk_88;
+    STRUCT_PAD(0xA0, 0xA4);
+    /* +A4 */ u8 unk_A4;
+    STRUCT_PAD(0xA5, 0xC0);
+    /* +C0 */ u8 unk_C0;
+};
+
+EC void func_0805E594(SpriteAnimator * self, u32 a, u32 anim);
+EC void SetAnim__12AActorEntityUi(void * self, u32 anim);
+
+// 0x0800DD8C = Food::IsDrink() const。ROM 里调用完直接 `cmp r0, #0`，没有
+// bool 归一化（`lsls r0, r0, #24`），说明原版签名不是 C++ bool。这里按符号名
+// 声明成 u32 才能复现；直接用 include/item.hh 的 bool 版会多出 2 字节。
+EC u32 IsDrink__C4Food(Food * self);
+
+EC void func_0802A194(Unk_0802A194 * self, Food * food)
+{
+    self->unk_A4 = 1;
+
+    Unk_0802A194_88 * p = &self->unk_88;
+
+    p->unk_00 = 1;
+    p->unk_01 = 0;
+
+    u32 k = 0x150000;
+
+    p->unk_04 = 0;
+    p->unk_08 = 0;
+    p->unk_14 = k;
+
+    Unk_0802A194_Thing * obj = self->unk_10;
+
+    if (obj != 0)
+    {
+        u16 icon = food->GetIconId();
+        void * g = *(void **)obj;
+        void * b = *(void **)g;
+        void ** vt = *(void ***)b;
+        u32 v = ((u32 (*)(void *)) * (void **)((char *)vt + 0x64))(b);
+
+        func_0805E594((SpriteAnimator *)&obj->unk_B4, v, icon);
+
+        obj->unk_C8 = 1;
+        obj->unk_CA = 0;
+        obj->unk_CB = 1;
+    }
+
+    Unk_0802A194_Vt * vt = self->unk_14;
+    u32 sta = food->GetStaminaGain();
+    u32 fat = food->GetFatigueGain();
+    vt->unk_64(self, sta, fat);
+
+    if (IsDrink__C4Food(food) == 0)
+        self->unk_3C = 54;
+    else
+        self->unk_3C = 55;
+
+    self->unk_C0 = 1;
+    SetAnim__12AActorEntityUi(self, 0x146);
+}
+// The entity type and the object hanging off unk_10 are not modelled yet.
+
+struct UnkMethodTable_0802A254
+{
+    /* +00 */ STRUCT_PAD(0x00, 0x64);
+    /* +64 */ u32 (*unk_64)(void * self);
+};
+
+struct UnkObj_0802A254
+{
+    /* +00 */ UnkMethodTable_0802A254 * vt;
+};
+
+struct UnkMid_0802A254
+{
+    /* +00 */ UnkObj_0802A254 * unk_00;
+};
+
+struct UnkSpriteThing_0802A254
+{
+    /* +00 */ UnkMid_0802A254 * unk_00;
+    /* +04 */ STRUCT_PAD(0x04, 0xB4);
+    /* +B4 */ SpriteAnimator sprite_animator;
+    /* +C8 */ u8 unk_C8;
+    /* +C9 */ STRUCT_PAD(0xC9, 0xCA);
+    /* +CA */ u8 unk_CA;
+    /* +CB */ u8 unk_CB;
+};
+
+struct UnkEntity_0802A254
+{
+    /* +00 */ STRUCT_PAD(0x00, 0x10);
+    /* +10 */ UnkSpriteThing_0802A254 * unk_10;
+    /* +14 */ STRUCT_PAD(0x14, 0x88);
+    /* +88 */ u8 unk_88;
+    /* +89 */ u8 unk_89;
+};
+
+EC void func_0805E594(SpriteAnimator * self, u32 a, u32 anim);
+
+EC void func_0802A254(UnkEntity_0802A254 * self, u32 anim, u32 mode)
+{
+    u8 * pf = &self->unk_88;
+
+    *pf = 1;
+
+    if (mode == 1)
+        pf[1] = mode;
+    else if (mode == 0)
+        pf[1] = mode;
+
+    UnkSpriteThing_0802A254 * ptr = self->unk_10;
+
+    if (ptr != nullptr)
+    {
+        UnkObj_0802A254 * obj = ptr->unk_00->unk_00;
+        u32 v = obj->vt->unk_64(obj);
+
+        func_0805E594(&ptr->sprite_animator, v, anim);
+
+        ptr->unk_C8 = 1;
+        ptr->unk_CA = 0;
+        ptr->unk_CB = 1;
+    }
+}
+// 干净版 0x0802A2A4（120 字节，逐字节 MATCH；钉桩版见 ..\/f_0802A2A4.cc）
+//
+// 说明：+0x10 的那个对象在原版里是「对象 -> 对象 -> vtable -> slot 0x64」三层解引用，
+// 类型未知，这里用局部 struct + 强转按偏移还原（强转零开销，字节不变）。
+
+// 这两个不是自由函数，是 item.hh 里的成员函数：
+//   0x0800DBF0 = ToolStack::GetTool() const
+//   0x0800DB40 = Tool::GetIconId() const
+// func_0805E594 的声明在文件更早处（SpriteAnimator * 版本），这里不再重复。
+
+struct Unk_0802A2A4_88
+{
+    /* +00 */ u8 unk_00;
+    /* +01 */ u8 unk_01;
+    STRUCT_PAD(0x02, 0x04);
+    /* +04 */ u32 unk_04;
+    /* +08 */ u32 unk_08;
+    STRUCT_PAD(0x0C, 0x14);
+    /* +14 */ u32 unk_14;
+};
+
+struct Unk_0802A2A4_Obj
+{
+    /* +000 */ void * unk_00;
+    STRUCT_PAD(0x004, 0x0B4);
+    /* +0B4 */ u8 unk_B4[0x14];
+    /* +0C8 */ u8 unk_C8;
+    /* +0C9 */ u8 unk_C9;
+    /* +0CA */ u8 unk_CA;
+    /* +0CB */ u8 unk_CB;
+};
+
+struct Unk_0802A2A4
+{
+    STRUCT_PAD(0x00, 0x10);
+    /* +10 */ void * unk_10;
+    STRUCT_PAD(0x14, 0x38);
+    /* +38 */ Farmer * farmer;
+    STRUCT_PAD(0x3C, 0x88);
+    /* +88 */ Unk_0802A2A4_88 unk_88;
+};
+
+EC void func_0802A2A4(Unk_0802A2A4 * self)
+{
+    Unk_0802A2A4_88 * p = &self->unk_88;
+
+    p->unk_00 = 1;
+    p->unk_01 = 0;
+    u32 big = 0xFFF80000;
+    u32 k = 0x110000;
+    p->unk_04 = big;
+    p->unk_08 = 0;
+    p->unk_14 = k;
+
+    Unk_0802A2A4_Obj * obj = (Unk_0802A2A4_Obj *)self->unk_10;
+
+    if (obj == nullptr)
+        return;
+
+    Farmer * farmer = self->farmer;
+
+    Tool tool = func_0800E530(*farmer, farmer->unk_5C.GetTool());
+    u32 n = (u16)tool.GetIconId();
+
+    void * g = *(void **)obj;
+    void * b = *(void **)g;
+    void ** vtable = *(void ***)b;
+    u32 v = ((u32 (*)(void *)) * (void **)((char *)vtable + 0x64))(b);
+
+    func_0805E594((SpriteAnimator *)&obj->unk_B4, v, n);
+
+    obj->unk_C8 = 1;
+    obj->unk_CA = 0;
+    obj->unk_CB = 1;
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_0802A31C\n"
@@ -17970,224 +17256,136 @@ asm(".syntax unified\n"
     "pop {r1}\n"
     "bx r1\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802A818\n"
-    ".thumb_func\n"
-    "func_0802A818:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "mov r7, sb\n"
-    "mov r6, r8\n"
-    "push {r6, r7}\n"
-    "sub sp, #0xc\n"
-    "mov r8, r0\n"
-    "movs r0, #0\n"
-    "mov sb, r0\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1, #0x34]\n"
-    "ldr r1, .L0802AAD8 @ =0x00001C34\n"
-    "adds r5, r0, r1\n"
-    "adds r0, r5, #0\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L0802AACA\n"
-    "mov r0, r8\n"
-    "ldr r4, [r0, #0x34]\n"
-    "ldr r1, .L0802AADC @ =0x00001BD8\n"
-    "adds r4, r4, r1\n"
-    "adds r0, r5, #0\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0800E530\n"
-    "add r1, sp, #8\n"
-    "strb r0, [r1]\n"
-    "movs r0, #0\n"
-    "bl func_08024450\n"
-    "mov sb, r0\n"
-    ".L0802AACA:\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1, #0x34]\n"
-    "ldr r1, .L0802AAE0 @ =0x00001C38\n"
-    "adds r7, r0, r1\n"
-    "movs r6, #0\n"
-    "b .L0802AB1E\n"
-    ".align 2, 0\n"
-    ".L0802AAD8: .4byte 0x00001C34\n"
-    ".L0802AADC: .4byte 0x00001BD8\n"
-    ".L0802AAE0: .4byte 0x00001C38\n"
-    ".L0802AAE4:\n"
-    "adds r0, r7, #0\n"
-    "adds r1, r6, #0\n"
-    "bl GetToolAt__C8RucksackUi\n"
-    "adds r5, r0, #0\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L0802AB1C\n"
-    "mov r0, r8\n"
-    "ldr r4, [r0, #0x34]\n"
-    "ldr r1, .L0802AB90 @ =0x00001BD8\n"
-    "adds r4, r4, r1\n"
-    "adds r0, r5, #0\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0800E530\n"
-    "mov r1, sp\n"
-    "adds r1, #9\n"
-    "strb r0, [r1]\n"
-    "mov r0, sb\n"
-    "bl func_08024450\n"
-    "mov sb, r0\n"
-    ".L0802AB1C:\n"
-    "adds r6, #1\n"
-    ".L0802AB1E:\n"
-    "adds r0, r7, #0\n"
-    "bl GetSize__C8Rucksack\n"
-    "cmp r6, r0\n"
-    "blo .L0802AAE4\n"
-    "mov r1, r8\n"
-    "ldr r0, [r1, #0x34]\n"
-    "movs r1, #0xe0\n"
-    "lsls r1, r1, #2\n"
-    "adds r7, r0, r1\n"
-    "movs r6, #0\n"
-    ".L0802AB34:\n"
-    "adds r0, r7, #0\n"
-    "adds r1, r6, #0\n"
-    "bl GetToolStackAt__C9ToolChestUi\n"
-    "adds r5, r0, #0\n"
-    "bl IsEmpty__C9ToolStack\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L0802AB6C\n"
-    "mov r0, r8\n"
-    "ldr r4, [r0, #0x34]\n"
-    "ldr r1, .L0802AB90 @ =0x00001BD8\n"
-    "adds r4, r4, r1\n"
-    "adds r0, r5, #0\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0800E530\n"
-    "mov r1, sp\n"
-    "adds r1, #0xa\n"
-    "strb r0, [r1]\n"
-    "mov r0, sb\n"
-    "bl func_08024450\n"
-    "mov sb, r0\n"
-    ".L0802AB6C:\n"
-    "adds r6, #1\n"
-    "cmp r6, #0x3f\n"
-    "bls .L0802AB34\n"
-    "ldr r1, .L0802AB94 @ =gUnk_080F11B4\n"
-    "mov r0, sp\n"
-    "movs r2, #7\n"
-    "bl memcpy\n"
-    "mov r0, sp\n"
-    "add r0, sb\n"
-    "ldrb r0, [r0]\n"
-    "add sp, #0xc\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L0802AB90: .4byte 0x00001BD8\n"
-    ".L0802AB94: .4byte gUnk_080F11B4\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802A92C\n"
-    ".thumb_func\n"
-    "func_0802A92C:\n"
-    "push {r4, lr}\n"
-    "adds r3, r0, #0\n"
-    "adds r0, r1, #0\n"
-    "cmp r2, #1\n"
-    "beq .L0802ABB6\n"
-    "cmp r2, #1\n"
-    "bgt .L0802ABAC\n"
-    "cmp r2, #0\n"
-    "beq .L0802ABCC\n"
-    "b .L0802AC1A\n"
-    ".L0802ABAC:\n"
-    "cmp r2, #2\n"
-    "beq .L0802ABE6\n"
-    "cmp r2, #3\n"
-    "beq .L0802ABFE\n"
-    "b .L0802AC1A\n"
-    ".L0802ABB6:\n"
-    "movs r2, #0xa\n"
-    "ldrsh r1, [r0, r2]\n"
-    "movs r4, #0xe\n"
-    "ldrsh r2, [r0, r4]\n"
-    "subs r0, r1, #4\n"
-    "strh r0, [r3]\n"
-    "adds r0, r2, #0\n"
-    "subs r0, #0x14\n"
-    "strh r0, [r3, #2]\n"
-    "adds r1, #4\n"
-    "b .L0802AC12\n"
-    ".L0802ABCC:\n"
-    "movs r2, #0xa\n"
-    "ldrsh r1, [r0, r2]\n"
-    "movs r4, #0xe\n"
-    "ldrsh r2, [r0, r4]\n"
-    "subs r0, r1, #4\n"
-    "strh r0, [r3]\n"
-    "subs r0, r2, #6\n"
-    "strh r0, [r3, #2]\n"
-    "adds r1, #4\n"
-    "strh r1, [r3, #4]\n"
-    "adds r2, #0x12\n"
-    "strh r2, [r3, #6]\n"
-    "b .L0802AC24\n"
-    ".L0802ABE6:\n"
-    "movs r2, #0xa\n"
-    "ldrsh r1, [r0, r2]\n"
-    "movs r4, #0xe\n"
-    "ldrsh r2, [r0, r4]\n"
-    "adds r0, r1, #0\n"
-    "subs r0, #0x14\n"
-    "strh r0, [r3]\n"
-    "adds r0, r2, #0\n"
-    "subs r0, #0xe\n"
-    "strh r0, [r3, #2]\n"
-    "adds r1, #4\n"
-    "b .L0802AC12\n"
-    ".L0802ABFE:\n"
-    "movs r2, #0xa\n"
-    "ldrsh r1, [r0, r2]\n"
-    "movs r4, #0xe\n"
-    "ldrsh r2, [r0, r4]\n"
-    "subs r0, r1, #4\n"
-    "strh r0, [r3]\n"
-    "adds r0, r2, #0\n"
-    "subs r0, #0xe\n"
-    "strh r0, [r3, #2]\n"
-    "adds r1, #0x14\n"
-    ".L0802AC12:\n"
-    "strh r1, [r3, #4]\n"
-    "adds r2, #2\n"
-    "strh r2, [r3, #6]\n"
-    "b .L0802AC24\n"
-    ".L0802AC1A:\n"
-    "movs r0, #0\n"
-    "strh r0, [r3]\n"
-    "strh r0, [r3, #2]\n"
-    "strh r0, [r3, #4]\n"
-    "strh r0, [r3, #6]\n"
-    ".L0802AC24:\n"
-    "adds r0, r3, #0\n"
-    "pop {r4}\n"
-    "pop {r2}\n"
-    "bx r2\n"
-    ".syntax divided\n");
+// 0x0802A818（0x114 字节）：按所持工具算"工具等级"，再查表得到数值
+//
+//   lvl = 0
+//   if (!held.IsEmpty())  { t = func_0800E530(farmer, held.GetTool()); lvl = func_08024450(0, &t); }
+//   for (i < rucksack.GetSize())  { if (!slot.IsEmpty()) { ... lvl = func_08024450(lvl, &t); } }
+//   for (i <= 63)                 { if (!slot->IsEmpty()) { ... lvl = func_08024450(lvl, &t); } }
+//   memcpy(tbl, gUnk_080F11B4, 7);
+//   return tbl[lvl];
+//
+// ★★ 前几稿 `integ --verify` 过、`make compare` 挂的**唯一**原因：
+//    ROM 在 +0x64 处 call 的是 `GetToolAt__C8RucksackUi` —— 末尾那个 `C` 表示
+//    **const 成员函数**。`Rucksack` 同时声明了
+//        ToolStack const & GetToolAt(u32) const;   -> GetToolAt__C8RucksackUi
+//        ToolStack       & GetToolAt(u32);         -> GetToolAt__8RucksackUi
+//    写成 `Rucksack * rs` 会静悄悄选中非 const 重载（少一个 `C`），链接到另一个
+//    函数地址。`--verify` 把 bl 整条掩掉，所以看不到；只有 `make compare` 会炸。
+//    → rucksack 指针必须是 `Rucksack const *`。
+//    其余 6 个被调也逐条核对过，全部是 const 成员：
+//        IsEmpty__C9ToolStack / GetTool__C9ToolStack /
+//        GetSize__C8Rucksack / GetToolStackAt__C9ToolChestUi
+//    另有 func_0800E530 / func_08024450 / memcpy / gUnk_080F11B4。
+//
+// 其它要点（前人实测）：
+//  * 三个 `Tool t` 声明在各自 if 块内（Tool 无默认构造函数；ROM 里落在
+//    sp+8 / sp+9 / sp+10 三个不同槽位）。
+//  * 首个局部写 `u8 tbl[8]`（memcpy 只拷 7 字节；只有 8 字节的首个局部才把三个
+//    Tool 顶到 +8/+9/+10）。
+//  * `self->unk_34` 每次重新从内存读（ROM 三处都是 `ldr r0,[r8,#0x34]`）。
+//  * 偏移：held 槽 +0x1C34 / rucksack +0x1C38 / farmer +0x1BD8 / toolchest +0x380。
+//  * code_entities.cc 没有 include furniture.hh，所以 ToolChest 只能前向声明，
+//    成员调用用「mangled 名当自由函数」。
+
+
+struct Unk_0802A818_Self
+{
+    STRUCT_PAD(0x00, 0x34);
+    /* +34 */ u8 * unk_34;
+};
+
+struct ToolChest;
+
+EC u8 gUnk_080F11B4[];
+
+EC ToolStack const * GetToolStackAt__C9ToolChestUi(ToolChest const * tc, u32 idx);
+
+EC u8 func_0802A818(Unk_0802A818_Self * self)
+{
+    u8 tbl[8];
+    u32 lvl = 0;
+
+    ToolStack * held = (ToolStack *)(self->unk_34 + 0x1C34);
+
+    if (!held->IsEmpty())
+    {
+        Tool t = func_0800E530(*(Farmer const *)(self->unk_34 + 0x1BD8), held->GetTool());
+        lvl = func_08024450(0, &t);
+    }
+
+    Rucksack const * rs = (Rucksack const *)(self->unk_34 + 0x1C38);
+
+    for (u32 i = 0; i < rs->GetSize(); i++)
+    {
+        ToolStack const * ts = &rs->GetToolAt(i);
+
+        if (!ts->IsEmpty())
+        {
+            Tool t = func_0800E530(*(Farmer const *)(self->unk_34 + 0x1BD8), ts->GetTool());
+            lvl = func_08024450(lvl, &t);
+        }
+    }
+
+    ToolChest const * tc = (ToolChest const *)(self->unk_34 + 0x380);
+
+    for (u32 i = 0; i <= 63; i++)
+    {
+        ToolStack const * ts = GetToolStackAt__C9ToolChestUi(tc, i);
+
+        if (!ts->IsEmpty())
+        {
+            Tool t = func_0800E530(*(Farmer const *)(self->unk_34 + 0x1BD8), ts->GetTool());
+            lvl = func_08024450(lvl, &t);
+        }
+    }
+
+    memcpy(tbl, gUnk_080F11B4, 7);
+
+    return tbl[lvl];
+}
+// Returns the interaction box for the given facing (0=down, 1=up, 2=left,
+// 3=right) of an entity whose position is kept at +0A / +0E.
+struct UnkSelf_0802A92C
+{
+    /* +00 */ STRUCT_PAD(0x00, 0x0A);
+    /* +0A */ i16 unk_0A;
+    /* +0C */ STRUCT_PAD(0x0C, 0x0E);
+    /* +0E */ i16 unk_0E;
+};
+
+EC Box func_0802A92C(UnkSelf_0802A92C * self, i32 facing)
+{
+    switch (facing)
+    {
+    case 1:
+    {
+        i32 x = self->unk_0A;
+        i32 y = self->unk_0E;
+        return Box(x, y - 9, 8, 22);
+    }
+    case 0:
+    {
+        i32 x = self->unk_0A;
+        i32 y = self->unk_0E;
+        return Box(x, y + 6, 8, 24);
+    }
+    case 2:
+    {
+        i32 x = self->unk_0A;
+        i32 y = self->unk_0E;
+        return Box(x - 8, y - 6, 24, 16);
+    }
+    case 3:
+    {
+        i32 x = self->unk_0A;
+        i32 y = self->unk_0E;
+        return Box(x + 8, y - 6, 24, 16);
+    }
+    default:
+        return Box(0, 0, 0, 0);
+    }
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_0802A9C0\n"
@@ -18367,158 +17565,92 @@ asm(".syntax unified\n"
     "bx r0\n"
     ".align 2, 0\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802AB14\n"
-    ".thumb_func\n"
-    "func_0802AB14:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #0x30\n"
-    "adds r5, r0, #0\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800E938\n"
-    "adds r4, r0, #0\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800ED6C\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800E938\n"
-    "cmp r4, r0\n"
-    "bne .L0802ADA0\n"
-    "b .L0802AE98\n"
-    ".L0802ADA0:\n"
-    "ldr r0, [r5, #0x38]\n"
-    "bl func_0800E938\n"
-    "adds r1, r0, #0\n"
-    "ldr r0, .L0802ADC0 @ =0x000F4240\n"
-    "cmp r1, r0\n"
-    "beq .L0802AE28\n"
-    "cmp r1, r0\n"
-    "bhi .L0802ADCC\n"
-    "ldr r0, .L0802ADC4 @ =0x00002710\n"
-    "cmp r1, r0\n"
-    "beq .L0802ADF4\n"
-    "ldr r0, .L0802ADC8 @ =0x000186A0\n"
-    "cmp r1, r0\n"
-    "beq .L0802AE10\n"
-    "b .L0802AE98\n"
-    ".align 2, 0\n"
-    ".L0802ADC0: .4byte 0x000F4240\n"
-    ".L0802ADC4: .4byte 0x00002710\n"
-    ".L0802ADC8: .4byte 0x000186A0\n"
-    ".L0802ADCC:\n"
-    "ldr r0, .L0802ADE0 @ =0x05F5E100\n"
-    "cmp r1, r0\n"
-    "beq .L0802AE58\n"
-    "cmp r1, r0\n"
-    "bhi .L0802ADE8\n"
-    "ldr r0, .L0802ADE4 @ =0x00989680\n"
-    "cmp r1, r0\n"
-    "beq .L0802AE3E\n"
-    "b .L0802AE98\n"
-    ".align 2, 0\n"
-    ".L0802ADE0: .4byte 0x05F5E100\n"
-    ".L0802ADE4: .4byte 0x00989680\n"
-    ".L0802ADE8:\n"
-    "ldr r0, .L0802ADF0 @ =0x3B9ACA00\n"
-    "cmp r1, r0\n"
-    "beq .L0802AE7C\n"
-    "b .L0802AE98\n"
-    ".align 2, 0\n"
-    ".L0802ADF0: .4byte 0x3B9ACA00\n"
-    ".L0802ADF4:\n"
-    "ldr r0, [r5]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa0\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r2, .L0802AE0C @ =0x00000336\n"
-    "movs r3, #0\n"
-    "str r2, [sp]\n"
-    "str r3, [sp, #4]\n"
-    "ldr r3, [r1]\n"
-    "mov r1, sp\n"
-    "b .L0802AE6E\n"
-    ".align 2, 0\n"
-    ".L0802AE0C: .4byte 0x00000336\n"
-    ".L0802AE10:\n"
-    "ldr r0, [r5]\n"
-    "ldr r2, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r2, r2, r1\n"
-    "add r1, sp, #8\n"
-    "ldr r3, .L0802AE24 @ =0x00000337\n"
-    "movs r4, #0\n"
-    "str r3, [sp, #8]\n"
-    "b .L0802AE6A\n"
-    ".align 2, 0\n"
-    ".L0802AE24: .4byte 0x00000337\n"
-    ".L0802AE28:\n"
-    "ldr r0, [r5]\n"
-    "ldr r2, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r2, r2, r1\n"
-    "add r1, sp, #0x10\n"
-    "movs r3, #0xce\n"
-    "lsls r3, r3, #2\n"
-    "movs r4, #0\n"
-    "str r3, [sp, #0x10]\n"
-    "b .L0802AE6A\n"
-    ".L0802AE3E:\n"
-    "ldr r0, [r5]\n"
-    "ldr r2, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r2, r2, r1\n"
-    "add r1, sp, #0x18\n"
-    "ldr r3, .L0802AE54 @ =0x00000339\n"
-    "movs r4, #0\n"
-    "str r3, [sp, #0x18]\n"
-    "b .L0802AE6A\n"
-    ".align 2, 0\n"
-    ".L0802AE54: .4byte 0x00000339\n"
-    ".L0802AE58:\n"
-    "ldr r0, [r5]\n"
-    "ldr r2, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r2, r2, r1\n"
-    "add r1, sp, #0x20\n"
-    "ldr r3, .L0802AE78 @ =0x0000033A\n"
-    "movs r4, #0\n"
-    "str r3, [sp, #0x20]\n"
-    ".L0802AE6A:\n"
-    "str r4, [r1, #4]\n"
-    "ldr r3, [r2]\n"
-    ".L0802AE6E:\n"
-    "movs r2, #1\n"
-    "bl _call_via_r3\n"
-    "b .L0802AE98\n"
-    ".align 2, 0\n"
-    ".L0802AE78: .4byte 0x0000033A\n"
-    ".L0802AE7C:\n"
-    "ldr r0, [r5]\n"
-    "ldr r2, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r2, r2, r1\n"
-    "add r1, sp, #0x28\n"
-    "ldr r3, .L0802AEA0 @ =0x0000033B\n"
-    "movs r4, #0\n"
-    "str r3, [sp, #0x28]\n"
-    "str r4, [r1, #4]\n"
-    "ldr r3, [r2]\n"
-    "movs r2, #1\n"
-    "bl _call_via_r3\n"
-    ".L0802AE98:\n"
-    "add sp, #0x30\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".L0802AEA0: .4byte 0x0000033B\n"
-    ".syntax divided\n");
+/* Farmer count-steps milestones. The values match the immediates in the ROM. */
+enum
+{
+    UNK_STEPS_0802AB14_0 = 10000,
+    UNK_STEPS_0802AB14_1 = 100000,
+    UNK_STEPS_0802AB14_2 = 1000000,
+    UNK_STEPS_0802AB14_3 = 10000000,
+    UNK_STEPS_0802AB14_4 = 100000000,
+    UNK_STEPS_0802AB14_5 = 1000000000,
+};
+
+struct UnkSelf_0802AB14
+{
+    /* +00 */ void * game_object;
+    STRUCT_PAD(0x04, 0x38);
+    /* +38 */ Farmer * farmer;
+};
+
+struct UnkParam_0802AB14
+{
+    UnkParam_0802AB14(u32 a, u32 b)
+        : unk_00(a), unk_04(b)
+    {
+    }
+
+    /* +00 */ u32 unk_00;
+    /* +04 */ u32 unk_04;
+};
+
+typedef void (*NotifyFn_0802AB14)(void *, UnkParam_0802AB14 *, u32);
+
+EC void func_0802AB14(UnkSelf_0802AB14 * self)
+{
+    u32 steps = func_0800E938(*self->farmer);
+
+    func_0800ED6C(*self->farmer);
+
+    if (steps == func_0800E938(*self->farmer))
+        return;
+
+    switch (func_0800E938(*self->farmer))
+    {
+    case UNK_STEPS_0802AB14_0:
+    {
+        void **method = (void **)((char *)*(void ***)self->game_object + 0x140);
+        UnkParam_0802AB14 p(0x336, 0);
+        ((NotifyFn_0802AB14) * method)(self->game_object, &p, 1);
+        break;
+    }
+    case UNK_STEPS_0802AB14_1:
+    {
+        void **method = (void **)((char *)*(void ***)self->game_object + 0x140);
+        UnkParam_0802AB14 p(0x337, 0);
+        ((NotifyFn_0802AB14) * method)(self->game_object, &p, 1);
+        break;
+    }
+    case UNK_STEPS_0802AB14_2:
+    {
+        void **method = (void **)((char *)*(void ***)self->game_object + 0x140);
+        UnkParam_0802AB14 p(0x338, 0);
+        ((NotifyFn_0802AB14) * method)(self->game_object, &p, 1);
+        break;
+    }
+    case UNK_STEPS_0802AB14_3:
+    {
+        void **method = (void **)((char *)*(void ***)self->game_object + 0x140);
+        UnkParam_0802AB14 p(0x339, 0);
+        ((NotifyFn_0802AB14) * method)(self->game_object, &p, 1);
+        break;
+    }
+    case UNK_STEPS_0802AB14_4:
+    {
+        void **method = (void **)((char *)*(void ***)self->game_object + 0x140);
+        UnkParam_0802AB14 p(0x33A, 0);
+        ((NotifyFn_0802AB14) * method)(self->game_object, &p, 1);
+        break;
+    }
+    case UNK_STEPS_0802AB14_5:
+    {
+        void **method = (void **)((char *)*(void ***)self->game_object + 0x140);
+        UnkParam_0802AB14 p(0x33B, 0);
+        ((NotifyFn_0802AB14) * method)(self->game_object, &p, 1);
+        break;
+    }
+    }
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_0802AC38\n"
@@ -18765,254 +17897,109 @@ asm(".syntax unified\n"
     "bx r1\n"
     ".align 2, 0\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802ADE8\n"
-    ".thumb_func\n"
-    "func_0802ADE8:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "sub sp, #0x28\n"
-    "adds r5, r0, #0\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r1, .L0802B130 @ =0x00002E58\n"
-    "adds r0, r0, r1\n"
-    "bl func_0809D9E4\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #9\n"
-    "bne .L0802B0BA\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r1, .L0802B134 @ =0x00002189\n"
-    "adds r0, r0, r1\n"
-    "ldrb r0, [r0]\n"
-    "movs r4, #0x30\n"
-    "ands r4, r0\n"
-    "cmp r4, #0\n"
-    "bne .L0802B0BA\n"
-    "ldr r0, [r5, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F1E4\n"
-    "cmp r0, #1\n"
-    "bne .L0802B0BA\n"
-    "ldr r0, [r5, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F238\n"
-    "mov r1, sp\n"
-    "strb r0, [r1]\n"
-    "mov r0, sp\n"
-    "bl GetId__C7Article\n"
-    "cmp r0, #0x25\n"
-    "bne .L0802B0BA\n"
-    "ldr r0, [r5]\n"
-    "ldr r3, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r3, r3, r1\n"
-    "add r1, sp, #4\n"
-    "movs r2, #0xcc\n"
-    "lsls r2, r2, #2\n"
-    "str r2, [sp, #4]\n"
-    "str r4, [r1, #4]\n"
-    "ldr r3, [r3]\n"
-    "movs r2, #0\n"
-    "bl _call_via_r3\n"
-    ".L0802B0BA:\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r1, .L0802B130 @ =0x00002E58\n"
-    "adds r0, r0, r1\n"
-    "bl func_0809DA64\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #9\n"
-    "bne .L0802B118\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r1, .L0802B138 @ =0x0000218B\n"
-    "adds r0, r0, r1\n"
-    "ldrb r0, [r0]\n"
-    "movs r4, #0x18\n"
-    "ands r4, r0\n"
-    "cmp r4, #0\n"
-    "bne .L0802B118\n"
-    "ldr r0, [r5, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F1E4\n"
-    "cmp r0, #1\n"
-    "bne .L0802B118\n"
-    "ldr r0, [r5, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F238\n"
-    "adds r1, r0, #0\n"
-    "add r0, sp, #0xc\n"
-    "strb r1, [r0]\n"
-    "bl GetId__C7Article\n"
-    "cmp r0, #0x26\n"
-    "bne .L0802B118\n"
-    "ldr r0, [r5]\n"
-    "ldr r3, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r3, r3, r1\n"
-    "add r1, sp, #0x10\n"
-    "ldr r2, .L0802B13C @ =0x00000332\n"
-    "str r2, [sp, #0x10]\n"
-    "str r4, [r1, #4]\n"
-    "ldr r3, [r3]\n"
-    "movs r2, #0\n"
-    "bl _call_via_r3\n"
-    ".L0802B118:\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r1, .L0802B140 @ =0x00002194\n"
-    "adds r0, r0, r1\n"
-    "ldrb r1, [r0]\n"
-    "movs r0, #0xc0\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "bne .L0802B1BC\n"
-    "movs r7, #1\n"
-    "movs r6, #0\n"
-    "ldr r4, .L0802B144 @ =gUnk_080F11BC\n"
-    "b .L0802B14C\n"
-    ".align 2, 0\n"
-    ".L0802B130: .4byte 0x00002E58\n"
-    ".L0802B134: .4byte 0x00002189\n"
-    ".L0802B138: .4byte 0x0000218B\n"
-    ".L0802B13C: .4byte 0x00000332\n"
-    ".L0802B140: .4byte 0x00002194\n"
-    ".L0802B144: .4byte gUnk_080F11BC\n"
-    ".L0802B148:\n"
-    "adds r4, #4\n"
-    "adds r6, #1\n"
-    ".L0802B14C:\n"
-    "cmp r6, #8\n"
-    "bhi .L0802B162\n"
-    "ldr r0, [r5, #0x34]\n"
-    "adds r0, #0x54\n"
-    "ldr r1, [r4]\n"
-    "bl IsDisplayEnabled__C11ShippingBini\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L0802B148\n"
-    "movs r7, #0\n"
-    ".L0802B162:\n"
-    "cmp r7, #0\n"
-    "beq .L0802B1BC\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r4, .L0802B1D4 @ =0x00002E58\n"
-    "adds r0, r0, r4\n"
-    "bl func_0809DBBC\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802B1BC\n"
-    "ldr r0, [r5, #0x34]\n"
-    "adds r0, r0, r4\n"
-    "bl func_0809DBCC\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802B1BC\n"
-    "ldr r0, [r5, #0x34]\n"
-    "adds r0, r0, r4\n"
-    "bl func_0809D9E4\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802B1BC\n"
-    "ldr r0, [r5, #0x34]\n"
-    "adds r0, r0, r4\n"
-    "bl func_0809DBDC\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802B1BC\n"
-    "ldr r0, [r5]\n"
-    "ldr r2, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r2, r2, r1\n"
-    "add r1, sp, #0x18\n"
-    "ldr r3, .L0802B1D8 @ =0x0000034D\n"
-    "movs r4, #0\n"
-    "str r3, [sp, #0x18]\n"
-    "str r4, [r1, #4]\n"
-    "ldr r3, [r2]\n"
-    "movs r2, #0\n"
-    "bl _call_via_r3\n"
-    ".L0802B1BC:\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r1, .L0802B1DC @ =0x00002195\n"
-    "adds r0, r0, r1\n"
-    "ldrb r1, [r0]\n"
-    "movs r0, #3\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "bne .L0802B250\n"
-    "movs r7, #1\n"
-    "movs r6, #0\n"
-    "ldr r4, .L0802B1E0 @ =gUnk_080F11E0\n"
-    "b .L0802B1E8\n"
-    ".align 2, 0\n"
-    ".L0802B1D4: .4byte 0x00002E58\n"
-    ".L0802B1D8: .4byte 0x0000034D\n"
-    ".L0802B1DC: .4byte 0x00002195\n"
-    ".L0802B1E0: .4byte gUnk_080F11E0\n"
-    ".L0802B1E4:\n"
-    "adds r4, #4\n"
-    "adds r6, #1\n"
-    ".L0802B1E8:\n"
-    "cmp r6, #0xd\n"
-    "bhi .L0802B1FE\n"
-    "ldr r0, [r5, #0x34]\n"
-    "adds r0, #0x54\n"
-    "ldr r1, [r4]\n"
-    "bl IsDisplayEnabled__C11ShippingBini\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L0802B1E4\n"
-    "movs r7, #0\n"
-    ".L0802B1FE:\n"
-    "cmp r7, #0\n"
-    "beq .L0802B250\n"
-    "ldr r0, [r5, #0x34]\n"
-    "movs r1, #0xd2\n"
-    "lsls r1, r1, #6\n"
-    "adds r0, r0, r1\n"
-    "bl func_0809BD64\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802B250\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r1, .L0802B258 @ =0x00002E58\n"
-    "adds r0, r0, r1\n"
-    "bl func_0809DBAC\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802B250\n"
-    "ldr r0, [r5, #0x34]\n"
-    "ldr r1, .L0802B258 @ =0x00002E58\n"
-    "adds r0, r0, r1\n"
-    "bl func_0809DA64\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802B250\n"
-    "ldr r0, [r5]\n"
-    "ldr r2, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r2, r2, r1\n"
-    "add r1, sp, #0x20\n"
-    "ldr r3, .L0802B25C @ =0x0000034E\n"
-    "movs r4, #0\n"
-    "str r3, [sp, #0x20]\n"
-    "str r4, [r1, #4]\n"
-    "ldr r3, [r2]\n"
-    "movs r2, #0\n"
-    "bl _call_via_r3\n"
-    ".L0802B250:\n"
-    "add sp, #0x28\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".L0802B258: .4byte 0x00002E58\n"
-    ".L0802B25C: .4byte 0x0000034E\n"
-    ".syntax divided\n");
+/* Two-word argument block handed to GameObject::vfunc_140. */
+struct UnkMsg_0802ADE8
+{
+    UnkMsg_0802ADE8(u32 a, u32 b)
+        : unk_00(a), unk_04(b)
+    {
+    }
+
+    /* +00 */ u32 unk_00;
+    /* +04 */ u32 unk_04;
+};
+
+struct Unk_0802ADE8
+{
+    /* +00 */ void * game_object;
+    STRUCT_PAD(0x04, 0x34);
+    /* +34 */ u8 * unk_34;
+    /* +38 */ Farmer * unk_38;
+};
+
+EC u8 func_0809D9E4(void * p);
+EC u8 func_0809DA64(void * p);
+EC u8 func_0809DBAC(void * p);
+EC u8 func_0809DBBC(void * p);
+EC u8 func_0809DBCC(void * p);
+EC u8 func_0809DBDC(void * p);
+EC u8 func_0809BD64(void * p);
+
+EC u32 gUnk_080F11BC[];
+EC u32 gUnk_080F11E0[];
+
+EC void func_0802ADE8(Unk_0802ADE8 * self)
+{
+    if (func_0809D9E4(self->unk_34 + 0x2E58) == 9 && (self->unk_34[0x2189] & 0x30) == 0
+        && func_0800F1E4(&self->unk_38->unk_54) == HeldItem::KIND_ARTICLE)
+    {
+        if (func_0800F238(&self->unk_38->unk_54).GetId() == 0x25)
+        {
+            void ** slot = (void **)((char *)*(void ***)self->game_object + 0x140);
+            UnkMsg_0802ADE8 msg(0x330, 0);
+
+            ((void (*)(void *, void *, u32))*slot)(self->game_object, &msg, 0);
+        }
+    }
+
+    if (func_0809DA64(self->unk_34 + 0x2E58) == 9 && (self->unk_34[0x218B] & 0x18) == 0
+        && func_0800F1E4(&self->unk_38->unk_54) == HeldItem::KIND_ARTICLE)
+    {
+        if (func_0800F238(&self->unk_38->unk_54).GetId() == 0x26)
+        {
+            void ** slot = (void **)((char *)*(void ***)self->game_object + 0x140);
+            UnkMsg_0802ADE8 msg(0x332, 0);
+
+            ((void (*)(void *, void *, u32))*slot)(self->game_object, &msg, 0);
+        }
+    }
+
+    if ((self->unk_34[0x2194] & 0xC0) == 0)
+    {
+        bool ok = true;
+
+        for (u32 i = 0; i <= 8; i++)
+        {
+            if (!((ShippingBin *)(self->unk_34 + 0x54))->IsDisplayEnabled(gUnk_080F11BC[i]))
+            {
+                ok = false;
+                break;
+            }
+        }
+
+        if (ok && func_0809DBBC(self->unk_34 + 0x2E58) != 0 && func_0809DBCC(self->unk_34 + 0x2E58) != 0
+            && func_0809D9E4(self->unk_34 + 0x2E58) != 0 && func_0809DBDC(self->unk_34 + 0x2E58) != 0)
+        {
+            void ** slot = (void **)((char *)*(void ***)self->game_object + 0x140);
+            UnkMsg_0802ADE8 msg(0x34D, 0);
+
+            ((void (*)(void *, void *, u32))*slot)(self->game_object, &msg, 0);
+        }
+    }
+
+    if ((self->unk_34[0x2195] & 3) == 0)
+    {
+        bool ok = true;
+
+        for (u32 i = 0; i <= 0xD; i++)
+        {
+            if (!((ShippingBin *)(self->unk_34 + 0x54))->IsDisplayEnabled(gUnk_080F11E0[i]))
+            {
+                ok = false;
+                break;
+            }
+        }
+
+        if (ok && func_0809BD64(self->unk_34 + 0x3480) != 0 && func_0809DBAC(self->unk_34 + 0x2E58) != 0
+            && func_0809DA64(self->unk_34 + 0x2E58) != 0)
+        {
+            void ** slot = (void **)((char *)*(void ***)self->game_object + 0x140);
+            UnkMsg_0802ADE8 msg(0x34E, 0);
+
+            ((void (*)(void *, void *, u32))*slot)(self->game_object, &msg, 0);
+        }
+    }
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_0802AFF4\n"
@@ -19181,111 +18168,124 @@ asm(".syntax unified\n"
     ".L0802B3AC: .4byte 0x00000281\n"
     ".L0802B3B0: .4byte vtable_unk_080E681C\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802B148\n"
-    ".thumb_func\n"
-    "func_0802B148:\n"
-    "push {r4, r5, r6, r7, lr}\n"
-    "sub sp, #4\n"
-    "adds r5, r0, #0\n"
-    "bl func_080323A0\n"
-    "ldr r4, [r5]\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x44\n"
-    "ldrb r3, [r0]\n"
-    "adds r2, r4, #0\n"
-    "adds r2, #0x7c\n"
-    "ldrh r1, [r2]\n"
-    "ldr r0, .L0802B40C @ =0x0000FFFF\n"
-    "cmp r1, r0\n"
-    "beq .L0802B3DA\n"
-    "cmp r3, #0\n"
-    "bne .L0802B3DA\n"
-    "orrs r0, r1\n"
-    "strh r0, [r2]\n"
-    ".L0802B3DA:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x88\n"
-    "movs r1, #0\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #1\n"
-    "bne .L0802B3E8\n"
-    "movs r1, #1\n"
-    ".L0802B3E8:\n"
-    "cmp r1, #0\n"
-    "beq .L0802B414\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0xcb\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-    "bne .L0802B410\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0xb4\n"
-    "bl func_0805E634\n"
-    "lsls r0, r0, #0x1e\n"
-    "cmp r0, #0\n"
-    "bge .L0802B414\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0xc8\n"
-    "movs r0, #1\n"
-    "b .L0802B412\n"
-    ".align 2, 0\n"
-    ".L0802B40C: .4byte 0x0000FFFF\n"
-    ".L0802B410:\n"
-    "movs r0, #0\n"
-    ".L0802B412:\n"
-    "strb r0, [r1]\n"
-    ".L0802B414:\n"
-    "movs r7, #0\n"
-    "movs r2, #0\n"
-    "adds r4, r5, #0\n"
-    "adds r4, #0xfc\n"
-    "ldr r0, .L0802B448 @ =0x00000113\n"
-    "adds r6, r5, r0\n"
-    "adds r5, #0xd0\n"
-    ".L0802B422:\n"
-    "ldrb r0, [r5]\n"
-    "cmp r0, #0\n"
-    "beq .L0802B458\n"
-    "ldrb r0, [r4, #0x17]\n"
-    "cmp r0, #0\n"
-    "bne .L0802B44C\n"
-    "adds r0, r4, #0\n"
-    "str r2, [sp]\n"
-    "bl func_0805E634\n"
-    "adds r1, r0, #0\n"
-    "lsls r0, r1, #0x1e\n"
-    "ldr r2, [sp]\n"
-    "cmp r0, #0\n"
-    "bge .L0802B444\n"
-    "movs r0, #1\n"
-    "strb r0, [r4, #0x14]\n"
-    ".L0802B444:\n"
-    "adds r0, r1, #0\n"
-    "b .L0802B450\n"
-    ".align 2, 0\n"
-    ".L0802B448: .4byte 0x00000113\n"
-    ".L0802B44C:\n"
-    "strb r2, [r6]\n"
-    "movs r0, #2\n"
-    ".L0802B450:\n"
-    "lsls r0, r0, #0x1d\n"
-    "cmp r0, #0\n"
-    "bge .L0802B458\n"
-    "strb r2, [r5]\n"
-    ".L0802B458:\n"
-    "adds r4, #0x48\n"
-    "adds r6, #0x48\n"
-    "adds r5, #0x48\n"
-    "adds r7, #1\n"
-    "cmp r7, #5\n"
-    "bls .L0802B422\n"
-    "add sp, #4\n"
-    "pop {r4, r5, r6, r7}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".syntax divided\n");
+// 0x0802B148 (0xB8) —— 逐字节 MATCH（干净版）
+//
+// 三条规律（本函数实测）：
+//   1) unk_7C 必须声明成位域 u16 unk_7C : 16。普通 u16 字段会编译成
+//      strh r3,[r2]；位域版才走 ROM 里的 load+or 存储路径
+//      （ldrh / orrs r0,r1 / strh）。
+//   2) 槽位循环里需要一个显式的零变量（u32 zero = 0），让 0 常驻 r2 并跨 bl
+//      溢出（sub sp,#4 / str r2,[sp] / ldr r2,[sp]）——直接写 0 常量会每处
+//      rematerialize，栈帧少 4 字节。
+//   3) 真分支必须先 u32 r = func(...)，在分支末尾再 v = r，才会出现 ROM
+//      里 join 前的 adds r0,r1,#0（v 落 r0，函数返回值落 r1）。
+
+
+struct UnkB4_0802B148
+{
+    /* +00 */ u32 unk_00;
+};
+
+struct Unk_0802B148_Obj
+{
+    /* +000 */ STRUCT_PAD(0x000, 0x07C);
+    /* +07C */ u16 unk_7C : 16;
+    /* +07E */ STRUCT_PAD(0x07E, 0x088);
+    /* +088 */ u8 unk_88;
+};
+
+struct Unk_0802B148_Slot
+{
+    /* +00 */ u8 unk_00;
+    /* +01 */ STRUCT_PAD(0x01, 0x40);
+    /* +40 */ u8 unk_40;
+    /* +41 */ STRUCT_PAD(0x41, 0x43);
+    /* +43 */ u8 unk_43;
+    /* +44 */ STRUCT_PAD(0x44, 0x48);
+};
+
+struct Unk_0802B148
+{
+    /* +000 */ Unk_0802B148_Obj * game_object;
+    /* +004 */ STRUCT_PAD(0x004, 0x044);
+    /* +044 */ u8 unk_44;
+    /* +045 */ STRUCT_PAD(0x045, 0x0B4);
+    /* +0B4 */ UnkB4_0802B148 unk_B4;
+    /* +0B8 */ STRUCT_PAD(0x0B8, 0x0C8);
+    /* +0C8 */ u8 unk_C8;
+    /* +0C9 */ STRUCT_PAD(0x0C9, 0x0CB);
+    /* +0CB */ u8 unk_CB;
+    /* +0CC */ STRUCT_PAD(0x0CC, 0x0D0);
+    /* +0D0 */ Unk_0802B148_Slot slots[6];
+};
+
+EC void func_080323A0(void * self);
+EC u32 func_0805E634(void * p);
+
+EC void func_0802B148(Unk_0802B148 * self)
+{
+    func_080323A0(self);
+
+    Unk_0802B148_Obj * obj = self->game_object;
+    u8 q = *(u8 *)((char *)self + 0x44);
+
+    if (obj->unk_7C != 0xFFFF && q == 0)
+        obj->unk_7C = 0xFFFF;
+
+    u8 * t = &obj->unk_88;
+    u32 flag = 0;
+    if (*t == 1)
+        flag = 1;
+
+    if (flag)
+    {
+        if (self->unk_CB == 0)
+        {
+            if (((i32)func_0805E634(&self->unk_B4) << 30) < 0)
+                self->unk_C8 = 1;
+        }
+        else
+        {
+            self->unk_CB = 0;
+        }
+    }
+
+    u32 i = 0;
+    u32 zero = 0;
+    u8 * unk = (u8 *)((char *)self + 0xFC);
+    u8 * other = (u8 *)((char *)self + 0x113);
+    u8 * active = (u8 *)((char *)self + 0xD0);
+
+    for (i = 0; i <= 5; i++)
+    {
+        if (*active)
+        {
+            u32 v;
+
+            if (*(u8 *)((char *)unk + 0x17) == 0)
+            {
+                u32 r = func_0805E634(unk);
+
+                if (((i32)r << 30) < 0)
+                    *(u8 *)((char *)unk + 0x14) = 1;
+
+                v = r;
+            }
+            else
+            {
+                *other = zero;
+                v = 2;
+            }
+
+            if (((i32)v << 29) < 0)
+                *active = zero;
+        }
+
+        unk += 0x48;
+        other += 0x48;
+        active += 0x48;
+    }
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_0802B200\n"
@@ -19447,164 +18447,129 @@ asm(".syntax unified\n"
     ".byte 0x08, 0x70, 0x1E, 0xB0, 0x38, 0xBC, 0x98, 0x46, 0xA1, 0x46, 0xAA, 0x46, 0xF0, 0xBC, 0x01, 0xBC\n"
     ".byte 0x00, 0x47, 0x00, 0x00, 0x81, 0x02, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00\n"
     ".syntax divided\n");
+EC u32 func_080005D4(u32 mode);
+EC u32 func_08024708(u32 a, u32 b, u32 c);
+
+EC u32 func_0802B680(u32 a, u32 b)
+{
+    return func_08024708(func_080005D4(0xC8), a, b);
+}
+// Farmer is only used behind a reference here; forward declared so this file
+// does not depend on farmer.hh.  (Real declaration: include/farmer.hh:76)
+struct Farmer;
+
+EC ActorLocation func_0800E904(Farmer const & self);
+
+// AActorEntity::AActorEntity(GameObject *, ActorLocation const &, u32, u32)
+EC void __12AActorEntityP10GameObjectRC13ActorLocationUiUi(void * self, GameObject * game_object, ActorLocation const & location, u32 arg_2, u32 arg_3);
+
+EC void * func_0802B69C(void * self, GameObject * game_object, u32 arg)
+{
+    ActorLocation location = func_0800E904(*(Farmer const *)(arg + 0x1BD8));
+
+    __12AActorEntityP10GameObjectRC13ActorLocationUiUi(self, game_object, location, 2, 0x192);
+
+    *(void **)((char *)self + 0x14) = (void *)0x080E5BAC;
+
+    return self;
+}
+// 干净版 0x0802B6D8（124 字节，逐字节 MATCH；钉桩版见 ..\/f_0802B6D8.cc）
+//
+// 关键点：
+//  * `Location(0x234, 0, 0)` 里的 0x234 就是 actor.hh 的 MAP_NONE；
+//  * Location 是 PACKED 位域（map:10 / x:16 / y:16），赋值时对未初始化栈做 RMW，
+//    这正是原版那串 ands/orrs 的来源；
+//  * ActorLocation 的构造函数内联后把 6 字节 Location 走 memcpy（原版 bl 0x080D314C）；
+//  * ActorLocation 多出来的 facing 紧接着单独 strb 0。
+
+struct Unk_0802B6D8
+{
+    STRUCT_PAD(0x00, 0x14);
+    /* +14 */ void * vtable;
+};
+
+EC void * func_0802B6D8(Unk_0802B6D8 * self, void * game_object)
+{
+    ActorLocation location(Location(MAP_NONE, 0, 0), 0);
+
+    __12AActorEntityP10GameObjectRC13ActorLocationUiUi(self, (GameObject *)game_object, location, 2, 0);
+
+    self->vtable = (void *)0x080E5B5C;
+
+    return self;
+}
+// 0x0802B754（object 0x...，74 字节 + 2 对齐 + 4 字面量）：构造函数
+//
+// 关键点（实测）：
+//  * 0x38 起是一个子结构；**必须**用显式局部指针 `Unk_0802B754_38 * s = &self->unk_38;`
+//    再逐字段写，才会得到 ROM 的「基址停在 self+0x38、后面全部用位移」的寻址链
+//    （直接写 self->unk_38.a / self->unk_3C 会让 gcc 改用 [r4,#0x3c] 这种 self 相对寻址）。
+//  * 前两个字节 0x34/0x35 在子结构之外，走的是「adds #0x34 / +1 / +3」的链。
+//  * 0x54/0x56/0x58/0x59 是子结构之后的独立字段。
+
+struct Unk_0802B754_38
+{
+    /* +00 */ u8 a;
+    /* +01 */ u8 b;
+    STRUCT_PAD(0x02, 0x04);
+    /* +04 */ u32 c;
+    /* +08 */ u32 d;
+    /* +0C */ u32 e;
+    /* +10 */ u32 f;
+    /* +14 */ u32 g;
+    /* +18 */ u32 h;
+};
+
+struct Unk_0802B754
+{
+    STRUCT_PAD(0x00, 0x14);
+    /* +14 */ void * vtable;
+    STRUCT_PAD(0x18, 0x34);
+    /* +34 */ u8 unk_34;
+    /* +35 */ u8 unk_35;
+    STRUCT_PAD(0x36, 0x38);
+    /* +38 */ Unk_0802B754_38 unk_38;
+    /* +54 */ u8 unk_54;
+    STRUCT_PAD(0x55, 0x56);
+    /* +56 */ u16 unk_56;
+    /* +58 */ u8 unk_58;
+    /* +59 */ u8 unk_59;
+};
+
+EC void vfunc_10__7AEntity(void * self);
+
+EC void * func_0802B754(Unk_0802B754 * self, void * game_object)
+{
+    func_0802B6D8((Unk_0802B6D8 *)self, game_object);
+
+    // = vtable_unk_080E65F4（写成常量，避免未链接时的数据重定位）
+    self->vtable = (void *)0x080E5A34;
+
+    self->unk_34 = 0;
+    self->unk_35 = 0;
+
+    Unk_0802B754_38 * s = &self->unk_38;
+    s->a = 0;
+    s->b = 0;
+    s->c = 0;
+    s->d = 0;
+    s->e = 0;
+    s->f = 0;
+    s->g = 0;
+    s->h = 0;
+
+    self->unk_54 = 0;
+    self->unk_56 = 0;
+    self->unk_58 = 0;
+    self->unk_59 = 0;
+
+    vfunc_10__7AEntity(self);
+
+    return self;
+}
+
+// 0x0802B7A4 / 0x0802B7BC 两个无符号函数属于同一个 asm 块，删除会破坏 ROM，原样保留。
 asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802B680\n"
-    ".thumb_func\n"
-    "func_0802B680:\n"
-    "push {r4, r5, lr}\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "movs r0, #0xc8\n"
-    "bl __builtin_new\n"
-    "adds r1, r4, #0\n"
-    "adds r2, r5, #0\n"
-    "bl func_08024708\n"
-    "pop {r4, r5}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802B69C\n"
-    ".thumb_func\n"
-    "func_0802B69C:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #0xc\n"
-    "adds r4, r0, #0\n"
-    "adds r5, r1, #0\n"
-    "ldr r0, .L0802B93C @ =0x00001BD8\n"
-    "adds r1, r2, r0\n"
-    "add r0, sp, #4\n"
-    "bl func_0800E904\n"
-    "movs r0, #0xc9\n"
-    "lsls r0, r0, #1\n"
-    "str r0, [sp]\n"
-    "adds r0, r4, #0\n"
-    "adds r1, r5, #0\n"
-    "add r2, sp, #4\n"
-    "movs r3, #2\n"
-    "bl __12AActorEntityP10GameObjectRC13ActorLocationUiUi\n"
-    "ldr r0, .L0802B940 @ =vtable_unk_080E676C\n"
-    "str r0, [r4, #0x14]\n"
-    "adds r0, r4, #0\n"
-    "add sp, #0xc\n"
-    "pop {r4, r5}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L0802B93C: .4byte 0x00001BD8\n"
-    ".L0802B940: .4byte vtable_unk_080E676C\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802B6D8\n"
-    ".thumb_func\n"
-    "func_0802B6D8:\n"
-    "push {r4, r5, r6, lr}\n"
-    "mov r6, sb\n"
-    "mov r5, r8\n"
-    "push {r5, r6}\n"
-    "sub sp, #0x14\n"
-    "adds r5, r0, #0\n"
-    "mov sb, r1\n"
-    "add r1, sp, #0xc\n"
-    "movs r4, #0x8d\n"
-    "lsls r4, r4, #2\n"
-    "movs r0, #0\n"
-    "mov r8, r0\n"
-    "ldrh r2, [r1]\n"
-    "ldr r3, .L0802B9B8 @ =0xFFFFFC00\n"
-    "adds r0, r3, #0\n"
-    "ands r0, r2\n"
-    "orrs r0, r4\n"
-    "strh r0, [r1]\n"
-    "movs r6, #0\n"
-    "ldrb r4, [r1, #1]\n"
-    "movs r2, #3\n"
-    "adds r0, r2, #0\n"
-    "ands r0, r4\n"
-    "strb r0, [r1, #1]\n"
-    "ldrh r4, [r1, #2]\n"
-    "adds r0, r3, #0\n"
-    "ands r0, r4\n"
-    "strh r0, [r1, #2]\n"
-    "ldrb r0, [r1, #3]\n"
-    "ands r2, r0\n"
-    "strb r2, [r1, #3]\n"
-    "ldrh r0, [r1, #4]\n"
-    "ands r3, r0\n"
-    "strh r3, [r1, #4]\n"
-    "add r4, sp, #4\n"
-    "adds r0, r4, #0\n"
-    "movs r2, #6\n"
-    "bl memcpy\n"
-    "strb r6, [r4, #6]\n"
-    "mov r0, r8\n"
-    "str r0, [sp]\n"
-    "adds r0, r5, #0\n"
-    "mov r1, sb\n"
-    "add r2, sp, #4\n"
-    "movs r3, #2\n"
-    "bl __12AActorEntityP10GameObjectRC13ActorLocationUiUi\n"
-    "ldr r0, .L0802B9BC @ =vtable_unk_080E671C\n"
-    "str r0, [r5, #0x14]\n"
-    "adds r0, r5, #0\n"
-    "add sp, #0x14\n"
-    "pop {r3, r4}\n"
-    "mov r8, r3\n"
-    "mov sb, r4\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L0802B9B8: .4byte 0xFFFFFC00\n"
-    ".L0802B9BC: .4byte vtable_unk_080E671C\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802B754\n"
-    ".thumb_func\n"
-    "func_0802B754:\n"
-    "push {r4, lr}\n"
-    "adds r4, r0, #0\n"
-    "bl func_0802B6D8\n"
-    "ldr r0, .L0802BA0C @ =vtable_unk_080E65F4\n"
-    "str r0, [r4, #0x14]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x34\n"
-    "movs r1, #0\n"
-    "strb r1, [r0]\n"
-    "adds r0, #1\n"
-    "strb r1, [r0]\n"
-    "adds r0, #3\n"
-    "strb r1, [r0]\n"
-    "strb r1, [r0, #1]\n"
-    "str r1, [r0, #4]\n"
-    "str r1, [r0, #8]\n"
-    "str r1, [r0, #0xc]\n"
-    "str r1, [r0, #0x10]\n"
-    "str r1, [r0, #0x14]\n"
-    "str r1, [r0, #0x18]\n"
-    "adds r0, #0x1c\n"
-    "strb r1, [r0]\n"
-    "adds r0, #2\n"
-    "movs r2, #0\n"
-    "strh r1, [r0]\n"
-    "adds r0, #2\n"
-    "strb r2, [r0]\n"
-    "adds r0, #1\n"
-    "strb r2, [r0]\n"
-    "adds r0, r4, #0\n"
-    "bl vfunc_10__7AEntity\n"
-    "adds r0, r4, #0\n"
-    "pop {r4}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L0802BA0C: .4byte vtable_unk_080E65F4\n"
-    ".L0802BA10:\n"
     ".byte 0x10, 0xB5, 0x04, 0x1C, 0xD0, 0x20, 0xD4, 0xF7, 0x13, 0xFF, 0x21, 0x1C, 0x00, 0xF0, 0x86, 0xFA\n"
     ".byte 0x10, 0xBC, 0x02, 0xBC, 0x08, 0x47, 0x00, 0x00, 0x30, 0xB5, 0x04, 0x1C, 0x0D, 0x1C, 0x21, 0x1C\n"
     ".byte 0x58, 0x31, 0x08, 0x78, 0x00, 0x28, 0x13, 0xD1, 0x20, 0x1C, 0x54, 0x30, 0x00, 0x78, 0x00, 0x28\n"
@@ -19865,58 +18830,69 @@ asm(".syntax unified\n"
     "pop {r0}\n"
     "bx r0\n"
     ".syntax divided\n");
+// 0x0802B9DC（**真实函数只有 0x5A 字节**）：按 self+0x34 的状态选动画号
+//
+// ★ `hmcn.elf` 里 func_0802B9DC 的尺寸是 0x220 —— 那是「下一个符号 − 本符号」，
+//   0x0802BA38 起还粘着两个早已冻结成 `.byte` 的函数（ELF 无符号）。真函数是
+//   `push {lr}`(0x0802B9DC) .. `bx r1`(0x0802BA34)，共 0x5A，外加 2 字节
+//   `.align 2` 填充。照 0x220 写会多出别人家的字节。
+//
+// 反汇编（switch 5 case，跳表在 0x0802B9FC）：
+//   v = 0x192;                       // 默认值，先装进 r1 再分发
+//   switch (self[0x34]) {
+//   case 0: v = self[0x59] ? 0x152 : 0x192; break;
+//   case 1: case 2: v = 0x19E; break;
+//   case 3: v = 0x146; break;
+//   case 4: v = 0x42;  break;
+//   }
+//   return v;                        // epilogue: adds r0,r1,#0 / pop {r1} / bx r1
+//
+// 要点：
+//  * `default:` 写在 switch 体最前面 → 默认块(=尾声)内联、case 体外置，且 0x192
+//    在分发前就被物化到 r1（case 0 的 0x192 则用 `adds r1,#0x40` 复用）。
+//  * case 1/2 必须写成共用体（`case 1: case 2:`），否则是两次 beq。
+//  * 0x34 / 0x59 都按字节读（ldrb），所以用 `u8 *` 取偏移最省事。
+//
+// 验证：钉桩版 try_fn MATCH 0x220 全区间（0x5A + 2 pad + 0x1C6 冻结字节）。
+//
+// 合并注意：asm 块里 0x0802BA38 之后还有两个冻结函数（共 0x1C6 字节），
+// merge_cands / integ._splice 是**整块替换**，所以本文件末尾把那段字节原样带上。
+
+
+EC u32 func_0802B9DC(AActorEntity * self)
+{
+    u8 * p = (u8 *)self;
+    u32 v = 0x192;
+
+    switch (p[0x34])
+    {
+    default:
+        break;
+
+    case 0:
+        v = (p[0x59] == 0) ? 0x192 : 0x152;
+        break;
+
+    case 1:
+    case 2:
+        v = 0x19E;
+        break;
+
+    case 3:
+        v = 0x146;
+        break;
+
+    case 4:
+        v = 0x42;
+        break;
+    }
+
+    return v;
+}
+
+// ==== 冻结尾巴（0x0802BA38 起两个函数，0x1C6 字节；整块替换时必须原样保留）====
 asm(".syntax unified\n"
     ".align 2, 0\n"
-    ".globl func_0802B9DC\n"
-    ".thumb_func\n"
-    "func_0802B9DC:\n"
-    "push {lr}\n"
-    "adds r2, r0, #0\n"
-    "movs r1, #0xc9\n"
-    "lsls r1, r1, #1\n"
-    "adds r0, #0x34\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #4\n"
-    "bhi .L0802BC9C\n"
-    "lsls r0, r0, #2\n"
-    "ldr r1, .L0802BC64 @ =.L0802BC68\n"
-    "adds r0, r0, r1\n"
-    "ldr r0, [r0]\n"
-    "mov pc, r0\n"
-    ".align 2, 0\n"
-    ".L0802BC64: .4byte .L0802BC68\n"
-    ".L0802BC68: @ jump table\n"
-    ".4byte .L0802BC7C @ case 0\n"
-    ".4byte .L0802BC8E @ case 1\n"
-    ".4byte .L0802BC8E @ case 2\n"
-    ".4byte .L0802BC94 @ case 3\n"
-    ".4byte .L0802BC9A @ case 4\n"
-    ".L0802BC7C:\n"
-    "adds r0, r2, #0\n"
-    "adds r0, #0x59\n"
-    "ldrb r0, [r0]\n"
-    "movs r1, #0xa9\n"
-    "lsls r1, r1, #1\n"
-    "cmp r0, #0\n"
-    "bne .L0802BC9C\n"
-    "adds r1, #0x40\n"
-    "b .L0802BC9C\n"
-    ".L0802BC8E:\n"
-    "movs r1, #0xcf\n"
-    "lsls r1, r1, #1\n"
-    "b .L0802BC9C\n"
-    ".L0802BC94:\n"
-    "movs r1, #0xa3\n"
-    "lsls r1, r1, #1\n"
-    "b .L0802BC9C\n"
-    ".L0802BC9A:\n"
-    "movs r1, #0x42\n"
-    ".L0802BC9C:\n"
-    "adds r0, r1, #0\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L0802BCA4:\n"
     ".byte 0xF0, 0xB5, 0x47, 0x46, 0x80, 0xB4, 0x81, 0xB0, 0x06, 0x1C, 0x0B, 0x1C\n"
     ".byte 0x38, 0x30, 0x00, 0x27, 0x01, 0x21, 0x88, 0x46, 0x41, 0x46, 0x01, 0x70, 0x47, 0x70, 0x23, 0x49\n"
     ".byte 0x88, 0x22, 0x52, 0x03, 0x41, 0x60, 0x87, 0x60, 0x42, 0x61, 0x35, 0x69, 0x00, 0x2D, 0x1F, 0xD0\n"
@@ -19947,88 +18923,71 @@ asm(".syntax unified\n"
     ".byte 0x06, 0xF0, 0xAE, 0xF9, 0x28, 0x1C, 0x54, 0x30, 0x04, 0x70, 0x18, 0xBC, 0x98, 0x46, 0xA1, 0x46\n"
     ".byte 0xF0, 0xBC, 0x01, 0xBC, 0x00, 0x47, 0x00, 0x00\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802BBFC\n"
-    ".thumb_func\n"
-    "func_0802BBFC:\n"
-    "push {r4, r5, lr}\n"
-    "adds r5, r0, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r2, [r0]\n"
-    "cmp r2, #1\n"
-    "beq .L0802BEB0\n"
-    "cmp r2, #1\n"
-    "bgt .L0802BE7E\n"
-    "cmp r2, #0\n"
-    "beq .L0802BEC0\n"
-    "b .L0802BECC\n"
-    ".L0802BE7E:\n"
-    "cmp r2, #2\n"
-    "beq .L0802BE88\n"
-    "cmp r2, #3\n"
-    "beq .L0802BE9C\n"
-    "b .L0802BECC\n"
-    ".L0802BE88:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x38\n"
-    "ldr r1, .L0802BE98 @ =0xFFFE5556\n"
-    "movs r2, #0\n"
-    "str r1, [r0, #0xc]\n"
-    "str r2, [r0, #0x10]\n"
-    "b .L0802BECA\n"
-    ".align 2, 0\n"
-    ".L0802BE98: .4byte 0xFFFE5556\n"
-    ".L0802BE9C:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x38\n"
-    "ldr r1, .L0802BEAC @ =0x0001AAAA\n"
-    "movs r2, #0\n"
-    "str r1, [r0, #0xc]\n"
-    "str r2, [r0, #0x10]\n"
-    "b .L0802BECA\n"
-    ".align 2, 0\n"
-    ".L0802BEAC: .4byte 0x0001AAAA\n"
-    ".L0802BEB0:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x38\n"
-    "movs r2, #0\n"
-    "ldr r1, .L0802BEBC @ =0xFFFE5556\n"
-    "b .L0802BEC6\n"
-    ".align 2, 0\n"
-    ".L0802BEBC: .4byte 0xFFFE5556\n"
-    ".L0802BEC0:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x38\n"
-    "ldr r1, .L0802BEF8 @ =0x0001AAAA\n"
-    ".L0802BEC6:\n"
-    "str r2, [r0, #0xc]\n"
-    "str r1, [r0, #0x10]\n"
-    ".L0802BECA:\n"
-    "str r2, [r0, #0x18]\n"
-    ".L0802BECC:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x34\n"
-    "movs r4, #1\n"
-    "strb r4, [r0]\n"
-    "adds r0, #0x24\n"
-    "strb r4, [r0]\n"
-    "adds r0, r5, #0\n"
-    "bl func_0802B9DC\n"
-    "adds r1, r0, #0\n"
-    "lsls r1, r1, #0x10\n"
-    "lsrs r1, r1, #0x10\n"
-    "adds r0, r5, #0\n"
-    "bl SetAnim__12AActorEntityUi\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x54\n"
-    "strb r4, [r0]\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".L0802BEF8: .4byte 0x0001AAAA\n"
-    ".syntax divided\n");
+// 0x0802BBFC — 干净版（逐字节 MATCH；钉桩版见 ../f_0802BBFC.cc）
+//
+// 细节：三个字段的写入必须写成「子结构上的内联成员函数」——
+// `p->unk_0C = ...; p->unk_10 = ...; p->unk_18 = 0;` 直接展开时 agbcc 会把
+// 零寄存器后置并跨 case 合并首条存储，导致块布局与 ROM 不同；
+// 参数化后两个常量先各自就位（常量→r1、零→r2），末尾 `unk_18 = 0`
+// 才会被交叉跳转合并成四条 case 共用的尾部块。
+// case 的书写顺序 2,3,1,0 也是 ROM 块序（0 号落在共享尾巴之前，形成 fall-through）。
+
+struct Unk_0802BBFC_38
+{
+    /* +00 */ STRUCT_PAD(0x00, 0x0C);
+    /* +0C */ u32 unk_0C;
+    /* +10 */ u32 unk_10;
+    /* +14 */ STRUCT_PAD(0x14, 0x18);
+    /* +18 */ u32 unk_18;
+
+    void Set(u32 x, u32 y)
+    {
+        unk_0C = x;
+        unk_10 = y;
+        unk_18 = 0;
+    }
+};
+
+struct Entity_0802BBFC : public AActorEntity
+{
+    Entity_0802BBFC(GameObject * game_object, ActorLocation const & location, u32 arg_2, u32 arg_3);
+
+    /* +30 */ STRUCT_PAD(0x30, 0x34);
+    /* +34 */ u8 unk_34;
+    /* +35 */ STRUCT_PAD(0x35, 0x38);
+    /* +38 */ Unk_0802BBFC_38 unk_38;
+    /* +54 */ u8 unk_54;
+    /* +55 */ STRUCT_PAD(0x55, 0x58);
+    /* +58 */ u8 unk_58;
+};
+
+EC u32 func_0802B9DC(AActorEntity * self);
+
+EC void func_0802BBFC(Entity_0802BBFC * self)
+{
+    switch (self->facing)
+    {
+    case 2:
+        self->unk_38.Set(0xFFFE5556, 0);
+        break;
+    case 3:
+        self->unk_38.Set(0x0001AAAA, 0);
+        break;
+    case 1:
+        self->unk_38.Set(0, 0xFFFE5556);
+        break;
+    case 0:
+        self->unk_38.Set(0, 0x0001AAAA);
+        break;
+    }
+
+    self->unk_34 = 1;
+    self->unk_58 = 1;
+
+    self->SetAnim((u16)func_0802B9DC(self));
+
+    self->unk_54 = 1;
+}
 // 0x0802BEFC（object 0xBE9C，48 字节）
 EC u32 func_0802B9DC(AActorEntity * self);
 
@@ -20042,106 +19001,97 @@ EC void func_0802BC90(AActorEntity * self)
     *(u8 *)((char *)self + 0x54) = 1;
 }
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802BCC0\n"
-    ".thumb_func\n"
-    "func_0802BCC0:\n"
-    "push {r4, r5, r6, lr}\n"
-    "mov r6, r8\n"
-    "push {r6}\n"
-    "sub sp, #0x14\n"
-    "mov r8, r0\n"
-    "adds r4, r1, #0\n"
-    "ldr r3, .L0802BF94 @ =gUnk_080F1224\n"
-    "movs r0, #3\n"
-    "str r0, [sp]\n"
-    "movs r5, #1\n"
-    "str r5, [sp, #4]\n"
-    "movs r6, #0\n"
-    "str r6, [sp, #8]\n"
-    "str r6, [sp, #0xc]\n"
-    "add r0, sp, #0x10\n"
-    "strb r5, [r0]\n"
-    "mov r0, r8\n"
-    "movs r2, #6\n"
-    "bl func_080322F4\n"
-    "ldr r0, .L0802BF98 @ =vtable_unk_080E6644\n"
-    "mov r1, r8\n"
-    "str r0, [r1, #4]\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, [r0]\n"
-    "ldr r1, [r1, #0x64]\n"
-    "bl _call_via_r1\n"
-    "adds r1, r0, #0\n"
-    "ldr r3, [r4]\n"
-    "mov r0, r8\n"
-    "adds r0, #0x8c\n"
-    "movs r2, #2\n"
-    "str r2, [sp]\n"
-    "str r5, [sp, #4]\n"
-    "add r2, sp, #8\n"
-    "strb r6, [r2]\n"
-    "movs r2, #0\n"
-    "bl func_080A4438\n"
-    "mov r1, r8\n"
-    "adds r1, #0xcc\n"
-    "ldr r0, .L0802BF9C @ =0x0000FFFF\n"
-    "strh r0, [r1]\n"
-    "mov r0, r8\n"
-    "add sp, #0x14\n"
-    "pop {r3}\n"
-    "mov r8, r3\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".L0802BF94: .4byte gUnk_080F1224\n"
-    ".L0802BF98: .4byte vtable_unk_080E6644\n"
-    ".L0802BF9C: .4byte 0x0000FFFF\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802BD34\n"
-    ".thumb_func\n"
-    "func_0802BD34:\n"
-    "push {r4, lr}\n"
-    "adds r4, r0, #0\n"
-    "bl func_080323A0\n"
-    "ldr r0, [r4]\n"
-    "adds r0, #0x38\n"
-    "movs r1, #0\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #1\n"
-    "bne .L0802BFB6\n"
-    "movs r1, #1\n"
-    ".L0802BFB6:\n"
-    "cmp r1, #0\n"
-    "beq .L0802BFDE\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0xcb\n"
-    "ldrb r0, [r1]\n"
-    "cmp r0, #0\n"
-    "bne .L0802BFDA\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0xb4\n"
-    "bl func_0805E634\n"
-    "lsls r0, r0, #0x1e\n"
-    "cmp r0, #0\n"
-    "bge .L0802BFDE\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0xc8\n"
-    "movs r0, #1\n"
-    "b .L0802BFDC\n"
-    ".L0802BFDA:\n"
-    "movs r0, #0\n"
-    ".L0802BFDC:\n"
-    "strb r0, [r1]\n"
-    ".L0802BFDE:\n"
-    "pop {r4}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".syntax divided\n");
+// 最佳努力版 0x0802BCC0（**未 MATCH**，钉桩版见 ..\/f_0802BCC0.cc）
+//
+// 剩余差异：+0x0A 起的寄存器分配。原版：r4=arg, r5=1, r6=0, r8=self；
+// 本版：r4=1, r5=0, r6=arg, r8=self（代码形状/条数完全一致，只差这一处轮换）。
+// 试过的写法见 ..\/NOTES_0802BCC0.txt。
+
+EC void func_080322F4(void * self, void * arg, u32 a, void * table, u32 b, u32 c, u32 d, u32 e, bool f);
+EC void func_080A4438(void * p, u32 v, u32 a, void * game_object, u32 b, u32 c, bool d);
+
+struct Unk_0802BCC0_Arg
+{
+    /* +00 */ void * game_object;
+};
+
+struct Unk_0802BCC0
+{
+    /* +000 */ void * game_object;
+    /* +004 */ void * vtable;
+    STRUCT_PAD(0x008, 0x08C);
+    /* +08C */ u8 unk_8C;
+    STRUCT_PAD(0x08D, 0x0CC);
+    /* +0CC */ u16 unk_CC;
+};
+
+EC void * func_0802BCC0(Unk_0802BCC0 * self, Unk_0802BCC0_Arg * arg)
+{
+    func_080322F4(self, arg, 6, (void *)0x080F0A84, 3, 1, 0, 0, 1);
+
+    self->vtable = (void *)0x080E5A84;
+
+    void * game_object = arg->game_object;
+    void ** vtable = *(void ***)game_object;
+    u32 v = ((u32 (*)(void *)) * (void **)((char *)vtable + 0x64))(game_object);
+
+    void * go = arg->game_object;
+    func_080A4438(&self->unk_8C, v, 0, go, 2, 1, 0);
+
+    self->unk_CC = 0xFFFF;
+
+    return self;
+}
+struct GameObject_38
+{
+    /* +00 */ STRUCT_PAD(0x00, 0x38);
+    /* +38 */ u8 unk_38;
+};
+
+struct UnkB4
+{
+    /* +00 */ u32 unk_00;
+};
+
+struct Unk_0802BD34
+{
+    /* +000 */ GameObject_38 * game_object;
+    /* +004 */ STRUCT_PAD(0x004, 0x0B4);
+    /* +0B4 */ UnkB4 unk_B4;
+    /* +0B8 */ STRUCT_PAD(0x0B8, 0x0C8);
+    /* +0C8 */ u8 unk_C8;
+    /* +0C9 */ STRUCT_PAD(0x0C9, 0x0CB);
+    /* +0CB */ u8 unk_CB;
+};
+
+EC void func_080323A0(void * self);
+EC u32 func_0805E634(void * p);
+
+EC void func_0802BD34(Unk_0802BD34 * self)
+{
+    func_080323A0(self);
+
+    // the pointer local keeps `movs r1,#0` scheduled between the address add and
+    // the byte load, as in the original
+    u8 * p = &self->game_object->unk_38;
+    u32 flag = 0;
+    if (*p == 1)
+        flag = 1;
+
+    if (!flag)
+        return;
+
+    if (self->unk_CB == 0)
+    {
+        // bit 1 of the result, sign test after shifting it into the sign bit
+        if (((i32)func_0805E634(&self->unk_B4) << 30) < 0)
+            self->unk_C8 = 1;
+    }
+    else
+    {
+        self->unk_CB = 0;
+    }
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_0802BD78\n"
@@ -21183,161 +20133,168 @@ asm(".syntax unified\n"
     "pop {r0}\n"
     "bx r0\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802C5F4\n"
-    ".thumb_func\n"
-    "func_0802C5F4:\n"
-    "push {r4, r5, r6, lr}\n"
-    "sub sp, #4\n"
-    "adds r6, r0, #0\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0xa\n"
-    "strb r0, [r1]\n"
-    "adds r1, #1\n"
-    "movs r0, #0x14\n"
-    "strb r0, [r1]\n"
-    "adds r0, r6, #0\n"
-    "bl func_0802A2A4\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L0802C8A4\n"
-    ".L0802C892:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802C8E8\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L0802C892\n"
-    ".L0802C8A4:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L0802C8A8:\n"
-    "movs r1, #0xbc\n"
-    "bl func_08008B74\n"
-    "ldr r4, [r6, #0x38]\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x5c\n"
-    "bl GetTool__C9ToolStack\n"
-    "adds r1, r0, #0\n"
-    "adds r0, r4, #0\n"
-    "bl func_0800E530\n"
-    "mov r1, sp\n"
-    "strb r0, [r1]\n"
-    "mov r0, sp\n"
-    "bl GetId__C4Tool\n"
-    "cmp r0, #0x4d\n"
-    "bne .L0802C8EC\n"
-    "ldr r4, [r6, #0x14]\n"
-    "movs r5, #2\n"
-    "rsbs r5, r5, #0\n"
-    "adds r0, r6, #0\n"
-    "bl func_080258A4\n"
-    "adds r2, r0, #0\n"
-    "ldr r3, [r4, #0x64]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r5, #0\n"
-    "bl _call_via_r3\n"
-    "b .L0802C900\n"
-    ".L0802C8E8:\n"
-    "ldr r0, [r4]\n"
-    "b .L0802C8A8\n"
-    ".L0802C8EC:\n"
-    "ldr r4, [r6, #0x14]\n"
-    "adds r0, r6, #0\n"
-    "bl func_080258A4\n"
-    "adds r2, r0, #0\n"
-    "ldr r3, [r4, #0x64]\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #0\n"
-    "bl _call_via_r3\n"
-    ".L0802C900:\n"
-    "add sp, #4\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802C69C\n"
-    ".thumb_func\n"
-    "func_0802C69C:\n"
-    "push {r4, r5, lr}\n"
-    "adds r4, r0, #0\n"
-    "adds r3, r4, #0\n"
-    "adds r3, #0x41\n"
-    "ldrb r0, [r3]\n"
-    "cmp r0, #0\n"
-    "beq .L0802C97E\n"
-    "adds r2, r4, #0\n"
-    "adds r2, #0x40\n"
-    "ldrb r1, [r2]\n"
-    "subs r0, #1\n"
-    "cmp r1, r0\n"
-    "bge .L0802C97E\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x42\n"
-    "ldrb r0, [r1]\n"
-    "adds r0, #1\n"
-    "strb r0, [r1]\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #0x14\n"
-    "bne .L0802C97E\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "ldrb r0, [r2]\n"
-    "adds r0, #1\n"
-    "strb r0, [r2]\n"
-    "lsls r0, r0, #0x18\n"
-    "lsrs r0, r0, #0x18\n"
-    "cmp r0, #5\n"
-    "bne .L0802C97E\n"
-    "ldr r0, [r4]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L0802C974\n"
-    ".L0802C95E:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L0802C96E\n"
-    "ldr r0, [r4]\n"
-    "b .L0802C978\n"
-    ".L0802C96E:\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L0802C95E\n"
-    ".L0802C974:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L0802C978:\n"
-    "movs r1, #0xb8\n"
-    "bl func_08008B74\n"
-    ".L0802C97E:\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".syntax divided\n");
+// 0x0802C5F4 (0xA8) —— 逐字节 MATCH（干净版）
+//
+// 证据：../f_0802C5F4.cc（钉桩版，168 字节一致）。
+//
+// 骨架与已 MATCH 的 func_0801FE58 / func_08025564 的 list 循环一致：
+//   self->[3C]=10; self->[3D]=20; func_0802A2A4(self);
+//   list = game_object->vt[0x14C/4](game_object)
+//   do { if (func_08008CD8(*it)) it++; else { entity=*it; goto call; } } while (it!=end);
+//   entity = end[-1];
+// call: func_08008B74(entity, 0xBC);
+//   tool = func_0800E530(*farmer, farmer->unk_5C.GetTool());
+//   vt[64/4](self, tool.GetId()==0x4D ? -2 : 0, func_080258A4(self));
+//
+// 类型：self 的类还没建模，用局部 struct 按偏移还原。
+//   UnkEntityList_0802C5F4 与文件里的 EntityList（code_entities.cc:66）布局相同；
+//   UnkMethodTable_0802C5F4 对应 +14 指向的方法表。
+// func_0802A2A4 的形参用文件里已有的 Unk_0802A2A4*，调用处强转（零开销）。
+
+
+struct GameObject;
+struct Unk_0802A2A4;
+
+struct UnkEntityList_0802C5F4
+{
+    /* +00 */ void ** begin;
+    /* +04 */ void ** end;
+};
+
+struct UnkMethodTable_0802C5F4
+{
+    u8 pad_00[0x64];
+    /* +64 */ u32 (*unk_64)(void * self, i32 a, u32 b);
+};
+
+struct UnkSelf_0802C5F4
+{
+    /* +00 */ GameObject * game_object;
+    STRUCT_PAD(0x04, 0x14);
+    /* +14 */ UnkMethodTable_0802C5F4 * unk_14;
+    STRUCT_PAD(0x18, 0x38);
+    /* +38 */ Farmer * unk_38;
+    /* +3C */ u8 unk_3C;
+    /* +3D */ u8 unk_3D;
+};
+
+EC bool func_08008CD8(void * entity);
+EC void func_08008B74(void * entity, u16 value);
+EC void func_0802A2A4(Unk_0802A2A4 * self);
+EC u32 func_080258A4(UnkSelf_0802C5F4 * self);
+
+EC void func_0802C5F4(UnkSelf_0802C5F4 * self)
+{
+    self->unk_3C = 10;
+    self->unk_3D = 20;
+
+    func_0802A2A4((Unk_0802A2A4 *)self);
+
+    void ** vtable = *(void ***)self->game_object;
+    UnkEntityList_0802C5F4 * list =
+        ((UnkEntityList_0802C5F4 * (*)(GameObject *)) * (void **)((char *)vtable + 0x14C))(self->game_object);
+
+    void ** it = list->begin;
+    void ** end = list->end;
+    void * entity;
+
+    if (it != end)
+    {
+        do
+        {
+            if (func_08008CD8(*it))
+            {
+                it++;
+            }
+            else
+            {
+                entity = *it;
+                goto call;
+            }
+        } while (it != end);
+    }
+
+    entity = end[-1];
+
+call:
+    func_08008B74(entity, 0xBC);
+
+    Farmer * farmer = self->unk_38;
+    Tool tool = func_0800E530(*farmer, farmer->unk_5C.GetTool());
+
+    if (tool.GetId() == 0x4D)
+        self->unk_14->unk_64(self, -2, func_080258A4(self));
+    else
+        self->unk_14->unk_64(self, 0, func_080258A4(self));
+}
+// Merging note: layout-identical to EntityList (src/code_entities.cc:66);
+// replace with EntityList when merging.
+struct UnkEntityList_0802C69C
+{
+    /* +00 */ void ** begin;
+    /* +04 */ void ** end;
+};
+
+// The class is not modelled yet; it keeps its game object at +00 and the three
+// interaction counters at +40..+42.
+struct UnkSelf_0802C69C
+{
+    /* +00 */ void * game_object;
+    /* +04 */ STRUCT_PAD(0x04, 0x40);
+    /* +40 */ u8 unk_40;
+    /* +41 */ u8 unk_41;
+    /* +42 */ u8 unk_42;
+};
+
+EC bool func_08008CD8(void * entity);
+EC void func_08008B74(void * entity, u16 value);
+
+EC void func_0802C69C(UnkSelf_0802C69C * self)
+{
+    if (self->unk_41 != 0 && self->unk_40 < self->unk_41 - 1)
+    {
+        self->unk_42++;
+
+        if (self->unk_42 == 20)
+        {
+            self->unk_42 = 0;
+            self->unk_40++;
+
+            if (self->unk_40 == 5)
+            {
+                void ** vtable = *(void ***)self->game_object;
+                UnkEntityList_0802C69C * list =
+                    ((UnkEntityList_0802C69C * (*)(void *)) * (void **)((char *)vtable + 0x14C))(self->game_object);
+
+                void ** it = list->begin;
+                void ** end = list->end;
+
+                void * entity;
+
+                if (it != end)
+                {
+                    do
+                    {
+                        if (func_08008CD8(*it))
+                        {
+                            it++;
+                        }
+                        else
+                        {
+                            entity = *it;
+                            goto call;
+                        }
+                    } while (it != end);
+                }
+
+                entity = end[-1];
+
+            call:
+                func_08008B74(entity, 0xB8);
+            }
+        }
+    }
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_0802C718\n"
@@ -23160,203 +22117,165 @@ asm(".syntax unified\n"
     "bx r0\n"
     ".align 2, 0\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802D5D8\n"
-    ".thumb_func\n"
-    "func_0802D5D8:\n"
-    "push {r4, r5, lr}\n"
-    "adds r4, r0, #0\n"
-    "movs r5, #0\n"
-    "cmp r1, #0\n"
-    "beq .L0802D850\n"
-    "ldrh r5, [r1, #4]\n"
-    ".L0802D850:\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0xc3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .L0802D862\n"
-    "ldr r0, .L0802D88C @ =0x000003F3\n"
-    "ands r0, r5\n"
-    "cmp r0, #0\n"
-    "beq .L0802D8E2\n"
-    ".L0802D862:\n"
-    "adds r0, r4, #0\n"
-    "bl func_0803215C\n"
-    "adds r1, r4, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0x18\n"
-    "strb r0, [r1]\n"
-    "movs r0, #0x20\n"
-    "ands r0, r5\n"
-    "cmp r0, #0\n"
-    "beq .L0802D890\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #2\n"
-    "beq .L0802D8E2\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #2\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    "b .L0802D8E2\n"
-    ".align 2, 0\n"
-    ".L0802D88C: .4byte 0x000003F3\n"
-    ".L0802D890:\n"
-    "movs r0, #0x10\n"
-    "ands r0, r5\n"
-    "cmp r0, #0\n"
-    "beq .L0802D8AC\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #3\n"
-    "beq .L0802D8E2\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #3\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    "b .L0802D8E2\n"
-    ".L0802D8AC:\n"
-    "movs r0, #0x40\n"
-    "ands r0, r5\n"
-    "cmp r0, #0\n"
-    "beq .L0802D8C8\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #1\n"
-    "beq .L0802D8E2\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #1\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    "b .L0802D8E2\n"
-    ".L0802D8C8:\n"
-    "movs r0, #0x80\n"
-    "ands r5, r0\n"
-    "cmp r5, #0\n"
-    "beq .L0802D8E2\n"
-    "adds r0, r4, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .L0802D8E2\n"
-    "adds r0, r4, #0\n"
-    "movs r1, #0\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    ".L0802D8E2:\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802D67C\n"
-    ".thumb_func\n"
-    "func_0802D67C:\n"
-    "push {r4, r5, lr}\n"
-    "sub sp, #0xc\n"
-    "adds r5, r0, #0\n"
-    "movs r3, #0\n"
-    "str r3, [sp, #8]\n"
-    "movs r4, #0\n"
-    "cmp r1, #0\n"
-    "beq .L0802D900\n"
-    "ldrh r3, [r1]\n"
-    "ldrh r0, [r1, #4]\n"
-    "str r0, [sp, #8]\n"
-    "ldrh r4, [r1, #8]\n"
-    ".L0802D900:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0xc3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .L0802D914\n"
-    "adds r1, r5, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "b .L0802D9A4\n"
-    ".L0802D914:\n"
-    "lsls r0, r3, #0x1e\n"
-    "lsrs r2, r0, #0x1f\n"
-    "lsls r0, r3, #0x16\n"
-    "lsrs r0, r0, #0x1f\n"
-    "orrs r2, r0\n"
-    "cmp r2, #0\n"
-    "beq .L0802D99E\n"
-    "lsls r1, r4, #0x19\n"
-    "lsrs r1, r1, #0x1f\n"
-    "lsls r0, r4, #0x1a\n"
-    "lsrs r0, r0, #0x1f\n"
-    "orrs r1, r0\n"
-    "cmp r1, #0\n"
-    "beq .L0802D93A\n"
-    "adds r0, r5, #0\n"
-    "movs r1, #1\n"
-    "bl func_080257D4\n"
-    "b .L0802D9A4\n"
-    ".L0802D93A:\n"
-    "lsls r2, r4, #0x18\n"
-    "lsrs r2, r2, #0x1f\n"
-    "lsls r0, r4, #0x1b\n"
-    "lsrs r0, r0, #0x1f\n"
-    "orrs r2, r0\n"
-    "ldr r1, [sp, #8]\n"
-    "lsls r0, r1, #0x1e\n"
-    "lsrs r0, r0, #0x1f\n"
-    "orrs r0, r2\n"
-    "lsls r1, r1, #0x16\n"
-    "lsrs r4, r1, #0x1f\n"
-    "orrs r4, r0\n"
-    "cmp r4, #0\n"
-    "beq .L0802D960\n"
-    "adds r0, r5, #0\n"
-    "movs r1, #0\n"
-    "bl func_080257D4\n"
-    "b .L0802D9A4\n"
-    ".L0802D960:\n"
-    "add r1, sp, #8\n"
-    "ldrb r0, [r1]\n"
-    "movs r3, #1\n"
-    "adds r2, r3, #0\n"
-    "ands r2, r0\n"
-    "cmp r2, #0\n"
-    "beq .L0802D994\n"
-    "ldr r0, [r5]\n"
-    "ldr r2, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r2, r2, r1\n"
-    "ldr r1, .L0802D990 @ =0x000003CE\n"
-    "str r1, [sp]\n"
-    "str r4, [sp, #4]\n"
-    "ldr r3, [r2]\n"
-    "mov r1, sp\n"
-    "movs r2, #0\n"
-    "bl _call_via_r3\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x3c\n"
-    "strb r4, [r0]\n"
-    "b .L0802D9A4\n"
-    ".align 2, 0\n"
-    ".L0802D990: .4byte 0x000003CE\n"
-    ".L0802D994:\n"
-    "ldrb r1, [r1, #1]\n"
-    "adds r0, r3, #0\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .L0802D9A4\n"
-    ".L0802D99E:\n"
-    "adds r0, r5, #0\n"
-    "adds r0, #0x3c\n"
-    "strb r2, [r0]\n"
-    ".L0802D9A4:\n"
-    "add sp, #0xc\n"
-    "pop {r4, r5}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".syntax divided\n");
+// 0x0802D5D8 — 干净版（逐字节 MATCH；钉桩版见 ../f_0802D5D8.cc）
+//
+// 方向键 → facing 的映射：0x20=左→2、0x10=右→3、0x40=上→1、0x80=下→0，
+// 0x3F3 是「有任意输入」的掩码（含 A/B/L/R 位）。
+// 第二参数允许为 null（`movs r5,#0 / cmp r1,#0 / beq` 的空指针保护）。
+
+struct Entity_080E64C8;
+
+struct Unk_0802D5D8_Arg
+{
+    /* +00 */ u32 unk_00;
+    /* +04 */ u16 unk_04;
+};
+
+struct Entity_0802D5D8 : public AActorEntity
+{
+    Entity_0802D5D8(GameObject * game_object, ActorLocation const & location, u32 arg_2, u32 arg_3);
+
+    /* +30 */ STRUCT_PAD(0x30, 0x3C);
+    /* +3C */ u8 unk_3C;
+    /* +3D */ STRUCT_PAD(0x3D, 0xC3);
+    /* +C3 */ u8 unk_C3;
+};
+
+// 已有的声明签名（src/code_entities.cc），这里照抄，调用处强转
+EC void func_0803215C(Entity_080E64C8 * a);
+
+EC void func_0802D5D8(Entity_0802D5D8 * self, Unk_0802D5D8_Arg * arg)
+{
+    u32 v = 0;
+
+    if (arg != 0)
+        v = arg->unk_04;
+
+    if (self->unk_C3 != 0 || (v & 0x3F3) != 0)
+    {
+        func_0803215C((Entity_080E64C8 *)self);
+
+        self->unk_3C = 0x18;
+
+        if (v & 0x20)
+        {
+            if (self->facing != 2)
+                self->SetAnimFacing(2);
+        }
+        else if (v & 0x10)
+        {
+            if (self->facing != 3)
+                self->SetAnimFacing(3);
+        }
+        else if (v & 0x40)
+        {
+            if (self->facing != 1)
+                self->SetAnimFacing(1);
+        }
+        else if (v & 0x80)
+        {
+            if (self->facing != 0)
+                self->SetAnimFacing(0);
+        }
+    }
+}
+// 0x0802D67C（0xC4）—— 干净版（逐字节 MATCH；钉桩版见 ../f_0802D67C.cc）
+//
+// 形状要点：
+//   * v 的四项 OR 必须拆成**三个独立临时变量**（v1/v2/v3）。每项是独立伪寄存器，
+//     `orrs` 的目标寄存器因此逐级迁移 r2 -> r0 -> r4，与 ROM 完全一致；
+//     写成单个 `u32 v = a|b|c|d;` 会让 gcc 从第一条起就把累加器钉在 r4，
+//     并把 `b` 挤到 r6（push / movs / ldrh 全部错位）。
+//   * `b` 在 v1 处死亡，v3 的最终 OR 直接复用 r4 —— 这就是 ROM 里 b/v 共用 r4 的来源。
+//   * self+0 是 game_object，+0x140 是**虚调用**（`*(void***)game_object` 取 vtable 再 +0x140）。
+//   * 第一个测试是正问 `if (ap[0] & 1)`，其后的 `if (ap[1] & 1)`；两处都按字节取。
+//   * self 类型直接复用文件里已有的 `Entity_0802D5D8`（+3C unk_3C / +C3 unk_C3 同布局）。
+
+struct Unk_0802D67C_Arg
+{
+    /* +0 */ u16 unk_00;
+    STRUCT_PAD(0x02, 0x04);
+    /* +4 */ u16 unk_04;
+    STRUCT_PAD(0x06, 0x08);
+    /* +8 */ u16 unk_08;
+};
+
+struct UnkLoc_0802D67C
+{
+    /* +0 */ u32 unk_00;
+    /* +4 */ u32 unk_04;
+    /* +8 */ u32 unk_08;
+};
+
+struct UnkSelf_080257D4;
+EC void func_080257D4(UnkSelf_080257D4 * self, u8 arg);
+
+typedef void (*Fn140_0802D67C)(void *, UnkLoc_0802D67C *, u32);
+
+EC void func_0802D67C(Entity_0802D5D8 * self, Unk_0802D67C_Arg * arg)
+{
+    UnkLoc_0802D67C loc;
+    u32 c = 0;
+
+    loc.unk_08 = 0;
+
+    u32 b = 0;
+
+    if (arg != 0)
+    {
+        c = arg->unk_00;
+        loc.unk_08 = arg->unk_04;
+        b = arg->unk_08;
+    }
+
+    if (self->unk_C3 != 0)
+    {
+        self->unk_3C = 0;
+        return;
+    }
+
+    if (((c << 30) >> 31) | ((c << 22) >> 31))
+    {
+        if (((b << 25) >> 31) | ((b << 26) >> 31))
+        {
+            func_080257D4((UnkSelf_080257D4 *)self, 1);
+            return;
+        }
+
+        u32 v1 = ((b << 24) >> 31) | ((b << 27) >> 31);
+        u32 v2 = ((loc.unk_08 << 30) >> 31) | v1;
+        u32 v3 = ((loc.unk_08 << 22) >> 31) | v2;
+
+        if (v3 != 0)
+        {
+            func_080257D4((UnkSelf_080257D4 *)self, 0);
+            return;
+        }
+
+        u8 * ap = (u8 *)&loc.unk_08;
+
+        if (ap[0] & 1)
+        {
+            Fn140_0802D67C * slot =
+                (Fn140_0802D67C *)((char *)*(void ***)self->game_object + 0x140);
+
+            loc.unk_00 = 0x3CE;
+            loc.unk_04 = v3;
+
+            (*slot)(self->game_object, &loc, 0);
+
+            self->unk_3C = v3;
+            return;
+        }
+
+        if (ap[1] & 1)
+            self->unk_3C = 0;
+
+        return;
+    }
+
+    self->unk_3C = 0;
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_0802D740\n"
@@ -24003,325 +22922,303 @@ asm(".syntax unified\n"
     "pop {r0}\n"
     "bx r0\n"
     ".syntax divided\n");
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_0802DC28\n"
-    ".thumb_func\n"
-    "func_0802DC28:\n"
-    "push {r4, r5, r6, lr}\n"
-    "sub sp, #0x10\n"
-    "adds r6, r0, #0\n"
-    "movs r2, #0\n"
-    "str r2, [sp, #4]\n"
-    "cmp r1, #0\n"
-    "beq .L0802DEA8\n"
-    "ldrh r2, [r1]\n"
-    "ldrh r0, [r1, #4]\n"
-    "str r0, [sp, #4]\n"
-    ".L0802DEA8:\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0xc3\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "beq .L0802DEB4\n"
-    "b .L0802E0AE\n"
-    ".L0802DEB4:\n"
-    "movs r5, #2\n"
-    "ands r2, r5\n"
-    "lsls r0, r2, #0x18\n"
-    "lsrs r4, r0, #0x18\n"
-    "cmp r4, #0\n"
-    "bne .L0802DEC2\n"
-    "b .L0802E0B8\n"
-    ".L0802DEC2:\n"
-    "ldr r0, [r6, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F170\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802DED6\n"
-    "adds r0, r6, #0\n"
-    "bl func_0802C69C\n"
-    ".L0802DED6:\n"
-    "ldr r2, [sp, #4]\n"
-    "lsls r1, r2, #0x19\n"
-    "lsrs r1, r1, #0x1f\n"
-    "lsls r0, r2, #0x18\n"
-    "lsrs r0, r0, #0x1f\n"
-    "orrs r1, r0\n"
-    "lsls r0, r2, #0x1a\n"
-    "lsrs r0, r0, #0x1f\n"
-    "orrs r0, r1\n"
-    "lsls r2, r2, #0x1b\n"
-    "lsrs r2, r2, #0x1f\n"
-    "orrs r2, r0\n"
-    "cmp r2, #0\n"
-    "beq .L0802DF70\n"
-    "add r0, sp, #4\n"
-    "ldrb r1, [r0]\n"
-    "movs r0, #0x20\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .L0802DF14\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #2\n"
-    "bne .L0802DF0A\n"
-    "b .L0802E0F2\n"
-    ".L0802DF0A:\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #2\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    "b .L0802E0F2\n"
-    ".L0802DF14:\n"
-    "movs r0, #0x10\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .L0802DF32\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #3\n"
-    "bne .L0802DF28\n"
-    "b .L0802E0F2\n"
-    ".L0802DF28:\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #3\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    "b .L0802E0F2\n"
-    ".L0802DF32:\n"
-    "movs r0, #0x40\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .L0802DF50\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #1\n"
-    "bne .L0802DF46\n"
-    "b .L0802E0F2\n"
-    ".L0802DF46:\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #1\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    "b .L0802E0F2\n"
-    ".L0802DF50:\n"
-    "movs r0, #0x80\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "bne .L0802DF5A\n"
-    "b .L0802E0F2\n"
-    ".L0802DF5A:\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x20\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0\n"
-    "bne .L0802DF66\n"
-    "b .L0802E0F2\n"
-    ".L0802DF66:\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #0\n"
-    "bl SetAnimFacing__12AActorEntityUi\n"
-    "b .L0802E0F2\n"
-    ".L0802DF70:\n"
-    "add r1, sp, #4\n"
-    "ldrb r3, [r1, #1]\n"
-    "movs r0, #1\n"
-    "adds r4, r0, #0\n"
-    "ands r4, r3\n"
-    "cmp r4, #0\n"
-    "beq .L0802DF86\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x3c\n"
-    "strb r2, [r0]\n"
-    "b .L0802E0F2\n"
-    ".L0802DF86:\n"
-    "ldrb r1, [r1]\n"
-    "ands r0, r1\n"
-    "cmp r0, #0\n"
-    "beq .L0802DFB0\n"
-    "ldr r0, [r6]\n"
-    "ldr r3, [r0]\n"
-    "movs r1, #0xa0\n"
-    "lsls r1, r1, #1\n"
-    "adds r3, r3, r1\n"
-    "add r1, sp, #8\n"
-    "ldr r2, .L0802DFAC @ =0x000003CE\n"
-    "str r2, [sp, #8]\n"
-    "str r4, [r1, #4]\n"
-    "ldr r3, [r3]\n"
-    "movs r2, #0\n"
-    "bl _call_via_r3\n"
-    "b .L0802E0D8\n"
-    ".align 2, 0\n"
-    ".L0802DFAC: .4byte 0x000003CE\n"
-    ".L0802DFB0:\n"
-    "adds r0, r5, #0\n"
-    "ands r0, r3\n"
-    "cmp r0, #0\n"
-    "bne .L0802DFBA\n"
-    "b .L0802E0F2\n"
-    ".L0802DFBA:\n"
-    "ldr r0, [r6, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F170\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802DFD6\n"
-    "adds r0, r6, #0\n"
-    "movs r1, #0\n"
-    "bl func_080257D4\n"
-    "b .L0802E0F2\n"
-    ".L0802DFD2:\n"
-    "ldr r0, [r4]\n"
-    "b .L0802E056\n"
-    ".L0802DFD6:\n"
-    "ldr r0, [r6, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F368\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L0802E0AE\n"
-    "ldr r0, [r6, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F1E4\n"
-    "cmp r0, #0\n"
-    "bne .L0802E0AE\n"
-    "ldr r1, [r6, #0x38]\n"
-    "adds r1, #0x54\n"
-    "mov r0, sp\n"
-    "bl func_0800F1EC\n"
-    "ldr r5, [r6, #0x14]\n"
-    "mov r0, sp\n"
-    "bl GetStaminaGain__C4Food\n"
-    "adds r4, r0, #0\n"
-    "mov r0, sp\n"
-    "bl GetFatigueGain__C4Food\n"
-    "adds r2, r0, #0\n"
-    "ldr r3, [r5, #0x64]\n"
-    "adds r0, r6, #0\n"
-    "adds r1, r4, #0\n"
-    "bl _call_via_r3\n"
-    "mov r0, sp\n"
-    "bl IsDrink__C4Food\n"
-    "cmp r0, #0\n"
-    "bne .L0802E062\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0xf\n"
-    "strb r0, [r1]\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L0802E052\n"
-    ".L0802E040:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802DFD2\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L0802E040\n"
-    ".L0802E052:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L0802E056:\n"
-    "movs r1, #0x65\n"
-    "bl func_08008B74\n"
-    "b .L0802E09E\n"
-    ".L0802E05E:\n"
-    "ldr r0, [r4]\n"
-    "b .L0802E098\n"
-    ".L0802E062:\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0x10\n"
-    "strb r0, [r1]\n"
-    "ldr r0, [r6]\n"
-    "ldr r1, [r0]\n"
-    "movs r2, #0xa6\n"
-    "lsls r2, r2, #1\n"
-    "adds r1, r1, r2\n"
-    "ldr r1, [r1]\n"
-    "bl _call_via_r1\n"
-    "ldr r4, [r0]\n"
-    "ldr r5, [r0, #4]\n"
-    "cmp r4, r5\n"
-    "beq .L0802E094\n"
-    ".L0802E082:\n"
-    "ldr r0, [r4]\n"
-    "bl func_08008CD8\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "beq .L0802E05E\n"
-    "adds r4, #4\n"
-    "cmp r4, r5\n"
-    "bne .L0802E082\n"
-    ".L0802E094:\n"
-    "subs r0, r5, #4\n"
-    "ldr r0, [r0]\n"
-    ".L0802E098:\n"
-    "movs r1, #0x66\n"
-    "bl func_08008B74\n"
-    ".L0802E09E:\n"
-    "adds r0, r6, #0\n"
-    "bl func_0802A56C\n"
-    "ldr r0, [r6, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F370\n"
-    "b .L0802E0F2\n"
-    ".L0802E0AE:\n"
-    "adds r1, r6, #0\n"
-    "adds r1, #0x3c\n"
-    "movs r0, #0\n"
-    "strb r0, [r1]\n"
-    "b .L0802E0F2\n"
-    ".L0802E0B8:\n"
-    "ldr r0, [r6, #0x38]\n"
-    "adds r0, #0x54\n"
-    "bl func_0800F170\n"
-    "lsls r0, r0, #0x18\n"
-    "cmp r0, #0\n"
-    "bne .L0802E0CE\n"
-    "adds r0, r6, #0\n"
-    "bl func_08025634\n"
-    "b .L0802E0F2\n"
-    ".L0802E0CE:\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x3f\n"
-    "ldrb r0, [r0]\n"
-    "cmp r0, #0xf\n"
-    "bne .L0802E0E0\n"
-    ".L0802E0D8:\n"
-    "adds r0, r6, #0\n"
-    "adds r0, #0x3c\n"
-    "strb r4, [r0]\n"
-    "b .L0802E0F2\n"
-    ".L0802E0E0:\n"
-    "cmp r0, #0xe\n"
-    "bne .L0802E0EC\n"
-    "adds r0, r6, #0\n"
-    "bl func_0802C5F4\n"
-    "b .L0802E0F2\n"
-    ".L0802E0EC:\n"
-    "adds r0, r6, #0\n"
-    "bl func_0802C074\n"
-    ".L0802E0F2:\n"
-    "add sp, #0x10\n"
-    "pop {r4, r5, r6}\n"
-    "pop {r0}\n"
-    "bx r0\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
+// CN 0x0802DC28（0x268 = 616 字节，含尾部 2 字节对齐填充）—— 干净版
+// （钉桩版逐字节 MATCH，见 ../f_0802DC28.cc）
+//
+// 实体动作处理器族的一员（兄弟：0802D5D8 / 0802D67C / 0802D740 / 0802D984）。
+// 语义按 arg->unk_00 的 bit1 分流：
+//   * bit1 == 0：看手里拿的东西 —— 空手 → func_08025634；否则按 +0x3F 的
+//     15/14/其它 分别清状态 / func_0802C5F4 / func_0802C074。
+//   * bit1 != 0：先吃东西（HeldItem::GetFood → vt[0x64] → IsDrink），
+//     再按方向位 0x10/0x20/0x40/0x80 设 facing；否则按 arg->unk_04 的
+//     bit0/bit8/bit9 分别清状态 / 调 game_object 的 vt[0x140] / 走「吃食物」
+//     完整流程（消耗一份食物：置状态 15/16、遍历实体表 0x14C、
+//     func_08008B74(entity, 101/102)、func_0802A56C、清空 HeldItem）。
+//
+// 形状要点（都是实测出来的，别改）：
+//   * `u8 m;` 这个**掩码变量**是关键：`m = 2; x = c & m;` 再在第二处用
+//     `ap[1] & m`。写成两处字面量 2 会让 gcc 把常量重新物化到 r0，
+//     与 ROM 的「一次 movs r5,#2 后全程复用」差 3 条指令。`u32 m` 会
+//     被塞进 r7 并把整个后段寄存器轮换，只有 `u8 m` 落到 r5。
+//   * `if (x == 0) goto elsebody;` + 把 `zero:` 放在主块之后、else 块之前，
+//     才能得到 ROM 的块序「主块 / 清状态块 / else 块」。写成 if-else 会把
+//     else 块排在清状态块前面（整体差 12 字节位移）。
+//   * 三处 `self->unk_3C = 0` 必须共用 `zero:` 标签，跨块合并成一条。
+//   * 里层 `Moved`/掩码那处必须用 `u8 t = ap[1] & 1;`，并让 `loc.unk_04`
+//     与 `self->unk_3C` 都写 `t`（ROM 里两处都是 `strb r4`）。
+//   * `loc` 的写入必须走显式指针 `UnkLoc *ploc = &loc;`，且 `ploc` 的声明
+//     放在 `slot` 之后 —— 才会出现 ROM 的 `add r1,sp,#8` 在常量装载之前。
+//   * 0x14C 实体表遍历必须按 src 里 func_08025564/080255CC 的写法（do/while
+//     + goto + `entity = end[-1]`），且 101/102 两条路径各写一遍（ROM 里是
+//     两份完整的遍历，共享尾部在 0x802DE32）。
+//   * `EntityList` 已在 src/code_entities.cc 定义，这里不重复定义。
+
+
+
+struct Unk_0802DC28_Arg
+{
+    /* +00 */ u16 unk_00;
+    STRUCT_PAD(0x02, 0x04);
+    /* +04 */ u16 unk_04;
+    STRUCT_PAD(0x06, 0x08);
+    /* +08 */ u16 unk_08;
+};
+
+struct UnkLoc_0802DC28
+{
+    /* +00 */ u32 unk_00;
+    /* +04 */ u32 unk_04;
+};
+
+struct Unk_0802DC28_Vt
+{
+    STRUCT_PAD(0x00, 0x64);
+    /* +64 */ void (*unk_64)(void * self, u32 a, u32 b);
+};
+
+typedef void (*Fn140_0802DC28)(void *, UnkLoc_0802DC28 *, u32);
+
+struct Unk_0802DC28_Self
+{
+    /* +00 */ GameObject * game_object;
+    STRUCT_PAD(0x04, 0x14);
+    /* +14 */ Unk_0802DC28_Vt * unk_14;
+    STRUCT_PAD(0x18, 0x20);
+    /* +20 */ u8 unk_20;
+    STRUCT_PAD(0x21, 0x38);
+    /* +38 */ Farmer * farmer;
+    /* +3C */ u8 unk_3C;
+    STRUCT_PAD(0x3D, 0x3F);
+    /* +3F */ u8 unk_3F;
+    STRUCT_PAD(0x40, 0xC3);
+    /* +C3 */ u8 unk_C3;
+};
+
+// 已有声明的照抄（src/code_entities.cc），避免 integ 报声明冲突。
+// 签名与文件里不一致的（func_0800F170 / F1E4 / F370 / 0802C074 / C5F4 /
+// C69C / 08025634 / 080257D4）用 asm 别名绕开。
+EC u32 GetStaminaGain__C4Food(Food const * self);
+EC u32 GetFatigueGain__C4Food(Food const * self);
+EC u32 IsDrink__C4Food(Food * self);
+EC bool func_0800F368(HeldItem const * self);
+EC Food func_0800F1EC(HeldItem const * self);
+EC void func_0802A56C(void * self);
+EC bool func_08008CD8(void * entity);
+EC void func_08008B74(void * entity, u16 value);
+EC void SetAnimFacing__12AActorEntityUi(void * self, u32 arg);
+EC bool c_0800F170(HeldItem const * self) asm("func_0800F170");
+EC HeldItem::Kind c_0800F1E4(HeldItem const * self) asm("func_0800F1E4");
+EC void c_0800F370(HeldItem * self) asm("func_0800F370");
+EC void c_0802C074(void * self) asm("func_0802C074");
+EC void c_0802C5F4(void * self) asm("func_0802C5F4");
+EC void c_0802C69C(void * self) asm("func_0802C69C");
+EC void c_08025634(void * self) asm("func_08025634");
+EC void c_080257D4(void * self, u8 arg) asm("func_080257D4");
+
+EC void func_0802DC28(Unk_0802DC28_Self * self, Unk_0802DC28_Arg * arg)
+{
+    u32 c = 0;
+    u32 d = 0;
+    u8 m;
+    u8 x;
+    UnkLoc_0802DC28 loc;
+
+    if (arg != 0)
+    {
+        c = arg->unk_00;
+        d = arg->unk_04;
+    }
+
+    if (self->unk_C3 != 0)
+        goto zero;
+
+    m = 2;
+    x = c & m;
+
+    if (x == 0)
+        goto elsebody;
+
+    {
+        if (c_0800F170(&self->farmer->unk_54))
+            c_0802C69C(self);
+
+        u32 v1 = ((d << 25) >> 31) | ((d << 24) >> 31);
+        u32 v2 = ((d << 26) >> 31) | v1;
+        u32 v3 = ((d << 27) >> 31) | v2;
+
+        if (v3 != 0)
+        {
+            u8 * ap = (u8 *)&d;
+
+            if (ap[0] & 0x20)
+            {
+                if (self->unk_20 != 2)
+                    SetAnimFacing__12AActorEntityUi(self, 2);
+                return;
+            }
+
+            if (ap[0] & 0x10)
+            {
+                if (self->unk_20 != 3)
+                    SetAnimFacing__12AActorEntityUi(self, 3);
+                return;
+            }
+
+            if (ap[0] & 0x40)
+            {
+                if (self->unk_20 != 1)
+                    SetAnimFacing__12AActorEntityUi(self, 1);
+                return;
+            }
+
+            if (ap[0] & 0x80)
+            {
+                if (self->unk_20 != 0)
+                    SetAnimFacing__12AActorEntityUi(self, 0);
+            }
+
+            return;
+        }
+
+        u8 * ap = (u8 *)&d;
+        u8 t = ap[1] & 1;
+
+        if (t)
+        {
+            self->unk_3C = 0;
+            return;
+        }
+
+        if (ap[0] & 1)
+        {
+            Fn140_0802DC28 * slot =
+                (Fn140_0802DC28 *)((char *)*(void ***)self->game_object + 0x140);
+
+            UnkLoc_0802DC28 *ploc = &loc;
+
+            ploc->unk_00 = 0x3CE;
+            ploc->unk_04 = t;
+
+            (*slot)(self->game_object, ploc, 0);
+
+            self->unk_3C = t;
+            return;
+        }
+
+        if (ap[1] & m)
+        {
+            if (c_0800F170(&self->farmer->unk_54))
+            {
+                c_080257D4(self, 0);
+                return;
+            }
+
+            if (func_0800F368(&self->farmer->unk_54))
+                goto zero;
+
+            if (c_0800F1E4(&self->farmer->unk_54) != 0)
+                goto zero;
+
+            Food food = func_0800F1EC(&self->farmer->unk_54);
+
+            Unk_0802DC28_Vt * vt = self->unk_14;
+            u32 sta = GetStaminaGain__C4Food(&food);
+            u32 fat = GetFatigueGain__C4Food(&food);
+
+            vt->unk_64(self, sta, fat);
+
+            if (IsDrink__C4Food(&food) == 0)
+            {
+                self->unk_3C = 15;
+
+                EntityList * list =
+                    ((EntityList * (*)(GameObject *)) * (void **)((char *)*(void ***)self->game_object + 0x14C))(self->game_object);
+
+                void ** it = list->begin;
+                void ** end = list->end;
+
+                void * entity;
+
+                if (it != end)
+                {
+                    do
+                    {
+                        if (func_08008CD8(*it))
+                        {
+                            it++;
+                        }
+                        else
+                        {
+                            entity = *it;
+                            goto call1;
+                        }
+                    } while (it != end);
+                }
+
+                entity = end[-1];
+
+            call1:
+                func_08008B74(entity, 101);
+            }
+            else
+            {
+                self->unk_3C = 16;
+
+                EntityList * list =
+                    ((EntityList * (*)(GameObject *)) * (void **)((char *)*(void ***)self->game_object + 0x14C))(self->game_object);
+
+                void ** it = list->begin;
+                void ** end = list->end;
+
+                void * entity;
+
+                if (it != end)
+                {
+                    do
+                    {
+                        if (func_08008CD8(*it))
+                        {
+                            it++;
+                        }
+                        else
+                        {
+                            entity = *it;
+                            goto call2;
+                        }
+                    } while (it != end);
+                }
+
+                entity = end[-1];
+
+            call2:
+                func_08008B74(entity, 102);
+            }
+
+            func_0802A56C(self);
+            c_0800F370(&self->farmer->unk_54);
+        }
+    }
+
+    return;
+
+zero:
+    self->unk_3C = 0;
+    return;
+
+elsebody:
+    if (!c_0800F170(&self->farmer->unk_54))
+    {
+        c_08025634(self);
+        return;
+    }
+
+    if (self->unk_3F == 15)
+        self->unk_3C = 0;
+    else if (self->unk_3F == 14)
+        c_0802C5F4(self);
+    else
+        c_0802C074(self);
+}
 asm(".syntax unified\n"
     ".align 2, 0\n"
     ".globl func_0802DE90\n"
@@ -32340,52 +31237,61 @@ asm(".syntax unified\n"
     ".byte 0x81, 0x80, 0x05, 0x32, 0xC2, 0x80, 0x70, 0x47\n"
     ".syntax divided\n");
 
-asm(".syntax unified\n"
-    ".align 2, 0\n"
-    ".globl func_08031E24\n"
-    ".thumb_func\n"
-    "func_08031E24:\n"
-    "push {r4, lr}\n"
-    "sub sp, #0x10\n"
-    "adds r4, r0, #0\n"
-    "adds r2, r1, #0\n"
-    "ldr r1, [r4]\n"
-    "mov r0, sp\n"
-    "ldr r3, [r1, #0xc]\n"
-    "adds r1, r4, #0\n"
-    "bl _call_via_r3\n"
-    "ldr r0, [sp]\n"
-    "ldr r1, [sp, #4]\n"
-    "str r0, [sp, #8]\n"
-    "str r1, [sp, #0xc]\n"
-    "add r2, sp, #8\n"
-    "movs r4, #0\n"
-    "movs r3, #0\n"
-    "ldr r0, [sp, #8]\n"
-    "movs r1, #0\n"
-    "cmp r0, #0\n"
-    "beq .L080320BC\n"
-    "ldrh r1, [r2, #4]\n"
-    ".L080320BC:\n"
-    "adds r2, r1, #0\n"
-    "cmp r4, r2\n"
-    "bhs .L080320D0\n"
-    "adds r1, r0, #0\n"
-    ".L080320C4:\n"
-    "ldrh r0, [r1, #2]\n"
-    "adds r4, r4, r0\n"
-    "adds r1, #4\n"
-    "adds r3, #1\n"
-    "cmp r3, r2\n"
-    "blo .L080320C4\n"
-    ".L080320D0:\n"
-    "adds r0, r4, #0\n"
-    "add sp, #0x10\n"
-    "pop {r4}\n"
-    "pop {r1}\n"
-    "bx r1\n"
-    ".align 2, 0\n"
-    ".syntax divided\n");
+// 0x08031E24 (0x4C) —— 逐字节 MATCH（除函数尾部 2 字节 00 00 对齐填充）
+//
+// 证据文件：../hits/hit_08031E24.cc
+//
+// 汇编骨架：
+//   s = self->unk_00->unk_0C(self, arg);      // 8 字节结构体返回，_call_via_r3
+//   t = s.ptr ? s.unk_04 : 0;  n = t;         // ★ 先 temp 再赋给 n 是关键
+//   for (i=0; i<n; i++) sum += p[i].unk_02;
+
+
+struct UnkRet
+{
+    /* +00 */ void * ptr;
+    /* +04 */ u16 unk_04;
+    /* +06 */ u16 unk_06;
+};
+
+struct UnkElem
+{
+    /* +00 */ u16 unk_00;
+    /* +02 */ u16 unk_02;
+};
+
+struct UnkVisitor
+{
+    STRUCT_PAD(0x00, 0x0C);
+    /* +0C */ UnkRet (*unk_0C)(void * self, u32 arg);
+};
+
+struct Unk_08031E24
+{
+    /* +00 */ UnkVisitor * unk_00;
+};
+
+EC u32 func_08031E24(Unk_08031E24 * self, u32 arg)
+{
+    UnkRet s;
+    s = self->unk_00->unk_0C(self, arg);
+
+    UnkRet & r = s;
+
+    u32 sum = 0;
+    u32 i = 0;
+    u32 t = r.ptr ? r.unk_04 : 0;
+    u32 n = t;
+    UnkElem * p = (UnkElem *)r.ptr;
+
+    while (i < n)
+    {
+        sum += p[i].unk_02;
+        i++;
+    }
+
+    return sum;
+}
 
 
 // ---------------------------------------------------------------------------
