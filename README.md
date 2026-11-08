@@ -287,170 +287,356 @@ func_08035114:
 ## 附录
 
 <details>
-<summary><b>代码区按地址分布（逐段，163 行）</b></summary>
+<summary><b>代码区按地址分布（逐段，336 行）</b></summary>
 
-代码区里**由源码生成**的段，按地址顺序列出。「状态」列：C++ = 已反编译，汇编 = 仍是汇编。
+代码区 `0x08000000–0x080E4E80` 全部 336 段，按地址顺序。
 
-| 起始地址 | 大小 | 来源 | 状态 |
-|---|---:|---|:---:|
-| `0x0800018C` | 340 | `src/main.cc` | C++ |
-| `0x080002E0` | 484 | `src/sram_proxy_1.cc` | C++ |
-| `0x080004C4` | 216 | `src/interrupt.cc` | C++ |
-| `0x0800059C` | 156 | `src/new.cc` | C++ |
-| `0x0800063C` | 432 | `src/sram_proxy_2.cc` | C++ |
-| `0x080007EC` | 64 | `src/scene.cc` | C++ |
-| `0x0800082C` | 232 | `src/scene_main.cc` | C++ |
-| `0x08000914` | 1104 | `asm/intro_scene_08000914.s` | 汇编（完成度 99%）|
-| `0x08000D64` | 184 | `src/intro_scene_08000D64.cc` | C++ |
-| `0x08000E1C` | 320 | `src/intro_scene_08000E1C.cc` | C++ |
-| `0x08000F5C` | 156 | `src/intro_scene_08000F5C.cc` | C++ |
-| `0x08000FF8` | 2528 | `asm/intro_scene_08000FF8.s` | 汇编 |
-| `0x080019D8` | 2824 | `asm/intro_scene_080019D8.s` | 汇编 |
-| `0x080024E0` | 4352 | `asm/intro_scene_080024E0.s` | 汇编 |
-| `0x080035E0` | 312 | `asm/intro_scene_080035E0.s` | 汇编 |
-| `0x08003718` | 36 | `src/intro_scene_iface.cc` | C++ |
-| `0x0800373C` | 48 | `src/intro_scene_iface.cc` | C++ |
-| `0x0800376C` | 60 | `src/intro_scene_iface.cc` | C++ |
-| `0x08007130` | 580 | `asm/hw_08007130.s` | 汇编 |
-| `0x08007374` | 9948 | `asm/hardware_cn.s` | 汇编 |
-| `0x08009A50` | 1348 | `src/farm.cc` | C++ |
-| `0x08009F94` | 4392 | `src/field.cc` | C++ |
-| `0x0800B0BC` | 528 | `src/shipping_bin.cc` | C++ |
-| `0x0800B2CC` | 884 | `src/tool_chest.cc` | C++ |
-| `0x0800B640` | 644 | `src/fridge.cc` | C++ |
-| `0x0800B8C4` | 636 | `src/shelf.cc` | C++ |
-| `0x0800BB40` | 248 | `src/record_player.cc` | C++ |
-| `0x0800BC38` | 536 | `src/code_0800BC58.cc` | C++ |
-| `0x0800BE50` | 1504 | `src/farm_house.cc` | C++ |
-| `0x0800C430` | 2412 | `src/coop.cc` | C++ |
-| `0x0800CD9C` | 3440 | `src/barn.cc` | C++ |
-| `0x0800DB0C` | 1976 | `src/item.cc` | C++ |
-| `0x0800E2C4` | 112 | `src/code_0800E2E4.cc` | C++ |
-| `0x0800E334` | 3224 | `src/farmer.cc` | C++ |
-| `0x0800EFCC` | 388 | `src/rucksack_item.cc` | C++ |
-| `0x0800F150` | 1028 | `src/held_item.cc` | C++ |
-| `0x0800F554` | 2584 | `src/rucksack.cc` | C++ |
-| `0x0800FF6C` | 192 | `asm/more_items.s` | 汇编 |
-| `0x0801002C` | 764 | `asm/game_scene_cn.s` | 汇编 |
-| `0x0801FB0C` | 672 | `src/entity.cc` | C++ |
-| `0x0801FDAC` | 72 | `src/code_entity_08020018.cc` | C++ |
-| `0x0801FDF4` | 576 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08020034` | 36 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08020058` | 520 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08020260` | 3136 | `src/code_entities/ce_08020260.s` | 汇编（完成度 96%）|
-| `0x08020EA0` | 5080 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08022278` | 976 | `src/code_entities/ce_08022278.s` | 汇编 |
-| `0x08022648` | 2892 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08023194` | 368 | `src/code_entities/ce_08023194.s` | 汇编 |
-| `0x08023304` | 660 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08023598` | 164 | `src/code_entities/ce_08023598.s` | 汇编 |
-| `0x0802363C` | 2068 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08023E50` | 360 | `src/code_entities/ce_08023E50.s` | 汇编 |
-| `0x08023FB8` | 1280 | `src/code_entities/code_entities.cc` | C++ |
-| `0x080244B8` | 592 | `src/code_entities/ce_080244B8.s` | 汇编 |
-| `0x08024708` | 860 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08024A64` | 840 | `src/code_entities/ce_08024A64.s` | 汇编 |
-| `0x08024DAC` | 852 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08025100` | 1124 | `src/code_entities/ce_08025100.s` | 汇编 |
-| `0x08025564` | 832 | `src/code_entities/code_entities.cc` | C++ |
-| `0x080258A4` | 808 | `src/code_entities/ce_080258A4.s` | 汇编 |
-| `0x08025BCC` | 1300 | `src/code_entities/code_entities.cc` | C++ |
-| `0x080260E0` | 11568 | `src/code_entities/ce_080260E0.s` | 汇编 |
-| `0x08028E10` | 88 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08028E68` | 2300 | `src/code_entities/ce_08028E68.s` | 汇编 |
-| `0x08029764` | 28 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08029780` | 2580 | `src/code_entities/ce_08029780.s` | 汇编 |
-| `0x0802A194` | 392 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802A31C` | 592 | `src/code_entities/ce_0802A31C.s` | 汇编 |
-| `0x0802A56C` | 8 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802A574` | 676 | `src/code_entities/ce_0802A574.s` | 汇编 |
-| `0x0802A818` | 424 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802A9C0` | 340 | `src/code_entities/ce_0802A9C0.s` | 汇编 |
-| `0x0802AB14` | 292 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802AC38` | 432 | `src/code_entities/ce_0802AC38.s` | 汇编 |
-| `0x0802ADE8` | 524 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802AFF4` | 340 | `src/code_entities/ce_0802AFF4.s` | 汇编 |
-| `0x0802B148` | 184 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802B200` | 1152 | `src/code_entities/ce_0802B200.s` | 汇编 |
-| `0x0802B680` | 392 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802B808` | 468 | `src/code_entities/ce_0802B808.s` | 汇编 |
-| `0x0802B9DC` | 924 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802BD78` | 760 | `src/code_entities/ce_0802BD78.s` | 汇编 |
-| `0x0802C070` | 4 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802C074` | 1408 | `src/code_entities/ce_0802C074.s` | 汇编 |
-| `0x0802C5F4` | 292 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802C718` | 3776 | `src/code_entities/ce_0802C718.s` | 汇编 |
-| `0x0802D5D8` | 360 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802D740` | 1256 | `src/code_entities/ce_0802D740.s` | 汇编 |
-| `0x0802DC28` | 616 | `src/code_entities/code_entities.cc` | C++ |
-| `0x0802DE90` | 16352 | `src/code_entities/code_entities.cc` | C++ |
-| `0x080321C0` | 10432 | `src/code_entities_080320DC/ce320DC.s` | 汇编 |
-| `0x08034A80` | 1684 | `src/npc_entity.cc` | C++ |
-| `0x08035114` | 21796 | `src/code_entities_08034CEC/` | 混合（151 C++ / 50 汇编）|
-| `0x0803EB08` | 2632 | `src/script_engine.cc` | C++ |
-| `0x08050AE8` | 48 | `src/window_a.cc` | C++ |
-| `0x08050BDC` | 12 | `src/window.cc` | C++ |
-| `0x08050BE8` | 60 | `src/window_b.cc` | C++ |
-| `0x080939E4` | 8 | `src/code_080939E4.cc` | C++ |
-| `0x08093E80` | 8 | `src/code_08093E80.cc` | C++ |
-| `0x08094180` | 8 | `src/code_08094180.cc` | C++ |
-| `0x080943C0` | 24 | `src/code_080943C0.cc` | C++ |
-| `0x0809AB3C` | 40 | `src/actor.cc` | C++ |
-| `0x0809AB64` | 512 | `src/animal.cc` | C++ |
-| `0x0809AD64` | 296 | `src/pet.cc` | C++ |
-| `0x0809AE8C` | 980 | `src/livestock.cc` | C++ |
-| `0x0809B260` | 428 | `src/barn_animal.cc` | C++ |
-| `0x0809B40C` | 508 | `src/dog.cc` | C++ |
-| `0x0809B608` | 148 | `src/horse.cc` | C++ |
-| `0x0809B69C` | 228 | `src/chicken.cc` | C++ |
-| `0x0809B780` | 332 | `src/cow.cc` | C++ |
-| `0x0809B8CC` | 340 | `src/sheep.cc` | C++ |
-| `0x0809BA20` | 184 | `src/code_actor_0809BFE8.cc` | C++ |
-| `0x0809BAD8` | 8756 | `asm/code_actor_0809BFE8_cn.s` | 汇编 |
-| `0x0809DD0C` | 388 | `src/npc.cc` | C++ |
-| `0x0809DE90` | 464 | `src/bachelorette.cc` | C++ |
-| `0x0809E060` | 476 | `src/harvest_sprite.cc` | C++ |
-| `0x080D0D4C` | 3100 | `src/m4a_1.cc` | C++ |
-| `0x080D1968` | 5528 | `src/m4a.cc` | C++ |
-| `0x080D2F00` | 48 | `asm/code_lib_syscall.s` | 汇编 |
-| `0x080D2F30` | 404 | `asm/code_lib_sram.s` | 汇编 |
-| `0x080D30C4` | 60 | `asm/call_via.s` | 汇编 |
-| `0x080D3100` | 632 | `asm/code_libc_string.s` | 汇编 |
+- **push** = 段内 `push {…,lr}`（`0xB5xx` 且 bit8 置位）的数量
+- 小函数为主的代码段 6~17 个/KB；大函数块会低到 1.8 个/KB（函数大、序言少）；已知数据区 0.7~0.9 个/KB
+- **状态**：C++ = 已反编译，汇编 = 仍是汇编，incbin = 原样搬运
 
+| 起始地址 | 大小 | push | 来源 | 状态 |
+|---|---:|---:|---|:---:|
+| `0x08000000` | 192 | 0 | `cn_fill_000` | incbin |
+| `0x080000C0` | 204 | 0 | `cn_fill_001` | incbin·混合 |
+| `0x0800018C` | 340 | 2 | `src/main.cc` | C++ |
+| `0x080002E0` | 484 | 7 | `src/sram_proxy_1.cc` | C++ |
+| `0x080004C4` | 216 | 9 | `src/interrupt.cc` | C++ |
+| `0x0800059C` | 156 | 9 | `src/new.cc` | C++ |
+| `0x08000638` | 4 | 0 | `cn_fill_006` | incbin |
+| `0x0800063C` | 432 | 6 | `src/sram_proxy_2.cc` | C++ |
+| `0x080007EC` | 64 | 2 | `src/scene.cc` | C++ |
+| `0x0800082C` | 232 | 1 | `src/scene_main.cc` | C++ |
+| `0x08000914` | 1104 | 1 | `asm/intro_scene_08000914.s` | 汇编 |
+| `0x08000D64` | 184 | 1 | `src/intro_scene_08000D64.cc` | C++ |
+| `0x08000E1C` | 320 | 1 | `src/intro_scene_08000E1C.cc` | C++ |
+| `0x08000F5C` | 156 | 1 | `src/intro_scene_08000F5C.cc` | C++ |
+| `0x08000FF8` | 2528 | 1 | `asm/intro_scene_08000FF8.s` | 汇编 |
+| `0x080019D8` | 2824 | 1 | `asm/intro_scene_080019D8.s` | 汇编 |
+| `0x080024E0` | 4352 | 1 | `asm/intro_scene_080024E0.s` | 汇编 |
+| `0x080035E0` | 312 | 1 | `asm/intro_scene_080035E0.s` | 汇编 |
+| `0x08003718` | 144 | 3 | `src/intro_scene_iface.cc` | C++ |
+| `0x080037A8` | 14728 | 45 | `cn_fill_011` | incbin |
+| `0x08007130` | 580 | 3 | `asm/hw_08007130.s` | 汇编 |
+| `0x08007374` | 9948 | 134 | `asm/hardware.s` | 汇编 |
+| `0x08009A50` | 1348 | 8 | `src/farm.cc` | C++ |
+| `0x08009F94` | 4392 | 20 | `src/field.cc` | C++ |
+| `0x0800B0BC` | 528 | 11 | `src/shipping_bin.cc` | C++ |
+| `0x0800B2CC` | 884 | 7 | `src/tool_chest.cc` | C++ |
+| `0x0800B640` | 644 | 7 | `src/fridge.cc` | C++ |
+| `0x0800B8C4` | 636 | 7 | `src/shelf.cc` | C++ |
+| `0x0800BB40` | 248 | 3 | `src/record_player.cc` | C++ |
+| `0x0800BC38` | 536 | 7 | `src/code_0800BC58.cc` | C++ |
+| `0x0800BE50` | 1504 | 29 | `src/farm_house.cc` | C++ |
+| `0x0800C430` | 2412 | 33 | `src/coop.cc` | C++ |
+| `0x0800CD9C` | 3440 | 46 | `src/barn.cc` | C++ |
+| `0x0800DB0C` | 1976 | 45 | `src/item.cc` | C++ |
+| `0x0800E2C4` | 112 | 3 | `src/code_0800E2E4.cc` | C++ |
+| `0x0800E334` | 3224 | 23 | `src/farmer.cc` | C++ |
+| `0x0800EFCC` | 388 | 6 | `src/rucksack_item.cc` | C++ |
+| `0x0800F150` | 1028 | 10 | `src/held_item.cc` | C++ |
+| `0x0800F554` | 2584 | 26 | `src/rucksack.cc` | C++ |
+| `0x0800FF6C` | 192 | 5 | `asm/more_items.s` | 汇编 |
+| `0x0801002C` | 764 | 4 | `asm/game_scene.s` | 汇编 |
+| `0x08010328` | 63460 | 295 | `cn_fill_033` | incbin |
+| `0x0801FB0C` | 672 | 12 | `src/entity.cc` | C++ |
+| `0x0801FDAC` | 72 | 2 | `src/code_entity_08020018.cc` | C++ |
+| `0x0801FDF4` | 612 | 6 | `code_entities.o` | 汇编 |
+| `0x08020058` | 520 | 6 | `code_entities.o` | 汇编 |
+| `0x08020260` | 3136 | 1 | `src/code_entities/ce_08020260.s` | 汇编 |
+| `0x08020EA0` | 5080 | 37 | `code_entities.o` | 汇编 |
+| `0x08022278` | 976 | 1 | `src/code_entities/ce_08022278.s` | 汇编 |
+| `0x08022648` | 2892 | 19 | `code_entities.o` | 汇编 |
+| `0x08023194` | 368 | 4 | `src/code_entities/ce_08023194.s` | 汇编 |
+| `0x08023304` | 660 | 12 | `code_entities.o` | 汇编 |
+| `0x08023598` | 164 | 2 | `src/code_entities/ce_08023598.s` | 汇编 |
+| `0x0802363C` | 2068 | 7 | `code_entities.o` | 汇编 |
+| `0x08023E50` | 360 | 4 | `src/code_entities/ce_08023E50.s` | 汇编 |
+| `0x08023FB8` | 1280 | 17 | `code_entities.o` | 汇编 |
+| `0x080244B8` | 592 | 1 | `src/code_entities/ce_080244B8.s` | 汇编 |
+| `0x08024708` | 860 | 8 | `code_entities.o` | 汇编 |
+| `0x08024A64` | 840 | 1 | `src/code_entities/ce_08024A64.s` | 汇编 |
+| `0x08024DAC` | 852 | 5 | `code_entities.o` | 汇编 |
+| `0x08025100` | 1124 | 1 | `src/code_entities/ce_08025100.s` | 汇编 |
+| `0x08025564` | 832 | 6 | `code_entities.o` | 汇编 |
+| `0x080258A4` | 808 | 2 | `src/code_entities/ce_080258A4.s` | 汇编 |
+| `0x08025BCC` | 1300 | 6 | `code_entities.o` | 汇编 |
+| `0x080260E0` | 11568 | 8 | `src/code_entities/ce_080260E0.s` | 汇编 |
+| `0x08028E10` | 88 | 1 | `code_entities.o` | 汇编 |
+| `0x08028E68` | 2300 | 2 | `src/code_entities/ce_08028E68.s` | 汇编 |
+| `0x08029764` | 28 | 1 | `code_entities.o` | 汇编 |
+| `0x08029780` | 2580 | 2 | `src/code_entities/ce_08029780.s` | 汇编 |
+| `0x0802A194` | 392 | 3 | `code_entities.o` | 汇编 |
+| `0x0802A31C` | 592 | 1 | `src/code_entities/ce_0802A31C.s` | 汇编 |
+| `0x0802A56C` | 8 | 0 | `code_entities.o` | 汇编 |
+| `0x0802A574` | 676 | 1 | `src/code_entities/ce_0802A574.s` | 汇编 |
+| `0x0802A818` | 424 | 2 | `code_entities.o` | 汇编 |
+| `0x0802A9C0` | 340 | 1 | `src/code_entities/ce_0802A9C0.s` | 汇编 |
+| `0x0802AB14` | 292 | 1 | `code_entities.o` | 汇编 |
+| `0x0802AC38` | 432 | 1 | `src/code_entities/ce_0802AC38.s` | 汇编 |
+| `0x0802ADE8` | 524 | 1 | `code_entities.o` | 汇编 |
+| `0x0802AFF4` | 340 | 1 | `src/code_entities/ce_0802AFF4.s` | 汇编 |
+| `0x0802B148` | 184 | 1 | `code_entities.o` | 汇编 |
+| `0x0802B200` | 1152 | 2 | `src/code_entities/ce_0802B200.s` | 汇编 |
+| `0x0802B680` | 392 | 6 | `code_entities.o` | 汇编 |
+| `0x0802B808` | 468 | 2 | `src/code_entities/ce_0802B808.s` | 汇编 |
+| `0x0802B9DC` | 924 | 7 | `code_entities.o` | 汇编 |
+| `0x0802BD78` | 760 | 5 | `src/code_entities/ce_0802BD78.s` | 汇编 |
+| `0x0802C070` | 4 | 0 | `code_entities.o` | 汇编 |
+| `0x0802C074` | 1408 | 1 | `src/code_entities/ce_0802C074.s` | 汇编 |
+| `0x0802C5F4` | 292 | 2 | `code_entities.o` | 汇编 |
+| `0x0802C718` | 3776 | 4 | `src/code_entities/ce_0802C718.s` | 汇编 |
+| `0x0802D5D8` | 360 | 2 | `code_entities.o` | 汇编 |
+| `0x0802D740` | 1256 | 2 | `src/code_entities/ce_0802D740.s` | 汇编 |
+| `0x0802DC28` | 616 | 1 | `code_entities.o` | 汇编 |
+| `0x0802DE90` | 16352 | 11 | `code_entities.o` | 汇编 |
+| `0x08031E70` | 848 | 15 | `src/entity_actor.cc` | C++ |
+| `0x080321C0` | 10432 | 45 | `ce320DC.o` | 汇编 |
+| `0x08034A80` | 1684 | 7 | `src/npc_entity.cc` | C++ |
+| `0x08035114` | 1416 | 1 | `src/code_entities_08034CEC/f_08035114.s` | 汇编 |
+| `0x0803569C` | 56 | 1 | `src/code_entities_08034CEC/f_0803569C.cc` | C++ |
+| `0x080356D4` | 56 | 1 | `src/code_entities_08034CEC/f_080356D4.cc` | C++ |
+| `0x0803570C` | 208 | 1 | `src/code_entities_08034CEC/f_0803570C.s` | 汇编 |
+| `0x080357DC` | 152 | 1 | `src/code_entities_08034CEC/f_080357DC.s` | 汇编 |
+| `0x08035874` | 28 | 1 | `src/code_entities_08034CEC/f_08035874.cc` | C++ |
+| `0x08035890` | 60 | 1 | `src/code_entities_08034CEC/f_08035890.cc` | C++ |
+| `0x080358CC` | 44 | 1 | `src/code_entities_08034CEC/f_080358CC.cc` | C++ |
+| `0x080358F8` | 56 | 1 | `src/code_entities_08034CEC/f_080358F8.cc` | C++ |
+| `0x08035930` | 44 | 1 | `src/code_entities_08034CEC/f_08035930.cc` | C++ |
+| `0x0803595C` | 60 | 1 | `src/code_entities_08034CEC/f_0803595C.cc` | C++ |
+| `0x08035998` | 180 | 1 | `src/code_entities_08034CEC/f_08035998.cc` | C++ |
+| `0x08035A4C` | 28 | 1 | `src/code_entities_08034CEC/f_08035A4C.cc` | C++ |
+| `0x08035A68` | 48 | 1 | `src/code_entities_08034CEC/f_08035A68.cc` | C++ |
+| `0x08035A98` | 60 | 1 | `src/code_entities_08034CEC/f_08035A98.cc` | C++ |
+| `0x08035AD4` | 48 | 1 | `src/code_entities_08034CEC/f_08035AD4.cc` | C++ |
+| `0x08035B04` | 60 | 1 | `src/code_entities_08034CEC/f_08035B04.cc` | C++ |
+| `0x08035B40` | 44 | 1 | `src/code_entities_08034CEC/f_08035B40.cc` | C++ |
+| `0x08035B6C` | 60 | 1 | `src/code_entities_08034CEC/f_08035B6C.cc` | C++ |
+| `0x08035BA8` | 44 | 1 | `src/code_entities_08034CEC/f_08035BA8.cc` | C++ |
+| `0x08035BD4` | 60 | 1 | `src/code_entities_08034CEC/f_08035BD4.cc` | C++ |
+| `0x08035C10` | 48 | 1 | `src/code_entities_08034CEC/f_08035C10.cc` | C++ |
+| `0x08035C40` | 56 | 1 | `src/code_entities_08034CEC/f_08035C40.cc` | C++ |
+| `0x08035C78` | 44 | 1 | `src/code_entities_08034CEC/f_08035C78.cc` | C++ |
+| `0x08035CA4` | 56 | 1 | `src/code_entities_08034CEC/f_08035CA4.cc` | C++ |
+| `0x08035CDC` | 44 | 1 | `src/code_entities_08034CEC/f_08035CDC.cc` | C++ |
+| `0x08035D08` | 60 | 1 | `src/code_entities_08034CEC/f_08035D08.cc` | C++ |
+| `0x08035D44` | 48 | 1 | `src/code_entities_08034CEC/f_08035D44.cc` | C++ |
+| `0x08035D74` | 60 | 1 | `src/code_entities_08034CEC/f_08035D74.cc` | C++ |
+| `0x08035DB0` | 44 | 1 | `src/code_entities_08034CEC/f_08035DB0.cc` | C++ |
+| `0x08035DDC` | 60 | 1 | `src/code_entities_08034CEC/f_08035DDC.cc` | C++ |
+| `0x08035E18` | 180 | 1 | `src/code_entities_08034CEC/f_08035E18.cc` | C++ |
+| `0x08035ECC` | 28 | 1 | `src/code_entities_08034CEC/f_08035ECC.cc` | C++ |
+| `0x08035EE8` | 48 | 1 | `src/code_entities_08034CEC/f_08035EE8.cc` | C++ |
+| `0x08035F18` | 60 | 1 | `src/code_entities_08034CEC/f_08035F18.cc` | C++ |
+| `0x08035F54` | 44 | 1 | `src/code_entities_08034CEC/f_08035F54.cc` | C++ |
+| `0x08035F80` | 60 | 1 | `src/code_entities_08034CEC/f_08035F80.cc` | C++ |
+| `0x08035FBC` | 48 | 1 | `src/code_entities_08034CEC/f_08035FBC.cc` | C++ |
+| `0x08035FEC` | 56 | 1 | `src/code_entities_08034CEC/f_08035FEC.cc` | C++ |
+| `0x08036024` | 48 | 1 | `src/code_entities_08034CEC/f_08036024.cc` | C++ |
+| `0x08036054` | 60 | 1 | `src/code_entities_08034CEC/f_08036054.cc` | C++ |
+| `0x08036090` | 44 | 1 | `src/code_entities_08034CEC/f_08036090.cc` | C++ |
+| `0x080360BC` | 60 | 1 | `src/code_entities_08034CEC/f_080360BC.cc` | C++ |
+| `0x080360F8` | 44 | 1 | `src/code_entities_08034CEC/f_080360F8.cc` | C++ |
+| `0x08036124` | 60 | 1 | `src/code_entities_08034CEC/f_08036124.cc` | C++ |
+| `0x08036160` | 44 | 1 | `src/code_entities_08034CEC/f_08036160.cc` | C++ |
+| `0x0803618C` | 56 | 1 | `src/code_entities_08034CEC/f_0803618C.cc` | C++ |
+| `0x080361C4` | 180 | 1 | `src/code_entities_08034CEC/f_080361C4.cc` | C++ |
+| `0x08036278` | 28 | 1 | `src/code_entities_08034CEC/f_08036278.cc` | C++ |
+| `0x08036294` | 48 | 1 | `src/code_entities_08034CEC/f_08036294.cc` | C++ |
+| `0x080362C4` | 52 | 1 | `src/code_entities_08034CEC/f_080362C4.cc` | C++ |
+| `0x080362F8` | 44 | 1 | `src/code_entities_08034CEC/f_080362F8.cc` | C++ |
+| `0x08036324` | 60 | 1 | `src/code_entities_08034CEC/f_08036324.cc` | C++ |
+| `0x08036360` | 180 | 1 | `src/code_entities_08034CEC/f_08036360.cc` | C++ |
+| `0x08036414` | 28 | 1 | `src/code_entities_08034CEC/f_08036414.cc` | C++ |
+| `0x08036430` | 48 | 1 | `src/code_entities_08034CEC/f_08036430.cc` | C++ |
+| `0x08036460` | 56 | 1 | `src/code_entities_08034CEC/f_08036460.cc` | C++ |
+| `0x08036498` | 44 | 1 | `src/code_entities_08034CEC/f_08036498.cc` | C++ |
+| `0x080364C4` | 56 | 1 | `src/code_entities_08034CEC/f_080364C4.cc` | C++ |
+| `0x080364FC` | 68 | 1 | `src/code_entities_08034CEC/f_080364FC.cc` | C++ |
+| `0x08036540` | 28 | 1 | `src/code_entities_08034CEC/f_08036540.cc` | C++ |
+| `0x0803655C` | 48 | 1 | `src/code_entities_08034CEC/f_0803655C.cc` | C++ |
+| `0x0803658C` | 60 | 1 | `src/code_entities_08034CEC/f_0803658C.cc` | C++ |
+| `0x080365C8` | 44 | 1 | `src/code_entities_08034CEC/f_080365C8.cc` | C++ |
+| `0x080365F4` | 56 | 1 | `src/code_entities_08034CEC/f_080365F4.cc` | C++ |
+| `0x0803662C` | 44 | 1 | `src/code_entities_08034CEC/f_0803662C.cc` | C++ |
+| `0x08036658` | 60 | 1 | `src/code_entities_08034CEC/f_08036658.cc` | C++ |
+| `0x08036694` | 196 | 1 | `src/code_entities_08034CEC/f_08036694.s` | 汇编 |
+| `0x08036758` | 28 | 1 | `src/code_entities_08034CEC/f_08036758.cc` | C++ |
+| `0x08036774` | 48 | 1 | `src/code_entities_08034CEC/f_08036774.cc` | C++ |
+| `0x080367A4` | 60 | 1 | `src/code_entities_08034CEC/f_080367A4.cc` | C++ |
+| `0x080367E0` | 44 | 1 | `src/code_entities_08034CEC/f_080367E0.cc` | C++ |
+| `0x0803680C` | 60 | 1 | `src/code_entities_08034CEC/f_0803680C.cc` | C++ |
+| `0x08036848` | 76 | 1 | `src/code_entities_08034CEC/f_08036848.cc` | C++ |
+| `0x08036894` | 28 | 1 | `src/code_entities_08034CEC/f_08036894.cc` | C++ |
+| `0x080368B0` | 48 | 1 | `src/code_entities_08034CEC/f_080368B0.cc` | C++ |
+| `0x080368E0` | 52 | 1 | `src/code_entities_08034CEC/f_080368E0.cc` | C++ |
+| `0x08036914` | 48 | 1 | `src/code_entities_08034CEC/f_08036914.cc` | C++ |
+| `0x08036944` | 72 | 1 | `src/code_entities_08034CEC/f_08036944.cc` | C++ |
+| `0x0803698C` | 80 | 1 | `src/code_entities_08034CEC/f_0803698C.cc` | C++ |
+| `0x080369DC` | 56 | 1 | `src/code_entities_08034CEC/f_080369DC.cc` | C++ |
+| `0x08036A14` | 44 | 1 | `src/code_entities_08034CEC/f_08036A14.cc` | C++ |
+| `0x08036A40` | 48 | 1 | `src/code_entities_08034CEC/f_08036A40.cc` | C++ |
+| `0x08036A70` | 48 | 1 | `src/code_entities_08034CEC/f_08036A70.cc` | C++ |
+| `0x08036AA0` | 48 | 1 | `src/code_entities_08034CEC/f_08036AA0.cc` | C++ |
+| `0x08036AD0` | 44 | 1 | `src/code_entities_08034CEC/f_08036AD0.cc` | C++ |
+| `0x08036AFC` | 48 | 1 | `src/code_entities_08034CEC/f_08036AFC.cc` | C++ |
+| `0x08036B2C` | 44 | 1 | `src/code_entities_08034CEC/f_08036B2C.cc` | C++ |
+| `0x08036B58` | 104 | 2 | `src/code_entities_08034CEC/f_08036B58.cc` | C++ |
+| `0x08036BC0` | 68 | 1 | `src/code_entities_08034CEC/f_08036BC0.cc` | C++ |
+| `0x08036C04` | 408 | 4 | `src/code_entities_08034CEC/f_08036C04.s` | 汇编 |
+| `0x08036D9C` | 64 | 1 | `src/code_entities_08034CEC/f_08036D9C.cc` | C++ |
+| `0x08036DDC` | 80 | 1 | `src/code_entities_08034CEC/f_08036DDC.cc` | C++ |
+| `0x08036E2C` | 128 | 2 | `src/code_entities_08034CEC/f_08036E2C.s` | 汇编 |
+| `0x08036EAC` | 300 | 1 | `src/code_entities_08034CEC/f_08036EAC.s` | 汇编 |
+| `0x08036FD8` | 40 | 0 | `src/code_entities_08034CEC/f_08036FD8.s` | 汇编 |
+| `0x08037000` | 452 | 1 | `src/code_entities_08034CEC/f_08037000.s` | 汇编 |
+| `0x080371C4` | 4 | 0 | `src/code_entities_08034CEC/f_080371C4.cc` | C++ |
+| `0x080371C8` | 40 | 1 | `src/code_entities_08034CEC/f_080371C8.cc` | C++ |
+| `0x080371F0` | 20 | 1 | `src/code_entities_08034CEC/f_080371F0.cc` | C++ |
+| `0x08037204` | 36 | 1 | `src/code_entities_08034CEC/f_08037204.s` | 汇编 |
+| `0x08037228` | 168 | 1 | `src/code_entities_08034CEC/f_08037228.s` | 汇编 |
+| `0x080372D0` | 44 | 1 | `src/code_entities_08034CEC/f_080372D0.cc` | C++ |
+| `0x080372FC` | 176 | 1 | `src/code_entities_08034CEC/f_080372FC.s` | 汇编 |
+| `0x080373AC` | 16 | 0 | `src/code_entities_08034CEC/f_080373AC.cc` | C++ |
+| `0x080373BC` | 20 | 1 | `src/code_entities_08034CEC/f_080373BC.cc` | C++ |
+| `0x080373D0` | 168 | 1 | `src/code_entities_08034CEC/f_080373D0.s` | 汇编 |
+| `0x08037478` | 48 | 1 | `src/code_entities_08034CEC/f_08037478.cc` | C++ |
+| `0x080374A8` | 176 | 1 | `src/code_entities_08034CEC/f_080374A8.s` | 汇编 |
+| `0x08037558` | 16 | 0 | `src/code_entities_08034CEC/f_08037558.cc` | C++ |
+| `0x08037568` | 20 | 1 | `src/code_entities_08034CEC/f_08037568.cc` | C++ |
+| `0x0803757C` | 164 | 1 | `src/code_entities_08034CEC/f_0803757C.s` | 汇编 |
+| `0x08037620` | 44 | 1 | `src/code_entities_08034CEC/f_08037620.cc` | C++ |
+| `0x0803764C` | 52 | 1 | `src/code_entities_08034CEC/f_0803764C.cc` | C++ |
+| `0x08037680` | 16 | 0 | `src/code_entities_08034CEC/f_08037680.cc` | C++ |
+| `0x08037690` | 92 | 1 | `src/code_entities_08034CEC/f_08037690.cc` | C++ |
+| `0x080376EC` | 128 | 1 | `src/code_entities_08034CEC/f_080376EC.s` | 汇编 |
+| `0x0803776C` | 44 | 1 | `src/code_entities_08034CEC/f_0803776C.cc` | C++ |
+| `0x08037798` | 52 | 1 | `src/code_entities_08034CEC/f_08037798.cc` | C++ |
+| `0x080377CC` | 16 | 0 | `src/code_entities_08034CEC/f_080377CC.cc` | C++ |
+| `0x080377DC` | 20 | 1 | `src/code_entities_08034CEC/f_080377DC.cc` | C++ |
+| `0x080377F0` | 116 | 1 | `src/code_entities_08034CEC/f_080377F0.s` | 汇编 |
+| `0x08037864` | 120 | 1 | `src/code_entities_08034CEC/f_08037864.s` | 汇编 |
+| `0x080378DC` | 56 | 1 | `src/code_entities_08034CEC/f_080378DC.s` | 汇编 |
+| `0x08037914` | 324 | 5 | `src/code_entities_08034CEC/f_08037914.s` | 汇编 |
+| `0x08037A58` | 44 | 1 | `src/code_entities_08034CEC/f_08037A58.cc` | C++ |
+| `0x08037A84` | 24 | 1 | `src/code_entities_08034CEC/f_08037A84.cc` | C++ |
+| `0x08037A9C` | 108 | 1 | `src/code_entities_08034CEC/f_08037A9C.s` | 汇编 |
+| `0x08037B08` | 164 | 1 | `src/code_entities_08034CEC/f_08037B08.s` | 汇编 |
+| `0x08037BAC` | 48 | 1 | `src/code_entities_08034CEC/f_08037BAC.cc` | C++ |
+| `0x08037BDC` | 84 | 1 | `src/code_entities_08034CEC/f_08037BDC.cc` | C++ |
+| `0x08037C30` | 24 | 1 | `src/code_entities_08034CEC/f_08037C30.cc` | C++ |
+| `0x08037C48` | 28 | 1 | `src/code_entities_08034CEC/f_08037C48.cc` | C++ |
+| `0x08037C64` | 32 | 1 | `src/code_entities_08034CEC/f_08037C64.cc` | C++ |
+| `0x08037C84` | 112 | 1 | `src/code_entities_08034CEC/f_08037C84.s` | 汇编 |
+| `0x08037CF4` | 20 | 1 | `src/code_entities_08034CEC/f_08037CF4.cc` | C++ |
+| `0x08037D08` | 8 | 0 | `src/code_entities_08034CEC/f_08037D08.cc` | C++ |
+| `0x08037D10` | 172 | 1 | `src/code_entities_08034CEC/f_08037D10.s` | 汇编 |
+| `0x08037DBC` | 112 | 1 | `src/code_entities_08034CEC/f_08037DBC.cc` | C++ |
+| `0x08037E2C` | 84 | 1 | `src/code_entities_08034CEC/f_08037E2C.cc` | C++ |
+| `0x08037E80` | 28 | 0 | `src/code_entities_08034CEC/f_08037E80.cc` | C++ |
+| `0x08037E9C` | 8 | 0 | `src/code_entities_08034CEC/f_08037E9C.cc` | C++ |
+| `0x08037EA4` | 496 | 1 | `src/code_entities_08034CEC/f_08037EA4.s` | 汇编 |
+| `0x08038094` | 32 | 1 | `src/code_entities_08034CEC/f_08038094.cc` | C++ |
+| `0x080380B4` | 20 | 1 | `src/code_entities_08034CEC/f_080380B4.cc` | C++ |
+| `0x080380C8` | 24 | 1 | `src/code_entities_08034CEC/f_080380C8.cc` | C++ |
+| `0x080380E0` | 32 | 1 | `src/code_entities_08034CEC/f_080380E0.cc` | C++ |
+| `0x08038100` | 8 | 0 | `src/code_entities_08034CEC/f_08038100.cc` | C++ |
+| `0x08038108` | 36 | 1 | `src/code_entities_08034CEC/f_08038108.cc` | C++ |
+| `0x0803812C` | 356 | 1 | `src/code_entities_08034CEC/f_0803812C.s` | 汇编 |
+| `0x08038290` | 64 | 1 | `src/code_entities_08034CEC/f_08038290.cc` | C++ |
+| `0x080382D0` | 68 | 1 | `src/code_entities_08034CEC/f_080382D0.cc` | C++ |
+| `0x08038314` | 48 | 1 | `src/code_entities_08034CEC/f_08038314.cc` | C++ |
+| `0x08038344` | 400 | 1 | `src/code_entities_08034CEC/f_08038344.s` | 汇编 |
+| `0x080384D4` | 96 | 1 | `src/code_entities_08034CEC/f_080384D4.cc` | C++ |
+| `0x08038534` | 24 | 1 | `src/code_entities_08034CEC/f_08038534.cc` | C++ |
+| `0x0803854C` | 16 | 1 | `src/code_entities_08034CEC/f_0803854C.cc` | C++ |
+| `0x0803855C` | 16 | 1 | `src/code_entities_08034CEC/f_0803855C.cc` | C++ |
+| `0x0803856C` | 20 | 1 | `src/code_entities_08034CEC/f_0803856C.cc` | C++ |
+| `0x08038580` | 16 | 1 | `src/code_entities_08034CEC/f_08038580.cc` | C++ |
+| `0x08038590` | 16 | 1 | `src/code_entities_08034CEC/f_08038590.cc` | C++ |
+| `0x080385A0` | 20 | 1 | `src/code_entities_08034CEC/f_080385A0.cc` | C++ |
+| `0x080385B4` | 264 | 1 | `src/code_entities_08034CEC/f_080385B4.s` | 汇编 |
+| `0x080386BC` | 328 | 1 | `src/code_entities_08034CEC/f_080386BC.s` | 汇编 |
+| `0x08038804` | 896 | 1 | `src/code_entities_08034CEC/f_08038804.s` | 汇编 |
+| `0x08038B84` | 160 | 1 | `src/code_entities_08034CEC/f_08038B84.s` | 汇编 |
+| `0x08038C24` | 16 | 0 | `src/code_entities_08034CEC/f_08038C24.cc` | C++ |
+| `0x08038C34` | 24 | 1 | `src/code_entities_08034CEC/f_08038C34.cc` | C++ |
+| `0x08038C4C` | 40 | 1 | `src/code_entities_08034CEC/f_08038C4C.s` | 汇编 |
+| `0x08038C74` | 496 | 1 | `src/code_entities_08034CEC/f_08038C74.s` | 汇编 |
+| `0x08038E64` | 100 | 2 | `src/code_entities_08034CEC/f_08038E64.s` | 汇编 |
+| `0x08038EC8` | 140 | 1 | `src/code_entities_08034CEC/f_08038EC8.cc` | C++ |
+| `0x08038F54` | 60 | 1 | `src/code_entities_08034CEC/f_08038F54.cc` | C++ |
+| `0x08038F90` | 4 | 0 | `src/code_entities_08034CEC/f_08038F90.cc` | C++ |
+| `0x08038F94` | 4 | 0 | `src/code_entities_08034CEC/f_08038F94.cc` | C++ |
+| `0x08038F98` | 264 | 1 | `src/code_entities_08034CEC/f_08038F98.s` | 汇编 |
+| `0x080390A0` | 4 | 0 | `src/code_entities_08034CEC/f_080390A0.cc` | C++ |
+| `0x080390A4` | 588 | 1 | `src/code_entities_08034CEC/f_080390A4.s` | 汇编 |
+| `0x080392F0` | 408 | 1 | `src/code_entities_08034CEC/f_080392F0.s` | 汇编 |
+| `0x08039488` | 20 | 1 | `src/code_entities_08034CEC/f_08039488.cc` | C++ |
+| `0x0803949C` | 412 | 1 | `src/code_entities_08034CEC/f_0803949C.s` | 汇编 |
+| `0x08039638` | 284 | 1 | `src/code_entities_08034CEC/f_08039638.s` | 汇编 |
+| `0x08039754` | 112 | 1 | `src/code_entities_08034CEC/f_08039754.s` | 汇编 |
+| `0x080397C4` | 44 | 1 | `src/code_entities_08034CEC/f_080397C4.cc` | C++ |
+| `0x080397F0` | 4 | 0 | `src/code_entities_08034CEC/f_080397F0.cc` | C++ |
+| `0x080397F4` | 748 | 1 | `src/code_entities_08034CEC/f_080397F4.s` | 汇编 |
+| `0x08039AE0` | 16 | 0 | `src/code_entities_08034CEC/f_08039AE0.cc` | C++ |
+| `0x08039AF0` | 60 | 1 | `src/code_entities_08034CEC/f_08039AF0.cc` | C++ |
+| `0x08039B2C` | 16 | 0 | `src/code_entities_08034CEC/f_08039B2C.cc` | C++ |
+| `0x08039B3C` | 112 | 1 | `src/code_entities_08034CEC/f_08039B3C.s` | 汇编 |
+| `0x08039BAC` | 128 | 1 | `src/code_entities_08034CEC/f_08039BAC.s` | 汇编 |
+| `0x08039C2C` | 184 | 1 | `src/code_entities_08034CEC/f_08039C2C.s` | 汇编 |
+| `0x08039CE4` | 64 | 1 | `src/code_entities_08034CEC/f_08039CE4.s` | 汇编 |
+| `0x08039D24` | 436 | 1 | `src/code_entities_08034CEC/f_08039D24.s` | 汇编 |
+| `0x08039ED8` | 60 | 1 | `src/code_entities_08034CEC/f_08039ED8.s` | 汇编 |
+| `0x08039F14` | 416 | 1 | `src/code_entities_08034CEC/f_08039F14.s` | 汇编 |
+| `0x0803A0B4` | 20 | 0 | `src/code_entities_08034CEC/f_0803A0B4.cc` | C++ |
+| `0x0803A0C8` | 28 | 0 | `src/code_entities_08034CEC/f_0803A0C8.cc` | C++ |
+| `0x0803A0E4` | 68 | 1 | `src/code_entities_08034CEC/f_0803A0E4.cc` | C++ |
+| `0x0803A128` | 1028 | 1 | `src/code_entities_08034CEC/f_0803A128.s` | 汇编 |
+| `0x0803A52C` | 268 | 5 | `src/code_entities_08034CEC/f_0803A52C.s` | 汇编 |
+| `0x0803A638` | 17616 | 101 | `cn_fill_041` | incbin |
+| `0x0803EB08` | 2632 | 13 | `src/script_engine.cc` | C++ |
+| `0x0803F550` | 71064 | 70 | `cn_fill_043a1` | incbin·混合 |
+| `0x08050AE8` | 48 | 4 | `src/window_a.cc` | C++ |
+| `0x08050B18` | 196 | 7 | `cn_fill_043a2` | incbin |
+| `0x08050BDC` | 12 | 1 | `src/window.cc` | C++ |
+| `0x08050BE8` | 60 | 5 | `src/window_b.cc` | C++ |
+| `0x08050C24` | 273856 | 453 | `cn_fill_043b` | incbin |
+| `0x080939E4` | 8 | 0 | `src/code_080939E4.cc` | C++ |
+| `0x080939EC` | 1172 | 17 | `cn_fill_043b_b` | incbin |
+| `0x08093E80` | 8 | 0 | `src/code_08093E80.cc` | C++ |
+| `0x08093E88` | 760 | 12 | `cn_fill_043b_c` | incbin·混合 |
+| `0x08094180` | 8 | 0 | `src/code_08094180.cc` | C++ |
+| `0x08094188` | 568 | 4 | `cn_fill_043b_d` | incbin |
+| `0x080943C0` | 24 | 0 | `src/code_080943C0.cc` | C++ |
+| `0x080943D8` | 26468 | 58 | `cn_fill_043b2` | incbin |
+| `0x0809AB3C` | 40 | 2 | `src/actor.cc` | C++ |
+| `0x0809AB64` | 512 | 9 | `src/animal.cc` | C++ |
+| `0x0809AD64` | 296 | 5 | `src/pet.cc` | C++ |
+| `0x0809AE8C` | 980 | 6 | `src/livestock.cc` | C++ |
+| `0x0809B260` | 428 | 6 | `src/barn_animal.cc` | C++ |
+| `0x0809B40C` | 508 | 4 | `src/dog.cc` | C++ |
+| `0x0809B608` | 148 | 4 | `src/horse.cc` | C++ |
+| `0x0809B69C` | 228 | 7 | `src/chicken.cc` | C++ |
+| `0x0809B780` | 332 | 7 | `src/cow.cc` | C++ |
+| `0x0809B8CC` | 340 | 8 | `src/sheep.cc` | C++ |
+| `0x0809BA20` | 184 | 2 | `src/code_actor_0809BFE8.cc` | C++ |
+| `0x0809BAD8` | 8756 | 46 | `src/code_actor_0809BFE8.cc` | C++ |
+| `0x0809DD0C` | 388 | 6 | `src/npc.cc` | C++ |
+| `0x0809DE90` | 464 | 7 | `src/bachelorette.cc` | C++ |
+| `0x0809E060` | 476 | 8 | `src/harvest_sprite.cc` | C++ |
+| `0x0809E23C` | 207632 | 475 | `cn_fill_059` | incbin |
+| `0x080D0D4C` | 3100 | 7 | `src/m4a_1.s` | 汇编 |
+| `0x080D1968` | 5528 | 40 | `m4a.o` | ? |
+| `0x080D2F00` | 48 | 0 | `asm/code_lib_syscall.s` | 汇编 |
+| `0x080D2F30` | 404 | 6 | `asm/code_lib_sram.s` | 汇编 |
+| `0x080D30C4` | 60 | 0 | `asm/call_via.s` | 汇编 |
+| `0x080D3100` | 632 | 7 | `asm/code_libc_string.s` | 汇编 |
+| `0x080D3378` | 72456 | 457 | `cn_fill_066` | incbin |
 
-<details>
-<summary><code>src/code_entities.cc</code> —— 按函数切分（51 段）</summary>
-
-| 起始地址 | 大小 | 状态 |
-|---|---:|:---:|
-
+**合计 937600 字节**：C++ 56028、汇编 125668、incbin 750376（其中混合 72028）、未归类 5528。
 </details>
 
-<details>
-<summary><code>src/code_entities_080320DC/ce320DC.s</code> —— 整段一个对象（31 函数）</summary>
-
-| 起始地址 | 大小 | 状态 |
-|---|---:|:---:|
-| `0x080321C0` | 10432 | ⬜ 汇编 |
-
-</details>
-
-<details>
-<summary><code>src/code_entities_08034CEC/f_*.s</code> —— 201 个函数块</summary>
-
-| 起始地址 | 大小 | 状态 |
-|---|---:|:---:|
-| `0x08035114` | 21796 | ⬜ 汇编（已切成 201 个函数块）|
-
-</details>
-
-> 上表只覆盖**由源码生成**的部分（合计 **181,696 字节 = 代码区的 19.4%**）。其余 **750,376 字节（80.0%）** 是整块 `.incbin` 从原版搬运。不出现在链接映射里。
-
-**在「由源码生成」的 181,696 字节里**：
-
-- 已反编译成 C/C++：**56,028 字节（30.8%）**
-- 仍是汇编：**125,668 字节（69.2%）**
-</details>
 
 <details>
 <summary><b>数据区主要表（已核对，26 行）</b></summary>
