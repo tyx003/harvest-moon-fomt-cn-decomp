@@ -273,7 +273,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/asm/game_scene.o \
               $(BUILD)/asm/hardware.o \
               $(BUILD)/asm/intro_scene_08000914.o \
-              $(BUILD)/asm/intro_scene_08000D64.o \
+              $(BUILD)/src/intro_scene_08000D64.o \
               $(BUILD)/asm/intro_scene_08000E1C.o \
               $(BUILD)/asm/intro_scene_08000F5C.o \
               $(BUILD)/asm/intro_scene_08000FF8.o \

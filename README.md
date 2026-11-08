@@ -102,8 +102,8 @@ README.md  .gitignore
 
 | 生产方式 | 字节 | 占比 |
 |---|---:|---:|
-| C++ 反编译 | 34,296 | 3.7% |
-| 汇编（源码生成） | 128,116 | 13.7% |
+| C++ 反编译 | 34,480 | 3.7% |
+| 汇编（源码生成） | 127,932 | 13.6% |
 | 原始二进制 incbin | **775,188** | **82.7%** |
 
 **由源码生成的合计 162,412 字节**，其中 **21.1% 已反编译成 C++**，其余仍是汇编。
@@ -118,6 +118,7 @@ README.md  .gitignore
 | `src/scene_main.cc` | 1 | 232 |
 | `src/intro_scene_iface.cc` | 3 | 144 |
 | `src/code_entities/code_entities.cc` | 175 | 21,484 |
+| `src/intro_scene_08000D64.cc` | 1 | 184 |
 
 逐文件说明：
 
@@ -129,6 +130,7 @@ README.md  .gitignore
 | `src/scene_main.cc` | `SceneMain` 场景主循环 |
 | `src/intro_scene_iface.cc` | `IntroScene` 的 Create / Destructor / Run |
 | `src/code_entities/code_entities.cc` | `code_entities` 区域的全部 C++ 函数（含 14×14 包围盒 `GetBox`）|
+| `src/intro_scene_08000D64.cc` | `IntroScene_Step`：`switch (ctx->unk_6D28)` 状态机，返回 `SmartPtr` 命令对象 |
 
 另有 `asm/more_items.s`（192 B）位域结构已解出，卡在寄存器分配。
 
@@ -245,7 +247,7 @@ func_08035114:
 | `0x080007EC` | 64 | `src/scene.cc` | C++ |
 | `0x0800082C` | 232 | `src/scene_main.cc` | C++ |
 | `0x08000914` | 1104 | `asm/intro_scene_08000914.s` | 汇编（完成度 99%）|
-| `0x08000D64` | 184 | `asm/intro_scene_08000D64.s` | 汇编 |
+| `0x08000D64` | 184 | `src/intro_scene_08000D64.cc` | C++ |
 | `0x08000E1C` | 320 | `asm/intro_scene_08000E1C.s` | 汇编 |
 | `0x08000F5C` | 156 | `asm/intro_scene_08000F5C.s` | 汇编 |
 | `0x08000FF8` | 2528 | `asm/intro_scene_08000FF8.s` | 汇编 |
