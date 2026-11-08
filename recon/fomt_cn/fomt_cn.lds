@@ -18,7 +18,7 @@ SECTIONS
     .cn_fill_006 0x08000638 : { *(.cn_fill_006) }
     .cn_obj_007 0x0800063C : { */src/sram_proxy_2.o(.text) }
     .cn_obj_008 0x080007EC : { */src/scene.o(.text) }
-    .cn_obj_009 0x0800082C : { */asm/scene.o(.text) }
+    .cn_obj_009 0x0800082C : { */src/scene_main.o(.text) }
     .cn_obj_010 0x08000914 : { */intro_scene_cn.o(.text) }
     .cn_fill_011 0x080037A8 : { *(.cn_fill_011) }
     .cn_obj_012 0x08007130 : { */hw_08007130.o(.text) }
