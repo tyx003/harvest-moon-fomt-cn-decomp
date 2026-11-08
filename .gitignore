@@ -29,7 +29,6 @@ mGBA-*/
 *.bak
 *.mkv
 *.dat
-*.exe
 0x*
 _build_backup/
 *.log
@@ -61,8 +60,6 @@ analysis/.diff.txt
 # ============================================================
 analysis/*
 !analysis/splice_cn_blobs.py
-!analysis/field_cn_blobs.bin
-!analysis/barn_cn_blobs.bin
 
 map_editor/
 TODO/
@@ -81,7 +78,6 @@ recon/fomt_cn/cn_src/
 recon/fomt_cn/cn_cxx/
 recon/fomt_cn/defs/
 recon/fomt_cn/include/
-recon/fomt_cn/reports/
 
 # 操作锁 / 备份 / 陈旧目录
 *.bak[0-9]
