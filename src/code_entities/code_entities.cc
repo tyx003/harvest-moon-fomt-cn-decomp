@@ -244,7 +244,10 @@ EC SECTION(".ce_0801FDF4") void func_0801FF04(AActorEntity * self, MoveBounds * 
 // 注意：ROM 用的是 ldrsh（半字加载，= i32 >> 16），不是 ldrsb。
 // Box(x, y-2, 14, 14) 的四参构造展开为：
 //   x1 = x-7, y1 = y-9, x2 = x+7, y2 = y+5
-EC SECTION(".ce_0801FDF4") Box func_08020034(Entity_080E6554 const & self)
+EC SECTION(".ce_0801FDF4") Box Entity_080E6554_GetBox(Entity_080E6554 const & self)
+    asm("func_08020034");
+
+EC SECTION(".ce_0801FDF4") Box Entity_080E6554_GetBox(Entity_080E6554 const & self)
 {
     return Box(self.x_q16 >> 16, (self.y_q16 >> 16) - 2, 14, 14);
 }
