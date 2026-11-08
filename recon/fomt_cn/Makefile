@@ -37,6 +37,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/asm/code_lib_syscall.o \
               $(BUILD)/asm/code_libc_string.o \
               $(BUILD)/src/main.o \
+              $(BUILD)/asm/hw_08007130.o \
               $(BUILD)/asm/more_items.o \
               $(BUILD)/src/scene_main.o \
               $(BUILD)/src/sram_proxy_1.o \
