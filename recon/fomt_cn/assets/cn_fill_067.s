@@ -10,9 +10,9 @@ gUnk_080E7A40:
 
 	.incbin "rom/HMCN_original.gba", 0xE7A40, 0x1C
 
-	.global gUnk_080E862C
+	.global gSaveMagic
 	.thumb_func
-gUnk_080E862C:
+gSaveMagic:
 
 	.incbin "rom/HMCN_original.gba", 0xE7A5C, 0x748
 

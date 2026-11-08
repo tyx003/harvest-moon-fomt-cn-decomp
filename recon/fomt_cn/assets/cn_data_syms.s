@@ -2833,8 +2833,8 @@
 	.set gSoundInfo, 0x02000C80
 	.global gToolInfo
 	.set gToolInfo, 0x080E9EEC
-	.global gUnk_03000400
-	.set gUnk_03000400, 0x03000400
+	.global gSramAccessError
+	.set gSramAccessError, 0x03000400
 	.global gUnk_03000402
 	.set gUnk_03000402, 0x03000402
 	.global gUnk_03000404
@@ -2859,8 +2859,8 @@
 	.set gUnk_03000450, 0x03000450
 	.global gUnk_03000CD4
 	.set gUnk_03000CD4, 0x03000CD4
-	.global gUnk_080E862C
-	.set gUnk_080E862C, 0x080E7A5C
+	.global gSaveMagic
+	.set gSaveMagic, 0x080E7A5C
 	.global gUnk_080E8684
 	.set gUnk_080E8684, 0x080E7B24
 	.global gUnk_080E86C0

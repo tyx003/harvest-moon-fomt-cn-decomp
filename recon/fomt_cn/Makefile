@@ -39,7 +39,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/main.o \
               $(BUILD)/asm/more_items.o \
               $(BUILD)/asm/scene.o \
-              $(BUILD)/asm/sram_proxy_1.o \
+              $(BUILD)/src/sram_proxy_1.o \
               $(BUILD)/src/barn.o \
               $(BUILD)/code_actor_0809BFE8_cn.o \
               $(BUILD)/src/code_entities_080320DC.o \

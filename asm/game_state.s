@@ -2374,14 +2374,14 @@ func_08011590: @ 0x080115B0
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L080115E8
-    ldr r0, .L080115E4 @ =gUnk_03000400
+    ldr r0, .L080115E4 @ =gSramAccessError
     ldrh r0, [r0]
     movs r1, #0x80
     lsls r1, r1, #9
     b .L0801163C
     .align 2, 0
 .L080115E0: .4byte 0x000034F4
-.L080115E4: .4byte gUnk_03000400
+.L080115E4: .4byte gSramAccessError
 .L080115E8:
     adds r4, #4
     adds r0, r5, #0
@@ -2392,13 +2392,13 @@ func_08011590: @ 0x080115B0
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L0801160C
-    ldr r0, .L08011608 @ =gUnk_03000400
+    ldr r0, .L08011608 @ =gSramAccessError
     ldrh r0, [r0]
     movs r1, #0x80
     lsls r1, r1, #0xa
     b .L0801163C
     .align 2, 0
-.L08011608: .4byte gUnk_03000400
+.L08011608: .4byte gSramAccessError
 .L0801160C:
     ldr r4, .L08011630 @ =0x000034F8
     add r4, r8
@@ -2419,7 +2419,7 @@ func_08011590: @ 0x080115B0
     .align 2, 0
 .L08011630: .4byte 0x000034F8
 .L08011634:
-    ldr r0, .L0801164C @ =gUnk_03000400
+    ldr r0, .L0801164C @ =gSramAccessError
     ldrh r0, [r0]
     movs r1, #0xc0
     lsls r1, r1, #0xa
@@ -2433,7 +2433,7 @@ func_08011590: @ 0x080115B0
     pop {r1}
     bx r1
     .align 2, 0
-.L0801164C: .4byte gUnk_03000400
+.L0801164C: .4byte gSramAccessError
 
     thumb_func_start func_08011630
 func_08011630: @ 0x08011650
@@ -2690,7 +2690,7 @@ func_08011630: @ 0x08011650
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L080118D8
-    ldr r2, .L080118D4 @ =gUnk_03000400
+    ldr r2, .L080118D4 @ =gSramAccessError
     ldr r0, [r6]
     movs r1, #0x80
     lsls r1, r1, #0xa
@@ -2721,7 +2721,7 @@ func_08011630: @ 0x08011650
 .L080118C8: .4byte 0x000034D8
 .L080118CC: .4byte 0x000034DC
 .L080118D0: .4byte 0x000034F4
-.L080118D4: .4byte gUnk_03000400
+.L080118D4: .4byte gSramAccessError
 .L080118D8:
     ldr r2, .L080118F8 @ =0x000034F8
     add r2, sl
@@ -2733,14 +2733,14 @@ func_08011630: @ 0x08011650
     lsls r0, r0, #0x18
     cmp r0, #0
     bne .L08011900
-    ldr r2, .L080118FC @ =gUnk_03000400
+    ldr r2, .L080118FC @ =gSramAccessError
     ldr r0, [r6]
     movs r1, #0xc0
     lsls r1, r1, #0xa
     b .L08011916
     .align 2, 0
 .L080118F8: .4byte 0x000034F8
-.L080118FC: .4byte gUnk_03000400
+.L080118FC: .4byte gSramAccessError
 .L08011900:
     adds r0, r7, #0
     adds r1, r4, #0
@@ -2749,7 +2749,7 @@ func_08011630: @ 0x08011650
     cmp r0, r1
     beq .L0801191E
 .L0801190E:
-    ldr r2, .L08011930 @ =gUnk_03000400
+    ldr r2, .L08011930 @ =gSramAccessError
     ldr r0, [r6]
     movs r1, #0x80
     lsls r1, r1, #9
@@ -2769,7 +2769,7 @@ func_08011630: @ 0x08011650
     pop {r1}
     bx r1
     .align 2, 0
-.L08011930: .4byte gUnk_03000400
+.L08011930: .4byte gSramAccessError
 
     thumb_func_start func_08011914
 func_08011914: @ 0x08011934
