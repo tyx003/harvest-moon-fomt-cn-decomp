@@ -53,7 +53,56 @@ SECTIONS
     .cn_fill_033 0x08010328 : { *(.cn_fill_033) }
     .cn_obj_034 0x0801FB0C : { */src/entity.o(.text) }
     .cn_obj_035 0x0801FDAC : { */src/code_entity_08020018.o(.text) }
-    .cn_obj_036 0x0801FDF4 : { */src/code_entities.o(.text) }
+    .cn_obj_ce_0801FDF4 0x0801FDF4 : { */src/code_entities/code_entities.o(.ce_0801FDF4) }
+    .cn_obj_ce_08020034 0x08020034 : { */src/code_entities/ce_08020034.o(.text) }
+    .cn_obj_ce_08020058 0x08020058 : { */src/code_entities/code_entities.o(.ce_08020058) }
+    .cn_obj_ce_08020260 0x08020260 : { */src/code_entities/ce_08020260.o(.text) }
+    .cn_obj_ce_08020EA0 0x08020EA0 : { */src/code_entities/code_entities.o(.ce_08020EA0) }
+    .cn_obj_ce_08022278 0x08022278 : { */src/code_entities/ce_08022278.o(.text) }
+    .cn_obj_ce_08022648 0x08022648 : { */src/code_entities/code_entities.o(.ce_08022648) }
+    .cn_obj_ce_08023194 0x08023194 : { */src/code_entities/ce_08023194.o(.text) }
+    .cn_obj_ce_08023304 0x08023304 : { */src/code_entities/code_entities.o(.ce_08023304) }
+    .cn_obj_ce_08023598 0x08023598 : { */src/code_entities/ce_08023598.o(.text) }
+    .cn_obj_ce_0802363C 0x0802363C : { */src/code_entities/code_entities.o(.ce_0802363C) }
+    .cn_obj_ce_08023E50 0x08023E50 : { */src/code_entities/ce_08023E50.o(.text) }
+    .cn_obj_ce_08023FB8 0x08023FB8 : { */src/code_entities/code_entities.o(.ce_08023FB8) }
+    .cn_obj_ce_080244B8 0x080244B8 : { */src/code_entities/ce_080244B8.o(.text) }
+    .cn_obj_ce_08024708 0x08024708 : { */src/code_entities/code_entities.o(.ce_08024708) }
+    .cn_obj_ce_08024A64 0x08024A64 : { */src/code_entities/ce_08024A64.o(.text) }
+    .cn_obj_ce_08024DAC 0x08024DAC : { */src/code_entities/code_entities.o(.ce_08024DAC) }
+    .cn_obj_ce_08025100 0x08025100 : { */src/code_entities/ce_08025100.o(.text) }
+    .cn_obj_ce_08025564 0x08025564 : { */src/code_entities/code_entities.o(.ce_08025564) }
+    .cn_obj_ce_080258A4 0x080258A4 : { */src/code_entities/ce_080258A4.o(.text) }
+    .cn_obj_ce_08025BCC 0x08025BCC : { */src/code_entities/code_entities.o(.ce_08025BCC) }
+    .cn_obj_ce_080260E0 0x080260E0 : { */src/code_entities/ce_080260E0.o(.text) }
+    .cn_obj_ce_08028E10 0x08028E10 : { */src/code_entities/code_entities.o(.ce_08028E10) }
+    .cn_obj_ce_08028E68 0x08028E68 : { */src/code_entities/ce_08028E68.o(.text) }
+    .cn_obj_ce_08029764 0x08029764 : { */src/code_entities/code_entities.o(.ce_08029764) }
+    .cn_obj_ce_08029780 0x08029780 : { */src/code_entities/ce_08029780.o(.text) }
+    .cn_obj_ce_0802A194 0x0802A194 : { */src/code_entities/code_entities.o(.ce_0802A194) }
+    .cn_obj_ce_0802A31C 0x0802A31C : { */src/code_entities/ce_0802A31C.o(.text) }
+    .cn_obj_ce_0802A56C 0x0802A56C : { */src/code_entities/code_entities.o(.ce_0802A56C) }
+    .cn_obj_ce_0802A574 0x0802A574 : { */src/code_entities/ce_0802A574.o(.text) }
+    .cn_obj_ce_0802A818 0x0802A818 : { */src/code_entities/code_entities.o(.ce_0802A818) }
+    .cn_obj_ce_0802A9C0 0x0802A9C0 : { */src/code_entities/ce_0802A9C0.o(.text) }
+    .cn_obj_ce_0802AB14 0x0802AB14 : { */src/code_entities/code_entities.o(.ce_0802AB14) }
+    .cn_obj_ce_0802AC38 0x0802AC38 : { */src/code_entities/ce_0802AC38.o(.text) }
+    .cn_obj_ce_0802ADE8 0x0802ADE8 : { */src/code_entities/code_entities.o(.ce_0802ADE8) }
+    .cn_obj_ce_0802AFF4 0x0802AFF4 : { */src/code_entities/ce_0802AFF4.o(.text) }
+    .cn_obj_ce_0802B148 0x0802B148 : { */src/code_entities/code_entities.o(.ce_0802B148) }
+    .cn_obj_ce_0802B200 0x0802B200 : { */src/code_entities/ce_0802B200.o(.text) }
+    .cn_obj_ce_0802B680 0x0802B680 : { */src/code_entities/code_entities.o(.ce_0802B680) }
+    .cn_obj_ce_0802B808 0x0802B808 : { */src/code_entities/ce_0802B808.o(.text) }
+    .cn_obj_ce_0802B9DC 0x0802B9DC : { */src/code_entities/code_entities.o(.ce_0802B9DC) }
+    .cn_obj_ce_0802BD78 0x0802BD78 : { */src/code_entities/ce_0802BD78.o(.text) }
+    .cn_obj_ce_0802C070 0x0802C070 : { */src/code_entities/code_entities.o(.ce_0802C070) }
+    .cn_obj_ce_0802C074 0x0802C074 : { */src/code_entities/ce_0802C074.o(.text) }
+    .cn_obj_ce_0802C5F4 0x0802C5F4 : { */src/code_entities/code_entities.o(.ce_0802C5F4) }
+    .cn_obj_ce_0802C718 0x0802C718 : { */src/code_entities/ce_0802C718.o(.text) }
+    .cn_obj_ce_0802D5D8 0x0802D5D8 : { */src/code_entities/code_entities.o(.ce_0802D5D8) }
+    .cn_obj_ce_0802D740 0x0802D740 : { */src/code_entities/ce_0802D740.o(.text) }
+    .cn_obj_ce_0802DC28 0x0802DC28 : { */src/code_entities/code_entities.o(.ce_0802DC28) }
+    .cn_obj_ce_0802DE90 0x0802DE90 : { */src/code_entities/code_entities.o(.text) }
     .cn_obj_037 0x08031E70 : { */src/entity_actor.o(.text) }
     .cn_obj_038 0x080321C0 : { */src/code_entities_080320DC.o(.text) }
     .cn_obj_039 0x08034A80 : { */src/npc_entity.o(.text) }

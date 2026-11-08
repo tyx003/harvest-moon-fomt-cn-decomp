@@ -44,7 +44,31 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/code_actor_0809BFE8_cn.o \
               $(BUILD)/src/code_entities_080320DC.o \
               $(BUILD)/src/code_entities_08034CEC.o \
-              $(BUILD)/src/code_entities.o \
+              $(BUILD)/src/code_entities/ce_08020034.o \
+              $(BUILD)/src/code_entities/ce_08020260.o \
+              $(BUILD)/src/code_entities/ce_08022278.o \
+              $(BUILD)/src/code_entities/ce_08023194.o \
+              $(BUILD)/src/code_entities/ce_08023598.o \
+              $(BUILD)/src/code_entities/ce_08023E50.o \
+              $(BUILD)/src/code_entities/ce_080244B8.o \
+              $(BUILD)/src/code_entities/ce_08024A64.o \
+              $(BUILD)/src/code_entities/ce_08025100.o \
+              $(BUILD)/src/code_entities/ce_080258A4.o \
+              $(BUILD)/src/code_entities/ce_080260E0.o \
+              $(BUILD)/src/code_entities/ce_08028E68.o \
+              $(BUILD)/src/code_entities/ce_08029780.o \
+              $(BUILD)/src/code_entities/ce_0802A31C.o \
+              $(BUILD)/src/code_entities/ce_0802A574.o \
+              $(BUILD)/src/code_entities/ce_0802A9C0.o \
+              $(BUILD)/src/code_entities/ce_0802AC38.o \
+              $(BUILD)/src/code_entities/ce_0802AFF4.o \
+              $(BUILD)/src/code_entities/ce_0802B200.o \
+              $(BUILD)/src/code_entities/ce_0802B808.o \
+              $(BUILD)/src/code_entities/ce_0802BD78.o \
+              $(BUILD)/src/code_entities/ce_0802C074.o \
+              $(BUILD)/src/code_entities/ce_0802C718.o \
+              $(BUILD)/src/code_entities/ce_0802D740.o \
+              $(BUILD)/src/code_entities/code_entities.o \
               $(BUILD)/src/field.o \
               $(BUILD)/game_scene_cn.o \
               $(BUILD)/hardware_cn.o \
