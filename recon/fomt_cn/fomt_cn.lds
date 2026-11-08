@@ -54,7 +54,6 @@ SECTIONS
     .cn_obj_034 0x0801FB0C : { */src/entity.o(.text) }
     .cn_obj_035 0x0801FDAC : { */src/code_entity_08020018.o(.text) }
     .cn_obj_ce_0801FDF4 0x0801FDF4 : { */src/code_entities/code_entities.o(.ce_0801FDF4) }
-    .cn_obj_ce_08020034 0x08020034 : { */src/code_entities/ce_08020034.o(.text) }
     .cn_obj_ce_08020058 0x08020058 : { */src/code_entities/code_entities.o(.ce_08020058) }
     .cn_obj_ce_08020260 0x08020260 : { */src/code_entities/ce_08020260.o(.text) }
     .cn_obj_ce_08020EA0 0x08020EA0 : { */src/code_entities/code_entities.o(.ce_08020EA0) }

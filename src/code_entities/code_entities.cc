@@ -239,8 +239,16 @@ EC SECTION(".ce_0801FDF4") void func_0801FF04(AActorEntity * self, MoveBounds * 
     self->y_q16 = y;
 }
 
-// func_08020034（36 B）已抽到 recon/fomt_cn/cn_src/ce_08020034.s
-// 由 lds 钉在 0x08020034
+// 0x08020034 —— Entity_080E6554 系共享的 GetBox()（虚表 slot +0x0C）
+// 读 x_q16 / y_q16 的高半字（定点坐标的整数部分），算出 14×14 的包围盒。
+// 注意：ROM 用的是 ldrsh（半字加载，= i32 >> 16），不是 ldrsb。
+// Box(x, y-2, 14, 14) 的四参构造展开为：
+//   x1 = x-7, y1 = y-9, x2 = x+7, y2 = y+5
+EC SECTION(".ce_0801FDF4") Box func_08020034(Entity_080E6554 const & self)
+{
+    return Box(self.x_q16 >> 16, (self.y_q16 >> 16) - 2, 14, 14);
+}
+
 
 EC SECTION(".ce_08020058") void func_08020058()
 {

@@ -44,7 +44,6 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/code_actor_0809BFE8_cn.o \
               $(BUILD)/src/code_entities_080320DC/ce320DC.o \
               $(BUILD)/src/code_entities_08034CEC.o \
-              $(BUILD)/src/code_entities/ce_08020034.o \
               $(BUILD)/src/code_entities/ce_08020260.o \
               $(BUILD)/src/code_entities/ce_08022278.o \
               $(BUILD)/src/code_entities/ce_08023194.o \

@@ -162,7 +162,7 @@ incbin（`.cn_fill_066`），分界暂时只是 ROM 事实，没有反映到链�
 | `0x0801FB0C` | 672 | `src/entity.cc` | C++ |
 | `0x0801FDAC` | 72 | `src/code_entity_08020018.cc` | C++ |
 | `0x0801FDF4` | 576 | `src/code_entities/code_entities.cc` | C++ |
-| `0x08020034` | 36 | `src/code_entities/ce_08020034.s` | 汇编 |
+| `0x08020034` | 36 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08020058` | 520 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08020260` | 3136 | `src/code_entities/ce_08020260.s` | 汇编 |
 | `0x08020EA0` | 5080 | `src/code_entities/code_entities.cc` | C++ |
