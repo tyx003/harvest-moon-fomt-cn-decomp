@@ -108,7 +108,49 @@ README.md  .gitignore
 
 **由源码生成的合计 162,412 字节**，其中 **21.1% 已反编译成 C++**，其余仍是汇编。
 
----
+### 已反编译并逐字节匹配
+
+| 文件 | 函数 | 字节 |
+|---|---:|---:|
+| `src/main.cc` | 2 | 340 |
+| `src/sram_proxy_1.cc` | 8 | 484 |
+| `src/sram_proxy_2.cc` | 7 | 432 |
+| `src/scene_main.cc` | 1 | 232 |
+| `src/intro_scene_iface.cc` | 3 | 144 |
+| `src/code_entities/code_entities.cc` | 175 | 21,484 |
+
+逐文件说明：
+
+| 文件 | 内容 |
+|---|---|
+| `src/main.cc` | `AgbMain`、软复位处理 |
+| `src/sram_proxy_1.cc` | 存档槽校验 / 读写 / 标志位（8 函数）|
+| `src/sram_proxy_2.cc` | SRAM 底层读写 / 擦除 / 中断注册（7 函数）|
+| `src/scene_main.cc` | `SceneMain` 场景主循环 |
+| `src/intro_scene_iface.cc` | `IntroScene` 的 Create / Destructor / Run |
+| `src/code_entities/code_entities.cc` | `code_entities` 区域的全部 C++ 函数（含 14×14 包围盒 `GetBox`）|
+
+另有 `asm/more_items.s`（192 B）位域结构已解出，卡在寄存器分配。
+
+### 已反编译但**未匹配** —— 源码以注释附在对应 `.s` 末尾
+
+| 函数 | 地址 | 字节 | 完成度 | 草稿位置 |
+|---|---|---:|---|---|
+| `IntroScene_Constructor` | `0x08000914` | 1,104 | 结构已完整还原；卡在 agbcc 的常量代价（`CONST_COSTS`），需改编译器 | `asm/intro_scene_08000914.s` |
+| `Dog::Update`（狗逐帧 AI） | `0x08020260` | 3,136 | shape **59/1440（0.959）**、size 3140/3136 | `src/code_entities/ce_08020260.s` |
+
+两份草稿都能独立编译，展开在 `.s` 末尾的注释里（`@` 开头），改回源码即可继续迭代。
+
+### 仍是纯汇编（无候选）
+
+| 区域 | 文件 | 函数 | 说明 |
+|---|---:|---:|---|
+| `src/code_entities/` | 23 | 38 | 已按段拆开，逐个可替换 |
+| `src/code_entities_080320DC/` | 1 | 31 | 整段一个对象 |
+| `src/code_entities_08034CEC/` | 201 | 201 | 已按 ROM 字节切成函数块 |
+| `asm/` | 17 | 15 | hardware / code_actor / intro_scene 等 |
+
+**汇编剩余合计 285 个函数。**
 
 ## 区域拆分
 
@@ -174,19 +216,6 @@ func_08035114:
 > 不能作为拆分边界 —— 单独切开会让汇编器报 `invalid offset`。
 
 ---
-
-## 已从汇编转为 C++
-
-| 文件 | 字节 | 内容 |
-|---|---:|---|
-| `src/main.cc` | 340 | `AgbMain`、软复位处理 |
-| `src/sram_proxy_1.cc` | 484 | 存档槽校验 / 读写 / 标志位（8 函数）|
-| `src/sram_proxy_2.cc` | 432 | SRAM 底层读写 / 擦除 / 中断注册（7 函数）|
-| `src/scene_main.cc` | 232 | `SceneMain` 场景主循环 |
-| `src/intro_scene_iface.cc` | 144 | `IntroScene` 的 Create / Destructor / Run |
-| `src/code_entities/code_entities.cc` | 34 | `Entity_080E6554_GetBox`（14×14 包围盒）|
-
-另有 `asm/more_items.s`（192 B）位域结构已解出，卡在寄存器分配。
 
 ## 对 `include/` 的改动
 

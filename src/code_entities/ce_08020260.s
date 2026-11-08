@@ -1593,3 +1593,1030 @@ bx r0
 .syntax divided
 
     .align 2, 0
+
+@ ==========================================================================
+@ 反编译草稿 —— func_08020260 —— 狗的逐帧更新（Dog::Update）
+@ 地址 0x08020260 / 3136 字节
+@ 状态：未匹配（shape 59/1440，size 3140/3136）
+@ 评分：shape 0.959  seqdiff 178/1440 (0.876)
+@ 按 self->dog->unk_20 分派 7 个状态：0 嗅探 / 1,3,5 追逐 / 2 连续动作 / 4 撒娇 / 6 随机
+@ 剩余差异：ENT_X 双拷贝（机制不可达）、cmn 生成条件、shape 归一化噪声
+@ 详见 analysis/decSkill.md §3.30 与 analysis/out/try/u12/NOTES.md
+@
+@ 下面是当前最好的 C++ 候选（未匹配），编译用：
+@   cpp -I vendor/agbcc/include ... | agbcp -O2 -fhex-asm | arm-none-eabi-as
+@ ==========================================================================
+@ // func_08020260 -- Dog per-frame update (CN 0x08020260, 3136 bytes, 1407 insns / 103 bl)
+@ //
+@ // u11 candidate (2026-11-08), = u11/v26.cc = u12/v0.cc.  NOT byte-matching yet.
+@ // u12 (2026-11-08) tried 20 more source variants and improved nothing; it DID pin the
+@ // mechanism of the remaining +4: each `ENT_X(e0)` / `ENT_Y(e0)` use gets its own copy
+@ // pseudo from r9 (pseudos 726/728) and the allocator puts them in r8 (a HIGH reg), so
+@ // Thumb `ldrsh` needs a reload `mov r4,r8` per use.  A named read pointer fixes the
+@ // sequence but removes the `ex` spill -> frame 0xF8 -> global regression.  See
+@ // analysis/out/try/u12/NOTES.md section 3 (with RTL dumps from `agbcp -dl -dg`).
+@ // Measured standalone (bl unlinked):
+@ //     size 3140 / 3136  (+4)   frame 0xFC / 0xFC   shape 59 / 1440 (0.974)
+@ //     seqdiff 178 / 1440 (0.892)                    insns 1442 / 1440  (+2)
+@ //     real case bodies (jump-table measured)  -4 0 0 0 0 +4 | tail +4
+@ //     (u11/v13.cc keeps size 3136 + insns 1440 exactly but is further from ROM: shape 71)
+@ // u10 (from u9/v8: shape 129, seqdiff 312, size 3120) found four things:
+@ //   1. `carried` must be a local DECLARED INSIDE the `if (*flag)` block
+@ //      (`bool carried = (self->unk_24 == 0);`), not a hoisted `bool carried = false;`.
+@ //      That also removes the old prefix +8: the prefix is now size-exact.
+@ //   2. Each per-case increment (`if (t) t--;`) must sit IMMEDIATELY after its own read;
+@ //      hoisting all three reads before the three decrements is what cost 7 insns in case 2.
+@ //   3. The shared tail (func_08020F78(self, func_08020FF8(self), self->facing)) must be
+@ //      written INLINE AT ALL 9 SITES -- no `goto L_08020FD6`.  gcc then cross-jumps the
+@ //      8 that end in `b TAIL` into one block AND places it at 0x08020D64/0x08020D6A exactly
+@ //      where the ROM has it.  u9's "block copy is unreachable from source" conclusion was
+@ //      an artefact of inlining only one of the nine sites.
+@ //   4. `e0` (r9) re-materialisation: introduce a real local pointer per block
+@ //      (`UnkEntMap * em = (UnkEntMap *)e0;`) and test/load through it.  Case 6 needs the
+@ //      same trick with a BYTE pointer (`u8 * b6 = (u8 *)&dog->unk_24;`) -- that is what
+@ //      produces the ROM's `mov r8,r5 / mov r9,r8` double land.
+@ // Also fixed: `u32 idx = ((u32)info[0xA] << 27) >> 27;` (was `asrs`, ROM has `lsrs`).
+@ // See analysis/out/try/u10/NOTES.md for the step-by-step ledger and the remaining diffs.
+@ //
+@ // Frame-top slot map (ROM == candidate, verified by first-access address):
+@ //     +E8 found   +EC prev_x   +F0 prev_y   +F4 ex (case 5 spill)   +F8 flag
+@ //
+@ // Shape: switch (self->dog->unk_20), 7 cases, plus a 0x404-byte common prefix and
+@ // the three shared blocks at 0x08020D64 / 0x08020D6A / 0x08020E34.
+@ //
+@ // External symbols used (numbers are the ROM bl targets, for renaming on merge):
+@ //   func_0801FE58(self,0xA9/0xAA/0xD2)  func_0801FEC4(self)->bool
+@ //   func_0801FF04(self,bounds)          func_080201A4(self,arg)
+@ //   func_08020F78(self,anim,facing)     func_08020FF8(self)->u32
+@ //   func_08021054(self)                 func_0803215C(self)
+@ //   func_08038108(e,x,y,anim,facing)    func_0803812C(e,anim,facing)
+@ //   func_080AB1C0(max)->u32             func_080AB1DC(v)->u32
+@ //   func_080AB264(base,n)->u32          func_080AB294/308/380/3FC(area)
+@ //   func_080AB4C8(area,box,flag)        func_080AB678(sx,sy,ex,ey,area,facing)->void*
+@ //   func_080AB890(...)                  memcpy
+@ #include "prelude.h"
+@
+@ #include "entity_actor.hh"
+@ #include "dog.hh"
+@
+@
+@ struct SearchArea
+@ {
+@     /* +00 */ i32 x1, y1, x2, y2;
+@     /* +10 */ bool flag_10;
+@     /* +11 */ bool flag_11;
+@     /* +12 */ bool flag_12;
+@     /* +13 */ bool flag_13;
+@     /* +14 */ UnkMap map;
+@     /* +20 */ Box box;
+@     /* +28 */ i32 limit;
+@     /* +2C */ i32 w, h;
+@ };
+@
+@ // NOTE: this struct is duplicated in code_entities.cc; the U-prefixed variant is not
+@ struct Entity_080E64C8 : public AActorEntity
+@ {
+@     Entity_080E64C8();
+@
+@     /* +30 */ bool unk_30;
+@     /* +34 */ Dog * dog;
+@     /* +38 */ u32 unk_38;
+@     /* +3C */ i16 unk_3C;
+@     /* +3E */ i16 unk_3E;
+@     /* +40 */ bool unk_40;
+@ };
+@
+@ EC void func_0801FE58(Entity_080E64C8 * self, u32 arg);
+@ EC bool func_0801FEC4(Entity_080E64C8 * self);
+@ EC void func_0801FF04(Entity_080E64C8 * self, void * bounds);
+@ EC void func_08020F78(Entity_080E64C8 * self, u32 anim, u32 facing);
+@ EC u32 func_08020FF8(Entity_080E64C8 * self);
+@ EC void func_08021054(Entity_080E64C8 * self);
+@ EC void func_080201A4(Entity_080E64C8 * self, u32 arg);
+@
+@ EC u8 gUnk_080F0838[];
+@ EC void func_080AB4C8(SearchArea * area, Box const * box, u32 flag);
+@ EC void * func_080AB678(i32 a, i32 b, i32 c, i32 d, SearchArea * area, u32 facing);
+@ EC void * func_080AB890(i32 a, i32 b, i32 c, i32 d, SearchArea * area, u32 facing);
+@ EC u32 func_080AB1C0(u32 max);
+@ EC u32 func_080AB1DC(u32 a);
+@ EC u32 func_080AB264(u32 a, u32 b);
+@ EC void func_0803215C(Entity_080E64C8 * self);
+@ EC void func_0803812C(void * entity, u32 anim, u32 facing);
+@ EC void func_08038108(void * entity, i32 x, i32 y, u32 anim, u32 facing);
+@ EC void func_080AB294(SearchArea * area);
+@ EC void func_080AB308(SearchArea * area);
+@ EC void func_080AB380(SearchArea * area);
+@ EC void func_080AB3FC(SearchArea * area);
+@
+@ #define VF40(go, arg) ((void * (*)(GameObject *, u32))(*(void ***)(go))[0x40 / 4])((go), (arg))
+@ #define VF144(go) ((u8 const * (*)(GameObject *))(*(void ***)(go))[0x144 / 4])((GameObject *)(go))
+@ #define VF14(go) ((u32 (*)(GameObject *))(*(void ***)(go))[0x14 / 4])(go)
+@
+@ struct UnkEntMap
+@ {
+@     /* +00 */ u32 unk_00;
+@     /* +04 */ u16 map;
+@     /* +06 */ u16 unk_06;
+@ };
+@
+@ #define ENT_MAP(p) (((UnkEntMap *)(p))->map)
+@
+@ struct UnkEntPos
+@ {
+@     /* +00 */ u8 pad_00[0x0A];
+@     /* +0A */ i16 x;
+@     /* +0C */ u8 pad_0C[2];
+@     /* +0E */ i16 y;
+@ };
+@
+@ #define ENT_X(p) (((UnkEntPos *)(p))->x)
+@ #define ENT_Y(p) (((UnkEntPos *)(p))->y)
+@
+@ struct UnkDogTimers
+@ {
+@     /* +00 */ u16 unk_00;
+@     /* +02 */ u8 unk_02;
+@     /* +03 */ u8 unk_03;
+@     /* +04 */ i16 unk_04;
+@     /* +06 */ i16 unk_06;
+@ };
+@
+@ struct UnkDogBits
+@ {
+@     /* +0 */ u32 lo : 16;
+@     /* +2 */ u32 cnt : 7;
+@     /* +3 */ u32 f : 1;
+@     /* +3 */ u32 hi : 8;
+@ };
+@
+@ #define DB(p) ((UnkDogBits *)(p))
+@
+@ #define TIM(p) ((UnkDogTimers *)(p))
+@
+@ static inline i32 iabs(i32 v)
+@ {
+@     return v < 0 ? -v : v;
+@ }
+@
+@ static inline void InitArea(SearchArea * area, UnkMap const & map, Box const & box, i32 w, i32 h)
+@ {
+@     area->x1 = 0x21;
+@     area->y1 = -0x21;
+@     area->x2 = -0x21;
+@     area->y2 = 0x21;
+@     area->map = map;
+@     area->box = box;
+@     area->limit = 0x20;
+@     area->w = w;
+@     area->h = h;
+@ }
+@
+@ EC void func_08020260(Entity_080E64C8 * self)
+@ {
+@     GameObject * game_object = self->game_object;
+@     Dog * dog = self->dog;
+@     u32 growth = dog->GetGrowthStage();
+@     i32 map_id = self->location_map;
+@     UnkMap map = game_object->vfunc_34(map_id);
+@     SearchArea area;
+@     SearchArea tmpl;
+@     Box b0 = self->GetBox();
+@     bool wide = false;
+@     u32 in_map = map_id <= 8;
+@     wide = in_map && growth == 1;
+@     i32 w;
+@     i32 h;
+@     void * found;
+@     i32 prev_x, prev_y, tmp;
+@     i32 ex;
+@     bool * flag;
+@     i32 vx, vy;
+@     i32 nx, ny;
+@
+@     if (wide)
+@         w = b0.x2 - b0.x1 + 0x10;
+@     else
+@         w = 0;
+@
+@     if (wide)
+@         h = b0.y2 - b0.y1 + 0x10;
+@     else
+@         h = 0;
+@
+@     InitArea(&area, map, b0, w, h);
+@
+@     register void * e0 asm("r9");
+@     e0 = VF40(game_object, 0);
+@     void * e1 = VF40(game_object, 0x4A);
+@     found = 0;
+@     flag = &self->unk_40;
+@
+@     if (!*flag)
+@         goto L_080206EE;
+@
+@     {
+@         bool carried = (self->unk_24 == 0);
+@
+@         if (!carried)
+@             goto L_080206EE;
+@     }
+@
+@     // 0x5C8: carried branch
+@     *(u8 *)flag = (u8)(u32)found;
+@
+@     self->x_q16 = self->unk_3C << 16;
+@     self->y_q16 = self->unk_3E << 16;
+@
+@     b0 = self->GetBox();
+@     InitArea(&tmpl, map, b0, b0.x2 - b0.x1 + 0x10, b0.y2 - b0.y1 + 0x10);
+@     area = tmpl;
+@
+@     {
+@         UnkEntMap * emc = (UnkEntMap *)e0;
+@
+@         if (emc != 0 && emc->map == map_id)
+@         {
+@             Box box = ((AEntity *)e0)->GetBox();
+@             func_080AB4C8(&area, &box, 1);
+@         }
+@     }
+@
+@     if (e1 != 0 && ((UnkEntMap *)e1)->map == map_id)
+@     {
+@         Box box = ((AEntity *)e1)->GetBox();
+@         func_080AB4C8(&area, &box, 0);
+@     }
+@
+@     func_08020F78(self, func_08020FF8(self), self->facing);
+@
+@     if (dog->unk_20 != 5)
+@         goto L_080210A0;
+@
+@     if (found == 0)
+@     {
+@         found = VF40(game_object, 0x4B);
+@         if (found == 0)
+@             goto L_080210A0;
+@     }
+@
+@     if (ENT_MAP(found) != map_id)
+@         goto L_080210A0;
+@
+@     func_0803812C(found, self->anim_id, self->facing);
+@     goto L_080210A0;
+@
+@ L_080206EE:
+@     // 0x6EE: not carried
+@     {
+@         UnkEntMap * em = (UnkEntMap *)e0;
+@
+@         if (em != 0 && em->map == map_id)
+@         {
+@             Box box = ((AEntity *)em)->GetBox();
+@             func_080AB4C8(&area, &box, 1);
+@         }
+@     }
+@
+@     if (e1 != 0 && ENT_MAP(e1) == map_id)
+@     {
+@         Box box = ((AEntity *)e1)->GetBox();
+@         func_080AB4C8(&area, &box, 0);
+@     }
+@
+@     if (*flag)
+@         goto L_0802089A;
+@
+@     if (growth != 1)
+@         goto L_0802089A;
+@
+@     // 0x748: pre-move
+@     prev_x = ENT_X(self);
+@     prev_y = ENT_Y(self);
+@     vx = self->x_speed_q16;
+@     vy = self->y_speed_q16;
+@     nx = prev_x;
+@     ny = prev_y;
+@
+@     if (vy > 0)
+@     {
+@         i32 v;
+@         if (area.x1 > area.limit)
+@         {
+@             func_080AB294(&area);
+@             v = area.x1;
+@         }
+@         else
+@         {
+@             v = area.x1;
+@         }
+@         if (v == 0)
+@         {
+@             if (area.x1 > area.limit)
+@                 func_080AB294(&area);
+@             if (area.flag_10)
+@                 ny += h;
+@         }
+@     }
+@
+@     if (vy < 0)
+@     {
+@         i32 v;
+@         if (area.y1 < -area.limit)
+@         {
+@             func_080AB308(&area);
+@             v = area.y1;
+@         }
+@         else
+@         {
+@             v = area.y1;
+@         }
+@         if (v == 0)
+@         {
+@             if (area.y1 < -area.limit)
+@                 func_080AB308(&area);
+@             if (area.flag_11)
+@                 ny -= h;
+@         }
+@     }
+@
+@     if (vx < 0)
+@     {
+@         i32 v;
+@         if (area.x2 < -area.limit)
+@         {
+@             func_080AB380(&area);
+@             v = area.x2;
+@         }
+@         else
+@         {
+@             v = area.x2;
+@         }
+@         if (v == 0)
+@         {
+@             if (area.x2 < -area.limit)
+@                 func_080AB380(&area);
+@             if (area.flag_12)
+@                 nx -= w;
+@         }
+@     }
+@
+@     if (vx > 0)
+@     {
+@         i32 v;
+@         if (area.y2 > area.limit)
+@         {
+@             func_080AB3FC(&area);
+@             v = area.y2;
+@         }
+@         else
+@         {
+@             v = area.y2;
+@         }
+@         if (v == 0)
+@         {
+@             if (area.y2 > area.limit)
+@                 func_080AB3FC(&area);
+@             if (area.flag_13)
+@                 nx += w;
+@         }
+@     }
+@
+@     if (nx == prev_x && ny == prev_y)
+@         goto L_0802089A;
+@
+@     self->unk_3C = nx;
+@     self->unk_3E = ny;
+@     *(u8 *)flag = 1;
+@     func_08020F78(self, 0xC, self->facing);
+@
+@     if (dog->unk_20 != 5)
+@         goto L_0802089A;
+@
+@     if (found == 0)
+@     {
+@         found = VF40(game_object, 0x4B);
+@         if (found == 0)
+@             goto L_0802089A;
+@     }
+@
+@     if (ENT_MAP(found) != map_id)
+@         goto L_0802089A;
+@
+@     func_0803812C(found, self->anim_id, self->facing);
+@     goto L_0802089A;
+@
+@ L_0802089A:
+@     if (dog->unk_20 > 6)
+@         goto L_080210A0;
+@
+@     switch (dog->unk_20)
+@     {
+@     case 0:
+@     {
+@         UnkBarnAnimal2C_x2 * u = &dog->unk_24;
+@         i32 v = u->a.unk_00;
+@
+@         if (v != 0)
+@         {
+@             register i32 hit asm("r8");
+@             i32 vx = self->x_speed_q16;
+@             i32 vy = self->y_speed_q16;
+@
+@             hit = 0;
+@
+@             if (vx < 0)
+@             {
+@                 if (area.x2 < -area.limit)
+@                     func_080AB380(&area);
+@                 if (area.x2 > -0x10)
+@                     goto L_hit0;
+@             }
+@             if (vx > 0)
+@             {
+@                 i32 v;
+@                 if (area.y2 > area.limit)
+@                 {
+@                     func_080AB3FC(&area);
+@                     v = area.y2;
+@                 }
+@                 else
+@                 {
+@                     v = area.y2;
+@                 }
+@                 if (v < 0x10)
+@                     goto L_hit0;
+@             }
+@             if (vy < 0)
+@             {
+@                 if (area.y1 < -area.limit)
+@                     func_080AB308(&area);
+@                 if (area.y1 > -0x10)
+@                     goto L_hit0;
+@             }
+@             if (vy > 0)
+@             {
+@                 i32 v;
+@                 if (area.x1 > area.limit)
+@                 {
+@                     func_080AB294(&area);
+@                     v = area.x1;
+@                 }
+@                 else
+@                 {
+@                     v = area.x1;
+@                 }
+@                 if (v < 0x10)
+@                     goto L_hit0;
+@             }
+@
+@             goto L_hit0_done;
+@
+@         L_hit0:
+@             hit = 1;
+@         L_hit0_done:
+@             if (hit)
+@                 v = 0;
+@             else
+@                 v--;
+@         }
+@         else if (!*flag && func_0801FEC4(self))
+@         {
+@             if (dog->GetGrowthStage() == 1)
+@             {
+@                 void * e = VF40(game_object, 0x2D);
+@
+@                 if (e != 0 && ENT_MAP(e) == map_id)
+@                 {
+@                     UnkBarnAnimal2C p;
+@
+@                     func_0801FE58(self, 0xA9);
+@                     p.unk_00 = 0;
+@                     p.unk_02 = 0;
+@                     dog->method_0809BB9C(&p);
+@                     func_08020F78(self, func_08020FF8(self), self->facing);
+@                     goto L_080210A0;
+@                 }
+@             }
+@
+@             {
+@                 u8 const * info = (u8 const *)VF144(game_object);
+@                 u32 idx = ((u32)info[0xA] << 27) >> 27;
+@                 u32 k = ((idx - 6) <= 0xE) ? 0 : 1;
+@                 u32 g = dog->GetGrowthStage();
+@                 u8 * base = &gUnk_080F0838[k * 0x68 + g * 0x34];
+@                 i32 r = func_080AB264((u32)base, 0xD);
+@                 u8 * entry = base + r * 4;
+@                 i32 m = 0x3C;
+@                 i32 delay = entry[1] * m + func_080AB1C0(entry[2] * m);
+@                 u32 facing = self->facing;
+@                 u32 rnd = func_080AB1C0(4);
+@
+@                 if (rnd != 0 && rnd != 3)
+@                     facing = func_080AB1DC(facing);
+@
+@                 u->a.unk_02 = (u8)r;
+@                 func_08020F78(self, r, facing);
+@                 v = delay;
+@             }
+@         }
+@
+@         u->a.unk_00 = v;
+@         goto L_080210A0;
+@     }
+@     case 1:
+@     {
+@         UnkBarnAnimal2C_x2 * u = &dog->unk_24;
+@         i32 t0 = u->a.unk_00;
+@         if (t0)
+@             t0--;
+@         i32 t2 = *(u16 *)((char *)u + 2);
+@         if (t2)
+@             t2--;
+@
+@         if (*flag)
+@         {
+@             u->a.unk_00 = t0;
+@             *(u16 *)((char *)u + 2) = (u16)t2;
+@             goto L_080210A0;
+@         }
+@
+@         {
+@             UnkEntMap * em;
+@
+@             if (t0 == 0 || (em = (UnkEntMap *)e0) == 0 || em->map != map_id)
+@                 goto L_case1_param;
+@         }
+@
+@         {
+@             i32 sx = ENT_X(self);
+@             i32 sy = ENT_Y(self);
+@             i32 ex = ENT_X(e0);
+@             i32 ey = ENT_Y(e0);
+@
+@             if (iabs(ex - sx) <= 0xF && iabs(ey - sy) <= 0xF)
+@                 goto L_case1_param;
+@
+@             if (t2 != 0)
+@             {
+@                 if (iabs(TIM(u)->unk_04 - sx) > 0xF)
+@                     goto L_case1_store;
+@                 if (iabs(TIM(u)->unk_06 - sy) > 0xF)
+@                     goto L_case1_store;
+@             }
+@
+@             {
+@                 u32 facing = self->facing;
+@                 u32 ret = (u32)func_080AB678(sx, sy, ex, ey, &area, facing);
+@
+@                 func_08020F78(self, 2, ret);
+@                 t2 = (i32)func_080AB1C0(0x1E) + 1;
+@                 *(u16 *)((char *)u + 4) = (u16)ex;
+@                 *(u16 *)((char *)u + 6) = (u16)ey;
+@             }
+@
+@         L_case1_store:
+@             u->a.unk_00 = t0;
+@             *(u16 *)((char *)u + 2) = (u16)t2;
+@             goto L_080210A0;
+@         }
+@
+@     L_case1_param:
+@         {
+@             UnkBarnAnimal2C p;
+@
+@             p.unk_00 = 0xB4;
+@             p.unk_02 = 0;
+@             dog->method_0809BB48(&p);
+@         }
+@         func_08020F78(self, func_08020FF8(self), self->facing);
+@         goto L_080210A0;
+@     }
+@     case 2:
+@     {
+@         UnkBarnAnimal2C_x2 * u = &dog->unk_24;
+@         register i32 t0 asm("r8");
+@         t0 = DB(u)->lo;
+@         if (t0)
+@             t0--;
+@         u32 w = *(u32 *)u;
+@         i32 t2 = (w << 9) >> 25;
+@         if (t2)
+@             t2--;
+@         i32 t3 = DB(u)->hi;
+@         if (t3)
+@             t3--;
+@
+@         if (*flag)
+@         {
+@             DB(u)->lo = (u16)t0;
+@             goto L_case2_bits;
+@         }
+@
+@         if (t0 == 0)
+@             goto L_case2_param;
+@
+@         {
+@             void * e;
+@
+@             if ((i32)(w << 8) < 0)
+@                 e = VF40(game_object, 0x2D);
+@             else
+@                 e = e0;
+@
+@             if (e == 0 || ENT_MAP(e) != map_id)
+@                 goto L_case2_param;
+@
+@             if (t3 == 0)
+@             {
+@                 i32 sx = ENT_X(self);
+@                 i32 sy = ENT_Y(self);
+@                 i32 ex = ENT_X(e);
+@                 i32 ey = ENT_Y(e);
+@                 u32 facing = self->facing;
+@                 u32 ret = (u32)func_080AB890(sx, sy, ex, ey, &area, facing);
+@
+@                 func_08020F78(self, 2, ret);
+@                 t3 = func_080AB1C0(0x1E) + 1;
+@             }
+@
+@             DB(u)->lo = (u16)t0;
+@         }
+@
+@     L_case2_bits:
+@         DB(u)->cnt = (u32)t2;
+@         DB(u)->hi = (u8)t3;
+@         goto L_080210A0;
+@
+@     L_case2_param:
+@         {
+@             UnkBarnAnimal2C p;
+@
+@             func_0803215C(self);
+@             p.unk_00 = 0xB4;
+@             p.unk_02 = 0;
+@             dog->method_0809BB48(&p);
+@         }
+@         func_08020F78(self, func_08020FF8(self), self->facing);
+@         goto L_080210A0;
+@     }
+@     case 3:
+@     {
+@         UnkBarnAnimal2C_x2 * u = &dog->unk_24;
+@         i32 t0 = u->a.unk_00;
+@         if (t0)
+@             t0--;
+@         i32 t2 = *(u16 *)((char *)u + 2);
+@         if (t2)
+@             t2--;
+@
+@         if (*flag)
+@         {
+@             u->a.unk_00 = t0;
+@             *(u16 *)((char *)u + 2) = (u16)t2;
+@             goto L_080210A0;
+@         }
+@
+@         if (t0 == 0)
+@             goto L_case3_param;
+@
+@         found = VF40(game_object, 0x4B);
+@
+@         if (found == 0 || ENT_MAP(found) != map_id)
+@             goto L_case3_null;
+@
+@         {
+@             i32 sx = ENT_X(self);
+@             i32 sy = ENT_Y(self);
+@             i32 ex = ENT_X(found);
+@             i32 ey = ENT_Y(found);
+@
+@             if (iabs(ex - sx) <= 7 && iabs(ey - sy) <= 7)
+@                 goto L_case3_close;
+@
+@             if (t2 != 0)
+@             {
+@                 if (iabs(TIM(u)->unk_04 - sx) > 7)
+@                     goto L_case3_store;
+@                 if (iabs(TIM(u)->unk_06 - sy) > 7)
+@                     goto L_case3_store;
+@             }
+@
+@             {
+@                 u32 facing = self->facing;
+@                 u32 ret = (u32)func_080AB678(sx, sy, ex, ey, &area, facing);
+@
+@                 func_08020F78(self, 2, ret);
+@                 t2 = (i32)func_080AB1C0(0x1E) + 1;
+@                 *(u16 *)((char *)u + 4) = (u16)ex;
+@                 *(u16 *)((char *)u + 6) = (u16)ey;
+@             }
+@
+@         L_case3_store:
+@             u->a.unk_00 = t0;
+@             *(u16 *)((char *)u + 2) = (u16)t2;
+@             goto L_080210A0;
+@
+@         L_case3_close:
+@             {
+@                 UnkBarnAnimal2C p;
+@
+@                 p.unk_00 = (u16)func_080AB1C0(0x78);
+@                 dog->method_0809BB80(&p);
+@             }
+@             func_08020F78(self, func_08020FF8(self), self->facing);
+@             goto L_080210A0;
+@         }
+@
+@     L_case3_null:
+@         if (t2 != 0)
+@         {
+@             u->a.unk_00 = (u16)t0;
+@             *(u16 *)((char *)u + 2) = (u16)t2;
+@             goto L_080210A0;
+@         }
+@
+@         func_0801FE58(self, 0xAA);
+@
+@     L_case3_param:
+@         {
+@             UnkBarnAnimal2C p;
+@
+@             p.unk_00 = 0xB4;
+@             p.unk_02 = 0;
+@             dog->method_0809BB48(&p);
+@         }
+@         func_08020F78(self, func_08020FF8(self), self->facing);
+@         goto L_080210A0;
+@
+@     }
+@     case 4:
+@     {
+@         UnkBarnAnimal2C_x2 * u = &dog->unk_24;
+@         i32 t0;
+@
+@         found = VF40(game_object, 0x4B);
+@         t0 = u->a.unk_00;
+@         if (t0)
+@             t0--;
+@
+@         if (found == 0 || ENT_MAP(found) != map_id)
+@             goto L_case4_param;
+@
+@         if (t0 != 0)
+@             goto L_case4_store;
+@
+@         func_0801FE58(self, 0xA9);
+@
+@         {
+@             UnkBarnAnimal2C_x2 p;
+@             u32 aff = dog->GetAffection();
+@             u32 v = (aff * 15 * 64) / 0xFB + 0x1E0;
+@
+@             *(u32 *)&p = (u16)v;
+@             self->dog->method_0809BB8C(&p);
+@         }
+@
+@         func_08020F78(self, func_08020FF8(self), self->facing);
+@         func_08038108(found, self->x_q16, self->y_q16, self->anim_id, self->facing);
+@         goto L_080210A0;
+@
+@     L_case4_store:
+@         u->a.unk_00 = (u16)t0;
+@         goto L_080210A0;
+@
+@     L_case4_param:
+@         {
+@             UnkBarnAnimal2C p;
+@
+@             func_0801FE58(self, 0xAA);
+@             p.unk_00 = 0xB4;
+@             p.unk_02 = 0;
+@             dog->method_0809BB48(&p);
+@         }
+@         func_08020F78(self, func_08020FF8(self), self->facing);
+@         goto L_080210A0;
+@     }
+@     case 5:
+@     {
+@         UnkBarnAnimal2C_x2 * u = &dog->unk_24;
+@         i32 t0;
+@         i32 t2;
+@
+@         found = VF40(game_object, 0x4B);
+@
+@         t0 = u->a.unk_00;
+@         if (t0)
+@             t0--;
+@         t2 = *(u16 *)((char *)u + 2);
+@         if (t2)
+@             t2--;
+@
+@         if (*flag)
+@         {
+@             u->a.unk_00 = t0;
+@             *(u16 *)((char *)u + 2) = (u16)t2;
+@             goto L_080210A0;
+@         }
+@
+@         if (found == 0 || ENT_MAP(found) != map_id)
+@             goto L_case5_null;
+@
+@         if (t0 == 0 || e0 == 0 || ENT_MAP(e0) != map_id)
+@             goto L_case5_param;
+@
+@         {
+@             i32 sx = ENT_X(self);
+@             i32 sy = ENT_Y(self);
+@             ex = ENT_X(e0);
+@
+@             {
+@             i32 ey = ENT_Y(e0);
+@
+@             if (iabs(ex - sx) <= 0xF && iabs(ey - sy) <= 0xF)
+@                 goto L_case5_close;
+@
+@             if (t2 != 0)
+@             {
+@                 if (iabs(TIM(u)->unk_04 - sx) > 0xF)
+@                     goto L_case5_store;
+@                 if (iabs(TIM(u)->unk_06 - sy) > 0xF)
+@                     goto L_case5_store;
+@             }
+@
+@             {
+@                 u32 facing = self->facing;
+@                 u32 ret = (u32)func_080AB678(sx, sy, ex, ey, &area, facing);
+@
+@                 func_08020F78(self, 2, ret);
+@                 func_0803812C(found, self->anim_id, self->facing);
+@                 t2 = (i32)func_080AB1C0(0x1E) + 1;
+@                 *(u16 *)((char *)u + 4) = (u16)ex;
+@                 *(u16 *)((char *)u + 6) = (u16)ey;
+@             }
+@             }
+@
+@         L_case5_store:
+@             u->a.unk_00 = t0;
+@             *(u16 *)((char *)u + 2) = (u16)t2;
+@             goto L_080210A0;
+@
+@         L_case5_close:
+@             func_0801FE58(self, 0xA9);
+@             goto L_case5_param;
+@         }
+@
+@     L_case5_null:
+@         if (t2 != 0)
+@         {
+@             u->a.unk_00 = (u16)t0;
+@             *(u16 *)((char *)u + 2) = (u16)t2;
+@             goto L_080210A0;
+@         }
+@
+@         func_0801FE58(self, 0xAA);
+@
+@     L_case5_param:
+@         {
+@             UnkBarnAnimal2C p;
+@
+@             func_08021054(self);
+@             p.unk_00 = 0xB4;
+@             p.unk_02 = 0;
+@             dog->method_0809BB48(&p);
+@         }
+@         func_08020F78(self, func_08020FF8(self), self->facing);
+@         goto L_080210A0;
+@
+@     }
+@     case 6:
+@     {
+@         UnkBarnAnimal2C_x2 * u = &dog->unk_24;
+@         u8 * b6 = (u8 *)&dog->unk_24;
+@         i32 t0 = u->a.unk_00;
+@
+@         if (t0)
+@             t0--;
+@
+@         if (*flag)
+@         {
+@             u->a.unk_00 = t0;
+@             goto L_080210A0;
+@         }
+@
+@         void * tgt = VF40(game_object, 0x2D);
+@
+@         if (tgt == 0 || ENT_MAP(tgt) != map_id)
+@             goto L_case6_param;
+@
+@         {
+@             i32 ex = ENT_X(tgt);
+@             i32 ey = ENT_Y(tgt);
+@             i32 sx = ENT_X(self);
+@             i32 sy = ENT_Y(self);
+@
+@             if (b6[2] != 0)
+@             {
+@                 if (t0 != 0)
+@                     goto L_case6_store;
+@
+@                 if (iabs(ex - sx) <= 0xF && iabs(ey - sy) <= 0xF)
+@                 {
+@                     void ** vt = *(void ***)((char *)tgt + 0x14);
+@
+@                     if (((bool (*)(void *))vt[0x44 / 4])(tgt))
+@                     {
+@                         vt = *(void ***)((char *)tgt + 0x14);
+@                         ((void (*)(void *))vt[0x80 / 4])(tgt);
+@                     }
+@                 }
+@
+@                 {
+@                     u32 r = func_080AB1C0(0xFB);
+@                     u32 adeq = dog->GetAdequacy();
+@
+@                     if (r < 0xFB - adeq)
+@                     {
+@                         UnkBarnAnimal2C p;
+@
+@                         p.unk_00 = (u16)func_080AB1C0(0xB4);
+@                         p.unk_02 = 0;
+@                         dog->method_0809BB48(&p);
+@                         func_08020F78(self, func_08020FF8(self), self->facing);
+@                         goto L_080210A0;
+@                     }
+@                 }
+@
+@                 b6[2] = 0;
+@                 t0 = func_080AB1C0(0x1E) + 1;
+@                 u->a.unk_00 = t0;
+@                 goto L_080210A0;
+@             }
+@
+@             if (iabs(ex - sx) <= 0xF && iabs(ey - sy) <= 0xF)
+@                 goto L_case6_close;
+@
+@         L_case6_mid:
+@             if (t0 != 0)
+@                 goto L_case6_store;
+@
+@             {
+@                 u32 facing = self->facing;
+@                 u32 ret = (u32)func_080AB678(sx, sy, ex, ey, &area, facing);
+@
+@                 func_08020F78(self, 2, ret);
+@                 t0 = func_080AB1C0(0x1E) + 1;
+@             }
+@
+@         L_case6_store:
+@             u->a.unk_00 = t0;
+@             goto L_080210A0;
+@
+@         L_case6_close:
+@             func_0801FE58(self, 0xD2);
+@             func_08020F78(self, 0xB, self->facing);
+@             b6[2] = 1;
+@             u->a.unk_00 = 0x24;
+@             goto L_080210A0;
+@         }
+@
+@     L_case6_param:
+@         {
+@             UnkBarnAnimal2C p;
+@
+@             p.unk_00 = 0xB4;
+@             p.unk_02 = 0;
+@             dog->method_0809BB48(&p);
+@         }
+@         func_08020F78(self, func_08020FF8(self), self->facing);
+@         goto L_080210A0;
+@     }
+@     }
+@
+@ L_08020FD6:
+@     func_08020F78(self, func_08020FF8(self), self->facing);
+@     goto L_080210A0;
+@
+@ L_080210A0:
+@     if (self->x_speed_q16 != 0 || self->y_speed_q16 != 0)
+@     {
+@         if (map_id == 2 || VF14(game_object) == map_id)
+@         {
+@             func_0801FF04(self, *flag ? 0 : &area);
+@         }
+@     }
+@
+@     if (dog->unk_20 == 5 && found != 0 && ENT_MAP(found) == map_id)
+@     {
+@         *(i32 *)((char *)found + 8) = self->x_q16;
+@         *(i32 *)((char *)found + 0xC) = self->y_q16;
+@     }
+@ }
+@
+@
+@
+@
+@
+@
+@
+@

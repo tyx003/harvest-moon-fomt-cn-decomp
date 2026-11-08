@@ -442,3 +442,308 @@ func_08000914: @ 0x08000914
 .L08000D5C: .4byte 0x00006D20
 .L08000D60: .4byte 0x00006D28
 
+@ ==========================================================================
+@ 反编译草稿 —— func_08000914 —— IntroScene 构造函数
+@ 地址 0x08000914 / 1104 字节
+@ 状态：未匹配（卡在 agbcc 常量代价 CONST_COSTS，需改编译器）
+@ 评分：无（结构已还原，字面池 45 个字与 ROM 同序）
+@ 上下文：工厂 func_08003718 调用 mem->ctx = func_08000914(malloc(0x6D34))
+@ 字段表 / 对象布局 / 与 ROM 的差异见 analysis/decSkill.md §8.2
+@
+@ 下面是当前最好的 C++ 候选（未匹配），编译用：
+@   cpp -I vendor/agbcc/include ... | agbcp -O2 -fhex-asm | arm-none-eabi-as
+@ ==========================================================================
+@ // ===========================================================================
+@ // func_08000914 @ 0x08000914 -- 1104 bytes (real body 1088), 483 instructions
+@ //
+@ // 干净版：无 .org 钉桩、无 .set、无 register 钉桩，可单独编译（cpp + agbcp）。
+@ // 字段表 / 对象布局 / 与 ROM 的差异分析见 ../NOTES.md。
+@ //
+@ // 这是「过场动画场景」的上下文 ctx 构造函数：
+@ //   工厂 func_08003718: mem->ctx = func_08000914(malloc(0x6D34))
+@ // 返回 ctx 本身。
+@ //
+@ // ⚠ 接线注意：字面池里的数据符号地址取的是 ROM 真值，与当前 hmcn.elf 的值不同
+@ //   （vtable_unk_080E5A0C: ROM 0x080E4E4C / ELF 0x080E4EAC；三个 gUnk_* 差得更远）。
+@ //   见 NOTES.md §5。
+@ // ===========================================================================
+@ #include "prelude.h"
+@
+@ // --- 被调函数（原型按调用点反推；本项目里都还没有声明）--------------------
+@ EC void * func_0800844C(void * self);                                  // 基类构造，写 self->[4] = vtable
+@ EC u32 func_08008B5C(void * self, u32 index);                          // self->[0] = func_08008B2C(index)
+@ EC void Unpack(void * src, void * dst);                                // 解包
+@ EC u32 func_0805E410(void * self, void * src);                          // SprRes 构造
+@ EC u32 func_0805E568(void * self, void * res, u32 w, u32 h);            // Anim 初始化
+@ EC void func_0800787C(void * self);                                     // 槽初始化 A（配 func_08007B5C）
+@ EC void func_08007A30(void * self, u32 a, u32 b);
+@ EC u32 func_08007B5C(void * self, u32 n);
+@ EC void func_08007130(void * self);                                     // 槽初始化 B（配 func_08007374）
+@ EC void func_080071C4(void * self, u32 a, u32 b);
+@ EC u32 func_08007374(void * self);
+@
+@ extern u32 vtable_unk_080E5A0C[];
+@ extern u8 gUnk_08747A74[];
+@ extern u8 gUnk_0874E530[];
+@ extern u8 gUnk_0858BA28[];
+@
+@ // --- 子对象 ---------------------------------------------------------------
+@ // SprRes：0x30 字节。func_0805E410 写 [0]=vtable、[4..0x1C]=7 个指针、[0x20..0x2C]=7 个 u16。
+@ struct SprRes
+@ {
+@     /*0x00*/ void * vtable;
+@     /*0x04*/ u8 * unk_04;
+@     /*0x08*/ u8 * unk_08;
+@     /*0x0C*/ u8 * unk_0C;
+@     /*0x10*/ u8 * unk_10;
+@     /*0x14*/ u8 * unk_14;
+@     /*0x18*/ u8 * unk_18;
+@     /*0x1C*/ u8 * unk_1C;
+@     /*0x20*/ u16 unk_20;
+@     /*0x22*/ u16 unk_22;
+@     /*0x24*/ u16 unk_24;
+@     /*0x26*/ u16 unk_26;
+@     /*0x28*/ u16 unk_28;
+@     /*0x2A*/ u16 unk_2A;
+@     /*0x2C*/ u16 unk_2C;
+@     /*0x2E*/ u16 unk_2E;
+@ };
+@
+@ // Anim：0x20 字节。func_0805E568 写 [0]=res、[0xC]=0、[0xE]=res[2]<<8、[0x10]=h、[0x12]=1。
+@ struct Anim
+@ {
+@     /*0x00*/ void * res;
+@     /*0x04*/ u8 * unk_04;
+@     /*0x08*/ u8 * unk_08;
+@     /*0x0C*/ u16 unk_0C;
+@     /*0x0E*/ u16 unk_0E;
+@     /*0x10*/ u16 unk_10;
+@     /*0x12*/ u8 unk_12;
+@     /*0x13*/ u8 pad_13[5];
+@     /*0x18*/ u32 unk_18;
+@     /*0x1C*/ u32 unk_1C;
+@ };
+@
+@ // 0x6C78 起 22 个 8 字节槽：func_0800787C/func_08007130 初始化 [0]，
+@ // 再把 func_08007B5C/func_08007374 的返回值存到 [4]。
+@ struct SpriteSlot
+@ {
+@     /*0x00*/ u32 unk_0;
+@     /*0x04*/ u32 unk_4;
+@ };
+@
+@ // --- ctx（malloc(0x6D34)，尾部 0x6D30 本函数不碰）--------------------------
+@ struct IntroCtx
+@ {
+@     /*0x0000*/ u32 unk_0000;
+@     /*0x0004*/ void * vtable;
+@     /*0x0008*/ u32 songA;
+@     /*0x000C*/ u32 songB;
+@     /*0x0010*/ u8 res[0x6A00];
+@     /*0x6A10*/ SprRes sprA;
+@     /*0x6A40*/ SprRes sprB;
+@     /*0x6A70*/ SprRes sprC;
+@     /*0x6AA0*/ Anim anims[14];
+@     /*0x6C60*/ u8 unk_6C60[0x0D];
+@     /*0x6C6D*/ u8 unk_6C6D;
+@     /*0x6C6E*/ u8 unk_6C6E;
+@     /*0x6C6F*/ u8 unk_6C6F;
+@     /*0x6C70*/ u32 gfxCtxA;
+@     /*0x6C74*/ u32 gfxCtxB;
+@     /*0x6C78*/ SpriteSlot slots[22];
+@     /*0x6D28*/ u32 unk_6D28;
+@     /*0x6D2C*/ u32 unk_6D2C;
+@     /*0x6D30*/ u32 unk_6D30;
+@ };
+@
+@ EC void * func_08000914(void * mem)
+@ {
+@     IntroCtx * self = (IntroCtx *)mem;
+@     Anim * an;
+@     SpriteSlot * slot;
+@
+@     func_0800844C(self);
+@     self->vtable = (void *)vtable_unk_080E5A0C;
+@
+@     func_08008B5C(&self->songA, 0);
+@     func_08008B5C(&self->songB, 1);
+@
+@     Unpack(gUnk_08747A74, self->res);
+@     func_0805E410(&self->sprA, self->res);         // A 用刚解包出来的缓冲
+@     func_0805E410(&self->sprB, gUnk_0874E530);
+@     func_0805E410(&self->sprC, gUnk_0858BA28);
+@
+@     // 14 个动画实例：anims[0..7] 用 sprC，anims[8..12] 用 sprA，anims[13] 用 sprB
+@     an = &self->anims[0];
+@     func_0805E568(an, &self->sprC, 0x160, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[1];
+@     func_0805E568(an, &self->sprC, 0x342, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[2];
+@     func_0805E568(an, &self->sprC, 0x788, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[3];
+@     func_0805E568(an, &self->sprC, 0x2B2, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[4];
+@     func_0805E568(an, &self->sprC, 0x924, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[5];
+@     func_0805E568(an, &self->sprC, 0x730, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[6];
+@     func_0805E568(an, &self->sprC, 0x730, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[7];
+@     func_0805E568(an, &self->sprC, 0x91A, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[8];
+@     func_0805E568(an, &self->sprA, 0, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[9];
+@     func_0805E568(an, &self->sprA, 0, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[10];
+@     func_0805E568(an, &self->sprA, 1, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[11];
+@     func_0805E568(an, &self->sprA, 4, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[12];
+@     func_0805E568(an, &self->sprA, 7, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     an = &self->anims[13];
+@     func_0805E568(an, &self->sprB, 0, 0x100);
+@     an->unk_18 = 0;
+@     an->unk_1C = 0;
+@
+@     // 两块图形上下文
+@     func_0800787C(&self->gfxCtxA);
+@     func_08007A30(&self->gfxCtxA, 0, 0x300);
+@
+@     func_08007130(&self->gfxCtxB);
+@     func_080071C4(&self->gfxCtxB, 9, 7);
+@
+@     // 22 个精灵槽：两种站点（A: 0800787C+08007B5C / B: 08007130+08007374）
+@     slot = &self->slots[0];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 4);
+@
+@     slot = &self->slots[1];
+@     func_08007130(slot);
+@     slot->unk_4 = func_08007374(slot);
+@
+@     slot = &self->slots[2];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 4);
+@
+@     slot = &self->slots[3];
+@     func_08007130(slot);
+@     slot->unk_4 = func_08007374(slot);
+@
+@     slot = &self->slots[4];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 4);
+@
+@     slot = &self->slots[5];
+@     func_08007130(slot);
+@     slot->unk_4 = func_08007374(slot);
+@
+@     slot = &self->slots[6];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 4);
+@
+@     slot = &self->slots[7];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 2);
+@
+@     slot = &self->slots[8];
+@     func_08007130(slot);
+@     slot->unk_4 = func_08007374(slot);
+@
+@     slot = &self->slots[9];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 2);
+@
+@     slot = &self->slots[10];
+@     func_08007130(slot);
+@     slot->unk_4 = func_08007374(slot);
+@
+@     slot = &self->slots[11];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 1);
+@
+@     slot = &self->slots[12];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 1);
+@
+@     slot = &self->slots[13];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 3);
+@
+@     slot = &self->slots[14];
+@     func_08007130(slot);
+@     slot->unk_4 = func_08007374(slot);
+@
+@     slot = &self->slots[15];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 5);
+@
+@     slot = &self->slots[16];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 5);
+@
+@     slot = &self->slots[17];
+@     func_08007130(slot);
+@     slot->unk_4 = func_08007374(slot);
+@
+@     slot = &self->slots[18];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 6);
+@
+@     slot = &self->slots[19];
+@     func_08007130(slot);
+@     slot->unk_4 = func_08007374(slot);
+@
+@     slot = &self->slots[20];
+@     func_0800787C(slot);
+@     slot->unk_4 = func_08007B5C(slot, 2);
+@
+@     slot = &self->slots[21];
+@     func_08007130(slot);
+@     slot->unk_4 = func_08007374(slot);
+@
+@     self->unk_6D28 = 0;
+@     self->unk_6D2C = 0;
+@     self->unk_6C6D = 0;
+@     self->unk_6C6E = 0;
+@
+@     return self;
+@ }
