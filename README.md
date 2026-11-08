@@ -204,7 +204,7 @@ func_08035114:
 <details>
 <summary><b>代码区按地址分布（逐段，163 行）</b></summary>
 
-代码区里**由源码生成**的段，按地址顺序列出。✅ = 已反编译成 C/C++，⬜ = 仍是汇编，「混合」= 同一文件里两种都有（点开展开）。
+代码区里**由源码生成**的段，按地址顺序列出。「状态」列：C++ = 已反编译，汇编 = 仍是汇编。
 
 | 起始地址 | 大小 | 来源 | 状态 |
 |---|---:|---|:---:|
@@ -301,7 +301,7 @@ func_08035114:
 | `0x0802DE90` | 16352 | `src/code_entities/code_entities.cc` | C++ |
 | `0x080321C0` | 10432 | `src/code_entities_080320DC/ce320DC.s` | 汇编 |
 | `0x08034A80` | 1684 | `src/npc_entity.cc` | C++ |
-| `0x08035114` | 21796 | `src/code_entities_08034CEC.cc` | 混合 0/1 |
+| `0x08035114` | 21796 | `src/code_entities_08034CEC/` | 汇编（201 个块）|
 | `0x0803EB08` | 2632 | `src/script_engine.cc` | C++ |
 | `0x08050AE8` | 48 | `src/window_a.cc` | C++ |
 | `0x08050BDC` | 12 | `src/window.cc` | C++ |
@@ -342,7 +342,7 @@ func_08035114:
 </details>
 
 <details>
-<summary><code>src/code_entities_080320DC.cc</code> —— 按函数切分（1 段）</summary>
+<summary><code>src/code_entities_080320DC/ce320DC.s</code> —— 整段一个对象（31 函数）</summary>
 
 | 起始地址 | 大小 | 状态 |
 |---|---:|:---:|
@@ -351,7 +351,7 @@ func_08035114:
 </details>
 
 <details>
-<summary><code>src/code_entities_08034CEC.cc</code> —— 按函数切分（1 段）</summary>
+<summary><code>src/code_entities_08034CEC/f_*.s</code> —— 201 个函数块</summary>
 
 | 起始地址 | 大小 | 状态 |
 |---|---:|:---:|
