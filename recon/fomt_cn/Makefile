@@ -36,7 +36,7 @@ OBJS     := $(ASSETS:assets/%.s=$(BUILD)/%.o)
 EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/asm/code_lib_syscall.o \
               $(BUILD)/asm/code_libc_string.o \
-              $(BUILD)/asm/main.o \
+              $(BUILD)/src/main.o \
               $(BUILD)/asm/more_items.o \
               $(BUILD)/asm/scene.o \
               $(BUILD)/asm/sram_proxy_1.o \

@@ -11,7 +11,7 @@ SECTIONS
 {
     .cn_fill_000 0x08000000 : { *(.cn_fill_000) }
     .cn_fill_001 0x080000C0 : { *(.cn_fill_001) }
-    .cn_obj_002 0x0800018C : { */asm/main.o(.text) }
+    .cn_obj_002 0x0800018C : { */src/main.o(.text) }
     .cn_obj_003 0x080002E0 : { */asm/sram_proxy_1.o(.text) }
     .cn_obj_004 0x080004C4 : { */src/interrupt.o(.text) }
     .cn_obj_005 0x0800059C : { */src/new.o(.text) }
