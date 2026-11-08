@@ -7915,3 +7915,11 @@
 @ --- 自动补齐的地址别名 ---
 	.global func_08031E70
 	.set func_08031E70, 0x08031E70
+
+@ --- 自动补齐的地址别名 ---
+	.global func_0800BEF4
+	.set func_0800BEF4, 0x0800BEF4
+	.global func_0809DED0
+	.set func_0809DED0, 0x0809DED0
+	.global func_0809DEE4
+	.set func_0809DEE4, 0x0809DEE4
