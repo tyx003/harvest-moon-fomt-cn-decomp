@@ -19,7 +19,7 @@ SECTIONS
     .cn_obj_007 0x0800063C : { */src/sram_proxy_2.o(.text) }
     .cn_obj_008 0x080007EC : { */src/scene.o(.text) }
     .cn_obj_009 0x0800082C : { */src/scene_main.o(.text) }
-    .cn_obj_010_00 0x08000914 : { */asm/intro_scene_08000914.o(.text) }
+    .cn_obj_010_00 0x08000914 : { */src/intro_scene_08000914.o(.text) }
     .cn_obj_010_01 0x08000D64 : { */src/intro_scene_08000D64.o(.text) }
     .cn_obj_010_02 0x08000E1C : { */src/intro_scene_08000E1C.o(.text) }
     .cn_obj_010_03 0x08000F5C : { */src/intro_scene_08000F5C.o(.text) }

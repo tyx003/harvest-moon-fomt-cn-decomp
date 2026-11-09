@@ -102,13 +102,13 @@ README.md  .gitignore
 
 | 生产方式 | 字节 | 占比 |
 |---|---:|---:|
-| C++ 反编译 | 56,028 | 6.0% |
-| 汇编（源码生成） | 125,668 | 13.4% |
+| C++ 反编译 | 57,132 | 6.1% |
+| 汇编（源码生成） | 124,564 | 13.3% |
 | **incbin · 代码** | **678,348** | **72.3%** |
 | incbin · 代码/数据混合 | 72,028 | 7.7% |
 | 未归类（`src/m4a.s`） | 5,528 | 0.6% |
 
-**已由源码生成 181,696 字节（19.4%）**，其中 **30.8% 已反编译成 C++**，其余仍是汇编。
+**已由源码生成 182,800 字节（19.5%）**，其中 **31.2% 已反编译成 C++**，其余仍是汇编。
 **仍是原始 incbin 750,376 字节（80.0%）。**
 
 > 上表由 [`analysis/out/seg_report.py`](analysis/out/seg_report.py) 从 `hmcn.elf` 的段表直接统计，
@@ -169,6 +169,7 @@ README.md  .gitignore
 | `src/intro_scene_iface.cc` | 3 | 144 |
 | `src/code_entities/code_entities.cc` | 175 | 21,484 |
 | `src/intro_scene_08000D64.cc` | 1 | 184 |
+| `src/intro_scene_08000914.cc` | 1 | 1,104 |
 | `src/intro_scene_08000F5C.cc` | 1 | 156 |
 | `src/intro_scene_08000E1C.cc` | 1 | 320 |
 | `src/code_entities_08034CEC/f_*.cc` | 151 | 7,260 |
@@ -193,8 +194,12 @@ README.md  .gitignore
 
 | 函数 | 地址 | 字节 | 完成度 | 草稿位置 |
 |---|---|---:|---|---|
-| `IntroScene_Constructor` | `0x08000914` | 1,104 | 结构已完整还原；卡在 agbcc 的常量代价（`CONST_COSTS`），需改编译器 | `asm/intro_scene_08000914.s` |
 | `Dog::Update`（狗逐帧 AI） | `0x08020260` | 3,136 | shape **59/1440（0.959）**、size 3140/3136 | `src/code_entities/ce_08020260.s` |
+
+> 原「未匹配」的 `IntroScene_Constructor`（`0x08000914`，1,104 B）已于 2026-11-09
+> **源码级解决并接入构建**：u4 §6.4 的「常量代价」根因用实参寄存器钉桩绕开，
+> 字面池位置用 `analysis/fix_end_pool.py` 机械重排（未改编译器）。
+> 见 `src/intro_scene_08000914.cc` 与 `notes/u4/NOTES.md` §6.6。
 
 两份草稿都能独立编译，展开在 `.s` 末尾的注释里（`@` 开头），改回源码即可继续迭代。
 
@@ -205,9 +210,9 @@ README.md  .gitignore
 | `src/code_entities/` | 23 | 38 | 已按段拆开，逐个可替换 |
 | `src/code_entities_080320DC/` | 1 | 31 | 整段一个对象 |
 | `src/code_entities_08034CEC/` | 50 | 50 | 已切成 201 块，**151 块已转 C++** |
-| `asm/` | 17 | 15 | hardware / code_actor / intro_scene 等 |
+| `asm/` | 16 | 14 | hardware / code_actor / intro_scene 等 |
 
-**汇编剩余合计 134 个函数。**
+**汇编剩余合计 133 个函数。**
 
 ## 区域拆分
 
@@ -257,7 +262,7 @@ func_08035114:
 
 | 地址 | 字节 | 说明 |
 |---|---:|---|
-| `0x08000914` | 1104 | 构造函数（纯直线，69 次调用）|
+| `0x08000914` | 1104 | ✅ 构造函数（纯直线，69 次调用）|
 | `0x08000D64` | 184 | 步进主体 |
 | `0x08000E1C` | 320 | ✅ 装载（`StepLoad`）|
 | `0x08000F5C` | 156 | 子步骤 |
@@ -296,7 +301,7 @@ func_08035114:
 |---|---:|---|
 | `src/code_entities_08034CEC/` | **36** | 已切成 201 块，165 块已转 C++；剩下 36 块中约 20 个属编译期重排死锁（见下） |
 | `src/code_entities/` | 23 | 整段汇编，未切分 |
-| `asm/` | 14 | 各段汇编（`intro_scene_*`、`hardware_cn` 等） |
+| `asm/` | 13 | 各段汇编（`intro_scene_*`、`hardware_cn` 等） |
 | `src/code_entities_080320DC/` | 1 | 31 个函数挤在一个 `.s` 里 |
 | `src/` 根目录 | 3 | `m4a_1.s` 等 |
 | `recon/fomt_cn/assets/cn_fill_*` | 11 块 | **750,376 字节**整体 incbin，最大两块 273,856 / 207,632 字节 |
@@ -379,7 +384,7 @@ func_08035114:
 | `0x0800063C` | 432 | 6 | `src/sram_proxy_2.cc` | C++ |
 | `0x080007EC` | 64 | 2 | `src/scene.cc` | C++ |
 | `0x0800082C` | 232 | 1 | `src/scene_main.cc` | C++ |
-| `0x08000914` | 1104 | 1 | `asm/intro_scene_08000914.s` | 汇编 |
+| `0x08000914` | 1104 | 1 | `src/intro_scene_08000914.cc` | C++ |
 | `0x08000D64` | 184 | 1 | `src/intro_scene_08000D64.cc` | C++ |
 | `0x08000E1C` | 320 | 1 | `src/intro_scene_08000E1C.cc` | C++ |
 | `0x08000F5C` | 156 | 1 | `src/intro_scene_08000F5C.cc` | C++ |

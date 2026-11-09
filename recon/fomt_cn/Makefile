@@ -279,7 +279,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/field.o \
               $(BUILD)/asm/game_scene.o \
               $(BUILD)/asm/hardware.o \
-              $(BUILD)/asm/intro_scene_08000914.o \
+              $(BUILD)/src/intro_scene_08000914.o \
               $(BUILD)/src/intro_scene_08000D64.o \
               $(BUILD)/src/intro_scene_08000E1C.o \
               $(BUILD)/src/intro_scene_08000F5C.o \
@@ -412,6 +412,19 @@ $(BUILD)/src/barn.o: $(ROM_DIR)/src/barn.cc $(ROM_DIR)/analysis/barn_cn_blobs.bi
 	@$(TOOLS)/align_sections.sh $(BUILD)/src/barn_raw.s
 	@python $(ROM_DIR)/analysis/splice_cn_blobs.py barn $(BUILD)/src/barn_raw.s $(BUILD)/src/barn.s $(ROM_DIR)/analysis/barn_cn_blobs.bin
 	@$(AS) $(ASFLAGS) $(BUILD)/src/barn.s -o $@
+
+
+# func_08000914：agbcc 的 find_barrier 在直线函数尾自建 barrier，字面池刷在
+# epilogue 之前（多出 b.n + 对齐 4 字节）；本 ROM 编译器把 epilogue 作为 RTL
+# 发出，池在 bx r1 之后。用 fix_end_pool.py 机械重排生成的 .s（同
+# splice_cn_blobs.py 的后处理机制），不改编译器。
+$(BUILD)/src/intro_scene_08000914.o: $(ROM_DIR)/src/intro_scene_08000914.cc $(ROM_DIR)/analysis/fix_end_pool.py
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS) -o $(BUILD)/src/intro_scene_08000914_raw.s || false)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/intro_scene_08000914_raw.s
+	@python $(ROM_DIR)/analysis/fix_end_pool.py $(BUILD)/src/intro_scene_08000914_raw.s $(BUILD)/src/intro_scene_08000914.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/intro_scene_08000914.s -o $@
 
 
 # code_entities_08034CEC：同一目标名可能来自 .s（占位）或 .cc（已反编译），
