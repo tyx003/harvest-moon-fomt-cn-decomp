@@ -61,6 +61,7 @@ analysis/.diff.txt
 analysis/*
 !analysis/splice_cn_blobs.py
 !analysis/fix_end_pool.py
+!analysis/fix_state_bb_tail.py
 
 map_editor/
 TODO/

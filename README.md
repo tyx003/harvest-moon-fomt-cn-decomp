@@ -96,25 +96,24 @@ README.md  .gitignore
 
 ---
 
-## 当前进度
+## 反编译进度
 
-代码区 `0x08000000–0x080E4E80` 共 **937,600 字节 / 336 段**：
+链接脚本覆盖的代码区 `0x08000000–0x080E7A40` 共 **948,800 字节 / 344 段**，
+逐段全部闭合（无空洞、无重叠）。启发式代码/数据分界 `0x080E4E80` 之下的
+`cn_fill_066` 仍按整块 incbin 链接（见上）。
 
 | 生产方式 | 字节 | 占比 |
 |---|---:|---:|
-| C++ 反编译 | 57,132 | 6.1% |
-| 汇编（源码生成） | 124,564 | 13.3% |
-| **incbin · 代码** | **678,348** | **72.3%** |
-| incbin · 代码/数据混合 | 72,028 | 7.7% |
-| 未归类（`src/m4a.s`） | 5,528 | 0.6% |
+| C++ 反编译 | 94,828 | 10.0% |
+| 汇编（源码生成） | 92,100 | 9.7% |
+| **incbin · 代码** | **685,076** | **72.2%** |
+| incbin · 代码/数据混合 | 71,268 | 7.5% |
+| C（old_agbcc，`src/m4a.c`） | 5,528 | 0.6% |
 
-**已由源码生成 182,800 字节（19.5%）**，其中 **31.2% 已反编译成 C++**，其余仍是汇编。
-**仍是原始 incbin 750,376 字节（80.0%）。**
+**已由源码生成 186,928 字节（19.7%）**，其中 **50.7% 已反编译成 C++**，其余仍是汇编。
+**仍是原始 incbin 756,344 字节（79.7%）。**
 
-> 上表由 [`analysis/out/seg_report.py`](analysis/out/seg_report.py) 从 `hmcn.elf` 的段表直接统计，
-> 逐段明细见 [`analysis/out/code_segments.csv`](analysis/out/code_segments.csv)。
-
-### incbin 明细（11 个 ≥256 字节的块，合计 750,376 字节）
+### incbin 明细（11 个 ≥256 字节的块，合计 755,748 字节）
 
 代码/数据判定用**指针密度**：段内 4 字节对齐处落在 `0x08000000–0x08800000` 的比例。
 实测校准值：已知代码区 3.4–5.3%，已知数据区 17.6–22.4%。阈值取 8% / 15%。
@@ -123,7 +122,7 @@ README.md  .gitignore
 |---|---:|---|---:|---|
 | `0x080037A8`–`0x08007130` | 14,728 | `cn_fill_011` | 3.3% | 代码 |
 | `0x08010328`–`0x0801FB0C` | 63,460 | `cn_fill_033` | 4.9% | 代码 |
-| `0x0803A638`–`0x0803EB08` | 17,616 | `cn_fill_041` | 4.4% | 代码（含 32 个角色状态函数，**全部已解出**）|
+| `0x0803A638`–`0x0803D698` | 12,384 | `cn_fill_041` | 4.4% | 代码 |
 | `0x0803F550`–`0x08050AE8` | 71,064 | `cn_fill_043a1` | 13.0% | **代码/数据混合** |
 | `0x08050C24`–`0x080939E4` | **273,856** | `cn_fill_043b` | 3.5% | 代码 |
 | `0x080939EC`–`0x08093E80` | 1,172 | `cn_fill_043b_b` | 7.8% | 代码 |
@@ -131,7 +130,7 @@ README.md  .gitignore
 | `0x08094188`–`0x080943C0` | 568 | `cn_fill_043b_d` | 2.8% | 代码 |
 | `0x080943D8`–`0x0809AB3C` | 26,468 | `cn_fill_043b2` | 2.5% | 代码 |
 | `0x0809E23C`–`0x080D0D4C` | **207,632** | `cn_fill_059` | 3.7% | 代码 |
-| `0x080D3378`–`0x080E4E80` | 72,456 | `cn_fill_066` | 4.2% | 代码（第二段代码）|
+| `0x080D3378`–`0x080E7A40` | 83,656 | `cn_fill_066` | 4.2% | 代码（第二段代码）|
 
 另有 4 个 <256 字节的小段，合计 596 字节（`cn_fill_000/001/006/043a2`）。
 
@@ -144,51 +143,35 @@ README.md  .gitignore
 
 两块开头都是真正的函数序言（`push {…,lr}` + 栈帧），已确认是代码而非数据。
 
-### 已解出但尚未接入构建
-
-`0x0803A638–0x0803EB08`（`cn_fill_041`，17,616 字节）里定位到 **32 个角色状态函数**
-（每个 NPC 一个，返回状态编号 0–4，描述符在 `0x080Fxxxx` 的表里 `+0` 指向它们）。
-
-| 状态 | 数量 | 说明 |
-|---|---:|---|
-| 逐字节匹配 | **31 / 32** | 掩掉未链接的 `bl`（+ 格雷的 15 处 ABS32）后全等 |
-
-源码：31 个已接入构建，位于 `src/code_entities_0803D698/`，合计 5,200 字节。
-
-唯一未匹配的是 **BB（`0x0803D928`，308 字节）**：逻辑、29 项跳表、字面池、尾部贴片全部还原，仅剩 63 字节的块序差异（gcc 把共享的 `movs r0,#2` 放到函数末尾，ROM 放在 case 12 之后），保留为 incbin；最佳稿以注释形式附在 `recon/fomt_cn/assets/cn_fill_041b.s` 里，分析见 `analysis/out/try/bh5/BB_分析.md`。
-**尚未接入构建**：这段目前是整块 incbin，需要先按函数切开才能链接。
-
 ### 已反编译并逐字节匹配
 
-| 文件 | 函数 | 字节 |
-|---|---:|---:|
-| `src/main.cc` | 2 | 340 |
-| `src/sram_proxy_1.cc` | 8 | 484 |
-| `src/sram_proxy_2.cc` | 7 | 432 |
-| `src/scene_main.cc` | 1 | 232 |
-| `src/intro_scene_iface.cc` | 3 | 144 |
-| `src/code_entities/code_entities.cc` | 175 | 21,484 |
-| `src/intro_scene_08000D64.cc` | 1 | 184 |
-| `src/intro_scene_08000914.cc` | 1 | 1,104 |
-| `src/intro_scene_08000F5C.cc` | 1 | 156 |
-| `src/intro_scene_08000E1C.cc` | 1 | 320 |
-| `src/code_entities_08034CEC/f_*.cc` | 151 | 7,260 |
+按目录汇总（.text 字节，来自 `hmcn.map`，可与附录逐段核对）：
 
-逐文件说明：
+| 目录 | .cc 文件 | .text 字节 | 内容 |
+|---|---:|---:|---|
+| `src/`（根） | 55 | 41,116 | `AgbMain` / 中断 / SRAM 存档 / 场景循环 / 农场 / 牧场建筑 / 物品 / 主角等 |
+| `src/code_entities/` | 1 | 37,836 | `code_entities` 区域 C++ 函数（含 14×14 包围盒 `GetBox`）|
+| `src/code_entities_080320DC/` | 0 | — | 31 个函数仍是汇编 |
+| `src/code_entities_08034CEC/` | 178 | 10,644 | 已切成 201 块，178 块已转 C++ |
+| `src/code_entities_0803D698/` | 1 | 5,232 | **32 个角色状态函数**（`state_all.cc`，单一编译单元）|
+| `asm/` | — | — | 16 个 `.s`（hardware / intro_scene / code_actor 等）|
 
-| 文件 | 内容 |
-|---|---|
-| `src/main.cc` | `AgbMain`、软复位处理 |
-| `src/sram_proxy_1.cc` | 存档槽校验 / 读写 / 标志位（8 函数）|
-| `src/sram_proxy_2.cc` | SRAM 底层读写 / 擦除 / 中断注册（7 函数）|
-| `src/scene_main.cc` | `SceneMain` 场景主循环 |
-| `src/intro_scene_iface.cc` | `IntroScene` 的 Create / Destructor / Run |
-| `src/code_entities/code_entities.cc` | `code_entities` 区域的全部 C++ 函数（含 14×14 包围盒 `GetBox`）|
-| `src/intro_scene_08000D64.cc` | `IntroScene_Step`：`switch (ctx->unk_6D28)` 状态机，返回 `SmartPtr` 命令对象 |
-| `src/intro_scene_08000F5C.cc` | `IntroScene_LoadGraphics`：2 次 DMA 填充 + 2 次 LZ 解压 + 4 次写 LCD 影子寄存器 |
-| `src/intro_scene_08000E1C.cc` | `IntroScene_StepLoad`：复位引擎 → 装载图形 → 建子节点挂链表 → 启动 BGM → 每帧 tick 循环 |
+`src/code_entities_0803D698/state_all.cc` —— `0x0803D698–0x0803EB08` 里的
+**32 个角色状态函数**（每个 NPC 一个，返回状态编号 0–4，描述符在 `0x080Fxxxx`
+的表里 `+0` 指向它们）**全部逐字节匹配**。其中最后完成的
+**BB（`0x0803D928`，308 字节）** 用了两个手法（详见 `analysis/fix_state_bb_tail.py`
+与 `notes/bh4/NOTES.md`）：
 
-另有 `asm/more_items.s`（192 B）位域结构已解出，卡在寄存器分配。
+1. 源码形状：各 case 的 `return 2` / `return 1` 用 `goto ret1/ret2` 显式共享，
+   `ret2` 标签锚在 case 12 内部、`ret1` 标签放在 switch 之后（复现 ROM 的块序）；
+   case 3 写成 `if (c == 0) goto ret2; goto ret1;` —— 写成 `c != 0` 形状会被
+   agbcc 与 case 19 的相同尾序列 crossjump 合并（省 4 字节），ROM 编译器却保留两份。
+2. 机械后处理：case 3 第二个测试的分支极性（`beq`/`b` vs `bne`/`b`）由
+   `analysis/fix_state_bb_tail.py` 翻转（等价变换，同 `fix_end_pool.py` 机制，
+   **不改编译器**）。
+
+24 个状态函数已按笔记身份命名（`StateFn_Rick` / `StateFn_Elli` /
+`StateFn_Gray` …），符号名用 `asm("func_080XXXXX")` 保留，外部引用不受影响。
 
 ### 已反编译但**未匹配** —— 源码以注释附在对应 `.s` 末尾
 
@@ -201,18 +184,19 @@ README.md  .gitignore
 > 字面池位置用 `analysis/fix_end_pool.py` 机械重排（未改编译器）。
 > 见 `src/intro_scene_08000914.cc` 与 `notes/u4/NOTES.md` §6.6。
 
-两份草稿都能独立编译，展开在 `.s` 末尾的注释里（`@` 开头），改回源码即可继续迭代。
+草稿能独立编译，展开在 `.s` 末尾的注释里（`@` 开头），改回源码即可继续迭代。
 
 ### 仍是纯汇编（无候选）
 
-| 区域 | 文件 | 函数 | 说明 |
-|---|---:|---:|---|
-| `src/code_entities/` | 23 | 38 | 已按段拆开，逐个可替换 |
-| `src/code_entities_080320DC/` | 1 | 31 | 整段一个对象 |
-| `src/code_entities_08034CEC/` | 50 | 50 | 已切成 201 块，**151 块已转 C++** |
-| `asm/` | 16 | 14 | hardware / code_actor / intro_scene 等 |
+| 区域 | 文件 | 说明 |
+|---|---:|---|
+| `src/code_entities/` | 23 | 已按段拆开，逐个可替换 |
+| `src/code_entities_080320DC/` | 1 | 31 个函数整段一个对象 |
+| `src/code_entities_08034CEC/` | 30 | 201 块中 178 块已转 C++，其余 23 块分布在这 30 个 `.s` |
+| `asm/` | 13 | hardware / code_actor / intro_scene 等 |
+| `src/`（根） | 3 | `crt0.s` / `m4a_1.s` / `sound_data.s` |
 
-**汇编剩余合计 133 个函数。**
+---
 
 ## 区域拆分
 
@@ -299,25 +283,24 @@ func_08035114:
 
 | 区域 | 数量 | 说明 |
 |---|---:|---|
-| `src/code_entities_08034CEC/` | **36** | 已切成 201 块，165 块已转 C++；剩下 36 块中约 20 个属编译期重排死锁（见下） |
+| `src/code_entities_08034CEC/` | 23 块 | 已切成 201 块，178 块已转 C++；剩余多为大函数（见下） |
 | `src/code_entities/` | 23 | 整段汇编，未切分 |
 | `asm/` | 13 | 各段汇编（`intro_scene_*`、`hardware_cn` 等） |
 | `src/code_entities_080320DC/` | 1 | 31 个函数挤在一个 `.s` 里 |
-| `src/` 根目录 | 3 | `m4a_1.s` 等 |
-| `recon/fomt_cn/assets/cn_fill_*` | 11 块 | **750,376 字节**整体 incbin，最大两块 273,856 / 207,632 字节 |
+| `src/`（根） | 3 | `crt0.s` / `m4a_1.s` / `sound_data.s` |
+| `recon/fomt_cn/assets/cn_fill_*` | 11 块 | **755,748 字节**整体 incbin，最大两块 273,856 / 207,632 字节 |
 
 ### 已知的编译期死锁（源码层面无解）
 
 | 类型 | 例子 | 原因 |
 |---|---|---|
-| 字面池位置 | `0x0803D928` BB | ROM 的池跨过两个 `BARRIER`，agbcc 的 `find_barrier` 只扫到第一个 |
-| 共享块落点 | 同上 | `-freorder-blocks` 把共享的 `movs r0,#2` 放末尾，ROM 放中间 |
 | 寄存器拷贝下沉 | c34b 那 10 个 | ROM `bl;lsls;adds;adds r7,r0,#0`，agbcc 一律先搬 r7 |
 | 常数 CSE | `0x08036694` | ROM 对 `0x216B/0x216C` 各取一次池，agbcc 折叠成 `adds r2,#1` |
 | 取址方式 | `0x0803570C` | 表指针/移位先后不同 |
 
 **结论**：这些不是源码能表达的，需要换编译器或打补丁。
-
+（原表中的「字面池位置」「共享块落点」两条——BB `0x0803D928`——已分别用
+`fix_end_pool.py` / `fix_state_bb_tail.py` 式的机械后处理解决，见上。）
 
 ### 暂缓：`code_entities_08034CEC` 的大函数
 
@@ -338,35 +321,33 @@ func_08035114:
 **为什么暂缓**：这个区域当初是按尺寸从小到大分派的，`0-64` 字节的 135 个做了 133 个、
 `400+` 字节的 14 个一个都没动。剩下的都是大函数，没法套模板，需要逐个读结构。
 
-**已完成的切片化工作**：`0x08036C04`（原 4 个函数）和 `0x08037914`（原 5 个函数）
-两个多函数切片已按内部边界拆成 9 个独立 `.s`，现在全部 43 个剩余切片都是**一个切片一个函数**。
-
 ### 待合并
-
-同一区域内的多个 `.cc` 可以合并成少数几个文件（已验证可行）：
 
 | 区域 | 现在 | 可合并到 | 状态 |
 |---|---:|---:|---|
-| `src/code_entities_0803D698/` | 2 个 `.cc` | 2 个 | ✅ **已合并**（31 个函数 → state_a 3 个 / state_b 28 个）|
-| `src/code_entities_08034CEC/` | **165 个 `.cc`** | 约 10 个 | ⬜ 待合并 |
+| `src/code_entities_0803D698/` | 1 个 `.cc` | 1 个 | ✅ **已合并**（state_a + BB + state_b → `state_all.cc`，32 个函数单一编译单元，`make compare` 逐字节一致）|
+| `src/code_entities_08034CEC/` | 178 个 `.cc` | 约 10 个 | ⬜ 待合并 |
 
 合并方法与踩过的坑：
 
 1. **按不连续区间切分**——被 incbin 隔断的两段不能放同一个 `.o`
-2. **同名声明去重**（保第一条）——例如 `func_0803D2B8` 在不同文件里被声明成 `u8(...)` 和 `bool(...)`
+2. **同名声明去重**（保第一条）——例如 `func_0803D2B8` 在不同文件里被声明成 `u8(...)` 和 `bool(...)`，合并后只能留一个（返回值宽度不影响寄存器级调用）
 3. **`struct` 定义要提到文件头**——否则合并后定义可能排在使用它的函数之后
-4. **合并会改变代码生成**（实测：BB 独立编译 308 字节，合并后 310 字节）——所以合并后必须重跑 `make compare`
+4. **合并后必须重跑 `make compare`**——块序/字面池可能随编译单元变化
 
-> `code_entities_08034CEC` 的 165 个文件里存在**真实的声明冲突**
+> `code_entities_08034CEC` 的文件里存在**真实的声明冲突**
 > （同一个被调函数在一个调用点需要 `bool` 返回值、另一个需要 `u32`），
 > 合并时需要逐个处理，不能机械合并。
+
+---
 
 ## 附录
 
 <details>
-<summary><b>代码区按地址分布（逐段，336 行）</b></summary>
+<summary><b>代码区按地址分布（逐段，344 行）</b></summary>
 
-代码区 `0x08000000–0x080E4E80` 全部 336 段，按地址顺序。
+代码区 `0x08000000–0x080E7A40` 全部 344 段，按地址顺序（与 `hmcn.map` 一致，
+合计 948,800 字节，无空洞无重叠）。
 
 - **push** = 段内 `push {…,lr}`（`0xB5xx` 且 bit8 置位）的数量
 - 小函数为主的代码段 6~17 个/KB；大函数块会低到 1.8 个/KB（函数大、序言少）；已知数据区 0.7~0.9 个/KB
@@ -418,57 +399,57 @@ func_08035114:
 | `0x08010328` | 63460 | 295 | `cn_fill_033` | incbin |
 | `0x0801FB0C` | 672 | 12 | `src/entity.cc` | C++ |
 | `0x0801FDAC` | 72 | 2 | `src/code_entity_08020018.cc` | C++ |
-| `0x0801FDF4` | 612 | 6 | `code_entities.o` | 汇编 |
-| `0x08020058` | 520 | 6 | `code_entities.o` | 汇编 |
+| `0x0801FDF4` | 612 | 6 | `src/code_entities/code_entities.cc` | C++ |
+| `0x08020058` | 520 | 6 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08020260` | 3136 | 1 | `src/code_entities/ce_08020260.s` | 汇编 |
-| `0x08020EA0` | 5080 | 37 | `code_entities.o` | 汇编 |
+| `0x08020EA0` | 5080 | 37 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08022278` | 976 | 1 | `src/code_entities/ce_08022278.s` | 汇编 |
-| `0x08022648` | 2892 | 19 | `code_entities.o` | 汇编 |
+| `0x08022648` | 2892 | 19 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08023194` | 368 | 4 | `src/code_entities/ce_08023194.s` | 汇编 |
-| `0x08023304` | 660 | 12 | `code_entities.o` | 汇编 |
+| `0x08023304` | 660 | 12 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08023598` | 164 | 2 | `src/code_entities/ce_08023598.s` | 汇编 |
-| `0x0802363C` | 2068 | 7 | `code_entities.o` | 汇编 |
+| `0x0802363C` | 2068 | 7 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08023E50` | 360 | 4 | `src/code_entities/ce_08023E50.s` | 汇编 |
-| `0x08023FB8` | 1280 | 17 | `code_entities.o` | 汇编 |
+| `0x08023FB8` | 1280 | 17 | `src/code_entities/code_entities.cc` | C++ |
 | `0x080244B8` | 592 | 1 | `src/code_entities/ce_080244B8.s` | 汇编 |
-| `0x08024708` | 860 | 8 | `code_entities.o` | 汇编 |
+| `0x08024708` | 860 | 8 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08024A64` | 840 | 1 | `src/code_entities/ce_08024A64.s` | 汇编 |
-| `0x08024DAC` | 852 | 5 | `code_entities.o` | 汇编 |
+| `0x08024DAC` | 852 | 5 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08025100` | 1124 | 1 | `src/code_entities/ce_08025100.s` | 汇编 |
-| `0x08025564` | 832 | 6 | `code_entities.o` | 汇编 |
+| `0x08025564` | 832 | 6 | `src/code_entities/code_entities.cc` | C++ |
 | `0x080258A4` | 808 | 2 | `src/code_entities/ce_080258A4.s` | 汇编 |
-| `0x08025BCC` | 1300 | 6 | `code_entities.o` | 汇编 |
+| `0x08025BCC` | 1300 | 6 | `src/code_entities/code_entities.cc` | C++ |
 | `0x080260E0` | 11568 | 8 | `src/code_entities/ce_080260E0.s` | 汇编 |
-| `0x08028E10` | 88 | 1 | `code_entities.o` | 汇编 |
+| `0x08028E10` | 88 | 1 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08028E68` | 2300 | 2 | `src/code_entities/ce_08028E68.s` | 汇编 |
-| `0x08029764` | 28 | 1 | `code_entities.o` | 汇编 |
+| `0x08029764` | 28 | 1 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08029780` | 2580 | 2 | `src/code_entities/ce_08029780.s` | 汇编 |
-| `0x0802A194` | 392 | 3 | `code_entities.o` | 汇编 |
+| `0x0802A194` | 392 | 3 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802A31C` | 592 | 1 | `src/code_entities/ce_0802A31C.s` | 汇编 |
-| `0x0802A56C` | 8 | 0 | `code_entities.o` | 汇编 |
+| `0x0802A56C` | 8 | 0 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802A574` | 676 | 1 | `src/code_entities/ce_0802A574.s` | 汇编 |
-| `0x0802A818` | 424 | 2 | `code_entities.o` | 汇编 |
+| `0x0802A818` | 424 | 2 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802A9C0` | 340 | 1 | `src/code_entities/ce_0802A9C0.s` | 汇编 |
-| `0x0802AB14` | 292 | 1 | `code_entities.o` | 汇编 |
+| `0x0802AB14` | 292 | 1 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802AC38` | 432 | 1 | `src/code_entities/ce_0802AC38.s` | 汇编 |
-| `0x0802ADE8` | 524 | 1 | `code_entities.o` | 汇编 |
+| `0x0802ADE8` | 524 | 1 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802AFF4` | 340 | 1 | `src/code_entities/ce_0802AFF4.s` | 汇编 |
-| `0x0802B148` | 184 | 1 | `code_entities.o` | 汇编 |
+| `0x0802B148` | 184 | 1 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802B200` | 1152 | 2 | `src/code_entities/ce_0802B200.s` | 汇编 |
-| `0x0802B680` | 392 | 6 | `code_entities.o` | 汇编 |
+| `0x0802B680` | 392 | 6 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802B808` | 468 | 2 | `src/code_entities/ce_0802B808.s` | 汇编 |
-| `0x0802B9DC` | 924 | 7 | `code_entities.o` | 汇编 |
+| `0x0802B9DC` | 924 | 7 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802BD78` | 760 | 5 | `src/code_entities/ce_0802BD78.s` | 汇编 |
-| `0x0802C070` | 4 | 0 | `code_entities.o` | 汇编 |
+| `0x0802C070` | 4 | 0 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802C074` | 1408 | 1 | `src/code_entities/ce_0802C074.s` | 汇编 |
-| `0x0802C5F4` | 292 | 2 | `code_entities.o` | 汇编 |
+| `0x0802C5F4` | 292 | 2 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802C718` | 3776 | 4 | `src/code_entities/ce_0802C718.s` | 汇编 |
-| `0x0802D5D8` | 360 | 2 | `code_entities.o` | 汇编 |
+| `0x0802D5D8` | 360 | 2 | `src/code_entities/code_entities.cc` | C++ |
 | `0x0802D740` | 1256 | 2 | `src/code_entities/ce_0802D740.s` | 汇编 |
-| `0x0802DC28` | 616 | 1 | `code_entities.o` | 汇编 |
-| `0x0802DE90` | 16352 | 11 | `code_entities.o` | 汇编 |
+| `0x0802DC28` | 616 | 1 | `src/code_entities/code_entities.cc` | C++ |
+| `0x0802DE90` | 16352 | 11 | `src/code_entities/code_entities.cc` | C++ |
 | `0x08031E70` | 848 | 15 | `src/entity_actor.cc` | C++ |
-| `0x080321C0` | 10432 | 45 | `ce320DC.o` | 汇编 |
+| `0x080321C0` | 10432 | 45 | `src/code_entities_080320DC/ce320DC.s` | 汇编 |
 | `0x08034A80` | 1684 | 7 | `src/npc_entity.cc` | C++ |
 | `0x08035114` | 1416 | 1 | `src/code_entities_08034CEC/f_08035114.s` | 汇编 |
 | `0x0803569C` | 56 | 1 | `src/code_entities_08034CEC/f_0803569C.cc` | C++ |
@@ -537,7 +518,7 @@ func_08035114:
 | `0x080365F4` | 56 | 1 | `src/code_entities_08034CEC/f_080365F4.cc` | C++ |
 | `0x0803662C` | 44 | 1 | `src/code_entities_08034CEC/f_0803662C.cc` | C++ |
 | `0x08036658` | 60 | 1 | `src/code_entities_08034CEC/f_08036658.cc` | C++ |
-| `0x08036694` | 196 | 1 | `src/code_entities_08034CEC/f_08036694.s` | 汇编 |
+| `0x08036694` | 196 | 1 | `src/code_entities_08034CEC/f_08036694.cc` | C++ |
 | `0x08036758` | 28 | 1 | `src/code_entities_08034CEC/f_08036758.cc` | C++ |
 | `0x08036774` | 48 | 1 | `src/code_entities_08034CEC/f_08036774.cc` | C++ |
 | `0x080367A4` | 60 | 1 | `src/code_entities_08034CEC/f_080367A4.cc` | C++ |
@@ -560,33 +541,36 @@ func_08035114:
 | `0x08036B2C` | 44 | 1 | `src/code_entities_08034CEC/f_08036B2C.cc` | C++ |
 | `0x08036B58` | 104 | 2 | `src/code_entities_08034CEC/f_08036B58.cc` | C++ |
 | `0x08036BC0` | 68 | 1 | `src/code_entities_08034CEC/f_08036BC0.cc` | C++ |
-| `0x08036C04` | 408 | 4 | `src/code_entities_08034CEC/f_08036C04.s` | 汇编 |
+| `0x08036C04` | 128 | 1 | `src/code_entities_08034CEC/f_08036C04.s` | 汇编 |
+| `0x08036C84` | 28 | 1 | `src/code_entities_08034CEC/f_08036C84.cc` | C++ |
+| `0x08036CA0` | 92 | 1 | `src/code_entities_08034CEC/f_08036CA0.cc` | C++ |
+| `0x08036CFC` | 160 | 1 | `src/code_entities_08034CEC/f_08036CFC.cc` | C++ |
 | `0x08036D9C` | 64 | 1 | `src/code_entities_08034CEC/f_08036D9C.cc` | C++ |
 | `0x08036DDC` | 80 | 1 | `src/code_entities_08034CEC/f_08036DDC.cc` | C++ |
-| `0x08036E2C` | 128 | 2 | `src/code_entities_08034CEC/f_08036E2C.s` | 汇编 |
-| `0x08036EAC` | 300 | 1 | `src/code_entities_08034CEC/f_08036EAC.s` | 汇编 |
-| `0x08036FD8` | 40 | 0 | `src/code_entities_08034CEC/f_08036FD8.s` | 汇编 |
+| `0x08036E2C` | 128 | 2 | `src/code_entities_08034CEC/f_08036E2C.cc` | C++ |
+| `0x08036EAC` | 300 | 1 | `src/code_entities_08034CEC/f_08036EAC.cc` | C++ |
+| `0x08036FD8` | 40 | 0 | `src/code_entities_08034CEC/f_08036FD8.cc` | C++ |
 | `0x08037000` | 452 | 1 | `src/code_entities_08034CEC/f_08037000.s` | 汇编 |
 | `0x080371C4` | 4 | 0 | `src/code_entities_08034CEC/f_080371C4.cc` | C++ |
 | `0x080371C8` | 40 | 1 | `src/code_entities_08034CEC/f_080371C8.cc` | C++ |
 | `0x080371F0` | 20 | 1 | `src/code_entities_08034CEC/f_080371F0.cc` | C++ |
-| `0x08037204` | 36 | 1 | `src/code_entities_08034CEC/f_08037204.s` | 汇编 |
-| `0x08037228` | 168 | 1 | `src/code_entities_08034CEC/f_08037228.s` | 汇编 |
+| `0x08037204` | 36 | 1 | `src/code_entities_08034CEC/f_08037204.cc` | C++ |
+| `0x08037228` | 168 | 1 | `src/code_entities_08034CEC/f_08037228.cc` | C++ |
 | `0x080372D0` | 44 | 1 | `src/code_entities_08034CEC/f_080372D0.cc` | C++ |
 | `0x080372FC` | 176 | 1 | `src/code_entities_08034CEC/f_080372FC.s` | 汇编 |
 | `0x080373AC` | 16 | 0 | `src/code_entities_08034CEC/f_080373AC.cc` | C++ |
 | `0x080373BC` | 20 | 1 | `src/code_entities_08034CEC/f_080373BC.cc` | C++ |
-| `0x080373D0` | 168 | 1 | `src/code_entities_08034CEC/f_080373D0.s` | 汇编 |
+| `0x080373D0` | 168 | 1 | `src/code_entities_08034CEC/f_080373D0.cc` | C++ |
 | `0x08037478` | 48 | 1 | `src/code_entities_08034CEC/f_08037478.cc` | C++ |
 | `0x080374A8` | 176 | 1 | `src/code_entities_08034CEC/f_080374A8.s` | 汇编 |
 | `0x08037558` | 16 | 0 | `src/code_entities_08034CEC/f_08037558.cc` | C++ |
 | `0x08037568` | 20 | 1 | `src/code_entities_08034CEC/f_08037568.cc` | C++ |
-| `0x0803757C` | 164 | 1 | `src/code_entities_08034CEC/f_0803757C.s` | 汇编 |
+| `0x0803757C` | 164 | 1 | `src/code_entities_08034CEC/f_0803757C.cc` | C++ |
 | `0x08037620` | 44 | 1 | `src/code_entities_08034CEC/f_08037620.cc` | C++ |
 | `0x0803764C` | 52 | 1 | `src/code_entities_08034CEC/f_0803764C.cc` | C++ |
 | `0x08037680` | 16 | 0 | `src/code_entities_08034CEC/f_08037680.cc` | C++ |
 | `0x08037690` | 92 | 1 | `src/code_entities_08034CEC/f_08037690.cc` | C++ |
-| `0x080376EC` | 128 | 1 | `src/code_entities_08034CEC/f_080376EC.s` | 汇编 |
+| `0x080376EC` | 128 | 1 | `src/code_entities_08034CEC/f_080376EC.cc` | C++ |
 | `0x0803776C` | 44 | 1 | `src/code_entities_08034CEC/f_0803776C.cc` | C++ |
 | `0x08037798` | 52 | 1 | `src/code_entities_08034CEC/f_08037798.cc` | C++ |
 | `0x080377CC` | 16 | 0 | `src/code_entities_08034CEC/f_080377CC.cc` | C++ |
@@ -594,17 +578,21 @@ func_08035114:
 | `0x080377F0` | 116 | 1 | `src/code_entities_08034CEC/f_080377F0.s` | 汇编 |
 | `0x08037864` | 120 | 1 | `src/code_entities_08034CEC/f_08037864.s` | 汇编 |
 | `0x080378DC` | 56 | 1 | `src/code_entities_08034CEC/f_080378DC.s` | 汇编 |
-| `0x08037914` | 324 | 5 | `src/code_entities_08034CEC/f_08037914.s` | 汇编 |
+| `0x08037914` | 56 | 1 | `src/code_entities_08034CEC/f_08037914.s` | 汇编 |
+| `0x0803794C` | 40 | 1 | `src/code_entities_08034CEC/f_0803794C.cc` | C++ |
+| `0x08037974` | 40 | 1 | `src/code_entities_08034CEC/f_08037974.cc` | C++ |
+| `0x0803799C` | 96 | 1 | `src/code_entities_08034CEC/f_0803799C.cc` | C++ |
+| `0x080379FC` | 92 | 1 | `src/code_entities_08034CEC/f_080379FC.cc` | C++ |
 | `0x08037A58` | 44 | 1 | `src/code_entities_08034CEC/f_08037A58.cc` | C++ |
 | `0x08037A84` | 24 | 1 | `src/code_entities_08034CEC/f_08037A84.cc` | C++ |
-| `0x08037A9C` | 108 | 1 | `src/code_entities_08034CEC/f_08037A9C.s` | 汇编 |
+| `0x08037A9C` | 108 | 1 | `src/code_entities_08034CEC/f_08037A9C.cc` | C++ |
 | `0x08037B08` | 164 | 1 | `src/code_entities_08034CEC/f_08037B08.s` | 汇编 |
 | `0x08037BAC` | 48 | 1 | `src/code_entities_08034CEC/f_08037BAC.cc` | C++ |
 | `0x08037BDC` | 84 | 1 | `src/code_entities_08034CEC/f_08037BDC.cc` | C++ |
 | `0x08037C30` | 24 | 1 | `src/code_entities_08034CEC/f_08037C30.cc` | C++ |
 | `0x08037C48` | 28 | 1 | `src/code_entities_08034CEC/f_08037C48.cc` | C++ |
 | `0x08037C64` | 32 | 1 | `src/code_entities_08034CEC/f_08037C64.cc` | C++ |
-| `0x08037C84` | 112 | 1 | `src/code_entities_08034CEC/f_08037C84.s` | 汇编 |
+| `0x08037C84` | 112 | 1 | `src/code_entities_08034CEC/f_08037C84.cc` | C++ |
 | `0x08037CF4` | 20 | 1 | `src/code_entities_08034CEC/f_08037CF4.cc` | C++ |
 | `0x08037D08` | 8 | 0 | `src/code_entities_08034CEC/f_08037D08.cc` | C++ |
 | `0x08037D10` | 172 | 1 | `src/code_entities_08034CEC/f_08037D10.s` | 汇编 |
@@ -619,7 +607,7 @@ func_08035114:
 | `0x080380E0` | 32 | 1 | `src/code_entities_08034CEC/f_080380E0.cc` | C++ |
 | `0x08038100` | 8 | 0 | `src/code_entities_08034CEC/f_08038100.cc` | C++ |
 | `0x08038108` | 36 | 1 | `src/code_entities_08034CEC/f_08038108.cc` | C++ |
-| `0x0803812C` | 356 | 1 | `src/code_entities_08034CEC/f_0803812C.s` | 汇编 |
+| `0x0803812C` | 356 | 1 | `src/code_entities_08034CEC/f_0803812C.cc` | C++ |
 | `0x08038290` | 64 | 1 | `src/code_entities_08034CEC/f_08038290.cc` | C++ |
 | `0x080382D0` | 68 | 1 | `src/code_entities_08034CEC/f_080382D0.cc` | C++ |
 | `0x08038314` | 48 | 1 | `src/code_entities_08034CEC/f_08038314.cc` | C++ |
@@ -635,12 +623,12 @@ func_08035114:
 | `0x080385B4` | 264 | 1 | `src/code_entities_08034CEC/f_080385B4.s` | 汇编 |
 | `0x080386BC` | 328 | 1 | `src/code_entities_08034CEC/f_080386BC.s` | 汇编 |
 | `0x08038804` | 896 | 1 | `src/code_entities_08034CEC/f_08038804.s` | 汇编 |
-| `0x08038B84` | 160 | 1 | `src/code_entities_08034CEC/f_08038B84.s` | 汇编 |
+| `0x08038B84` | 160 | 1 | `src/code_entities_08034CEC/f_08038B84.cc` | C++ |
 | `0x08038C24` | 16 | 0 | `src/code_entities_08034CEC/f_08038C24.cc` | C++ |
 | `0x08038C34` | 24 | 1 | `src/code_entities_08034CEC/f_08038C34.cc` | C++ |
-| `0x08038C4C` | 40 | 1 | `src/code_entities_08034CEC/f_08038C4C.s` | 汇编 |
+| `0x08038C4C` | 40 | 1 | `src/code_entities_08034CEC/f_08038C4C.cc` | C++ |
 | `0x08038C74` | 496 | 1 | `src/code_entities_08034CEC/f_08038C74.s` | 汇编 |
-| `0x08038E64` | 100 | 2 | `src/code_entities_08034CEC/f_08038E64.s` | 汇编 |
+| `0x08038E64` | 100 | 2 | `src/code_entities_08034CEC/f_08038E64.cc` | C++ |
 | `0x08038EC8` | 140 | 1 | `src/code_entities_08034CEC/f_08038EC8.cc` | C++ |
 | `0x08038F54` | 60 | 1 | `src/code_entities_08034CEC/f_08038F54.cc` | C++ |
 | `0x08038F90` | 4 | 0 | `src/code_entities_08034CEC/f_08038F90.cc` | C++ |
@@ -659,19 +647,20 @@ func_08035114:
 | `0x08039AE0` | 16 | 0 | `src/code_entities_08034CEC/f_08039AE0.cc` | C++ |
 | `0x08039AF0` | 60 | 1 | `src/code_entities_08034CEC/f_08039AF0.cc` | C++ |
 | `0x08039B2C` | 16 | 0 | `src/code_entities_08034CEC/f_08039B2C.cc` | C++ |
-| `0x08039B3C` | 112 | 1 | `src/code_entities_08034CEC/f_08039B3C.s` | 汇编 |
-| `0x08039BAC` | 128 | 1 | `src/code_entities_08034CEC/f_08039BAC.s` | 汇编 |
+| `0x08039B3C` | 112 | 1 | `src/code_entities_08034CEC/f_08039B3C.cc` | C++ |
+| `0x08039BAC` | 128 | 1 | `src/code_entities_08034CEC/f_08039BAC.cc` | C++ |
 | `0x08039C2C` | 184 | 1 | `src/code_entities_08034CEC/f_08039C2C.s` | 汇编 |
-| `0x08039CE4` | 64 | 1 | `src/code_entities_08034CEC/f_08039CE4.s` | 汇编 |
+| `0x08039CE4` | 64 | 1 | `src/code_entities_08034CEC/f_08039CE4.cc` | C++ |
 | `0x08039D24` | 436 | 1 | `src/code_entities_08034CEC/f_08039D24.s` | 汇编 |
-| `0x08039ED8` | 60 | 1 | `src/code_entities_08034CEC/f_08039ED8.s` | 汇编 |
+| `0x08039ED8` | 60 | 1 | `src/code_entities_08034CEC/f_08039ED8.cc` | C++ |
 | `0x08039F14` | 416 | 1 | `src/code_entities_08034CEC/f_08039F14.s` | 汇编 |
 | `0x0803A0B4` | 20 | 0 | `src/code_entities_08034CEC/f_0803A0B4.cc` | C++ |
 | `0x0803A0C8` | 28 | 0 | `src/code_entities_08034CEC/f_0803A0C8.cc` | C++ |
 | `0x0803A0E4` | 68 | 1 | `src/code_entities_08034CEC/f_0803A0E4.cc` | C++ |
 | `0x0803A128` | 1028 | 1 | `src/code_entities_08034CEC/f_0803A128.s` | 汇编 |
-| `0x0803A52C` | 268 | 5 | `src/code_entities_08034CEC/f_0803A52C.s` | 汇编 |
-| `0x0803A638` | 17616 | 101 | `cn_fill_041` | incbin |
+| `0x0803A52C` | 268 | 5 | `src/code_entities_08034CEC/f_0803A52C.cc` | C++ |
+| `0x0803A638` | 12384 | 69 | `cn_fill_041` | incbin |
+| `0x0803D698` | 5232 | 32 | `src/code_entities_0803D698/state_all.cc` | C++ |
 | `0x0803EB08` | 2632 | 13 | `src/script_engine.cc` | C++ |
 | `0x0803F550` | 71064 | 70 | `cn_fill_043a1` | incbin·混合 |
 | `0x08050AE8` | 48 | 4 | `src/window_a.cc` | C++ |
@@ -680,13 +669,13 @@ func_08035114:
 | `0x08050BE8` | 60 | 5 | `src/window_b.cc` | C++ |
 | `0x08050C24` | 273856 | 453 | `cn_fill_043b` | incbin |
 | `0x080939E4` | 8 | 0 | `src/code_080939E4.cc` | C++ |
-| `0x080939EC` | 1172 | 17 | `cn_fill_043b_b` | incbin |
+| `0x080939EC` | 1172 | 17 | `cn_fill_043b` | incbin |
 | `0x08093E80` | 8 | 0 | `src/code_08093E80.cc` | C++ |
-| `0x08093E88` | 760 | 12 | `cn_fill_043b_c` | incbin·混合 |
+| `0x08093E88` | 760 | 12 | `cn_fill_043b` | incbin |
 | `0x08094180` | 8 | 0 | `src/code_08094180.cc` | C++ |
-| `0x08094188` | 568 | 4 | `cn_fill_043b_d` | incbin |
+| `0x08094188` | 568 | 4 | `cn_fill_043b` | incbin |
 | `0x080943C0` | 24 | 0 | `src/code_080943C0.cc` | C++ |
-| `0x080943D8` | 26468 | 58 | `cn_fill_043b2` | incbin |
+| `0x080943D8` | 26468 | 58 | `cn_fill_043b` | incbin |
 | `0x0809AB3C` | 40 | 2 | `src/actor.cc` | C++ |
 | `0x0809AB64` | 512 | 9 | `src/animal.cc` | C++ |
 | `0x0809AD64` | 296 | 5 | `src/pet.cc` | C++ |
@@ -698,20 +687,19 @@ func_08035114:
 | `0x0809B780` | 332 | 7 | `src/cow.cc` | C++ |
 | `0x0809B8CC` | 340 | 8 | `src/sheep.cc` | C++ |
 | `0x0809BA20` | 184 | 2 | `src/code_actor_0809BFE8.cc` | C++ |
-| `0x0809BAD8` | 8756 | 46 | `src/code_actor_0809BFE8.cc` | C++ |
+| `0x0809BAD8` | 8756 | 46 | `asm/code_actor_0809BFE8.s` | 汇编 |
 | `0x0809DD0C` | 388 | 6 | `src/npc.cc` | C++ |
 | `0x0809DE90` | 464 | 7 | `src/bachelorette.cc` | C++ |
 | `0x0809E060` | 476 | 8 | `src/harvest_sprite.cc` | C++ |
 | `0x0809E23C` | 207632 | 475 | `cn_fill_059` | incbin |
 | `0x080D0D4C` | 3100 | 7 | `src/m4a_1.s` | 汇编 |
-| `0x080D1968` | 5528 | 40 | `m4a.o` | ? |
+| `0x080D1968` | 5528 | 40 | `src/m4a.c` | 未归类 |
 | `0x080D2F00` | 48 | 0 | `asm/code_lib_syscall.s` | 汇编 |
 | `0x080D2F30` | 404 | 6 | `asm/code_lib_sram.s` | 汇编 |
 | `0x080D30C4` | 60 | 0 | `asm/call_via.s` | 汇编 |
 | `0x080D3100` | 632 | 7 | `asm/code_libc_string.s` | 汇编 |
-| `0x080D3378` | 72456 | 457 | `cn_fill_066` | incbin |
+| `0x080D3378` | 83656 | 463 | `cn_fill_066` | incbin |
 
-**合计 937600 字节**：C++ 56028、汇编 125668、incbin 750376（其中混合 72028）、未归类 5528。
 </details>
 
 
@@ -743,6 +731,8 @@ func_08035114:
 | `0x080E9000` | `8f e4 8f cd …` | Shift-JIS 文本 → 数据 |
 | `0x080D5000` | `40 00 08 40 21 88 …` → `lsls/ands/ldrh` | 真代码 ✓ |
 </details>
+
+---
 
 ---
 

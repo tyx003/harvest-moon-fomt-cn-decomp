@@ -289,8 +289,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/asm/intro_scene_080035E0.o \
               $(BUILD)/src/intro_scene_iface.o \
               $(BUILD)/asm/call_via.o \
-              $(BUILD)/src/code_entities_0803D698/state_a.o \
-              $(BUILD)/src/code_entities_0803D698/state_b.o \
+              $(BUILD)/src/code_entities_0803D698/state_all.o \
               $(BUILD)/src/script_engine.o \
               $(BUILD)/src/sram_proxy_2.o \
               $(BUILD)/src/actor.o \
@@ -378,7 +377,19 @@ CXXFLAGS_LENIENT := $(subst -Werror,,$(CXXFLAGS)) -fpermissive
 ASFLAGS  := $(INCFLAGS) -I $(ROM_DIR) -I $(ROM_DIR)/include -mcpu=arm7tdmi
 
 
-# code_entities_0803D698：31 个角色状态函数（C++）
+# code_entities_0803D698：32 个角色状态函数（C++，state_a + BB + state_b 合并为单一编译单元）
+
+# state_all（含 BB 0x0803D928）：agbcc 会把 case3/case19 的相同尾序列 crossjump 合并
+# （ROM 编译器保留两份），源码用 c==0 形状避开合并后，第二个测试的分支
+# 极性与 ROM 相反（beq→ret2/b→ret1 vs bne→ret1/b→ret2）。用
+# fix_state_bb_tail.py 机械翻转该两指令组（等价变换），不改编译器。
+$(BUILD)/src/code_entities_0803D698/state_all.o: $(ROM_DIR)/src/code_entities_0803D698/state_all.cc $(ROM_DIR)/analysis/fix_state_bb_tail.py
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/code_entities_0803D698/state_all_raw.s || false)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_entities_0803D698/state_all_raw.s
+	@python $(ROM_DIR)/analysis/fix_state_bb_tail.py $(BUILD)/src/code_entities_0803D698/state_all_raw.s $(BUILD)/src/code_entities_0803D698/state_all.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_entities_0803D698/state_all.s -o $@
 $(BUILD)/src/code_entities_0803D698/%.o: $(ROM_DIR)/src/code_entities_0803D698/%.cc
 	@mkdir -p $(dir $@)
 	@echo "CP $<"

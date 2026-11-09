@@ -1,5 +1,11 @@
 #include "prelude.h"
 
+// code_entities_0803D698 区段（0x0803D698-0x0803EB08）：
+// 32 个角色状态函数（每个 NPC 一个，返回状态编号 0-4；描述符表 0x080Fxxxx
+// 的 +0 项指向它们）+ 2 个共享助手（func_0803D1A0 / func_0803D2B8 在
+// cn_fill_041 blob 中，此处仅声明）。
+// 编译单元内函数按 ROM 地址顺序排列：state_a(3) -> BB -> state_b(28)。
+
 struct Actor
 {
     u8 pad0[16];
@@ -8,12 +14,13 @@ struct Actor
 };
 
 EC void func_0803D1A0(void * out, void * src);
-EC u8 func_0803D2B8(u8 a, u8 b);
+EC u8 func_0803D2B8(u32 a, u32 b);
 EC u32 func_0809FEC8(void * p);
 EC u32 func_0809FDBC(void * p);
 EC u32 func_0809DEE4(void * p);
 EC u32 func_0809FC30(void * p, u32 n);
 EC u32 func_0809DED0(void);
+EC u32 func_0809E510(void);
 EC u32 func_0809E710(void * p);
 EC u8 func_0809E718(void * p);
 EC u32 func_0809E5A0(void * p);
@@ -21,8 +28,272 @@ EC bool func_0809E5A8(void * p);
 EC bool func_0809E5C4(void * p);
 EC u32 func_0800BEF4(void * p);
 
+// 0x0803D698 —— 里克（Rick，actor 2）的状态判定函数
+EC u32 StateFn_Rick(void * self) asm("func_0803D698");
+EC u32 StateFn_Rick(void * self)
+{
+    u8 tmp[4];
+    u8 *p;
+    u8 a, b, c;
 
-EC u32 func_0803DA5C(void * self)
+    if ((*(u8 *)((char *)self + 8650) & 12) != 0)
+        return 0;
+
+    p = tmp;
+    func_0803D1A0(p, (char *)self + 16);
+    a = p[1];
+    b = p[2];
+    c = p[3];
+
+    if (func_0803D2B8(a, b))
+        return 4;
+
+    if (*(u32 *)((char *)self + 8) == 0)
+    {
+        if (c == 2)
+            return 3;
+        return 1;
+    }
+
+    return 2;
+}
+
+EC u32 func_0803D6F0(void * self)
+{
+    u8 tmp[4];
+    u8 *p;
+    u8 *s;
+    u8 a, b, c;
+    u8 d;
+    u32 v;
+    bool flag;
+
+    s = (u8 *)self;
+
+    if ((((u32)s[8650] << 28) >> 31))
+        return 0;
+
+    p = tmp;
+    func_0803D1A0(p, s + 16);
+    a = p[1];
+    b = p[2];
+    c = p[3];
+    v = func_0809FEC8(s + 7380);
+
+    if (v == 3)
+    {
+        if (a == 2 && b == 13)
+            return 22;
+        if ((((u32)s[8555] << 25) >> 30) == 1)
+            return 23;
+
+        d = s[8520];
+        flag = func_0809FDBC(s + 7380) != 0;
+
+        if (func_0803D2B8(a, b) ||
+            *(u32 *)(s + 8) == 3 ||
+            *(u32 *)(s + 8) == 4)
+        {
+            if (flag)
+            {
+                if (d)
+                    return 13;
+                return 12;
+            }
+            if (d)
+                return 15;
+            return 14;
+        }
+        if (d != 0 && c == 0)
+        {
+            if (flag)
+                return 8;
+            return 11;
+        }
+        if (flag)
+        {
+            if (d)
+                return 7;
+            return 6;
+        }
+        if (d)
+            return 10;
+        return 9;
+    }
+
+    if (func_0809DEE4(s + 7532) > 4)
+    {
+        if (a != 1)
+            return 0;
+        if (func_0803D2B8(1, b))
+            return 19;
+        if (*(u32 *)(s + 8) == 0)
+            return 20;
+        return 21;
+    }
+
+    if (a == 2 && b == 30 && ((((u32)s[8611] << 30) >> 30) != 2))
+        return 17;
+
+    u32 w = func_0809FC30(s + 7380, 3);
+    if (a == 3 && b == 14 && v == 0 && w != 0)
+    {
+        if (func_0809DED0() > 9999 &&
+            ((((u32)s[8611] << 26) >> 30) != 2))
+            return 18;
+    }
+    if (func_0803D2B8(a, b))
+        return 16;
+    if ((((u32)s[8538] << 28) >> 31))
+        return 0;
+    if (c == 0)
+    {
+        if (*(u32 *)(s + 8) == 0)
+        {
+            if (a == 1)
+                return 5;
+            return 3;
+        }
+        return 4;
+    }
+    if (*(u32 *)(s + 8) == 0)
+        return 1;
+    return 2;
+}
+
+// 0x0803D8D8 —— 莉莉娅（Lillia，actor 1）的状态判定函数
+EC u32 StateFn_Lillia(void * self) asm("func_0803D8D8");
+EC u32 StateFn_Lillia(void * self)
+{
+    u8 tmp[4];
+    u8 *p;
+    u8 a, b, c;
+
+    if ((*(u8 *)((char *)self + 8650) & 12) != 0)
+        return 0;
+
+    p = tmp;
+    func_0803D1A0(p, (char *)self + 16);
+    a = p[1];
+    b = p[2];
+    c = p[3];
+
+    if (func_0803D2B8(a, b))
+        return 3;
+
+    if (c == 0)
+        return 2;
+
+    return 1;
+}
+
+// 角色状态判定 BB（0x0803D928，308 B）——32 个角色状态函数中最后匹配的一个。
+// 返回值 = 状态编号；描述符表（0x080Fxxxx）+0 指向本函数。
+//
+// 形状约束（勿"简化"，会破坏逐字节匹配）：
+//  * 各 case 的 return 2 / return 1 用 goto ret2 / goto ret1 显式共享，
+//    ret2 标签必须留在 case 12 内部（ROM 的共享 ret2 块紧跟 case12，
+//    case12 落入它），ret1 标签放在 switch 之后（ROM 布局位于 case25
+//    与 return 4 之间）；
+//  * case 21 必须写成 if (c != 3) goto ret1; 的 bne 形式；
+//  * case 3 必须写成 if (c == 0) goto ret2; goto ret1;——若写成 c != 0
+//    形式，agbcc 会把与 case19 相同的尾序列 crossjump 合并（省 4 字节），
+//    而 ROM 编译器保留两份；c == 0 形状避开合并，但第二个测试的分支
+//    极性与 ROM 相反，由 analysis/fix_state_bb_tail.py 机械翻转（Makefile
+//    单列规则，同 fix_end_pool.py 机制，不改编译器）。
+// 0x0803D928 —— BB 的状态判定函数（308 B，最后完成的一个）
+EC u32 StateFn_BB(void * self) asm("func_0803D928");
+EC u32 StateFn_BB(void * self)
+{
+    void *p = (char *)self + 7380;
+    u8 tmp[4];
+    u8 *q;
+    u8 a, b, c;
+    u32 n, v;
+    u8 r2;
+
+    if (func_0809FDBC(p) != 0)
+    {
+        if (func_0809E510() <= 59)
+        {
+            n = func_0809FEC8(p);
+
+            if (n == 31)
+                return 3;
+
+            q = tmp;
+            func_0803D1A0(q, (char *)self + 16);
+            a = q[1];
+            b = q[2];
+            c = q[3];
+
+            if (a == 2 && b == 13)
+                return 5;
+
+            if (func_0803D2B8(a, b))
+                return 2;
+
+            v = *(u32 *)((char *)self + 8);
+
+            if (v == 3)
+                return 2;
+
+            if (v == 4)
+                return 2;
+
+            r2 = *(u8 *)((char *)self + 8520);
+
+            switch (n)
+            {
+            case 12:
+                if (c != 1)
+                    goto ret1;
+            ret2:
+                return 2;
+
+            case 3:
+                if (r2 == 0)
+                    goto ret2;
+                if (c == 0)
+                    goto ret2;
+                goto ret1;
+
+            case 19:
+                if (r2 == 0)
+                    goto ret2;
+                if (c == 2)
+                    goto ret2;
+                if (c != 0)
+                    goto ret1;
+                goto ret2;
+
+            case 21:
+                if (c != 3)
+                    goto ret1;
+                goto ret2;
+
+            case 25:
+                if (r2 == 0)
+                    goto ret2;
+                goto ret1;
+
+            case 31:
+            default:
+                goto ret1;
+            }
+        ret1:
+            return 1;
+        }
+
+        return 4;
+    }
+
+    return 0;
+}
+
+// 0x0803DA5C —— 克里夫（Cliff）的状态判定函数，226 B（本批最长）
+EC u32 StateFn_Cliff(void * self) asm("func_0803DA5C");
+EC u32 StateFn_Cliff(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -63,7 +334,9 @@ EC u32 func_0803DA5C(void * self)
     return 1;
 }
 
-EC u32 func_0803DB40(void * self)
+// 0x0803DB40 —— 扎克（Zach，actor 28）的状态判定函数
+EC u32 StateFn_Zach(void * self) asm("func_0803DB40");
+EC u32 StateFn_Zach(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -80,7 +353,9 @@ EC u32 func_0803DB40(void * self)
     return 1;
 }
 
-EC u32 func_0803DB6C(void * self)
+// 0x0803DB6C —— 多特（Dot，actor 20）的状态判定函数
+EC u32 StateFn_Dot(void * self) asm("func_0803DB6C");
+EC u32 StateFn_Dot(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -108,7 +383,9 @@ EC u32 func_0803DB6C(void * self)
     return 1;
 }
 
-EC u32 func_0803DBC4(void * self)
+// 0x0803DBC4 —— 艾莲（Elli，actor 15）的状态判定函数
+EC u32 StateFn_Elli(void * self) asm("func_0803DBC4");
+EC u32 StateFn_Elli(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -128,7 +405,9 @@ EC u32 func_0803DBC4(void * self)
     return 1;
 }
 
-EC u32 func_0803DC08(void * self)
+// 0x0803DC08 —— 杰夫（Jeff，actor 17）的状态判定函数
+EC u32 StateFn_Jeff(void * self) asm("func_0803DC08");
+EC u32 StateFn_Jeff(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -254,7 +533,9 @@ EC u32 func_0803DC5C(void * self)
     return 2;
 }
 
-EC u32 func_0803DE18(void * self)
+// 0x0803DE18 —— 沙夏（Sasha，actor 18）的状态判定函数
+EC u32 StateFn_Sasha(void * self) asm("func_0803DE18");
+EC u32 StateFn_Sasha(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -282,7 +563,9 @@ EC u32 func_0803DE18(void * self)
     return 2;
 }
 
-EC u32 func_0803DE70(void * self)
+// 0x0803DE70 —— 达特（Dart）的状态判定函数
+EC u32 StateFn_Dart(void * self) asm("func_0803DE70");
+EC u32 StateFn_Dart(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -425,7 +708,9 @@ EC u32 func_0803DED8(void *self)
     return 2;
 }
 
-EC u32 func_0803E080(void * self)
+// 0x0803E080 —— 露（Luu，联动角色）的状态判定函数
+EC u32 StateFn_Luu(void * self) asm("func_0803E080");
+EC u32 StateFn_Luu(void * self)
 {
     u8 tmp[4];
     u8 *p = tmp;
@@ -440,7 +725,9 @@ EC u32 func_0803E080(void * self)
     return 0;
 }
 
-EC u32 func_0803E0BC(void * self)
+// 0x0803E0BC —— 巴基尔（Basil，actor 10）的状态判定函数
+EC u32 StateFn_Basil(void * self) asm("func_0803E0BC");
+EC u32 StateFn_Basil(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -551,7 +838,9 @@ EC u32 func_0803E114(void * self)
     return 1;
 }
 
-EC u32 func_0803E294(void * self)
+// 0x0803E294 —— 安娜（Anna）的状态判定函数
+EC u32 StateFn_Anna(void * self) asm("func_0803E294");
+EC u32 StateFn_Anna(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -583,7 +872,9 @@ EC u32 func_0803E294(void * self)
     return 2;
 }
 
-EC u32 func_0803E2F8(void * self)
+// 0x0803E2F8 —— 霍安（Joan）的状态判定函数
+EC u32 StateFn_Joan(void * self) asm("func_0803E2F8");
+EC u32 StateFn_Joan(void * self)
 {
     u8 tmp[4];
     u8 *p = tmp;
@@ -721,7 +1012,9 @@ EC u32 func_0803E3F4(void * self)
     return 1;
 }
 
-EC u32 func_0803E55C(void * self)
+// 0x0803E55C —— 优（Yu）的状态判定函数
+EC u32 StateFn_Yu(void * self) asm("func_0803E55C");
+EC u32 StateFn_Yu(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -754,7 +1047,9 @@ EC u32 func_0803E55C(void * self)
     return 2;
 }
 
-EC u32 func_0803E5E4(void * self)
+// 0x0803E5E4 —— 笛克（Dick）的状态判定函数
+EC u32 StateFn_Dick(void * self) asm("func_0803E5E4");
+EC u32 StateFn_Dick(void * self)
 {
     u8 tmp[4];
     u8 *p = tmp;
@@ -785,7 +1080,9 @@ EC u32 func_0803E5E4(void * self)
     return 1;
 }
 
-EC u32 func_0803E658(void * self)
+// 0x0803E658 —— 玛娜（Manna）的状态判定函数
+EC u32 StateFn_Manna(void * self) asm("func_0803E658");
+EC u32 StateFn_Manna(void * self)
 {
     u8 tmp[4];
     u8 *p = tmp;
@@ -818,7 +1115,9 @@ EC u32 func_0803E658(void * self)
     return 2;
 }
 
-EC u32 func_0803E6D0(void * self)
+// 0x0803E6D0 —— 班（Ban，联动角色）的状态判定函数
+EC u32 StateFn_Ban(void * self) asm("func_0803E6D0");
+EC u32 StateFn_Ban(void * self)
 {
     u8 tmp[4];
     u8 *p = tmp;
@@ -833,7 +1132,9 @@ EC u32 func_0803E6D0(void * self)
     return 0;
 }
 
-EC u32 func_0803E70C(void * self)
+// 0x0803E70C —— 哈里斯（Harris，actor 14）的状态判定函数
+EC u32 StateFn_Harris(void * self) asm("func_0803E70C");
+EC u32 StateFn_Harris(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -853,7 +1154,9 @@ EC u32 func_0803E70C(void * self)
     return 1;
 }
 
-EC u32 func_0803E750(void * self)
+// 0x0803E750 —— 卡特（Kate）的状态判定函数
+EC u32 StateFn_Kate(void * self) asm("func_0803E750");
+EC u32 StateFn_Kate(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -880,7 +1183,9 @@ EC u32 func_0803E750(void * self)
     return 2;
 }
 
-EC u32 func_0803E7B4(void * self)
+// 0x0803E7B4 —— 凯伊（Kai）的状态判定函数
+EC u32 StateFn_Kai(void * self) asm("func_0803E7B4");
+EC u32 StateFn_Kai(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -956,7 +1261,9 @@ EC u32 func_0803E810(void * self)
     return 1;
 }
 
-EC u32 func_0803E8B8(void * self)
+// 0x0803E8B8 —— 塞巴拉（Sebala）的状态判定函数
+EC u32 StateFn_Sebala(void * self) asm("func_0803E8B8");
+EC u32 StateFn_Sebala(void * self)
 {
     u8 tmp[4];
     u8 *p;
@@ -991,7 +1298,9 @@ EC u32 func_0803E8B8(void * self)
     return 1;
 }
 
-EC u32 func_0803E934(void * self)
+// 0x0803E934 —— 格雷（Gray）的状态判定函数
+EC u32 StateFn_Gray(void * self) asm("func_0803E934");
+EC u32 StateFn_Gray(void * self)
 {
     u8 tmp[4];
     u8 *p = tmp;
@@ -1094,7 +1403,9 @@ EC u32 func_0803EA40(void * self)
     return 4;
 }
 
-EC u32 func_0803EAC4(void * self)
+// 0x0803EAC4 —— 穆奇（Mugi，actor 4）的状态判定函数
+EC u32 StateFn_Mugi(void * self) asm("func_0803EAC4");
+EC u32 StateFn_Mugi(void * self)
 {
     u8 tmp[4];
     u8 *p;

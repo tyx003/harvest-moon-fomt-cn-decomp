@@ -314,9 +314,7 @@ SECTIONS
     .cn_obj_34CEC_0803A128 0x0803A128 : { */src/code_entities_08034CEC/f_0803A128.o(.text) }
     .cn_obj_34CEC_0803A52C 0x0803A52C : { */src/code_entities_08034CEC/f_0803A52C.o(.text) }
     .cn_fill_041 0x0803A638 : { *(.cn_fill_041) }
-    .cn_obj_41_a 0x0803D698 : { */src/code_entities_0803D698/state_a.o(.text) }
-    .cn_fill_041b 0x0803D928 : { *(.cn_fill_041b) }
-    .cn_obj_41_b 0x0803DA5C : { */src/code_entities_0803D698/state_b.o(.text) }
+     .cn_obj_41 0x0803D698 : { */src/code_entities_0803D698/state_all.o(.text) }
     .cn_obj_042 0x0803EB08 : { */src/script_engine.o(.text) }
     .cn_fill_043a1 0x0803F550 : { *(.cn_fill_043a1) }
   .cn_obj_WA    0x08050AE8 : { */src/window_a.o(.text) }
