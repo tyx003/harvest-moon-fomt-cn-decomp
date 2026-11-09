@@ -135,6 +135,9 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/code_entities_08034CEC/f_08036B58.o \
               $(BUILD)/src/code_entities_08034CEC/f_08036BC0.o \
               $(BUILD)/src/code_entities_08034CEC/f_08036C04.o \
+              $(BUILD)/src/code_entities_08034CEC/f_08036C84.o \
+              $(BUILD)/src/code_entities_08034CEC/f_08036CA0.o \
+              $(BUILD)/src/code_entities_08034CEC/f_08036CFC.o \
               $(BUILD)/src/code_entities_08034CEC/f_08036D9C.o \
               $(BUILD)/src/code_entities_08034CEC/f_08036DDC.o \
               $(BUILD)/src/code_entities_08034CEC/f_08036E2C.o \
@@ -169,6 +172,10 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/code_entities_08034CEC/f_08037864.o \
               $(BUILD)/src/code_entities_08034CEC/f_080378DC.o \
               $(BUILD)/src/code_entities_08034CEC/f_08037914.o \
+              $(BUILD)/src/code_entities_08034CEC/f_0803794C.o \
+              $(BUILD)/src/code_entities_08034CEC/f_08037974.o \
+              $(BUILD)/src/code_entities_08034CEC/f_0803799C.o \
+              $(BUILD)/src/code_entities_08034CEC/f_080379FC.o \
               $(BUILD)/src/code_entities_08034CEC/f_08037A58.o \
               $(BUILD)/src/code_entities_08034CEC/f_08037A84.o \
               $(BUILD)/src/code_entities_08034CEC/f_08037A9C.o \

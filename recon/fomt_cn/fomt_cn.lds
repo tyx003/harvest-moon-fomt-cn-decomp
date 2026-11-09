@@ -196,6 +196,9 @@ SECTIONS
     .cn_obj_34CEC_08036B58 0x08036B58 : { */src/code_entities_08034CEC/f_08036B58.o(.text) }
     .cn_obj_34CEC_08036BC0 0x08036BC0 : { */src/code_entities_08034CEC/f_08036BC0.o(.text) }
     .cn_obj_34CEC_08036C04 0x08036C04 : { */src/code_entities_08034CEC/f_08036C04.o(.text) }
+    .cn_obj_34CEC_08036C84 0x08036C84 : { */src/code_entities_08034CEC/f_08036C84.o(.text) }
+    .cn_obj_34CEC_08036CA0 0x08036CA0 : { */src/code_entities_08034CEC/f_08036CA0.o(.text) }
+    .cn_obj_34CEC_08036CFC 0x08036CFC : { */src/code_entities_08034CEC/f_08036CFC.o(.text) }
     .cn_obj_34CEC_08036D9C 0x08036D9C : { */src/code_entities_08034CEC/f_08036D9C.o(.text) }
     .cn_obj_34CEC_08036DDC 0x08036DDC : { */src/code_entities_08034CEC/f_08036DDC.o(.text) }
     .cn_obj_34CEC_08036E2C 0x08036E2C : { */src/code_entities_08034CEC/f_08036E2C.o(.text) }
@@ -230,6 +233,10 @@ SECTIONS
     .cn_obj_34CEC_08037864 0x08037864 : { */src/code_entities_08034CEC/f_08037864.o(.text) }
     .cn_obj_34CEC_080378DC 0x080378DC : { */src/code_entities_08034CEC/f_080378DC.o(.text) }
     .cn_obj_34CEC_08037914 0x08037914 : { */src/code_entities_08034CEC/f_08037914.o(.text) }
+    .cn_obj_34CEC_0803794C 0x0803794C : { */src/code_entities_08034CEC/f_0803794C.o(.text) }
+    .cn_obj_34CEC_08037974 0x08037974 : { */src/code_entities_08034CEC/f_08037974.o(.text) }
+    .cn_obj_34CEC_0803799C 0x0803799C : { */src/code_entities_08034CEC/f_0803799C.o(.text) }
+    .cn_obj_34CEC_080379FC 0x080379FC : { */src/code_entities_08034CEC/f_080379FC.o(.text) }
     .cn_obj_34CEC_08037A58 0x08037A58 : { */src/code_entities_08034CEC/f_08037A58.o(.text) }
     .cn_obj_34CEC_08037A84 0x08037A84 : { */src/code_entities_08034CEC/f_08037A84.o(.text) }
     .cn_obj_34CEC_08037A9C 0x08037A9C : { */src/code_entities_08034CEC/f_08037A9C.o(.text) }
