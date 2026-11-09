@@ -286,7 +286,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/asm/intro_scene_08000FF8.o \
               $(BUILD)/asm/intro_scene_080019D8.o \
               $(BUILD)/asm/intro_scene_080024E0.o \
-              $(BUILD)/asm/intro_scene_080035E0.o \
+              $(BUILD)/src/intro_scene_080035E0.o \
               $(BUILD)/src/intro_scene_iface.o \
               $(BUILD)/asm/call_via.o \
               $(BUILD)/src/code_entities_0803D698/state_all.o \
@@ -436,6 +436,18 @@ $(BUILD)/src/intro_scene_08000914.o: $(ROM_DIR)/src/intro_scene_08000914.cc $(RO
 	@$(TOOLS)/align_sections.sh $(BUILD)/src/intro_scene_08000914_raw.s
 	@python $(ROM_DIR)/analysis/fix_end_pool.py $(BUILD)/src/intro_scene_08000914_raw.s $(BUILD)/src/intro_scene_08000914.s
 	@$(AS) $(ASFLAGS) $(BUILD)/src/intro_scene_08000914.s -o $@
+
+
+# func_080035E0：与 ROM 编译器在 id 表达式调度、虚调用实参物化点、尾段嵌
+# 套调用实参保持三处有顺序/寄存器选择差异（语义等价）。用
+# fix_drawpart_sched.py 机械重排（同 fix_state_bb_tail.py 的后处理机制）。
+$(BUILD)/src/intro_scene_080035E0.o: $(ROM_DIR)/src/intro_scene_080035E0.cc $(ROM_DIR)/analysis/fix_drawpart_sched.py
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS) -o $(BUILD)/src/intro_scene_080035E0_raw.s || false)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/intro_scene_080035E0_raw.s
+	@python $(ROM_DIR)/analysis/fix_drawpart_sched.py $(BUILD)/src/intro_scene_080035E0_raw.s $(BUILD)/src/intro_scene_080035E0.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/intro_scene_080035E0.s -o $@
 
 
 # code_entities_08034CEC：同一目标名可能来自 .s（占位）或 .cc（已反编译），
