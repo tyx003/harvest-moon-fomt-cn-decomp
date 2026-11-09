@@ -1,12 +1,41 @@
 #include "prelude.h"
 
 EC void func_0803D1A0(void * out, void * src);
-EC bool func_0803D2B8(u32 a, u32 b);
+EC u8 func_0803D2B8(u32 a, u32 b);
 EC u32 func_0809FEC8(void * p);
 EC u32 func_0809FDBC(void * p);
 EC u32 func_0809DEE4(void * p);
 EC u32 func_0809FC30(void * p, u32 n);
 EC u32 func_0809DED0(void);
+
+
+EC u32 func_0803D698(void * self)
+{
+    u8 tmp[4];
+    u8 *p;
+    u8 a, b, c;
+
+    if ((*(u8 *)((char *)self + 8650) & 12) != 0)
+        return 0;
+
+    p = tmp;
+    func_0803D1A0(p, (char *)self + 16);
+    a = p[1];
+    b = p[2];
+    c = p[3];
+
+    if (func_0803D2B8(a, b))
+        return 4;
+
+    if (*(u32 *)((char *)self + 8) == 0)
+    {
+        if (c == 2)
+            return 3;
+        return 1;
+    }
+
+    return 2;
+}
 
 EC u32 func_0803D6F0(void * self)
 {
@@ -109,4 +138,28 @@ EC u32 func_0803D6F0(void * self)
     if (*(u32 *)(s + 8) == 0)
         return 1;
     return 2;
+}
+
+EC u32 func_0803D8D8(void * self)
+{
+    u8 tmp[4];
+    u8 *p;
+    u8 a, b, c;
+
+    if ((*(u8 *)((char *)self + 8650) & 12) != 0)
+        return 0;
+
+    p = tmp;
+    func_0803D1A0(p, (char *)self + 16);
+    a = p[1];
+    b = p[2];
+    c = p[3];
+
+    if (func_0803D2B8(a, b))
+        return 3;
+
+    if (c == 0)
+        return 2;
+
+    return 1;
 }

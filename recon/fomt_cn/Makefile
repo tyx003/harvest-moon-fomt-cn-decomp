@@ -282,37 +282,8 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/asm/intro_scene_080035E0.o \
               $(BUILD)/src/intro_scene_iface.o \
               $(BUILD)/asm/call_via.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803D698.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803D6F0.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803D8D8.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803DA5C.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803DB40.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803DB6C.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803DBC4.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803DC08.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803DC5C.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803DE18.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803DE70.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803DED8.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E080.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E0BC.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E114.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E294.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E2F8.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E360.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E3F4.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E55C.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E5E4.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E658.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E6D0.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E70C.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E750.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E7B4.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E810.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E8B8.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803E934.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803EA40.o \
-              $(BUILD)/src/code_entities_0803D698/f_0803EAC4.o \
+              $(BUILD)/src/code_entities_0803D698/state_a.o \
+              $(BUILD)/src/code_entities_0803D698/state_b.o \
               $(BUILD)/src/script_engine.o \
               $(BUILD)/src/sram_proxy_2.o \
               $(BUILD)/src/actor.o \
