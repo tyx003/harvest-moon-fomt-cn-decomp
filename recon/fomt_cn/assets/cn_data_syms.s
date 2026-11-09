@@ -7931,3 +7931,9 @@
 @ --- 自动补齐的地址别名 ---
 	.global func_08031F2C
 	.set func_08031F2C, 0x08031F2C
+
+@ --- 自动补齐的地址别名 ---
+	.global func_080D0688
+	.set func_080D0688, 0x080D0688
+	.global func_080D099C
+	.set func_080D099C, 0x080D099C
