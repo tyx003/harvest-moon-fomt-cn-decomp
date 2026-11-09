@@ -7923,3 +7923,7 @@
 	.set func_0809DED0, 0x0809DED0
 	.global func_0809DEE4
 	.set func_0809DEE4, 0x0809DEE4
+
+@ --- 自动补齐的地址别名 ---
+	.global func_0801FB0C
+	.set func_0801FB0C, 0x0801FB0C
