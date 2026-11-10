@@ -1,6 +1,8 @@
 #include "prelude.h"
 
-// 0x080035E0 —— IntroScene_DrawPart（312 B，asm/intro_scene_080035E0.s 的反编译）
+// 0x080035E0 —— DrawPart（312 B，asm/intro_scene_080035E0.s 的反编译）
+// 符号保留 func_080035E0（asm/intro_scene_080024E0.s 多处 bl 引用），
+// C 名用 DrawPart（与上游 fomt 命名风格一致，同 StateFn_* 先例）。
 //
 // IntroScene 演出片段（RunSegment 每 segment 调一次）的绘制入口：
 //   (ctx, a, b, kind)
@@ -83,7 +85,9 @@ struct Ent
     /*18*/ Part p3;
 };
 
-EC void func_080035E0(void * ctx, u32 a, u32 b, int kind)
+EC void DrawPart(void * ctx, u32 a, u32 b, int kind) asm("func_080035E0");
+
+EC void DrawPart(void * ctx, u32 a, u32 b, int kind)
 {
     Head hd;
     Ent ents;
