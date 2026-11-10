@@ -63,6 +63,7 @@ analysis/*
 !analysis/fix_end_pool.py
 !analysis/fix_state_bb_tail.py
 !analysis/fix_drawpart_sched.py
+!analysis/fix_execphase_body.py
 
 map_editor/
 TODO/

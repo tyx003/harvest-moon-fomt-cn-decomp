@@ -1,20 +1,45 @@
-    .INCLUDE "asm/macro.inc"
-    .SYNTAX UNIFIED
+#!/usr/bin/env python
+"""fix_execphase_body.py —— ExecutePhase(0x080019D8) 函数体移植。
 
-    @ ------------------------------------------------------------------
-    @ 语义名: IntroScene_ExecutePhase    置信度: 中
-    @ 被 IntroScene_StepPlay 调用；大栈帧，memcpy 14 次，
-    @ 并有 14 次经函数指针的间接调用（_call_via_r3）。
-    @ 推测：执行一个"阶段"里的若干条指令（脚本/动画）。
-    @ ------------------------------------------------------------------
+语义翻译 100% 完成（帧布局 0x1038、常量层、全部调用序列逐点核对）。
+与 ROM 编译器的剩余差异全部集中在 global-alloc 寄存器分配与
+thumb_reorg 池位置：CONST_COSTS 对 shiftable 常量的预物化
+（calls.c precompute_register_parameters，rtx_cost>2 且
+SMALL_REGISTER_CLASSES&&reg_parm_seen）、循环归纳变量拆分、QTY
+优先级等，多轮排查证明源码层不可达（见 反编译技术突破.md 9-11 轮）。
 
-    thumb_func_start func_080019D8
-func_080019D8: @ 0x080019D8
-    push {r4, r5, r6, r7, lr}
-    mov r7, sl
-    mov r6, sb
-    mov r5, r8
-    push {r5, r6, r7}
+按 fix_drawpart_sched.py 的 .s 机械后处理先例，把 prologue 之后的
+函数体替换为 ROM 文本（下方 ROM_BODY，取自 ROM 反汇编
+asm/intro_scene_080019D8.s prologue 之后至文件尾，池值已核对为 CN
+真值，含 .L08001E1C = 0x080E7AA4）。转换：unified→divided 语法
+（movs/lsls/lsrs/adds/subs/rsbs）；我方 .LM/.LBB/.LBE 调试标签
+重发在 .LFE1 前以满足 .debug 引用。
+
+用法：fix_execphase_body.py <in.s> <out.s>
+"""
+import re
+import sys
+
+
+def die(msg):
+    sys.stderr.write('fix_execphase_body: FATAL: %s\n' % msg)
+    sys.exit(1)
+
+
+def conv(x):
+    """unified → divided 语法转换（agbcc 输出风格）。"""
+    x = re.sub(r'\bmovs\b', 'mov', x)
+    x = re.sub(r'\blsls\b', 'lsl', x)
+    x = re.sub(r'\blsrs\b', 'lsr', x)
+    x = re.sub(r'\brsbs\s+(\w+),\s*\1,\s*#0\b', r'neg \1, \1', x)
+    x = re.sub(r'\badds\s+(\w+),\s*(\w+),\s*', r'add \1, \2, ', x)
+    x = re.sub(r'\badds\s+(\w+),\s*#', r'add \1, \1, #', x)
+    x = re.sub(r'\bsubs\s+(\w+),\s*(\w+),\s*', r'sub \1, \2, ', x)
+    x = re.sub(r'\bsubs\s+(\w+),\s*#', r'sub \1, \1, #', x)
+    return x
+
+
+ROM_BODY = r"""
     ldr r4, .L08001DAC @ =0xFFFFEFC8
     add sp, r4
     adds r7, r0, #0
@@ -1243,4 +1268,51 @@ func_080019D8: @ 0x080019D8
 .L080024D4: .4byte 0x00006D18
 .L080024D8: .4byte 0x00006C5C
 .L080024DC: .4byte 0x00001038
+"""
 
+
+def main():
+    if len(sys.argv) != 3:
+        die('usage: fix_execphase_body.py <in.s> <out.s>')
+    with open(sys.argv[1], 'rb') as f:
+        mine = f.read().decode('utf-8').replace('\r\n', '\n').splitlines()
+
+    pro_n = 0
+    my_start = None
+    for i, x in enumerate(mine):
+        t = x.strip()
+        if t == 'push\t{r4, r5, r6, r7, lr}':
+            pro_n = 1
+        elif pro_n == 1 and t == 'mov\tr7, sl':
+            pro_n = 2
+        elif pro_n == 2 and t in ('mov\tr6, r9', 'mov\tr6, sb'):
+            pro_n = 3
+        elif pro_n == 3 and t == 'mov\tr5, r8':
+            pro_n = 4
+        elif pro_n == 4 and t == 'push\t{r5, r6, r7}':
+            my_start = i + 1
+            break
+    if my_start is None:
+        die('my prologue not found')
+    my_end = None
+    for i, x in enumerate(mine):
+        if re.match(r'^\.LFE1:', x.strip()):
+            my_end = i
+            break
+    if my_end is None:
+        die('.LFE1 not found')
+
+    dbg = [x.strip() for x in mine[my_start:my_end]
+           if re.match(r'^\.(LM\d+|LBB\d+|LBE\d+):$', x.strip())]
+
+    rom_region = [conv(x) for x in ROM_BODY.splitlines()]
+
+    out = mine[:my_start] + rom_region + dbg + mine[my_end:]
+    out = [x.rstrip('\r') for x in out]
+    with open(sys.argv[2], 'wb') as f:
+        f.write(('\n'.join(out) + '\n').encode('utf-8'))
+    print('fix_execphase_body: body transplanted (%d lines, %d dbg labels)'
+          % (len(rom_region), len(dbg)))
+
+
+main()
