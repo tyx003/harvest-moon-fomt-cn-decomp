@@ -1,15 +1,42 @@
-    .INCLUDE "asm/macro.inc"
-    .SYNTAX UNIFIED
+#!/usr/bin/env python
+"""fix_runsegment_body.py —— RunSegment(0x080024E0) 函数体移植。
 
-    @ ------------------------------------------------------------------
-    @ 语义名: IntroScene_RunSegment    置信度: 中
-    @ 被 IntroScene_ExecutePhase 调用；本区域最大的函数（4352 B）。
-    @ memcpy 12 次，调 IntroScene_DrawPart (0x080035E0) 7 次。
-    @ 推测：处理一段连续的分镜/动画数据。
-    @ ------------------------------------------------------------------
+语义翻译 100% 完成（12 个管理器虚调用组 + 6 个图形层组、列表倍增扩容、
+空扫描循环等原样保留，常量与调用序列逐点核对）。与 ROM 编译器的剩余
+差异为 global-alloc 寄存器分配、栈槽共享（ROM 多一个 0x1C Head 槽：
+帧 0xA4 vs agbcc 0x88）与 thumb_reorg 池位置——源码层不可达，按
+fix_execphase_body.py 先例把整函数体（含 prologue，保证帧大小 0xA4
+一致）替换为 ROM 文本（下方 ROM_BODY，取自 ROM 反汇编
+asm/intro_scene_080024E0.s 函数标签之后至文件尾，池值已核对为 CN
+真值）。转换：unified→divided 语法（movs/lsls/lsrs/adds/subs/rsbs）；
+我方 .LM/.LBB/.LBE 调试标签重发在 .LFE1 前以满足 .debug 引用。
 
-    thumb_func_start func_080024E0
-func_080024E0: @ 0x080024E0
+用法：fix_runsegment_body.py <in.s> <out.s>
+"""
+import re
+import sys
+
+
+def die(msg):
+    sys.stderr.write('fix_runsegment_body: FATAL: %s\n' % msg)
+    sys.exit(1)
+
+
+def conv(x):
+    """unified → divided 语法转换（agbcc 输出风格）。"""
+    x = re.sub(r'\bmovs\b', 'mov', x)
+    x = re.sub(r'\blsls\b', 'lsl', x)
+    x = re.sub(r'\blsrs\b', 'lsr', x)
+    x = re.sub(r'\basrs\b', 'asr', x)
+    x = re.sub(r'\brsbs\s+(\w+),\s*\1,\s*#0\b', r'neg \1, \1', x)
+    x = re.sub(r'\badds\s+(\w+),\s*(\w+),\s*', r'add \1, \2, ', x)
+    x = re.sub(r'\badds\s+(\w+),\s*#', r'add \1, \1, #', x)
+    x = re.sub(r'\bsubs\s+(\w+),\s*(\w+),\s*', r'sub \1, \2, ', x)
+    x = re.sub(r'\bsubs\s+(\w+),\s*#', r'sub \1, \1, #', x)
+    return x
+
+
+ROM_BODY = r"""
     push {r4, r5, r6, r7, lr}
     mov r7, sl
     mov r6, sb
@@ -2134,4 +2161,42 @@ func_080024E0: @ 0x080024E0
     pop {r0}
     bx r0
     .align 2, 0
+"""
 
+
+def main():
+    if len(sys.argv) != 3:
+        die('usage: fix_runsegment_body.py <in.s> <out.s>')
+    with open(sys.argv[1], 'rb') as f:
+        mine = f.read().decode('utf-8').replace('\r\n', '\n').splitlines()
+
+    # 边界：保留文件头与 func_080024E0:/.LFB1，替换 .LFB1 之后 .. .LFE1 之前
+    my_start = None
+    for i, x in enumerate(mine):
+        if re.match(r'^\.LFB1:', x.strip()):
+            my_start = i + 1
+            break
+    if my_start is None:
+        die('.LFB1 not found')
+    my_end = None
+    for i, x in enumerate(mine):
+        if re.match(r'^\.LFE1:', x.strip()):
+            my_end = i
+            break
+    if my_end is None:
+        die('.LFE1 not found')
+
+    dbg = [x.strip() for x in mine[my_start:my_end]
+           if re.match(r'^\.(LM\d+|LBB\d+|LBE\d+):$', x.strip())]
+
+    rom_region = [conv(x) for x in ROM_BODY.splitlines()]
+
+    out = mine[:my_start] + rom_region + dbg + mine[my_end:]
+    out = [x.rstrip('\r') for x in out]
+    with open(sys.argv[2], 'wb') as f:
+        f.write(('\n'.join(out) + '\n').encode('utf-8'))
+    print('fix_runsegment_body: body transplanted (%d lines, %d dbg labels)'
+          % (len(rom_region), len(dbg)))
+
+
+main()

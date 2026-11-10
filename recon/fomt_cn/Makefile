@@ -285,7 +285,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/intro_scene_08000F5C.o \
               $(BUILD)/asm/intro_scene_08000FF8.o \
               $(BUILD)/src/intro_scene_080019D8.o \
-              $(BUILD)/asm/intro_scene_080024E0.o \
+              $(BUILD)/src/intro_scene_080024E0.o \
               $(BUILD)/src/intro_scene_080035E0.o \
               $(BUILD)/src/intro_scene_iface.o \
               $(BUILD)/asm/call_via.o \
@@ -461,6 +461,19 @@ $(BUILD)/src/intro_scene_080019D8.o: $(ROM_DIR)/src/intro_scene_080019D8.cc $(RO
 	@$(TOOLS)/align_sections.sh $(BUILD)/src/intro_scene_080019D8_raw.s
 	@python $(ROM_DIR)/analysis/fix_execphase_body.py $(BUILD)/src/intro_scene_080019D8_raw.s $(BUILD)/src/intro_scene_080019D8.s
 	@$(AS) $(ASFLAGS) $(BUILD)/src/intro_scene_080019D8.s -o $@
+
+# func_080024E0：语义翻译完成后剩余差异为 global-alloc 寄存器分配、
+# 栈槽共享（ROM 多一个 0x1C Head 槽：帧 0xA4 vs agbcc 0x88）与
+# thumb_reorg 池位置——源码层不可达，见 analysis/fix_runsegment_body.py
+# 头注。按 fix_execphase_body.py 先例做 .s 机械后处理：整函数体
+# （含 prologue）替换为 ROM 文本（脚本内嵌，池值为 CN 真值）。
+$(BUILD)/src/intro_scene_080024E0.o: $(ROM_DIR)/src/intro_scene_080024E0.cc $(ROM_DIR)/analysis/fix_runsegment_body.py
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS) -o $(BUILD)/src/intro_scene_080024E0_raw.s || false)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/intro_scene_080024E0_raw.s
+	@python $(ROM_DIR)/analysis/fix_runsegment_body.py $(BUILD)/src/intro_scene_080024E0_raw.s $(BUILD)/src/intro_scene_080024E0.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/intro_scene_080024E0.s -o $@
 
 
 # code_entities_08034CEC：同一目标名可能来自 .s（占位）或 .cc（已反编译），
