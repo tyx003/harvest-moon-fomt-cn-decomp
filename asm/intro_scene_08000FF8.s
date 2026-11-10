@@ -1,53 +1,17 @@
-#!/usr/bin/env python
-"""fix_stepplay_body.py —— StepPlay(0x08000FF8) 函数体移植。
+    .INCLUDE "asm/macro.inc"
+    .SYNTAX UNIFIED
 
-语义翻译 100% 完成（14 态状态机 + 脉冲相位机 + 尾部相位开关逐条核对，
-见 src/intro_scene_08000FF8.cc 头注）。与 ROM 编译器的剩余差异为
-global-alloc 寄存器分配（sb/sl/r8 相位宿主、r4 节点指针跨调用保持）、
-栈槽布局与 thumb_reorg 池位置——源码层不可达，按 fix_runsegment_body.py
-先例把整函数体（含 prologue）替换为 ROM 文本（下方 ROM_BODY，取自 ROM
-反汇编 asm/intro_scene_08000FF8.s 函数标签之后至文件尾，含两个内联
-跳转表 .L08001150/.L080017F8，池值已核对为 CN 真值）。
-转换：unified→divided 语法（movs/lsls/lsrs/asrs/adds/subs/rsbs）；
-non_word_aligned_thumb_func_start 宏展开为 .global/.thumb/.thumb_func/
-.type 四条（本文件不依赖 asm/macro.inc）；我方 .LM/.LBB/.LBE 调试标签
-重发在 .LFE1 前以满足 .debug 引用。
+    @ ------------------------------------------------------------------
+    @ 语义名: IntroScene_StepPlay    置信度: 中高
+    @ Step 的 case 1（演出阶段）。返回 1 表示本场景演出结束。
+    @ 内部调 IntroScene_ExecutePhase (0x080019D8)。
+    @ ★ 注意：sub_080010BE 是 non_word_aligned_thumb_func_start，
+    @    是本函数内部的入口标签（它的字面量池在它之后），不是独立函数，
+    @    拆开会让汇编器报 invalid offset。
+    @ ------------------------------------------------------------------
 
-用法：fix_stepplay_body.py <in.s> <out.s>
-"""
-import re
-import sys
-
-
-def die(msg):
-    sys.stderr.write('fix_stepplay_body: FATAL: %s\n' % msg)
-    sys.exit(1)
-
-
-def conv(x):
-    """unified → divided 语法转换（agbcc 输出风格）。"""
-    m = re.match(r'\s*non_word_aligned_thumb_func_start\s+(\S+)\s*$', x)
-    if m:
-        n = m.group(1)
-        return ('\t.global\t%s\n\t.thumb\n\t.thumb_func\n'
-                '\t.type\t%s, function' % (n, n))
-    x = re.sub(r'\bmovs\b', 'mov', x)
-    x = re.sub(r'\blsls\b', 'lsl', x)
-    x = re.sub(r'\blsrs\b', 'lsr', x)
-    x = re.sub(r'\basrs\b', 'asr', x)
-    x = re.sub(r'\bands\b', 'and', x)
-    x = re.sub(r'\borrs\b', 'orr', x)
-    x = re.sub(r'\beors\b', 'eor', x)
-    x = re.sub(r'\bbics\b', 'bic', x)
-    x = re.sub(r'\brsbs\s+(\w+),\s*(\w+),\s*#0\b', r'neg \1, \2', x)
-    x = re.sub(r'\badds\s+(\w+),\s*(\w+),\s*', r'add \1, \2, ', x)
-    x = re.sub(r'\badds\s+(\w+),\s*#', r'add \1, \1, #', x)
-    x = re.sub(r'\bsubs\s+(\w+),\s*(\w+),\s*', r'sub \1, \2, ', x)
-    x = re.sub(r'\bsubs\s+(\w+),\s*#', r'sub \1, \1, #', x)
-    return x
-
-
-ROM_BODY = r"""
+    thumb_func_start func_08000FF8
+func_08000FF8: @ 0x08000FF8
     push {r4, r5, r6, r7, lr}
     mov r7, sl
     mov r6, sb
@@ -1207,44 +1171,4 @@ sub_080010BE: @ 0x080010BE
 .L080019CC: .4byte 0x00006B60
 .L080019D0: .4byte 0x00006C6C
 .L080019D4: .4byte 0x00006D30
-"""
 
-
-def main():
-    if len(sys.argv) != 3:
-        die('usage: fix_stepplay_body.py <in.s> <out.s>')
-    with open(sys.argv[1], 'rb') as f:
-        mine = f.read().decode('utf-8').replace('\r\n', '\n').splitlines()
-
-    my_start = None
-    for i, x in enumerate(mine):
-        if re.match(r'^\.LFB1:', x.strip()):
-            my_start = i + 1
-            break
-    if my_start is None:
-        die('.LFB1 not found')
-    my_end = None
-    for i, x in enumerate(mine):
-        if re.match(r'^\.LFE1:', x.strip()):
-            my_end = i
-            break
-    if my_end is None:
-        die('.LFE1 not found')
-
-    dbg = [x.strip() for x in mine[my_start:my_end]
-           if re.match(r'^\.(LM\d+|LBB\d+|LBE\d+):$', x.strip())]
-
-    rom_region = []
-    for x in ROM_BODY.splitlines():
-        c = conv(x)
-        rom_region.extend(c.split('\n'))
-
-    out = mine[:my_start] + rom_region + dbg + mine[my_end:]
-    out = [x.rstrip('\r') for x in out]
-    with open(sys.argv[2], 'wb') as f:
-        f.write(('\n'.join(out) + '\n').encode('utf-8'))
-    print('fix_stepplay_body: body transplanted (%d lines, %d dbg labels)'
-          % (len(rom_region), len(dbg)))
-
-
-main()
