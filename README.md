@@ -111,7 +111,7 @@ ROM 是**构建输入**而不只是比对样本——assets 里 4,235 条 `.incb
 | `0x08000D64` | 184 | 1 | `src/intro_scene_08000D64.cc` | C++ |
 | `0x08000E1C` | 320 | 1 | `src/intro_scene_08000E1C.cc` | C++ |
 | `0x08000F5C` | 156 | 1 | `src/intro_scene_08000F5C.cc` | C++ |
-| `0x08000FF8` | 2528 | 1 | `asm/intro_scene_08000FF8.s` | 汇编 |
+| `0x08000FF8` | 2528 | 1 | `src/intro_scene_08000FF8.cc` | C++ |
 | `0x080019D8` | 2824 | 1 | `src/intro_scene_080019D8.cc` | C++ |
 | `0x080024E0` | 4352 | 1 | `src/intro_scene_080024E0.cc` | C++ |
 | `0x080035E0` | 312 | 1 | `asm/intro_scene_080035E0.s` | 汇编 |
