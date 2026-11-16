@@ -120,7 +120,7 @@ func_080019D8: @ 0x080019D8
     add r0, sp
     str r5, [r0]
 .L08001AC0:
-    ldr r1, .L08001E1C @ =gUnk_080E8684
+    ldr r1, .L08001E1C @ =0x080E7AA4
     lsls r0, r4, #2
     adds r0, r0, r1
     ldr r0, [r0]
@@ -332,7 +332,7 @@ func_080019D8: @ 0x080019D8
     str r2, [r0]
     ldr r3, .L08001E58 @ =0x00006BBC
     adds r1, r7, r3
-    ldr r0, .L08001E5C @ =0xFFA00000
+    ldr r0, .L08001E5C @ =0xFFC80000
     str r0, [r1]
     subs r5, #0xa0
     adds r0, r7, r5
