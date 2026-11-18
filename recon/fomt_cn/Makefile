@@ -359,15 +359,26 @@ EXE      :=
 ifeq ($(OS),Windows_NT)
   EXE := .exe
 endif
-AGBCC    := $(TOOLS)/agbcc/bin
+# Compiler: notyourav/agbcc@cp (StanHash-specified), consolidated under
+#   D:\HMcnDecom\notyourav32bit  (bin/ + include/ self-contained toolchain).
+#   C front ends: agbcc/old_agbcc from notyourav_agbcc local source build
+#     (64-bit PE32+, verified byte-identical output to vendor for all .c units).
+#   C++ front end (agbcp): 32-bit PE32 build. All three are the SAME compiler
+#     source (egcs 2.9-arm-000512, notyourav@cp); the 64-bit g++/cc1plus.exe
+#     has a varargs-ABI ICE on struct-return methods (cp/call.c:3433
+#     build(TARGET_EXPR,...) -> va_arg reads a wild pointer), so the 32-bit
+#     agbcp.exe is the working cp C++ front end (vendor agbcp64.exe also ICEs).
+# INCFLAGS: std C headers copied into notyourav32bit/include; libagbc++/libsix
+#   stay in vendor (they are libraries/headers, not the front-end binaries).
+AGBCC    := ../../../notyourav32bit
 # Aligned with the reference project (ref/fomt_orig/Makefile:43-46,133):
 #   default C front end = agbcc (new), with a per-file override to old_agbcc
 #   for m4a.c only. This project used to default to old_agbcc for every .c file.
-CC1      := $(AGBCC)/agbcc$(EXE)
-OLD_CC1  := $(AGBCC)/old_agbcc$(EXE)
-CC1PLUS  := $(AGBCC)/agbcp$(EXE)
+CC1      := $(AGBCC)/bin/agbcc$(EXE)
+OLD_CC1  := $(AGBCC)/bin/old_agbcc$(EXE)
+CC1PLUS  := $(AGBCC)/bin/agbcp$(EXE)
 CPP      := $(PREFIX)cpp
-INCFLAGS := -I "$(TOOLS)/agbcc/include" -I "$(TOOLS)/libagbc++" -I "$(TOOLS)/libsix/include"
+INCFLAGS := -I "$(AGBCC)/include" -I "$(TOOLS)/libagbc++" -I "$(TOOLS)/libsix/include"
 CPPFLAGS := $(INCFLAGS) -iquote $(ROM_DIR) -iquote $(ROM_DIR)/include -Wno-trigraphs -fno-exceptions
 CFLAGS   := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm
 CXXFLAGS := -quiet -fno-exceptions -fno-rtti -fvtable-thunks $(CFLAGS)
