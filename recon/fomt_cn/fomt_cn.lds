@@ -15,7 +15,7 @@ SECTIONS
     .cn_obj_003 0x080002E0 : { */src/sram_proxy_1.o(.text) }
     .cn_obj_004 0x080004C4 : { */src/interrupt.o(.text) }
     .cn_obj_005 0x0800059C : { */src/new.o(.text) }
-    .cn_fill_006 0x08000638 : { *(.cn_fill_006) }
+    .cn_fill_006 0x08000638 : { */src/pure_virtual.o(.text) }
     .cn_obj_007 0x0800063C : { */src/sram_proxy_2.o(.text) }
     .cn_obj_008 0x080007EC : { */src/scene.o(.text) }
     .cn_obj_009 0x0800082C : { */src/scene_main.o(.text) }
@@ -80,7 +80,10 @@ SECTIONS
     .cn_obj_011_48 0x080070DC : { */src/cn_fill_011/f_080070DC.o(.text) }
     .cn_obj_011_49 0x08007118 : { */src/cn_fill_011/f_08007118.o(.text) }
     .cn_obj_011_50 0x0800712C : { */src/cn_fill_011/f_0800712C.o(.text) }
-    .cn_obj_012 0x08007130 : { */hw_08007130.o(.text) }
+    .cn_obj_012_00 0x08007130 : { */src/hw_08007130/f_08007130.o(.text) }
+    .cn_obj_012_01 0x0800717C : { */asm/hw_0800717C.o(.text) }
+    .cn_obj_012_02 0x0800718C : { */src/hw_08007130/f_0800718C.o(.text) }
+    .cn_obj_012_03 0x080071C4 : { */src/hw_08007130/f_080071D0.o(.text) }
     .cn_obj_013 0x08007374 : { */asm/hardware.o(.text) }
     .cn_obj_014 0x08009A50 : { */src/farm.o(.text) }
     .cn_obj_015 0x08009F94 : { */src/field.o(.text) }
