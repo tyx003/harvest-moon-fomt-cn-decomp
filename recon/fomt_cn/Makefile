@@ -285,7 +285,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/intro_scene_08000F5C.o \
               $(BUILD)/src/intro_scene_08000FF8.o \
               $(BUILD)/src/intro_scene_080019D8.o \
-              $(BUILD)/asm/intro_scene_080024E0.o \
+              $(BUILD)/src/intro_scene_080024E0.o \
               $(BUILD)/src/intro_scene_080035E0.o \
               $(BUILD)/src/intro_scene_iface.o \
               $(BUILD)/asm/call_via.o \
