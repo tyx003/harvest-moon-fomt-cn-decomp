@@ -8021,3 +8021,5 @@
 	.set gUnk_080E7E14, 0x080E7E14
 	.global gUnk_080E7E1C
 	.set gUnk_080E7E1C, 0x080E7E1C
+	.global gUnk_080E7E2E
+	.set gUnk_080E7E2E, 0x080E7E2E
