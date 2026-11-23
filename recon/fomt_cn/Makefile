@@ -316,6 +316,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/cn_fill_011/f_080058A4.o \
               $(BUILD)/src/cn_fill_011/f_080058D4.o \
               $(BUILD)/src/cn_fill_011/f_08005910.o \
+              $(BUILD)/src/cn_fill_011/f_08005920.o \
               $(BUILD)/src/cn_fill_011/f_0800592C.o \
               $(BUILD)/src/cn_fill_011/f_08005A0C.o \
               $(BUILD)/src/cn_fill_011/f_08005A3C.o \
