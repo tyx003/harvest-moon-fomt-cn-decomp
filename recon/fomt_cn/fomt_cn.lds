@@ -28,7 +28,57 @@ SECTIONS
     .cn_obj_010_06 0x080024E0 : { */src/intro_scene_080024E0.o(.text) }
     .cn_obj_010_07 0x080035E0 : { */src/intro_scene_080035E0.o(.text) }
     .cn_obj_010_08 0x08003718 : { */src/intro_scene_iface.o(.text) }
-    .cn_fill_011 0x080037A8 : { *(.cn_fill_011) }
+    .cn_obj_011_00 0x080037A8 : { */src/cn_fill_011/f_080037A8.o(.text) }
+    .cn_obj_011_01 0x08003B58 : { */src/cn_fill_011/f_08003B58.o(.text) }
+    .cn_obj_011_02 0x08003BCC : { */src/cn_fill_011/f_08003BCC.o(.text) }
+    .cn_obj_011_03 0x08003C40 : { */src/cn_fill_011/f_08003C40.o(.text) }
+    .cn_obj_011_04 0x08003C98 : { */src/cn_fill_011/f_08003C98.o(.text) }
+    .cn_obj_011_05 0x08003E08 : { */src/cn_fill_011/f_08003E08.o(.text) }
+    .cn_obj_011_06 0x08003EA0 : { */src/cn_fill_011/f_08003EA0.o(.text) }
+    .cn_obj_011_07 0x08003F04 : { */src/cn_fill_011/f_08003F04.o(.text) }
+    .cn_obj_011_08 0x08003FB4 : { */src/cn_fill_011/f_08003FB4.o(.text) }
+    .cn_obj_011_09 0x080040B8 : { */src/cn_fill_011/f_080040B8.o(.text) }
+    .cn_obj_011_10 0x080041F4 : { */src/cn_fill_011/f_080041F4.o(.text) }
+    .cn_obj_011_11 0x08004588 : { */src/cn_fill_011/f_08004588.o(.text) }
+    .cn_obj_011_12 0x08004B70 : { */src/cn_fill_011/f_08004B70.o(.text) }
+    .cn_obj_011_13 0x08004BAC : { */src/cn_fill_011/f_08004BAC.o(.text) }
+    .cn_obj_011_14 0x08004BF4 : { */src/cn_fill_011/f_08004BF4.o(.text) }
+    .cn_obj_011_15 0x08004C24 : { */src/cn_fill_011/f_08004C24.o(.text) }
+    .cn_obj_011_16 0x08004C60 : { */src/cn_fill_011/f_08004C60.o(.text) }
+    .cn_obj_011_17 0x08004C6C : { */src/cn_fill_011/f_08004C6C.o(.text) }
+    .cn_obj_011_18 0x08004C80 : { */src/cn_fill_011/f_08004C80.o(.text) }
+    .cn_obj_011_19 0x08004F14 : { */src/cn_fill_011/f_08004F14.o(.text) }
+    .cn_obj_011_20 0x08005138 : { */src/cn_fill_011/f_08005138.o(.text) }
+    .cn_obj_011_21 0x08005168 : { */src/cn_fill_011/f_08005168.o(.text) }
+    .cn_obj_011_22 0x080052C4 : { */src/cn_fill_011/f_080052C4.o(.text) }
+    .cn_obj_011_23 0x080052D0 : { */src/cn_fill_011/f_080052D0.o(.text) }
+    .cn_obj_011_24 0x080052E8 : { */src/cn_fill_011/f_080052E8.o(.text) }
+    .cn_obj_011_25 0x080056D4 : { */src/cn_fill_011/f_080056D4.o(.text) }
+    .cn_obj_011_26 0x08005860 : { */src/cn_fill_011/f_08005860.o(.text) }
+    .cn_obj_011_27 0x080058A4 : { */src/cn_fill_011/f_080058A4.o(.text) }
+    .cn_obj_011_28 0x080058D4 : { */src/cn_fill_011/f_080058D4.o(.text) }
+    .cn_obj_011_29 0x08005910 : { */src/cn_fill_011/f_08005910.o(.text) }
+    .cn_obj_011_30 0x0800592C : { */src/cn_fill_011/f_0800592C.o(.text) }
+    .cn_obj_011_31 0x08005A0C : { */src/cn_fill_011/f_08005A0C.o(.text) }
+    .cn_obj_011_32 0x08005A3C : { */src/cn_fill_011/f_08005A3C.o(.text) }
+    .cn_obj_011_33 0x08005BB0 : { */src/cn_fill_011/f_08005BB0.o(.text) }
+    .cn_obj_011_34 0x08006078 : { */src/cn_fill_011/f_08006078.o(.text) }
+    .cn_obj_011_35 0x08006208 : { */src/cn_fill_011/f_08006208.o(.text) }
+    .cn_obj_011_36 0x08006250 : { */src/cn_fill_011/f_08006250.o(.text) }
+    .cn_obj_011_37 0x080063BC : { */src/cn_fill_011/f_080063BC.o(.text) }
+    .cn_obj_011_38 0x08006734 : { */src/cn_fill_011/f_08006734.o(.text) }
+    .cn_obj_011_39 0x080067A8 : { */src/cn_fill_011/f_080067A8.o(.text) }
+    .cn_obj_011_40 0x080068D4 : { */src/cn_fill_011/f_080068D4.o(.text) }
+    .cn_obj_011_41 0x08006AC0 : { */src/cn_fill_011/f_08006AC0.o(.text) }
+    .cn_obj_011_42 0x08006BBC : { */src/cn_fill_011/f_08006BBC.o(.text) }
+    .cn_obj_011_43 0x08006C0C : { */src/cn_fill_011/f_08006C0C.o(.text) }
+    .cn_obj_011_44 0x08006CB0 : { */src/cn_fill_011/f_08006CB0.o(.text) }
+    .cn_obj_011_45 0x08006EE0 : { */src/cn_fill_011/f_08006EE0.o(.text) }
+    .cn_obj_011_46 0x08007080 : { */src/cn_fill_011/f_08007080.o(.text) }
+    .cn_obj_011_47 0x080070AC : { */src/cn_fill_011/f_080070AC.o(.text) }
+    .cn_obj_011_48 0x080070DC : { */src/cn_fill_011/f_080070DC.o(.text) }
+    .cn_obj_011_49 0x08007118 : { */src/cn_fill_011/f_08007118.o(.text) }
+    .cn_obj_011_50 0x0800712C : { */src/cn_fill_011/f_0800712C.o(.text) }
     .cn_obj_012 0x08007130 : { */hw_08007130.o(.text) }
     .cn_obj_013 0x08007374 : { */asm/hardware.o(.text) }
     .cn_obj_014 0x08009A50 : { */src/farm.o(.text) }

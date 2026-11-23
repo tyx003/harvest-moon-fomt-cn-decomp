@@ -286,6 +286,57 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/intro_scene_08000FF8.o \
               $(BUILD)/src/intro_scene_080019D8.o \
               $(BUILD)/src/intro_scene_080024E0.o \
+              $(BUILD)/src/cn_fill_011/f_080037A8.o \
+              $(BUILD)/src/cn_fill_011/f_08003B58.o \
+              $(BUILD)/src/cn_fill_011/f_08003BCC.o \
+              $(BUILD)/src/cn_fill_011/f_08003C40.o \
+              $(BUILD)/src/cn_fill_011/f_08003C98.o \
+              $(BUILD)/src/cn_fill_011/f_08003E08.o \
+              $(BUILD)/src/cn_fill_011/f_08003EA0.o \
+              $(BUILD)/src/cn_fill_011/f_08003F04.o \
+              $(BUILD)/src/cn_fill_011/f_08003FB4.o \
+              $(BUILD)/src/cn_fill_011/f_080040B8.o \
+              $(BUILD)/src/cn_fill_011/f_080041F4.o \
+              $(BUILD)/src/cn_fill_011/f_08004588.o \
+              $(BUILD)/src/cn_fill_011/f_08004B70.o \
+              $(BUILD)/src/cn_fill_011/f_08004BAC.o \
+              $(BUILD)/src/cn_fill_011/f_08004BF4.o \
+              $(BUILD)/src/cn_fill_011/f_08004C24.o \
+              $(BUILD)/src/cn_fill_011/f_08004C60.o \
+              $(BUILD)/src/cn_fill_011/f_08004C6C.o \
+              $(BUILD)/src/cn_fill_011/f_08004C80.o \
+              $(BUILD)/src/cn_fill_011/f_08004F14.o \
+              $(BUILD)/src/cn_fill_011/f_08005138.o \
+              $(BUILD)/src/cn_fill_011/f_08005168.o \
+              $(BUILD)/src/cn_fill_011/f_080052C4.o \
+              $(BUILD)/src/cn_fill_011/f_080052D0.o \
+              $(BUILD)/src/cn_fill_011/f_080052E8.o \
+              $(BUILD)/src/cn_fill_011/f_080056D4.o \
+              $(BUILD)/src/cn_fill_011/f_08005860.o \
+              $(BUILD)/src/cn_fill_011/f_080058A4.o \
+              $(BUILD)/src/cn_fill_011/f_080058D4.o \
+              $(BUILD)/src/cn_fill_011/f_08005910.o \
+              $(BUILD)/src/cn_fill_011/f_0800592C.o \
+              $(BUILD)/src/cn_fill_011/f_08005A0C.o \
+              $(BUILD)/src/cn_fill_011/f_08005A3C.o \
+              $(BUILD)/src/cn_fill_011/f_08005BB0.o \
+              $(BUILD)/src/cn_fill_011/f_08006078.o \
+              $(BUILD)/src/cn_fill_011/f_08006208.o \
+              $(BUILD)/src/cn_fill_011/f_08006250.o \
+              $(BUILD)/src/cn_fill_011/f_080063BC.o \
+              $(BUILD)/src/cn_fill_011/f_08006734.o \
+              $(BUILD)/src/cn_fill_011/f_080067A8.o \
+              $(BUILD)/src/cn_fill_011/f_080068D4.o \
+              $(BUILD)/src/cn_fill_011/f_08006AC0.o \
+              $(BUILD)/src/cn_fill_011/f_08006BBC.o \
+              $(BUILD)/src/cn_fill_011/f_08006C0C.o \
+              $(BUILD)/src/cn_fill_011/f_08006CB0.o \
+              $(BUILD)/src/cn_fill_011/f_08006EE0.o \
+              $(BUILD)/src/cn_fill_011/f_08007080.o \
+              $(BUILD)/src/cn_fill_011/f_080070AC.o \
+              $(BUILD)/src/cn_fill_011/f_080070DC.o \
+              $(BUILD)/src/cn_fill_011/f_08007118.o \
+              $(BUILD)/src/cn_fill_011/f_0800712C.o \
               $(BUILD)/src/intro_scene_080035E0.o \
               $(BUILD)/src/intro_scene_iface.o \
               $(BUILD)/asm/call_via.o \
