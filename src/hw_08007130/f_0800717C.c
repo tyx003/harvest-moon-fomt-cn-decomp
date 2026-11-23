@@ -1,25 +1,29 @@
-// 0x0800717C —— AddRef（美版同位置小函数 US 0x08007188，CN -0xC）
-// hardware 句柄池单例引用计数 +1。
+// 0x0800717C —— AddRef（US 0x08007188，CN -0xC）。
+// 寄存器钉桩解（DSHworkspace p19d8）：pool 常量→r1、单例指针→r2、
+// 计数值复用 r1 —— 各临时量 register asm("rN") 钉到 ROM 实际寄存器，
+// 嵌套块控制存活期。曾试：表达式形状 ×8、声明排列 ×120、独立/合并 TU、
+// agbcc+agbcp、未用 this/args、GCSE 桶 bump ×32、预留 r0 式钉桩——均 r0 起点差 5B。
+// 注意：f4c 字段位于 +0x4C（RefCounted 用 pad[0x4C] 表达）。
 #include "prelude.h"
 #undef EC
 #define EC
 
-extern u8 gUnk_03000404[];
-
 typedef struct {
-    void *vt;
-    u8 buf[0x40];
-    i32 f44;
-    i16 f48;
-    i16 f4a;
-    i32 f4c;
-    u8 f50;
-    u8 f51;
-} Work0713C;
+    u8 pad[0x4C];
+    u32 f4c;
+} RefCounted;
 
 EC void func_0800717C(void)
 {
-    Work0713C **pp = (Work0713C **)gUnk_03000404;
-
-    (*pp)->f4c = (*pp)->f4c + 1;
+    register RefCounted *h asm("r2");
+    {
+        register RefCounted **pp asm("r1");
+        pp = (RefCounted **)0x03000404;
+        h = *pp;
+    }
+    {
+        register u32 v asm("r1");
+        v = h->f4c + 1;
+        h->f4c = v;
+    }
 }

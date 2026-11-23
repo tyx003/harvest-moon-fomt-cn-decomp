@@ -39,7 +39,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/pure_virtual.o \
               $(BUILD)/src/main.o \
               $(BUILD)/src/hw_08007130/f_08007130.o \
-              $(BUILD)/asm/hw_0800717C.o \
+              $(BUILD)/src/hw_08007130/f_0800717C.o \
               $(BUILD)/src/hw_08007130/f_0800718C.o \
               $(BUILD)/src/hw_08007130/f_080071D0.o \
               $(BUILD)/src/more_items_0800FF6C.o \

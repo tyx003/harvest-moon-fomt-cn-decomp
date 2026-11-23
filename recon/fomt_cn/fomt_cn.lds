@@ -81,7 +81,7 @@ SECTIONS
     .cn_obj_011_49 0x08007118 : { */src/cn_fill_011/f_08007118.o(.text) }
     .cn_obj_011_50 0x0800712C : { */src/cn_fill_011/f_0800712C.o(.text) }
     .cn_obj_012_00 0x08007130 : { */src/hw_08007130/f_08007130.o(.text) }
-    .cn_obj_012_01 0x0800717C : { */asm/hw_0800717C.o(.text) }
+    .cn_obj_012_01 0x0800717C : { */src/hw_08007130/f_0800717C.o(.text) }
     .cn_obj_012_02 0x0800718C : { */src/hw_08007130/f_0800718C.o(.text) }
     .cn_obj_012_03 0x080071C4 : { */src/hw_08007130/f_080071D0.o(.text) }
     .cn_obj_013 0x08007374 : { */asm/hardware.o(.text) }
