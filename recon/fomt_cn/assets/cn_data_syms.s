@@ -8055,3 +8055,47 @@
 	.set gUnk_080E7DB8, 0x080E7DB8
 	.global gUnk_080E7DC0
 	.set gUnk_080E7DC0, 0x080E7DC0
+	.global func_080068D4
+	.set func_080068D4, 0x080068D4
+	.global func_08006AC0
+	.set func_08006AC0, 0x08006AC0
+	.global func_08006BBC
+	.set func_08006BBC, 0x08006BBC
+	.global func_08006C0C
+	.set func_08006C0C, 0x08006C0C
+	.global func_08008A7C
+	.set func_08008A7C, 0x08008A70
+	.global func_08007080
+	.set func_08007080, 0x08007080
+	.global func_080070AC
+	.set func_080070AC, 0x080070AC
+	.global func_080070DC
+	.set func_080070DC, 0x080070DC
+	.global func_08007118
+	.set func_08007118, 0x08007118
+	.global func_0806E634
+	.set func_0806E634, 0x0806E634
+	.global func_0806E65C
+	.set func_0806E65C, 0x0806E65C
+	.global func_0806E68C
+	.set func_0806E68C, 0x0806E68C
+	.global func_0806E6C8
+	.set func_0806E6C8, 0x0806E6C8
+	.global func_08005860
+	.set func_08005860, 0x08005860
+	.global func_080058D4
+	.set func_080058D4, 0x080058D4
+	.global func_080058A4
+	.set func_080058A4, 0x080058A4
+	.global gUnk_080E7D94
+	.set gUnk_080E7D94, 0x080E7D94
+	.global gUnk_080E7D9C
+	.set gUnk_080E7D9C, 0x080E7D9C
+	.global gUnk_080E7DA4
+	.set gUnk_080E7DA4, 0x080E7DA4
+	.global gUnk_080E4E1C
+	.set gUnk_080E4E1C, 0x080E4E1C
+	.global gUnk_080E4EB8
+	.set gUnk_080E4EB8, 0x080E4EB8
+	.global func_08005910
+	.set func_08005910, 0x08005910
