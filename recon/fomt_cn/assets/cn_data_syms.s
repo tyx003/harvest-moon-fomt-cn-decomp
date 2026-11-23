@@ -8047,3 +8047,11 @@
 	.set func_0804E718, 0x0804E718
 	.global func_080D3378
 	.set func_080D3378, 0x080D3378
+	.global func_08050A4C
+	.set func_08050A4C, 0x08050A4C
+	.global func_080D314C
+	.set func_080D314C, 0x080D314C
+	.global gUnk_080E7DB8
+	.set gUnk_080E7DB8, 0x080E7DB8
+	.global gUnk_080E7DC0
+	.set gUnk_080E7DC0, 0x080E7DC0
