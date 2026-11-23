@@ -8101,3 +8101,7 @@
 	.set func_08005910, 0x08005910
 	.global func_0804E604
 	.set func_0804E604, 0x0804E604
+	.global gUnk_080E4E9C
+	.set gUnk_080E4E9C, 0x080E4E9C
+	.global gUnk_084AE370
+	.set gUnk_084AE370, 0x084AE370
