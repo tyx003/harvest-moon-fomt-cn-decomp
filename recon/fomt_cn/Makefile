@@ -282,9 +282,9 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/code_entities/code_entities.o \
               $(BUILD)/src/field.o \
               $(BUILD)/src/game_scene/game_scene_0801002C.o \
-              $(BUILD)/asm/gs_gap_080100D0.o \
+              $(BUILD)/src/game_scene/gs_gap_080100D0.o \
               $(BUILD)/src/game_scene/game_scene_080100E4.o \
-              $(BUILD)/asm/gs_gap_0801012C.o \
+              $(BUILD)/src/game_scene/gs_gap_0801012C.o \
               $(BUILD)/src/game_scene/game_scene_08010138.o \
               $(BUILD)/src/game_scene/game_scene_08010180.o \
               $(BUILD)/src/game_scene/game_scene_08010248.o \

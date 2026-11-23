@@ -164,7 +164,7 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
 | `0x0800F150` | 1028 | 10 | `src/held_item.cc` | C++ |
 | `0x0800F554` | 2584 | 26 | `src/rucksack.cc` | C++ |
 | `0x0800FF6C` | 192 | 1 | `src/more_items_0800FF6C.c`（8 函数单文件，CN=US-0x34） | C |
-| `0x0801002C` | 764 | 5 | `src/game_scene/`（5 C）+ 2 小 getter 占位（0x100D0 0x14 / 0x1012C 0xC） | 混合（5 源码 / 2 汇编） |
+| `0x0801002C` | 764 | 7 | `src/game_scene/`（7 全 C） | C |
 | `0x08010328` | 63460 | 295 | `cn_fill_033` | incbin |
 | `0x0801FB0C` | 672 | 12 | `src/entity.cc` | C++ |
 | `0x0801FDAC` | 72 | 2 | `src/code_entity_08020018.cc` | C++ |

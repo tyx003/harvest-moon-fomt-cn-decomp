@@ -104,9 +104,9 @@ SECTIONS
     .cn_obj_030 0x0800F554 : { */src/rucksack.o(.text) }
     .cn_obj_031 0x0800FF6C : { */src/more_items_0800FF6C.o(.text) }
     .cn_obj_032_00 0x0801002C : { */src/game_scene/game_scene_0801002C.o(.text) }
-    .cn_obj_032_01 0x080100D0 : { */asm/gs_gap_080100D0.o(.text) }
+    .cn_obj_032_01 0x080100D0 : { */src/game_scene/gs_gap_080100D0.o(.text) }
     .cn_obj_032_02 0x080100E4 : { */src/game_scene/game_scene_080100E4.o(.text) }
-    .cn_obj_032_03 0x0801012C : { */asm/gs_gap_0801012C.o(.text) }
+    .cn_obj_032_03 0x0801012C : { */src/game_scene/gs_gap_0801012C.o(.text) }
     .cn_obj_032_04 0x08010138 : { */src/game_scene/game_scene_08010138.o(.text) }
     .cn_obj_032_05 0x08010180 : { */src/game_scene/game_scene_08010180.o(.text) }
     .cn_obj_032_06 0x08010248 : { */src/game_scene/game_scene_08010248.o(.text) }

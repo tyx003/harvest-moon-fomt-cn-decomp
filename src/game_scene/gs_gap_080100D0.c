@@ -1,0 +1,11 @@
+// 0x080100D0 —— getter（0x14）：返回句柄池基址 + 0x524
+#include "prelude.h"
+#undef EC
+#define EC
+
+extern u8 gUnk_0300040C[];
+
+EC void * func_080100D0(void)
+{
+    return (u8 *)*(u32 *)gUnk_0300040C + 0x524;
+}
