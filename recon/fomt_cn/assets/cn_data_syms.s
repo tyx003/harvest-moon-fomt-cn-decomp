@@ -733,6 +733,8 @@
 	.set SampleFreqSet, 0x080D1F04
 	.global ScheduleInfo_Unk_080F1A80
 	.set ScheduleInfo_Unk_080F1A80, 0x080F12DC
+	.global gUnk_080E7AA4
+	.set gUnk_080E7AA4, 0x080E7AA4
 	.global SetAlbum__12RecordPlayerRC7Article
 	.set SetAlbum__12RecordPlayerRC7Article, 0x0800BBD0
 	.global SetAnimFacing__12AActorEntityUi
