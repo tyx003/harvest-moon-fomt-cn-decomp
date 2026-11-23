@@ -8105,3 +8105,23 @@
 	.set gUnk_080E4E9C, 0x080E4E9C
 	.global gUnk_084AE370
 	.set gUnk_084AE370, 0x084AE370
+
+	.global func_0803EB3C
+	.set func_0803EB3C, 0x0803EB3C
+	.global func_080D38E8
+	.set func_080D38E8, 0x080D38E8
+	.global func_08010338
+	.set func_08010338, 0x08010338
+
+	.global func_080D3884
+	.set func_080D3884, 0x080D3884
+
+	.global func_0803F478
+	.set func_0803F478, 0x0803F478
+	.global func_080D3C38b
+	.set func_080D3C38b, 0x080D3C38
+
+	.global func_080D30CC
+	.set func_080D30CC, 0x080D30CC
+	.global func_080D30D0
+	.set func_080D30D0, 0x080D30D0

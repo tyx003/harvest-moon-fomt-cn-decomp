@@ -124,13 +124,13 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
 
 | 起始地址 | 大小 | push | 来源 | 状态 |
 |---|---:|---:|---|:---:|
-| `0x08000000` | 192 | 0 | `cn_fill_000` | incbin |
-| `0x080000C0` | 204 | 0 | `cn_fill_001` | incbin·混合 |
+| `0x08000000` | 192 | 0 | `asm/rom_header.s`（DSHworkspace 完成版） | 汇编 |
+| `0x080000C0` | 204 | 0 | `asm/_080000C0.s`（DSHworkspace 完成版） | 汇编 |
 | `0x0800018C` | 340 | 2 | `src/main.cc` | C++ |
 | `0x080002E0` | 484 | 7 | `src/sram_proxy_1.cc` | C++ |
 | `0x080004C4` | 216 | 9 | `src/interrupt.cc` | C++ |
 | `0x0800059C` | 156 | 9 | `src/new.cc` | C++ |
-| `0x08000638` | 4 | 0 | `cn_fill_006` | incbin |
+| `0x08000638` | 4 | 0 | `src/pure_virtual.c` | C |
 | `0x0800063C` | 432 | 6 | `src/sram_proxy_2.cc` | C++ |
 | `0x080007EC` | 64 | 2 | `src/scene.cc` | C++ |
 | `0x0800082C` | 232 | 1 | `src/scene_main.cc` | C++ |
@@ -144,7 +144,7 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
 | `0x080035E0` | 312 | 1 | `src/intro_scene_080035E0.cc` | C++ |
 | `0x08003718` | 144 | 3 | `src/intro_scene_iface.cc` | C++ |
 | `0x080037A8` | 14728 | 46 | `src/cn_fill_011/`（51 占位） | 混合（46 源码 / 5 汇编） |
-| `0x08007130` | 580 | 3 | `asm/hw_08007130.s` | 汇编 |
+| `0x08007130` | 580 | 4 | `src/hw_08007130/`（3 C/C++）+ `asm/hw_0800717C.s`（AddRef 16B 占位） | 混合（3 源码 / 1 汇编） |
 | `0x08007374` | 9948 | 134 | `asm/hardware.s` | 汇编 |
 | `0x08009A50` | 1348 | 8 | `src/farm.cc` | C++ |
 | `0x08009F94` | 4392 | 20 | `src/field.cc` | C++ |
@@ -163,8 +163,8 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
 | `0x0800EFCC` | 388 | 6 | `src/rucksack_item.cc` | C++ |
 | `0x0800F150` | 1028 | 10 | `src/held_item.cc` | C++ |
 | `0x0800F554` | 2584 | 26 | `src/rucksack.cc` | C++ |
-| `0x0800FF6C` | 192 | 5 | `asm/more_items.s` | 汇编 |
-| `0x0801002C` | 764 | 4 | `asm/game_scene.s` | 汇编 |
+| `0x0800FF6C` | 192 | 1 | `src/more_items_0800FF6C.c`（8 函数单文件，CN=US-0x34） | C |
+| `0x0801002C` | 764 | 5 | `src/game_scene/`（5 C）+ 2 小 getter 占位（0x100D0 0x14 / 0x1012C 0xC） | 混合（5 源码 / 2 汇编） |
 | `0x08010328` | 63460 | 295 | `cn_fill_033` | incbin |
 | `0x0801FB0C` | 672 | 12 | `src/entity.cc` | C++ |
 | `0x0801FDAC` | 72 | 2 | `src/code_entity_08020018.cc` | C++ |

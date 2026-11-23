@@ -42,7 +42,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/asm/hw_0800717C.o \
               $(BUILD)/src/hw_08007130/f_0800718C.o \
               $(BUILD)/src/hw_08007130/f_080071D0.o \
-              $(BUILD)/asm/more_items.o \
+              $(BUILD)/src/more_items_0800FF6C.o \
               $(BUILD)/src/scene_main.o \
               $(BUILD)/src/sram_proxy_1.o \
               $(BUILD)/src/barn.o \
@@ -281,7 +281,13 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/code_entities/ce_0802D740.o \
               $(BUILD)/src/code_entities/code_entities.o \
               $(BUILD)/src/field.o \
-              $(BUILD)/asm/game_scene.o \
+              $(BUILD)/src/game_scene/game_scene_0801002C.o \
+              $(BUILD)/asm/gs_gap_080100D0.o \
+              $(BUILD)/src/game_scene/game_scene_080100E4.o \
+              $(BUILD)/asm/gs_gap_0801012C.o \
+              $(BUILD)/src/game_scene/game_scene_08010138.o \
+              $(BUILD)/src/game_scene/game_scene_08010180.o \
+              $(BUILD)/src/game_scene/game_scene_08010248.o \
               $(BUILD)/asm/hardware.o \
               $(BUILD)/src/intro_scene_08000914.o \
               $(BUILD)/src/intro_scene_08000D64.o \
