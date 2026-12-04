@@ -8125,3 +8125,174 @@
 	.set func_080D30CC, 0x080D30CC
 	.global func_080D30D0
 	.set func_080D30D0, 0x080D30D0
+
+	.global D_08003E08
+	.set D_08003E08, 0x08003E08
+	.global D_08003F04
+	.set D_08003F04, 0x08003F04
+	.global fn_08050AC0
+	.set fn_08050AC0, 0x08050AC0
+	.global fn_08050B7C
+	.set fn_08050B7C, 0x08050B7C
+
+	.global D_08003B58
+	.set D_08003B58, 0x08003B58
+
+	.global D_08003C40
+	.set D_08003C40, 0x08003C40
+
+	.global D_08003C98
+	.set D_08003C98, 0x08003C98
+
+	.global D_0800872C
+	.set D_0800872C, 0x0800872C
+
+	.global D_08050AF4
+	.set D_08050AF4, 0x08050AF4
+
+	.global D_08050C24
+	.set D_08050C24, 0x08050C24
+
+	.global D_080510AC
+	.set D_080510AC, 0x080510AC
+
+	.global D_0805E4D4
+	.set D_0805E4D4, 0x0805E4D4
+
+	.global D_080E89A4
+	.set D_080E89A4, 0x080E89A4
+
+	.global D_080E89B4
+	.set D_080E89B4, 0x080E89B4
+
+	.global D_080E89C4
+	.set D_080E89C4, 0x080E89C4
+
+	.global D_080E89D4
+	.set D_080E89D4, 0x080E89D4
+
+	.global D_080F97CC
+	.set D_080F97CC, 0x080F97CC
+
+	.global D_080F97D0
+	.set D_080F97D0, 0x080F97D0
+
+	.global D_080F97D4
+	.set D_080F97D4, 0x080F97D4
+
+	.global D_080F97D8
+	.set D_080F97D8, 0x080F97D8
+
+	.global D_080F9FBC
+	.set D_080F9FBC, 0x080F9FBC
+
+	.global D_080F9FC0
+	.set D_080F9FC0, 0x080F9FC0
+
+	.global D_080F9FC4
+	.set D_080F9FC4, 0x080F9FC4
+
+	.global dat_080E7BBC
+	.set dat_080E7BBC, 0x080E7BBC
+
+	.global dat_080E7D48
+	.set dat_080E7D48, 0x080E7D48
+
+	.global dat_080E7D5C
+	.set dat_080E7D5C, 0x080E7D5C
+
+	.global dat_080E7D64
+	.set dat_080E7D64, 0x080E7D64
+
+	.global dat_080E7D6C
+	.set dat_080E7D6C, 0x080E7D6C
+
+	.global fn_08050B54
+	.set fn_08050B54, 0x08050B54
+
+	.global fn_08050BBC
+	.set fn_08050BBC, 0x08050BBC
+
+	.global BuildDmaTransfer
+	.set BuildDmaTransfer, 0x08008F14
+
+	.global CopyMemoryDma3
+	.set CopyMemoryDma3, 0x08008E6C
+
+	.global FillMemoryDma3
+	.set FillMemoryDma3, 0x08008EC0
+
+	.global GetDisplayRegs
+	.set GetDisplayRegs, 0x08008920
+
+	.global GetKeyFlags
+	.set GetKeyFlags, 0x080088DC
+
+	.global GetSceneEvents
+	.set GetSceneEvents, 0x08008954
+
+	.global GetSceneInput
+	.set GetSceneInput, 0x080088E4
+
+	.global GetSceneResQueue
+	.set GetSceneResQueue, 0x08008928
+
+	.global GetSceneTaskQueue
+	.set GetSceneTaskQueue, 0x08008948
+
+	.global GetTransferQueue
+	.set GetTransferQueue, 0x08008918
+
+	.global HandleToIndex
+	.set HandleToIndex, 0x080074C8
+
+	.global InputUpdateKeys
+	.set InputUpdateKeys, 0x080088C0
+
+	.global ResolveTileSlot
+	.set ResolveTileSlot, 0x08007D54
+
+	.global UpdateAnimationPlayback
+	.set UpdateAnimationPlayback, 0x0805E634
+
+	.global UpdateDialogWindow
+	.set UpdateDialogWindow, 0x08050AC8
+
+	.global UpdateSceneFrame
+	.set UpdateSceneFrame, 0x080087D0
+
+	.global func_08003BCC
+	.set func_08003BCC, 0x08003BCC
+
+	.global func_08003FB4
+	.set func_08003FB4, 0x08003FB4
+
+	.global func_080040B8
+	.set func_080040B8, 0x080040B8
+
+	.global func_08004588
+	.set func_08004588, 0x08004588
+
+	.global func_080052E8
+	.set func_080052E8, 0x080052E8
+
+	.global func_08009AFC
+	.set func_08009AFC, 0x08009AFC
+
+	.global sub_0804E7B4
+	.set sub_0804E7B4, 0x0804E5C8
+
+	.global sub_0804E904
+	.set sub_0804E904, 0x0804E718
+
+	.global sub_08051334
+	.set sub_08051334, 0x080510AC
+
+	.global sub_080D0228
+	.set sub_080D0228, 0x080CFA7C
+
+	.global sub_080D0290
+	.set sub_080D0290, 0x080CFAE4
+
+	.global sub_080D3C0C
+	.set sub_080D3C0C, 0x080D3378
