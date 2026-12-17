@@ -1,0 +1,34 @@
+#include "prelude.h"
+#undef EC
+typedef void (*MPlayFunc)();
+typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
+typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
+typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
+
+u16 *func_08008920(void *obj);
+void func_08008E6C(void *src, void *dst, u32 size);
+void func_08008EC0(i32 val, void *dst, u32 size);
+void func_080D07E4(const void *src, void *dst);
+extern void *D_080FAA6C[];
+void func_0805F8FC(u8 *obj)
+{
+volatile u16 h; u16 z;
+void **src; u8 *dst; i32 i;
+func_08008EC0(0,(void*)0x06007FE0,0x20);
+func_08008EC0(0x10661066,(void*)0x0600E000,0x800);
+func_08008EC0(0x10661066,(void*)0x0600E800,0x800);
+func_08008EC0(0x10661066,(void*)0x0600F000,0x800);
+func_080D07E4((void*)0x084C91C0,(void*)0x06000000);
+func_08008E6C((void*)0x084CDB7C,(void*)0x05000000,0x40);
+*(u16*)0x05000000=0x7FFF;
+{ u16 *p; p=func_08008920(obj); h=7232; z=0; p[0]=7232; }
+{ u16 *p; p=func_08008920(obj); h=7747; p[7]=7747; }
+{ u16 *p; p=func_08008920(obj); h=7490; p[6]=7490; }
+{ u16 *p; p=func_08008920(obj); h=7233; p[5]=7233; }
+{ u16 *p; p=func_08008920(obj); h=z; p[12]=z; }
+{ u16 *p; p=func_08008920(obj); h=z; p[13]=z; }
+{ u16 *p; p=func_08008920(obj); h=z; p[14]=z; }
+{ u16 *p; p=func_08008920(obj); h=z; p[15]=z; }
+dst=obj+0x20; src=D_080FAA6C;
+for(i=19;i>=0;i--){ func_080D07E4(*src++,dst); dst+=0x500; }
+}

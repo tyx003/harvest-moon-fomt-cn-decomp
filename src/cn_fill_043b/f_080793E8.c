@@ -1,0 +1,50 @@
+#include "prelude.h"
+#undef EC
+typedef void (*MPlayFunc)();
+typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
+typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
+typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
+
+u16 *func_08008920(void*);i32 func_080074C8(void*,i32);
+void func_08008EC0(i32,void*,u32);void func_08008E6C(void*,void*,u32);
+void func_080510AC(void*,i32,i32,i32,i32,i32,i32);
+extern void *D_080F97CC,*D_080F97D4;extern u32 D_080F97D0;
+#define Set798(r,v,n) (*(r)=(*(v)=(n)))
+
+/* Sets up a selection screen: tilemaps, tileset, palettes and a tile-number grid. */
+void func_080793E8(u8 *screen){
+struct {u16 temp,pad;u16 buf[1024];} work;
+#define temp work.temp
+#define buf work.buf
+u16 tileId;u32 nextTile;u16 *rowBase;u16 *rowA,*rowB;u8 *selector;i32 col,row;u32 gridValue;
+Set798(func_08008920(screen)+10,&temp,0);
+Set798(func_08008920(screen)+11,&temp,0);
+Set798(func_08008920(screen)+12,&temp,0);
+Set798(func_08008920(screen)+13,&temp,0);
+Set798(func_08008920(screen)+14,&temp,0);
+Set798(func_08008920(screen)+15,&temp,0);
+func_08008EC0(0,(void*)0x6007fe0,32);
+func_08008EC0(-1,(void*)0x600e000,0x800);
+func_08008EC0(-1,(void*)0x600e800,0x800);
+func_08008EC0(-1,(void*)0x600f000,0x800);
+Set798(func_08008920(screen)+7,&temp,0x1c43);
+Set798(func_08008920(screen)+6,&temp,0x1d41);
+Set798(func_08008920(screen)+5,&temp,0x1e42);
+func_08008E6C(D_080F97CC,(void*)0x6000000,D_080F97D0);
+func_08008EC0(0x30003,(void*)0x600e000,0x800);
+func_080510AC((void*)0x600e800,0,0,32,3,0,0);
+func_08008E6C(D_080F97D4,(void*)0x5000000,32);
+*(u16*)0x5000040=0x3e0;*(u16*)0x5000042=0;*(u16*)0x5000044=0x4218;
+selector=screen+0x828;
+*(u16*)(0x5000200+(func_080074C8(selector,*(i32*)(selector+4))<<5))=0x3e0;
+*(u16*)(0x5000202+(func_080074C8(selector,*(i32*)(selector+4))<<5))=0;
+*(u16*)(0x5000204+(func_080074C8(selector,*(i32*)(selector+4))<<5))=0x4218;
+func_08008EC0(-1,buf,0x800);
+{u16 *bp;tileId=0x2060;row=0;bp=buf;rowBase=buf+1;
+loop:
+{i32 nextRow;col=0;{u16 *a0=rowBase+row*64;i32 bo=row*2;u16 *b0;do{nextTile=tileId+56;}while(0);do{nextRow=row+1;}while(0);b0=(u16*)((bo+1)*64+(u32)rowBase);gridValue=tileId+28;rowB=b0;rowA=a0;}
+do{*rowA=tileId+col;*rowB=gridValue;gridValue++;rowB++;rowA++;col++;}while(col<=27);
+tileId=nextTile;
+row=nextRow;}if(row<=15)goto loop;
+func_08008E6C(bp,(void*)0x600f000,0x800);}
+}

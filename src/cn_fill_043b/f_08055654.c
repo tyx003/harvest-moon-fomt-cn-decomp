@@ -1,0 +1,208 @@
+#include "prelude.h"
+#undef EC
+typedef void (*MPlayFunc)();
+typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
+typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
+typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
+
+typedef struct { i16 a; i32 b, c, d; } Elem;
+typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
+extern void *func_080CFA7C(i32);
+extern void func_080CFAE4(void *);
+extern void *func_080D3378(i32);
+extern void *func_08008F14(void *, i32, i32, i32);
+extern i32 func_08007D54(void *, i32);
+
+static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
+static inline void *Allocate(u32 bytes) {
+    void *p = func_080CFA7C(bytes);
+    if (p == 0) { p = func_080D3378(bytes); }
+    return p;
+}
+static inline Elem *AllocElems(u32 n) { return n != 0 ? (Elem *)Allocate(n * 16) : 0; }
+static inline Elem *UCopy(Elem *first, Elem *last, Elem *result) {
+    for (; first != last; first++, result++) {
+        if (result != 0) { *result = *first; }
+    }
+    return result;
+}
+static inline Elem *UFillN(u32 n, Elem *first, const Elem *x) {
+    for (; n != 0; n--, first++) {
+        if (first != 0) { *first = *x; }
+    }
+    return first;
+}
+static inline void Destroy(Elem *first, Elem *last) {
+    for (; first != last; first++) { }
+}
+static inline void Deallocate(Elem *p) { if (p != 0) { func_080CFAE4(p); } }
+
+static inline void FillInsert(Vec *v, Elem *pos, u32 n, const Elem *x) {
+    u32 old_size = v->end - v->begin;
+    u32 len = old_size + *Max(&old_size, &n);
+    Elem *new_start = AllocElems(len);
+    Elem *new_finish;
+    new_finish = new_start;
+    new_finish = UCopy(((volatile Vec*)v)->begin, pos, new_finish);
+    if (n == 1) {
+        if (new_finish != 0) { *new_finish = *x; }
+        new_finish++;
+    } else {
+        new_finish = UFillN(n, new_finish, x);
+    }
+    { Elem *l = v->end; Destroy(v->begin, l); }
+    Deallocate(v->begin);
+    { u32 cap = len * 16; cap += (u32)new_start; v->begin = new_start; v->end = new_finish; v->cap = (Elem *)cap; }
+}
+
+static inline void PushBack(Vec *v, const Elem *x) {
+    if (v->end != v->cap) {
+        if (v->end != 0) { *v->end = *x; }
+        v->end++;
+    } else {
+        FillInsert(v, v->end, 1, x);
+    }
+}
+
+extern Vec *func_08008918(void*);
+extern void *func_08008928(void*);
+extern i32 func_080074C8(void*,i32);
+extern i32 func_0805E634(void*);
+extern void func_0805E5A4(void*,i32);
+extern void func_0805E6E0(void*,void*,u32,void*);
+extern void func_08057744(void*,void*,u32,void*,void*);
+extern void func_08057914(void*);
+extern void *func_080D314C(void*,const void*,u32);
+extern u16 D_080F9BA4[];
+typedef struct { i16 x,y,a,b,c; i32 d;u8 e,f; i32 g;u8 h;} Panel;
+typedef struct {void *p;u16 n;} Part;
+typedef struct {Part a,b,c,d;} Blob;
+typedef union {Blob b; Elem e;} Temp;
+extern void func_0805E4D4(Temp*,void*,i32);
+static inline void InitPanel(Panel*p){
+p->x=0;p->y=0;p->a=0;p->b=0;p->c=0;p->d=0;p->e=0;p->f=0;p->g=0;p->h=0;
+}
+static inline void InitPart(Part*p){p->p=0;p->n=0;}
+static inline u32 ResSize(Part *r){return r->p?r->n:0;}
+static inline Elem *MakeUpload(Elem *e,void *s,i32 d,i32 z){func_08008F14(e,(i32)s,d,z);return e;}
+static inline void PushC(Elem *r,Vec *v0,void *p,u32 val,u32 n,i32 base){Vec*v=v0;PushBack(v,MakeUpload(r,p,(val<<5)+base,n));}
+static inline Elem *MakeUp2(Elem *e,void *s,u32 val,i32 base,i32 z){func_08008F14(e,(i32)s,(val<<5)+base,z);return e;}
+static inline void *PP(Part *r){return r->p;}
+static inline void PushCH(Elem *r,Vec *v0,u8 *p,u32 h,u32 val,u32 n,i32 base){Vec*v=v0;PushBack(v,MakeUp2(r,p+h,val,base,n));}
+typedef struct {u8 bytes[3];u8 last;} __attribute__((aligned(4))) TargetFn;
+extern i32 func_080D30D0(void *, void *, u16, TargetFn);
+static inline void callF(Temp *out, void *m, u16 k, TargetFn *fn){func_080D30D0(out,m,k,*fn);}
+static inline void GetF(Temp *t,u8 *o,u8 *a,u32 k){void *res=*(void**)a;u8 *vt=*(u8**)res;u32 idx=*(u16*)(a+0xc);u8 **pp=(u8**)(o+k);u32 s=idx*4;callF(t,res,*(u16*)(*pp+s),(TargetFn*)(vt+16));}
+static inline u32 FrameIdx(u8*o,u8*a,u32 k){u32 idx=*(u16*)(a+0xc);u8 **pp=(u8**)(o+k);u32 s=idx*4; return *(u16*)(*pp+s);}
+static inline u8 *Member(u8*o,u32 k){return o+k;}
+static inline i32 palget(u8 *a){return func_080074C8(a,*(i32*)(a+4));}
+static inline i32 tileget(u8 *a){return func_08007D54(a,*(i32*)(a+4));}
+#define W(k) (*(i32*)(o+(k)))
+#define HU(k) (*(u16*)(o+(k)))
+#define B(k) (*(u8*)(o+(k)))
+#define FRAME(a,k) GetF(&temp,o,a,k); func_080D314C(&temp,&temp,32); parts=temp.b;
+#define DRAW {void*root=func_08008928(o);void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_0805E6E0(root,qq,m,&panel);}
+#define PUSHT(q) {Vec*v=func_08008918(o);void*p1=parts.b.p;u32 val=tileget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.b),0x06010000);}
+#define PUSHP(q) {Vec*v=func_08008918(o);void*p1=parts.c.p;u32 val=palget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.c),0x05000200);}
+#define STATE(n,off) \
+    func_0805E4D4(&temp,o+(off),0); parts=temp.b; \
+    if(W(0x2260)!=(n)){ PUSHT(o+0x498) PUSHP(o+0x4a0) W(0x2260)=(n); }
+#define SPR(flagoff,aoff,XE,YE,qoff,roff,bitoff) \
+    {u32 flag=B(flagoff); \
+    if(flag==1){ \
+        FRAME(o+(aoff),(aoff)+4) panel=*(Panel*)(o+(aoff)+0x14); \
+        panel.x=XE; panel.y=YE; panel.c=2; q=o+(qoff); \
+        panel.b=func_08007D54(q,*(i32*)(q+4)); panel.a=palget(o+(roff)); panel.h=1; \
+        if((i32)(B(bitoff)<<30)<0) PUSHT(q) \
+        DRAW \
+    }}
+void func_08055654(u8*o){
+Panel panel;
+Blob parts;
+Temp temp;
+u8 *q; i32 state;
+InitPanel(&panel);InitPart(&parts.a);InitPart(&parts.b);InitPart(&parts.c);InitPart(&parts.d);
+if((B(0x2321)&3)==3){
+    func_0805E4D4(&temp,o+224,0); parts=temp.b;
+    PUSHT(o+0x498) PUSHP(o+0x4a0)
+    panel.x=64; panel.y=64; panel.a=palget(o+0x4a0); panel.b=tileget(o+0x498); panel.c=2; panel.h=1;
+    DRAW
+}
+state=W(0x225c);
+if(state!=0){
+    switch(state){
+    case 1: STATE(1,176) break;
+    case 2: STATE(2,0x110) break;
+    case 3: STATE(3,0x170) break;
+    }
+    panel.x=64; panel.y=64; panel.a=palget(o+0x4a0); panel.b=tileget(o+0x498); panel.c=2; panel.h=1;
+    DRAW
+}
+func_08057914(o);
+{u32 *dst=(u32*)(o+0x2d8); u8 *a=o+0x2a8; *dst=func_0805E634(a);
+FRAME(a,0x2ac) panel=*(Panel*)(o+0x2bc);
+panel.x=24; panel.y=HU(0x22d8); panel.c=2; panel.a=palget(o+0x490);
+panel.b=tileget(o+0x488)+FrameIdx(o,a,0x2ac)*2; panel.h=1;
+DRAW}
+if(B(0x2324)==1){
+    {i32 i; for(i=0;i<16;i++){
+        u16 *e=(u16*)(o+0x22e0)+i*2;
+        func_0805E5A4(Member(o,0x3c0),D_080F9BA4[e[1]]);
+        FRAME(Member(o,0x3c0),0x3c4) panel=*(Panel*)(o+0x3d4);
+        panel.x=e[0]-HU(0x2330);
+        if((u16)(panel.x+24)<=0x110){
+            panel.y=144; panel.c=2;
+            panel.b=tileget(o+e[1]*16+0x500);
+            panel.a=palget(o+e[1]*16+0x508);
+            panel.h=1;
+            DRAW
+            func_0805E5A4(o+0x2e0,0x91b);
+            FRAME(o+0x2e0,0x2e4) panel=*(Panel*)(o+0x2f4);
+            panel.x=e[0]-HU(0x2330); panel.y=144; panel.c=2;
+            panel.b=tileget(o+0x4a8)+2; panel.a=palget(o+0x4b0); panel.h=1;
+            DRAW
+        }
+    }
+}}
+if(HU(0x2330)<=255){
+    FRAME(o+0x200,0x204) panel=*(Panel*)(o+0x214);
+    panel.x=64-HU(0x2330); panel.y=80; panel.c=2; q=o+0x540;
+    panel.b=func_08007D54(q,*(i32*)(q+4)); panel.a=palget(o+0x548); panel.h=1;
+    if((i32)(B(0x230)<<30)<0){
+        PUSHT(q)
+        {Vec*v=func_08008918(o);void*p1=parts.c.p;u32 val=palget(o+0x548);PushC(&temp.e,v,p1,val,ResSize(&parts.c)>>1,0x05000200);}
+        {Vec*v=func_08008918(o);u8*pp;u32 h;u32 val;pp=PP(&parts.c);h=ResSize(&parts.c)>>1;val=palget(o+0x550);PushCH(&temp.e,v,pp,h,val,ResSize(&parts.c)>>1,0x05000200);}
+    }
+    {void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_08057744(o,qq,m,&panel,o+0x540);}
+}
+SPR(0x384,0x350,(W(0x2268)>>16)-HU(0x2330),W(0x226c)>>16,0x4c8,0x4d8,0x380)
+FRAME(o+0x238,0x23c) panel=*(Panel*)(o+0x24c);
+panel.x=(W(0x2268)>>16)-HU(0x2330); panel.y=W(0x226c)>>16; panel.c=2; q=o+0x468;
+panel.b=func_08007D54(q,*(i32*)(q+4)); panel.a=palget(o+0x470); panel.h=1;
+if((i32)(B(0x268)<<30)<0) PUSHT(q)
+DRAW
+SPR(0x42c,0x3f8,(W(0x2268)>>16)-HU(0x2330)-8,(W(0x226c)>>16)-24,0x4e0,0x4e8,0x428)
+SPR(0x464,0x430,(W(0x2268)>>16)-HU(0x2330),(W(0x226c)>>16)-(HU(0x228c)+8),0x4f0,0x4f8,0x460)
+SPR(0x3bc,0x388,(W(0x2294)>>16)-HU(0x2330),W(0x2298)>>16,0x4d0,0x4d8,0x3b8)
+SPR(0x34c,0x318,(W(0x2294)>>16)-HU(0x2330),W(0x2298)>>16,0x4b8,0x4c0,0x348)
+if(HU(0x2330)<=255){
+    func_0805E5A4(o+0x2e0,0x91b);
+    FRAME(o+0x2e0,0x2e4) panel=*(Panel*)(o+0x2f4);
+    panel.x=64-HU(0x2330); panel.y=80; panel.c=2;
+    panel.b=tileget(o+0x4a8)+2; panel.a=palget(o+0x4b0); panel.h=1;
+    DRAW
+}
+func_0805E5A4(o+0x2e0,0x91a);
+{Blob *pb=&parts; GetF(&temp,o,o+0x2e0,0x2e4); func_080D314C(&temp,&temp,32); *pb=temp.b;} panel=*(Panel*)(o+0x2f4);
+panel.x=(W(0x2268)>>16)-HU(0x2330); panel.y=80; panel.c=2;
+panel.b=tileget(o+0x4a8); panel.a=palget(o+0x4b0); panel.h=1;
+DRAW
+{u32 flag=B(0x34c);
+if(flag==1){
+    func_0805E5A4(o+0x2e0,0x91a);
+    FRAME(o+0x2e0,0x2e4) panel=*(Panel*)(o+0x2f4);
+    panel.x=(W(0x2294)>>16)-HU(0x2330); panel.y=80; panel.c=2;
+    panel.b=tileget(o+0x4a8); panel.a=palget(o+0x4b0); panel.h=1;
+    DRAW
+}
+}}

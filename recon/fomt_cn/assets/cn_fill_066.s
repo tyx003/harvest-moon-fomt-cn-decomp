@@ -3308,5 +3308,8 @@ __vt_13AScriptEngine:
 	.thumb_func
 __vt_12ScriptEngine:
 
-	.incbin "rom/HMCN_original.gba", 0xE6C64, 0xDDC
+	.incbin "rom/HMCN_original.gba", 0xE6C64, 0x328
+
+	.section .cn_fill_066_b,"a",%progbits
+	.incbin "rom/HMCN_original.gba", 0xE6F98, 0xAA8
 
