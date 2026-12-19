@@ -1219,7 +1219,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/window_a.o \
               $(BUILD)/src/window_b.o
 
-# cn_fill_043b：DSH 成品 MATCH 源码（17 个未完成函数仍走 incbin 占位）
+# cn_fill_043b：DSH 成品 MATCH 源码（1 个未完成函数仍走 incbin 占位）
 FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_08050C24.o \
               $(BUILD)/src/cn_fill_043b/f_08050C48.o \
@@ -1237,6 +1237,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_080510AC.o \
               $(BUILD)/src/cn_fill_043b/f_080511C8.o \
               $(BUILD)/src/cn_fill_043b/f_08051290.o \
+              $(BUILD)/src/cn_fill_043b/f_0805147C.o \
               $(BUILD)/src/cn_fill_043b/f_08051AC0.o \
               $(BUILD)/src/cn_fill_043b/f_08051B00.o \
               $(BUILD)/src/cn_fill_043b/f_08051F1C.o \
@@ -1318,6 +1319,8 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_0805FA48.o \
               $(BUILD)/src/cn_fill_043b/f_0805FA88.o \
               $(BUILD)/src/cn_fill_043b/f_0805FABC.o \
+              $(BUILD)/src/cn_fill_043b/f_0805FC58.o \
+              $(BUILD)/src/cn_fill_043b/f_08062BE0.o \
               $(BUILD)/src/cn_fill_043b/f_08063B3C.o \
               $(BUILD)/src/cn_fill_043b/f_08063B90.o \
               $(BUILD)/src/cn_fill_043b/f_08063B9C.o \
@@ -1326,6 +1329,9 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_08064050.o \
               $(BUILD)/src/cn_fill_043b/f_0806410C.o \
               $(BUILD)/src/cn_fill_043b/f_08064220.o \
+              $(BUILD)/src/cn_fill_043b/f_08064320.o \
+              $(BUILD)/src/cn_fill_043b/f_0806617C.o \
+              $(BUILD)/src/cn_fill_043b/f_080681D4.o \
               $(BUILD)/src/cn_fill_043b/f_08069AC8.o \
               $(BUILD)/src/cn_fill_043b/f_08069C14.o \
               $(BUILD)/src/cn_fill_043b/f_08069CA4.o \
@@ -1335,6 +1341,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_08069D64.o \
               $(BUILD)/src/cn_fill_043b/f_08069D84.o \
               $(BUILD)/src/cn_fill_043b/f_08069DA4.o \
+              $(BUILD)/src/cn_fill_043b/f_0806A084.o \
               $(BUILD)/src/cn_fill_043b/f_0806D6C0.o \
               $(BUILD)/src/cn_fill_043b/f_0806D710.o \
               $(BUILD)/src/cn_fill_043b/f_0806D740.o \
@@ -1361,6 +1368,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_0806E884.o \
               $(BUILD)/src/cn_fill_043b/f_0806E8F0.o \
               $(BUILD)/src/cn_fill_043b/f_0806EC1C.o \
+              $(BUILD)/src/cn_fill_043b/f_0806EDC4.o \
               $(BUILD)/src/cn_fill_043b/f_0806F800.o \
               $(BUILD)/src/cn_fill_043b/f_0806FD14.o \
               $(BUILD)/src/cn_fill_043b/f_0806FD9C.o \
@@ -1373,7 +1381,9 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_08070900.o \
               $(BUILD)/src/cn_fill_043b/f_08070A40.o \
               $(BUILD)/src/cn_fill_043b/f_08071008.o \
+              $(BUILD)/src/cn_fill_043b/f_08071014.o \
               $(BUILD)/src/cn_fill_043b/f_08071F28.o \
+              $(BUILD)/src/cn_fill_043b/f_08071F34.o \
               $(BUILD)/src/cn_fill_043b/f_08074E7C.o \
               $(BUILD)/src/cn_fill_043b/f_08074F84.o \
               $(BUILD)/src/cn_fill_043b/f_08074F90.o \
@@ -1401,6 +1411,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_08075A80.o \
               $(BUILD)/src/cn_fill_043b/f_08075AAC.o \
               $(BUILD)/src/cn_fill_043b/f_08075AC8.o \
+              $(BUILD)/src/cn_fill_043b/f_08075AD8.o \
               $(BUILD)/src/cn_fill_043b/f_08075EEC.o \
               $(BUILD)/src/cn_fill_043b/f_08076600.o \
               $(BUILD)/src/cn_fill_043b/f_080767C4.o \
@@ -1453,6 +1464,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_0807AC94.o \
               $(BUILD)/src/cn_fill_043b/f_0807AD18.o \
               $(BUILD)/src/cn_fill_043b/f_0807AD2C.o \
+              $(BUILD)/src/cn_fill_043b/f_0807AF54.o \
               $(BUILD)/src/cn_fill_043b/f_0807B498.o \
               $(BUILD)/src/cn_fill_043b/f_0807B4C4.o \
               $(BUILD)/src/cn_fill_043b/f_0807BA18.o \
@@ -1552,6 +1564,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_08085A80.o \
               $(BUILD)/src/cn_fill_043b/f_0808645C.o \
               $(BUILD)/src/cn_fill_043b/f_08086518.o \
+              $(BUILD)/src/cn_fill_043b/f_08086580.o \
               $(BUILD)/src/cn_fill_043b/f_08087CA8.o \
               $(BUILD)/src/cn_fill_043b/f_08087CEC.o \
               $(BUILD)/src/cn_fill_043b/f_08087D2C.o \
@@ -1623,6 +1636,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_08090F1C.o \
               $(BUILD)/src/cn_fill_043b/f_08090F60.o \
               $(BUILD)/src/cn_fill_043b/f_08090FE0.o \
+              $(BUILD)/src/cn_fill_043b/f_0809106C.o \
               $(BUILD)/src/cn_fill_043b/f_0809203C.o \
               $(BUILD)/src/cn_fill_043b/f_08092090.o \
               $(BUILD)/src/cn_fill_043b/f_080920D0.o \
@@ -1774,6 +1788,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_08095054.o \
               $(BUILD)/src/cn_fill_043b/f_080953A0.o \
               $(BUILD)/src/cn_fill_043b/f_08095860.o \
+              $(BUILD)/src/cn_fill_043b/f_08095DD0.o \
               $(BUILD)/src/cn_fill_043b/f_08096644.o \
               $(BUILD)/src/cn_fill_043b/f_080969A4.o \
               $(BUILD)/src/cn_fill_043b/f_08096A70.o \
@@ -1791,6 +1806,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_08098AD8.o \
               $(BUILD)/src/cn_fill_043b/f_08098C18.o \
               $(BUILD)/src/cn_fill_043b/f_08099120.o \
+              $(BUILD)/src/cn_fill_043b/f_080995B0.o \
               $(BUILD)/src/cn_fill_043b/f_08099E18.o \
               $(BUILD)/src/cn_fill_043b/f_08099F0C.o \
               $(BUILD)/src/cn_fill_043b/f_08099F50.o \
@@ -1814,6 +1830,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_0809AABC.o \
               $(BUILD)/src/cn_fill_043b/f_0809AAE8.o \
               $(BUILD)/src/cn_fill_043b/f_0809AB10.o
+
 EXTRA_OBJS += $(FILL043B_OBJS)
 
 .PHONY: fill043b-objs
@@ -1855,7 +1872,7 @@ CC1      := $(AGBCC)/bin/agbcc$(EXE)
 OLD_CC1  := $(AGBCC)/bin/old_agbcc$(EXE)
 CC1PLUS  := $(AGBCC)/bin/agbcp$(EXE)
 CPP      := $(PREFIX)cpp
-INCFLAGS := -I "$(AGBCC)/include" -I "$(TOOLS)/libagbc++" -I "$(TOOLS)/libsix/include"
+INCFLAGS := -I "$(AGBCC)/include" -I "$(TOOLS)/libagbc++" -I "$(TOOLS)/libsix/include" -I "$(ROM_DIR)/include"
 CPPFLAGS := $(INCFLAGS) -iquote $(ROM_DIR) -iquote $(ROM_DIR)/include -Wno-trigraphs -fno-exceptions
 CFLAGS   := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm
 CXXFLAGS := -quiet -fno-exceptions -fno-rtti -fvtable-thunks $(CFLAGS)
