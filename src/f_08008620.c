@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u16 vu16;
 typedef void (*MPlayFunc)();
@@ -48,7 +49,7 @@ void *func_08008620(u8 *arg0, u16 *arg1, u8 *arg2) {
     v = *(u16 *)(p + 0x38);
     v |= 8;
     *(u16 *)(p + 0x38) = v;
-    *(vu16 *)0x04000004 = v;
+    REG_DISPSTAT = v;
     *(u32 *)arg0 = (u32)p;
     while (0) {
         dummy[0] = 0;

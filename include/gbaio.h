@@ -7,6 +7,18 @@ EXTERN_C
 
 #define REG(type, addr) (*((type volatile *)(addr)))
 
+/* Memory-map bases; names mirror toolchain/libsix/include/six/asm/hw/memory.s. */
+#define MEM_BIOS    0x00000000
+#define MEM_EWRAM   0x02000000
+#define MEM_IWRAM   0x03000000
+#define MEM_IO      0x04000000
+#define MEM_PALETTE 0x05000000
+#define MEM_VRAM    0x06000000
+#define MEM_OAM     0x07000000
+#define MEM_ROM     0x08000000
+#define MEM_SRAM    0x0E000000
+#define REG_BASE    MEM_IO
+
 #define REG_DISPCNT REG(u16, 0x04000000)
 #define REG_DISPSTAT REG(u16, 0x04000004)
 #define REG_VCOUNT REG(u16, 0x04000006)
@@ -142,6 +154,11 @@ EXTERN_C
 #define REG_KEYCNT REG(u16, 0x04000132)
 
 #define REG_RCNT REG(u16, 0x04000134)
+
+#define REG_JOYCNT REG(u16, 0x04000140)
+#define REG_JOY_RECV REG(u32, 0x04000150)
+#define REG_JOY_TRANS REG(u32, 0x04000154)
+#define REG_JOYSTAT REG(u16, 0x04000158)
 
 #define REG_IE REG(u16, 0x04000200)
 #define REG_IF REG(u16, 0x04000202)

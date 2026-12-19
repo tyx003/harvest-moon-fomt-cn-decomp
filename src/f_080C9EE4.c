@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u8 vu8;
 typedef volatile u16 vu16;
@@ -17,12 +18,12 @@ void func_080C9EE4(void) {
     u32 y1;
     u32 c2;
     u32 y2;
-    v = *(vu8 *)0x4000006;
+    v = *(vu8 *)&REG_VCOUNT;
     if (v == 23) goto first;
     if (v == 159) goto second;
     goto end;
 first:
-    q = (vu16 *)0x4000004;
+    q = (vu16 *)&REG_DISPSTAT;
     x = *q;
     a = x & 2;
     if (a) goto skip;
@@ -32,8 +33,8 @@ first:
         a = x & b;
     } while (!a);
 skip:
-    *(vu16 *)0x400000C = 0x3E43;
-    p = (vu16 *)0x4000004;
+    REG_BG2CNT = 0x3E43;
+    p = (vu16 *)&REG_DISPSTAT;
     x = *p;
     *p = x & 255;
     c1 = 0x9F << 8;
@@ -41,8 +42,8 @@ skip:
     *p = c1 | y1;
     goto end;
 second:
-    *(vu16 *)0x400000C = 0x3E41;
-    p = (vu16 *)0x4000004;
+    REG_BG2CNT = 0x3E41;
+    p = (vu16 *)&REG_DISPSTAT;
     x = *p;
     *p = x & 255;
     c2 = 0xB8 << 5;

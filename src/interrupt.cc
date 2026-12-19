@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #include "gbasvc.h"
 
 // 反编译自 recon/fomt_cn/cn_src/interrupt_cn.s：0x080004C4..0x080005A8（916 字节）
@@ -43,7 +44,7 @@ u16 IntrCallHigh(u32 mask)
 // 0x0800050C —— 确认（清除）中断标志，再走调度器
 u16 IrqAcknowledge(u16 mask)
 {
-    *(u16 *)0x04000202 = mask;      // REG_IF
+    REG_IF = mask;      // REG_IF
     return IntrCallHigh(mask);
 }
 

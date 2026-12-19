@@ -1,22 +1,23 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 void func_080D0398(u32 a, u32 b)
 {
-  volatile u16 *const ime = (volatile u16 *)0x04000208;
+  volatile u16 *const ime = &REG_IME;
   u16 old = *ime;
 
   *ime = 0;
   if (a != 0)
-    *(volatile u16 *)0x04000134 = 0x8000;
-  *(volatile u16 *)0x04000134 = 0xC000;
+    REG_RCNT = 0x8000;
+  REG_RCNT = 0xC000;
   if (b == 0)
-    *(volatile u16 *)0x04000158 = 0;
+    REG_JOYSTAT = 0;
   else
-    *(volatile u16 *)0x04000158 = 0x30;
-  (void)*(volatile u32 *)0x04000150;
-  *(volatile u32 *)0x04000154 = 0;
-  *(volatile u16 *)0x04000140 = 0x47;
-  *(volatile u16 *)0x04000202 = 0x80;
+    REG_JOYSTAT = 0x30;
+  (void)REG_JOY_RECV;
+  REG_JOY_TRANS = 0;
+  REG_JOYCNT = 0x47;
+  REG_IF = 0x80;
   *ime = old;
 }

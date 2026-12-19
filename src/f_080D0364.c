@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u16 vu16;
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -10,11 +11,11 @@ i32 __umodsi3(i32,i32);
 void func_080D0318(void);
 void func_080D0340(void);
 void func_080D0364(void) {
- u16 saved=*(vu16 *)0x04000208;
- *(vu16 *)0x04000208=0;
- *(vu16 *)0x04000200 &= 0xFF7F;
- *(vu16 *)0x04000202=0x80;
- *(vu16 *)0x04000208=saved;
+ u16 saved=REG_IME;
+ REG_IME=0;
+ REG_IE &= 0xFF7F;
+ REG_IF=0x80;
+ REG_IME=saved;
 }
 typedef struct {i32 words[8];} Cmd;
 void func_080D0434(Cmd *arg);

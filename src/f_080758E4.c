@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -29,7 +30,7 @@ void func_080758E4(u8 *bg, u16 scrollY)
             hwValue = vOfs;
             *(u16 *)(*(u8 **)(bg + 0x14) + 0x16) = vOfs;
         } else {
-            *(u16 *)0x04000016 = vOfs;
+            REG_BG1VOFS = vOfs;
         }
         *(u16 *)(bg + 6) = *(u16 *)(bg + 8);
     }

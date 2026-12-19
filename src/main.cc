@@ -112,7 +112,7 @@ static void SoftResetHandler(void)
 {
     IrqDisableMask(0xFFFF);
     REG_DISPCNT = 0x80;         // 强制消隐
-    *(u8 *)0x04000084 = 0;      // SOUNDCNT_X，字节写
+    REG_NR52 = 0;      // SOUNDCNT_X，字节写
 
     // 等所有键松开。取反形式才会生成 bics
     while ((~REG_KEYINPUT & 0xF) != 0)
@@ -120,7 +120,7 @@ static void SoftResetHandler(void)
 
     // 关 4 个 DMA 通道。必须用基址+偏移+指针递增；
     // 直接写 REG_DMAxCNT_H 会让每个寄存器各自从字面池取址。
-    volatile u16 * dma = (volatile u16 *)0x040000B0;
+    volatile u16 * dma = (volatile u16 *)&REG_DMA0SAD;
 
     DMA_STOP(dma[5]);           // DMA0 CTRL
     dma += 6;
@@ -129,7 +129,7 @@ static void SoftResetHandler(void)
     DMA_STOP(dma[5]);           // DMA2 CTRL
     {
         // 第 4 个通道 ROM 用独立字面量，而非继续递增
-        volatile u16 * dma3 = (volatile u16 *)0x040000D4;
+        volatile u16 * dma3 = (volatile u16 *)&REG_DMA3SAD;
         DMA_STOP(dma3[5]);      // DMA3 CTRL
     }
 

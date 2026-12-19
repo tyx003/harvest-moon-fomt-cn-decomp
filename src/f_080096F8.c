@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -22,6 +23,6 @@ typedef i32 M2C_UNK32;
 M2C_UNK func_08008E6C(void *, i32, i32);             /* extern */
 
 void func_080096F8(void *arg0) {
-    func_08008E6C(arg0, 0x04000000, 0x54);
-    *(u16 *)0x04000054 = M2C_FIELD(arg0, u16 *, 0x54);
+    func_08008E6C(arg0, (i32)&REG_DISPCNT, 0x54);
+    *(u16 *)&REG_BLDY = M2C_FIELD(arg0, u16 *, 0x54);
 }

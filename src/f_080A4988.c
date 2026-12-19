@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
@@ -75,7 +76,7 @@ static inline void animA(u8 *p,Anim *a,const u8 *d,Vec *v) {
 #define timerA(p,d,v) { if((p)[0x58]) {if(--(p)[0x58]==0)func_080A54E8(p,d,0,v);else if((p)[0x58]==10)func_080A54E8(p,d,1,v);} }
 static inline u8 *P6C(u8 *p){u8 *q=p+0x6C;return q;}
 static inline u16 bgcnt(u32 bank){return ((bank<<8)&0x1F00)|0x40;}
-static inline u16 *R16(u8 *io,u32 a){u32 ra=a-0x4000000;return (u16*)(io+ra);}
+static inline u16 *R16(u8 *io,u32 a){u32 ra=a-REG_BASE;return (u16*)(io+ra);}
 #define REG16(io,a) (*R16(io,a))
 void func_080A4988(u8 *p,Vec *v,u8 *io,u8 *cb) {
  u16 tmp;

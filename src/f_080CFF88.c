@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u16 vu16;
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -17,12 +18,12 @@ void func_080CFF88(void)
     i32 stackArg;
 
     result = 0;
-    flags = *(vu16 *)0x04000140;
+    flags = REG_JOYCNT;
     if (*(i32 *)((u8 *)*(void **)0x03000420 + 0x17C) == 0)
     {
         if (flags & 2)
         {
-            stackArg = *(u32 *)0x04000150;
+            stackArg = REG_JOY_RECV;
             result = func_080D0010(&stackArg);
         }
         if (result == 0)
@@ -33,10 +34,10 @@ void func_080CFF88(void)
     }
     if (result != 0)
     {
-        *(vu16 *)0x04000158 = 0;
+        REG_JOYSTAT = 0;
         func_080D02D8(result);
     }
-    *(vu16 *)0x04000140 = flags;
+    REG_JOYCNT = flags;
     {
         void *base = *(void **)0x03000420;
         *(i32 *)((u8 *)base + 0xC) = 0;

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
@@ -29,14 +30,14 @@ i32 func_080093B4(u8 **arg0) {
                 var_r2 = (u16 *)temp_r3;
                 var_r2 = (u16 *)((u8 *)var_r2 + 0x50);
             } else {
-                var_r2 = (u16 *)0x04000050;
+                var_r2 = (u16 *)&REG_BLDCNT;
             }
             *var_r2 = (*var_r2 & 0xFF3F) | var_r6;
             if (temp_r3 != 0) {
                 var_r1 = (i16 *)temp_r3;
                 var_r1 = (i16 *)((u8 *)var_r1 + 0x54);
             } else {
-                var_r1 = (i16 *)0x04000054;
+                var_r1 = (i16 *)&REG_BLDY;
             }
             if ((u32)temp_r4 > 0xFFFEU) {
                 var_r0 = 0x10;
@@ -63,7 +64,7 @@ i32 func_080093B4(u8 **arg0) {
             if (var_r0 != 0) {
                 var_r0 = (i16 *)((u8 *)var_r0 + 0x4C);
             } else {
-                var_r0 = (i16 *)0x0400004C;
+                var_r0 = (i16 *)&REG_MOSAIC;
             }
             *var_r0 = var_r1;
         }

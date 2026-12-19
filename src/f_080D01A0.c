@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -66,7 +67,7 @@ i32 func_080D01A0(void)
         m[3] = *((u8 *) (q1 + 1));
         q2 = (f->index * 2) + ((u32) f->array);
         f->sum = f->sum + ((*((u8 *) q2)) | ((*((u8 *) (q2 + 1))) << 8));
-        *((volatile u32 *) 0x04000154) = *((u32 *) msg);
+        REG_JOY_TRANS = *((u32 *) msg);
         f->index = f->index + 1;
         if (f->state != 4)
         {
@@ -82,7 +83,7 @@ i32 func_080D01A0(void)
         m2[2] = sm;
         sm >>= 8;
         m2[3] = sm;
-        *((volatile u32 *) 0x04000154) = *((u32 *) msg);
+        REG_JOY_TRANS = *((u32 *) msg);
         f->flag = f->flag + 1;
       }
     }

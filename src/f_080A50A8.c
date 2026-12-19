@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 void func_080D0674(i32, i32, i32, void *);
@@ -9,7 +10,7 @@ i32 func_080A50A8(void *arg0) {
     u32 i;
 
     stride = *(u16 *)((u8 *)arg0 + 0x24) * 2;
-    dma = (void *)0x040000D4;
+    dma = (void *)&REG_DMA3SAD;
     i = 0;
     do {
         i32 off = i * 8;

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 typedef volatile u16 vu16;
 typedef volatile u32 vu32;
 
@@ -71,7 +72,7 @@ void *func_08011DA4(void *obj, i32 arg1, Rec *arg2)
     v = *(u16 *)(p + 0x14);
     v = v | 8;
     *(u16 *)(p + 0x14) = v;
-    *(vu16 *)0x04000004 = v;
+    REG_DISPSTAT = v;
     *(void **)((u8 *)obj + 4) = p;
     sub_0803F8B4((u8 *)(*(u32 *)0x0300040C) + 8, obj);
     return obj;

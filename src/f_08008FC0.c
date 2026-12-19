@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -30,5 +31,5 @@ void func_08008FC0(void *arg0) {
         sp0 = var_r4;
         var_r4 = &sp0;
     }
-    func_080D0674(var_r4, M2C_FIELD(arg0, i32 *, 8), M2C_FIELD(arg0, i32 *, 0xC), 0x040000D4);
+    func_080D0674(var_r4, M2C_FIELD(arg0, i32 *, 8), M2C_FIELD(arg0, i32 *, 0xC), (i32)&REG_DMA3SAD);
 }
