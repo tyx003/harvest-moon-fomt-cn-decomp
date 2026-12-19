@@ -2317,6 +2317,10 @@ $(BUILD)/src/f_%.o: $(ROM_DIR)/src/f_%.cpp
 	@$(AS) $(ASFLAGS) $(BUILD)/src/$*.s -o $@
 
 # code_entities.cc 原在 src/code_entities/，继续用宽松 C++ 参数。
+# old_agbcc 特例：0x08007580 / 0x08032770（WVFX_TC tc_old，与 notyourav32bit/bin/old_agbcc.exe 相同）
+$(BUILD)/src/f_08007580.o: CC1 := $(OLD_CC1)
+$(BUILD)/src/f_08032770.o: CC1 := $(OLD_CC1)
+
 $(BUILD)/src/code_entities.o: $(ROM_DIR)/src/code_entities.cc
 	@mkdir -p $(dir $@)
 	@echo "CP $<"
@@ -3212,6 +3216,22 @@ FILL066_OBJS := \
     $(BUILD)/src/f_080E4DAC.o \
     $(BUILD)/src/f_080E4E00.o
 EXTRA_OBJS += $(FILL066_OBJS)
+
+# 剩余 12 个 leaf/old_agbcc 函数（560 B）
+LEAF_OBJS := \
+    $(BUILD)/src/f_0800757C.o \
+    $(BUILD)/src/f_08007580.o \
+    $(BUILD)/src/f_080079D8.o \
+    $(BUILD)/src/f_08007EA8.o \
+    $(BUILD)/src/f_08008D34.o \
+    $(BUILD)/src/f_08008D64.o \
+    $(BUILD)/src/f_08008D78.o \
+    $(BUILD)/src/f_08008E24.o \
+    $(BUILD)/src/f_08009A34.o \
+    $(BUILD)/src/f_08032770.o \
+    $(BUILD)/src/f_080349D4.o \
+    $(BUILD)/src/f_08039634.o
+EXTRA_OBJS += $(LEAF_OBJS)
 
 hmcn.elf: $(OBJS) $(EXTRA_OBJS) fomt_cn.lds
 	@echo "LD $@"

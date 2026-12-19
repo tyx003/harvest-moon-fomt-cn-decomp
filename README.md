@@ -11,17 +11,17 @@
 
 | 生产方式 | 字节 | 占比 |
 |---|---:|---:|
-| C++ 反编译 | 339,908 | 35.8% |
-| C 反编译 | 586,164 | 61.8% |
-| 汇编（源码生成） | 504 | 0.1% |
-| C（old_agbcc，`src/m4a.c`） | 8,628 | 0.9% |
-| **incbin（原始字节，待反编译）** | **13,596** | **1.4%** |
+| C++ 反编译 | 339,908 | 35.83% |
+| C 反编译 | 586,284 | 61.79% |
+| 汇编（源码生成） | 504 | 0.05% |
+| old_agbcc（`src/m4a.c` / `src/m4a_1.s` / 2 个特例） | 9,068 | 0.96% |
+| **incbin（原始字节，待反编译）** | **13,036** | **1.37%** |
 
-源码已生成 98.6%（C++ 35.8% / C 61.8%）。`cn_fill_066` 的 482 个函数已全部转为
-C/C++（72,340 B，含 512 B 对齐填充）；剩余 incbin 共 13,596 B：`cn_fill_066`
-数据/vtable 11,304 B、`cn_fill_059` 的 35 个 US 手写汇编 runtime（1,696 B）+24 B 数据、
-`cn_merged_incbin` 560 B（含 `0x08007580` / `0x08032770` old_agbcc 与填充）、
-`cn_fill_043b` 12 B 对齐填充。`cn_fill_011` 已补完 `f_08006AC0`（仅剩空的 `0712C` 占位）。
+源码已生成 98.6%（C++ 35.8% / C 61.8%）。`cn_fill_066` 的 482 个函数与最后 12 个
+leaf/old_agbcc 函数（560 B，含 `0x08007580` / `0x08032770`）均已转为 C/C++；
+剩余 incbin 共 13,036 B：`cn_fill_066` 数据/vtable 11,304 B、`cn_fill_059` 的
+35 个 US 手写汇编 runtime（1,696 B）+24 B 数据、`cn_fill_043b` 12 B 对齐填充。
+`cn_fill_011` 已补完 `f_08006AC0`（仅剩空的 `0712C` 占位）。
 
 ## 构建与验证
 
@@ -39,7 +39,7 @@ sha1sum recon/fomt_cn/rom/HMCN_original.gba   # 必须等于 12671948…c7c7
 cd recon/fomt_cn && make compare              # 期望输出: hmcn.gba: OK
 ```
 
-ROM 是**构建输入**而不只是比对样本——assets 里 2,306 条 `.incbin`（约 7.45 MB，
+ROM 是**构建输入**而不只是比对样本——assets 里 2,296 条 `.incbin`（约 7.45 MB，
 占整颗 ROM 88.8%）都从它取材；SHA1 不符会在 `check-rom` 直接断链。
 
 ## 已匹配 / 未匹配
@@ -57,13 +57,13 @@ ROM 是**构建输入**而不只是比对样本——assets 里 2,306 条 `.incb
 | cn_fill_043b | 610 | 302,812 | fill043b 区 610/610 个函数已转 C/C++（仅剩 12 B 对齐填充） |
 | cn_fill_059 | 578 | 205,912 | fill059 区 578 个函数已转 C/C++（其余 1,720 B 为 runtime/数据 incbin） |
 | cn_fill_066 | 482 | 72,340 | fill066 区 482/482 个函数已转 C/C++（512 B 为函数尾部 padding；11,304 B 数据/vtable 仍 raw） |
-| hardware | 174 | 9,436 | hardware 区 174 个函数已转 C/C++（512 B 仍为 incbin，含旧编译器函数 `0x08007580`） |
+| hardware | 183 | 9,948 | hardware 区 183 个函数已转 C/C++（含 9 个 leaf helper；其中 `0x08007580` 用 old_agbcc） |
 | code_actor_0809BFE8 | 64 | 8,756 | code_actor_0809BFE8 区 64 个函数已转 C/C++ |
-| code_entities_080320DC | 70 | 10,388 | ce320DC 区 70 个函数已转 C/C++（44 B 仍为 incbin，含旧编译器函数 `0x08032770`） |
+| code_entities_080320DC | 72 | 10,432 | ce320DC 区 72 个函数已转 C/C++（含 2 个 leaf helper；其中 `0x08032770` 用 old_agbcc） |
 | code_lib_sram | 6 | 404 | code_lib_sram 区 6 个函数已转 C/C++ |
 | code_libc_string | 7 | 632 | code_libc_string 区 7 个函数已转 C/C++ |
 | code_entities | 53 | 73,852 | code_entities 区 53 个源文件（原 23 个 `.s` 段已全部转 C/C++） |
-| code_entities_08034CEC | 208 | 21,792 | 208 个源文件（178 原有 + 30 个原 `.s` 段已转 C/C++；仅 4 B 填充） |
+| code_entities_08034CEC | 209 | 21,796 | 209 个源文件（178 原有 + 30 个原 `.s` 段 + 1 个 4 B leaf helper） |
 | code_entities_0803D698 | 1 | 5,232 | **32 个角色状态函数**（`state_all.cc`） |
 
 最近两个硬骨头都是「源码形状 + `.s` 机械后处理」解决，未改编译器：
@@ -113,6 +113,9 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
   `src/f_0803CE00.cc` 导出，`func_0804E98C` 保持原调用目标；旧代码区
   C++ 入口别名 `__as__3CowRC3Cow` / `__as__5SheepRC5Sheep` 等已补回；11,304 B
   数据/vtable 按美版口径保留 raw。
+- 最后 560 B 的 12 个 leaf/old_agbcc 函数已全部接入：`0x08007580` / `0x08032770`
+  用 `$(OLD_CC1)`；`0x08008E24` 的 `D_000000D3` 是常数地址占位符，
+  `0x080079D8` 保留非 void 返回但无 return 的源码形状；`cn_merged_incbin.s` 已删除。
 - **编译单元可合并**：同类 `.cc` 合并后逐字节不变（32 个状态函数已实测），
   合并后必须重跑 `make compare`。
 - `include/smart_ptr.hh` 有 35 行宏门控改动（仅 `scene_main.cc` 启用），
@@ -122,9 +125,8 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
 
 ## 待办
 
-1. 旧编译器变体：`0x08007580`（402 B，hardware）与 `0x08032770`（34 B，ce320DC）；`src/m4a.c` / `src/m4a_1.s` 仍走 old_agbcc
-2. 剩余汇编：`asm/call_via.s`（60 B）、`asm/code_lib_syscall.s`（48 B）与文件头 `assets/cn_fill_000.s` / `cn_fill_001.s`（共 396 B）
-3. 可选：`cn_fill_066` 的 11,304 B 数据/vtable 源码化（按美版口径非必需）；`cn_fill_059` 35 个 US 手写汇编 runtime（1,696 B）+24 B 数据按口径不再移植
+1. 剩余汇编：`asm/call_via.s`（60 B）、`asm/code_lib_syscall.s`（48 B）与文件头 `assets/cn_fill_000.s` / `cn_fill_001.s`（共 396 B）
+2. 可选：`cn_fill_066` 的 11,304 B 数据/vtable 源码化（按美版口径非必需）；`cn_fill_059` 35 个 US 手写汇编 runtime（1,696 B）+24 B 数据按口径不再移植
 
 ---
 
@@ -164,7 +166,7 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
 | `0x08003718` | 144 | 3 | `src/intro_scene_iface.cc` | C++ |
 | `0x080037A8` | 14728 | 46 | `src/`（51 函数 C/C++） | C/C++（空占位 0 B） |
 | `0x08007130` | 580 | 4 | `src/`（4 全 C/C++） | C/C++ |
-| `0x08007374` | 9948 | 134 | `src/`（按函数拆分） | 混合（512 B incbin） |
+| `0x08007374` | 9948 | 134 | `src/`（按函数拆分） | C/C++ |
 | `0x08009A50` | 1348 | 8 | `src/farm.cc` | C++ |
 | `0x08009F94` | 4392 | 20 | `src/field.cc` | C++ |
 | `0x0800B0BC` | 528 | 11 | `src/shipping_bin.cc` | C++ |
@@ -237,7 +239,7 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
 | `0x0802DC28` | 616 | 1 | `src/code_entities.cc` | C++ |
 | `0x0802DE90` | 16352 | 11 | `src/code_entities.cc` | C++ |
 | `0x08031E70` | 848 | 15 | `src/entity_actor.cc` | C++ |
-| `0x080321C0` | 10432 | 45 | `src/`（按函数拆分） | 混合（44 B incbin） |
+| `0x080321C0` | 10432 | 45 | `src/`（按函数拆分） | C/C++ |
 | `0x08034A80` | 1684 | 7 | `src/npc_entity.cc` | C++ |
 | `0x08035114` | 1416 | 1 | `src/f_08035114.cc` | C/C++ |
 | `0x0803569C` | 56 | 1 | `src/f_0803569C.cc` | C++ |
@@ -426,7 +428,7 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
 | `0x080390A4` | 588 | 1 | `src/f_080390A4.c` | C/C++ |
 | `0x080392F0` | 408 | 1 | `src/f_080392F0.c` | C/C++ |
 | `0x08039488` | 20 | 1 | `src/f_08039488.cc` | C++ |
-| `0x0803949C` | 412 | 1 | `src/f_0803949C.c` | C/C++（4 B 填充） |
+| `0x0803949C` | 412 | 1 | `src/f_0803949C.c` / `src/f_08039634.c` | C/C++ |
 | `0x08039638` | 284 | 1 | `src/f_08039638.c` | C/C++ |
 | `0x08039754` | 112 | 1 | `src/f_08039754.c` | C/C++ |
 | `0x080397C4` | 44 | 1 | `src/f_080397C4.cc` | C++ |

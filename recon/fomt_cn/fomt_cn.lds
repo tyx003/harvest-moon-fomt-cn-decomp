@@ -90,14 +90,15 @@ SECTIONS
     .cn_m_080074C8 0x080074C8 : { */src/f_080074C8.o(.text) }
     .cn_m_08007518 0x08007518 : { */src/f_08007518.o(.text) }
     .cn_m_0800756C 0x0800756C : { */src/f_0800756C.o(.text) }
-    .cn_gap_0800757C 0x0800757C : { *(.cn_gap_0800757C) }
+    .cn_m_0800757C 0x0800757C : { */src/f_0800757C.o(.text) }
+    .cn_m_08007580 0x08007580 : { */src/f_08007580.o(.text) }
     .cn_m_08007714 0x08007714 : { */src/f_08007714.o(.text) }
     .cn_m_0800771C 0x0800771C : { */src/f_0800771C.o(.text) }
     .cn_m_08007778 0x08007778 : { */src/f_08007778.o(.text) }
     .cn_m_080077E4 0x080077E4 : { */src/f_080077E4.o(.text) }
     .cn_m_0800784C 0x0800784C : { */src/f_0800784C.o(.text) }
     .cn_m_0800787C 0x0800787C : { */src/f_0800787C.o(.text) }
-    .cn_gap_080079D8 0x080079D8 : { *(.cn_gap_080079D8) }
+    .cn_m_080079D8 0x080079D8 : { */src/f_080079D8.o(.text) }
     .cn_m_080079F0 0x080079F0 : { */src/f_080079F0.o(.text) }
     .cn_m_08007A30 0x08007A30 : { */src/f_08007A30.o(.text) }
     .cn_m_08007B5C 0x08007B5C : { */src/f_08007B5C.o(.text) }
@@ -107,7 +108,7 @@ SECTIONS
     .cn_m_08007DC0 0x08007DC0 : { */src/f_08007DC0.o(.text) }
     .cn_m_08007E2C 0x08007E2C : { */src/f_08007E2C.o(.text) }
     .cn_m_08007E94 0x08007E94 : { */src/f_08007E94.o(.text) }
-    .cn_gap_08007EA8 0x08007EA8 : { *(.cn_gap_08007EA8) }
+    .cn_m_08007EA8 0x08007EA8 : { */src/f_08007EA8.o(.text) }
     .cn_m_08007EB0 0x08007EB0 : { */src/f_08007EB0.o(.text) }
     .cn_m_08007ED0 0x08007ED0 : { */src/f_08007ED0.o(.text) }
     .cn_m_08007EF0 0x08007EF0 : { */src/f_08007EF0.o(.text) }
@@ -180,10 +181,11 @@ SECTIONS
     .cn_m_08008CFC 0x08008CFC : { */src/f_08008CFC.o(.text) }
     .cn_m_08008D04 0x08008D04 : { */src/f_08008D04.o(.text) }
     .cn_m_08008D18 0x08008D18 : { */src/f_08008D18.o(.text) }
-    .cn_gap_08008D34 0x08008D34 : { *(.cn_gap_08008D34) }
+    .cn_m_08008D34 0x08008D34 : { */src/f_08008D34.o(.text) }
     .cn_m_08008D3C 0x08008D3C : { */src/f_08008D3C.o(.text) }
     .cn_m_08008D44 0x08008D44 : { */src/f_08008D44.o(.text) }
-    .cn_gap_08008D64 0x08008D64 : { *(.cn_gap_08008D64) }
+    .cn_m_08008D64 0x08008D64 : { */src/f_08008D64.o(.text) }
+    .cn_m_08008D78 0x08008D78 : { */src/f_08008D78.o(.text) }
     .cn_m_08008D8C 0x08008D8C : { */src/f_08008D8C.o(.text) }
     .cn_m_08008D98 0x08008D98 : { */src/f_08008D98.o(.text) }
     .cn_m_08008DA4 0x08008DA4 : { */src/f_08008DA4.o(.text) }
@@ -195,7 +197,7 @@ SECTIONS
     .cn_m_08008DFC 0x08008DFC : { */src/f_08008DFC.o(.text) }
     .cn_m_08008E0C 0x08008E0C : { */src/f_08008E0C.o(.text) }
     .cn_m_08008E18 0x08008E18 : { */src/f_08008E18.o(.text) }
-    .cn_gap_08008E24 0x08008E24 : { *(.cn_gap_08008E24) }
+    .cn_m_08008E24 0x08008E24 : { */src/f_08008E24.o(.text) }
     .cn_m_08008E30 0x08008E30 : { */src/f_08008E30.o(.text) }
     .cn_m_08008E6C 0x08008E6C : { */src/f_08008E6C.o(.text) }
     .cn_m_08008EC0 0x08008EC0 : { */src/f_08008EC0.o(.text) }
@@ -263,7 +265,7 @@ SECTIONS
     .cn_m_080099DC 0x080099DC : { */src/f_080099DC.o(.text) }
     .cn_m_080099F4 0x080099F4 : { */src/f_080099F4.o(.text) }
     .cn_m_08009A0C 0x08009A0C : { */src/f_08009A0C.o(.text) }
-    .cn_gap_08009A34 0x08009A34 : { *(.cn_gap_08009A34) }
+    .cn_m_08009A34 0x08009A34 : { */src/f_08009A34.o(.text) }
     .cn_m_08009A40 0x08009A40 : { */src/f_08009A40.o(.text) }
     .cn_obj_014 0x08009A50 : { */src/farm.o(.text) }
     .cn_obj_015 0x08009F94 : { */src/field.o(.text) }
@@ -706,7 +708,7 @@ SECTIONS
     .cn_m_08032748 0x08032748 : { */src/f_08032748.o(.text) }
     .cn_m_08032760 0x08032760 : { */src/f_08032760.o(.text) }
     .cn_m_08032768 0x08032768 : { */src/f_08032768.o(.text) }
-    .cn_gap_08032770 0x08032770 : { *(.cn_gap_08032770) }
+    .cn_m_08032770 0x08032770 : { */src/f_08032770.o(.text) }
     .cn_m_08032794 0x08032794 : { */src/f_08032794.o(.text) }
     .cn_m_080327C4 0x080327C4 : { */src/f_080327C4.o(.text) }
     .cn_m_080327EC 0x080327EC : { */src/f_080327EC.o(.text) }
@@ -762,7 +764,7 @@ SECTIONS
     .cn_m_08034834 0x08034834 : { */src/f_08034834.o(.text) }
     .cn_m_0803487C 0x0803487C : { */src/f_0803487C.o(.text) }
     .cn_m_08034990 0x08034990 : { */src/f_08034990.o(.text) }
-    .cn_gap_080349D4 0x080349D4 : { *(.cn_gap_080349D4) }
+    .cn_m_080349D4 0x080349D4 : { */src/f_080349D4.o(.text) }
     .cn_m_080349DC 0x080349DC : { */src/f_080349DC.o(.text) }
     .cn_m_080349E0 0x080349E0 : { */src/f_080349E0.o(.text) }
     .cn_m_080349F8 0x080349F8 : { */src/f_080349F8.o(.text) }
@@ -955,7 +957,7 @@ SECTIONS
     .cn_obj_34CEC_080392F0 0x080392F0 : { */src/f_080392F0.o(.text) }
     .cn_obj_34CEC_08039488 0x08039488 : { */src/f_08039488.o(.text) }
     .cn_m_0803949C 0x0803949C : { */src/f_0803949C.o(.text) }
-    .cn_gap_08039634 0x08039634 : { *(.cn_gap_08039634) }
+    .cn_m_08039634 0x08039634 : { */src/f_08039634.o(.text) }
     .cn_obj_34CEC_08039638 0x08039638 : { */src/f_08039638.o(.text) }
     .cn_obj_34CEC_08039754 0x08039754 : { */src/f_08039754.o(.text) }
     .cn_obj_34CEC_080397C4 0x080397C4 : { */src/f_080397C4.o(.text) }

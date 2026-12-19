@@ -14964,3 +14964,7 @@
 	.set __as__5SheepRC5Sheep, 0x080D7308
 	.global __as__3CowRC3Cow
 	.set __as__3CowRC3Cow, 0x080D737C
+
+@ leaf helper 0x08008E24 的常数地址占位符
+	.global D_000000D3
+	.set D_000000D3, 0x000000D3
