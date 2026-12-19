@@ -65,6 +65,7 @@ analysis/*
 !analysis/fix_drawpart_sched.py
 !analysis/fix_execphase_body.py
 !analysis/fix_runsegment_body.py
+!analysis/apply_pins.py
 
 map_editor/
 TODO/

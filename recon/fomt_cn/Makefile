@@ -33,9 +33,7 @@ check-rom:
 ASSETS   := $(sort $(wildcard assets/*.s))
 OBJS     := $(ASSETS:assets/%.s=$(BUILD)/%.o)
 
-EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
-              $(BUILD)/asm/code_lib_syscall.o \
-              $(BUILD)/asm/code_libc_string.o \
+EXTRA_OBJS := $(BUILD)/asm/code_lib_syscall.o \
               $(BUILD)/src/pure_virtual.o \
               $(BUILD)/src/main.o \
               $(BUILD)/src/hw_08007130/f_08007130.o \
@@ -46,8 +44,6 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/scene_main.o \
               $(BUILD)/src/sram_proxy_1.o \
               $(BUILD)/src/barn.o \
-              $(BUILD)/asm/code_actor_0809BFE8.o \
-              $(BUILD)/src/code_entities_080320DC/ce320DC.o \
               $(BUILD)/src/code_entities_08034CEC/f_08035114.o \
               $(BUILD)/src/code_entities_08034CEC/f_0803569C.o \
               $(BUILD)/src/code_entities_08034CEC/f_080356D4.o \
@@ -256,29 +252,6 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/code_entities_08034CEC/f_0803A0E4.o \
               $(BUILD)/src/code_entities_08034CEC/f_0803A128.o \
               $(BUILD)/src/code_entities_08034CEC/f_0803A52C.o \
-              $(BUILD)/src/code_entities/ce_08020260.o \
-              $(BUILD)/src/code_entities/ce_08022278.o \
-              $(BUILD)/src/code_entities/ce_08023194.o \
-              $(BUILD)/src/code_entities/ce_08023598.o \
-              $(BUILD)/src/code_entities/ce_08023E50.o \
-              $(BUILD)/src/code_entities/ce_080244B8.o \
-              $(BUILD)/src/code_entities/ce_08024A64.o \
-              $(BUILD)/src/code_entities/ce_08025100.o \
-              $(BUILD)/src/code_entities/ce_080258A4.o \
-              $(BUILD)/src/code_entities/ce_080260E0.o \
-              $(BUILD)/src/code_entities/ce_08028E68.o \
-              $(BUILD)/src/code_entities/ce_08029780.o \
-              $(BUILD)/src/code_entities/ce_0802A31C.o \
-              $(BUILD)/src/code_entities/ce_0802A574.o \
-              $(BUILD)/src/code_entities/ce_0802A9C0.o \
-              $(BUILD)/src/code_entities/ce_0802AC38.o \
-              $(BUILD)/src/code_entities/ce_0802AFF4.o \
-              $(BUILD)/src/code_entities/ce_0802B200.o \
-              $(BUILD)/src/code_entities/ce_0802B808.o \
-              $(BUILD)/src/code_entities/ce_0802BD78.o \
-              $(BUILD)/src/code_entities/ce_0802C074.o \
-              $(BUILD)/src/code_entities/ce_0802C718.o \
-              $(BUILD)/src/code_entities/ce_0802D740.o \
               $(BUILD)/src/code_entities/code_entities.o \
               $(BUILD)/src/field.o \
               $(BUILD)/src/game_scene/game_scene_0801002C.o \
@@ -288,7 +261,6 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/game_scene/game_scene_08010138.o \
               $(BUILD)/src/game_scene/game_scene_08010180.o \
               $(BUILD)/src/game_scene/game_scene_08010248.o \
-              $(BUILD)/asm/hardware.o \
               $(BUILD)/src/intro_scene_08000914.o \
               $(BUILD)/src/intro_scene_08000D64.o \
               $(BUILD)/src/intro_scene_08000E1C.o \
@@ -1834,6 +1806,430 @@ FILL043B_OBJS := \
 
 EXTRA_OBJS += $(FILL043B_OBJS)
 
+# 新并入的硬件 / 角色 / 实体 / 库函数 MATCH 源码
+MERGED_OBJS := \
+              $(BUILD)/src/hardware/f_08007374.o \
+              $(BUILD)/src/hardware/f_080073E8.o \
+              $(BUILD)/src/hardware/f_08007464.o \
+              $(BUILD)/src/hardware/f_080074C8.o \
+              $(BUILD)/src/hardware/f_08007518.o \
+              $(BUILD)/src/hardware/f_0800756C.o \
+              $(BUILD)/src/hardware/f_08007714.o \
+              $(BUILD)/src/hardware/f_0800771C.o \
+              $(BUILD)/src/hardware/f_08007778.o \
+              $(BUILD)/src/hardware/f_080077E4.o \
+              $(BUILD)/src/hardware/f_0800784C.o \
+              $(BUILD)/src/hardware/f_0800787C.o \
+              $(BUILD)/src/hardware/f_080079F0.o \
+              $(BUILD)/src/hardware/f_08007A30.o \
+              $(BUILD)/src/hardware/f_08007B5C.o \
+              $(BUILD)/src/hardware/f_08007C30.o \
+              $(BUILD)/src/hardware/f_08007CE0.o \
+              $(BUILD)/src/hardware/f_08007D54.o \
+              $(BUILD)/src/hardware/f_08007DC0.o \
+              $(BUILD)/src/hardware/f_08007E2C.o \
+              $(BUILD)/src/hardware/f_08007E94.o \
+              $(BUILD)/src/hardware/f_08007EB0.o \
+              $(BUILD)/src/hardware/f_08007ED0.o \
+              $(BUILD)/src/hardware/f_08007EF0.o \
+              $(BUILD)/src/hardware/f_08007F8C.o \
+              $(BUILD)/src/hardware/f_08008028.o \
+              $(BUILD)/src/hardware/f_080080A8.o \
+              $(BUILD)/src/hardware/f_080080F4.o \
+              $(BUILD)/src/hardware/f_080080F8.o \
+              $(BUILD)/src/hardware/f_080080FC.o \
+              $(BUILD)/src/hardware/f_08008198.o \
+              $(BUILD)/src/hardware/f_08008364.o \
+              $(BUILD)/src/hardware/f_0800836C.o \
+              $(BUILD)/src/hardware/f_080083D8.o \
+              $(BUILD)/src/hardware/f_0800844C.o \
+              $(BUILD)/src/hardware/f_080084E4.o \
+              $(BUILD)/src/hardware/f_0800857C.o \
+              $(BUILD)/src/hardware/f_08008620.o \
+              $(BUILD)/src/hardware/f_080086C4.o \
+              $(BUILD)/src/hardware/f_0800872C.o \
+              $(BUILD)/src/hardware/f_0800877C.o \
+              $(BUILD)/src/hardware/f_080087D0.o \
+              $(BUILD)/src/hardware/f_080088C0.o \
+              $(BUILD)/src/hardware/f_080088CC.o \
+              $(BUILD)/src/hardware/f_080088D4.o \
+              $(BUILD)/src/hardware/f_080088DC.o \
+              $(BUILD)/src/hardware/f_080088E4.o \
+              $(BUILD)/src/hardware/f_080088E8.o \
+              $(BUILD)/src/hardware/f_080088F8.o \
+              $(BUILD)/src/hardware/f_08008908.o \
+              $(BUILD)/src/hardware/f_08008910.o \
+              $(BUILD)/src/hardware/f_08008918.o \
+              $(BUILD)/src/hardware/f_08008920.o \
+              $(BUILD)/src/hardware/f_08008928.o \
+              $(BUILD)/src/hardware/f_08008930.o \
+              $(BUILD)/src/hardware/f_08008938.o \
+              $(BUILD)/src/hardware/f_08008940.o \
+              $(BUILD)/src/hardware/f_08008948.o \
+              $(BUILD)/src/hardware/f_08008954.o \
+              $(BUILD)/src/hardware/f_08008968.o \
+              $(BUILD)/src/hardware/f_08008974.o \
+              $(BUILD)/src/hardware/f_08008988.o \
+              $(BUILD)/src/hardware/f_08008A70.o \
+              $(BUILD)/src/hardware/f_08008AE8.o \
+              $(BUILD)/src/hardware/f_08008AF0.o \
+              $(BUILD)/src/hardware/f_08008AF8.o \
+              $(BUILD)/src/hardware/f_08008B04.o \
+              $(BUILD)/src/hardware/f_08008B14.o \
+              $(BUILD)/src/hardware/f_08008B20.o \
+              $(BUILD)/src/hardware/f_08008B2C.o \
+              $(BUILD)/src/hardware/f_08008B5C.o \
+              $(BUILD)/src/hardware/f_08008B74.o \
+              $(BUILD)/src/hardware/f_08008B90.o \
+              $(BUILD)/src/hardware/f_08008BB8.o \
+              $(BUILD)/src/hardware/f_08008BE8.o \
+              $(BUILD)/src/hardware/f_08008BF4.o \
+              $(BUILD)/src/hardware/f_08008C00.o \
+              $(BUILD)/src/hardware/f_08008C10.o \
+              $(BUILD)/src/hardware/f_08008C20.o \
+              $(BUILD)/src/hardware/f_08008C30.o \
+              $(BUILD)/src/hardware/f_08008C40.o \
+              $(BUILD)/src/hardware/f_08008C5C.o \
+              $(BUILD)/src/hardware/f_08008C78.o \
+              $(BUILD)/src/hardware/f_08008C94.o \
+              $(BUILD)/src/hardware/f_08008CB0.o \
+              $(BUILD)/src/hardware/f_08008CCC.o \
+              $(BUILD)/src/hardware/f_08008CD8.o \
+              $(BUILD)/src/hardware/f_08008CE4.o \
+              $(BUILD)/src/hardware/f_08008CEC.o \
+              $(BUILD)/src/hardware/f_08008CF4.o \
+              $(BUILD)/src/hardware/f_08008CFC.o \
+              $(BUILD)/src/hardware/f_08008D04.o \
+              $(BUILD)/src/hardware/f_08008D18.o \
+              $(BUILD)/src/hardware/f_08008D3C.o \
+              $(BUILD)/src/hardware/f_08008D44.o \
+              $(BUILD)/src/hardware/f_08008D8C.o \
+              $(BUILD)/src/hardware/f_08008D98.o \
+              $(BUILD)/src/hardware/f_08008DA4.o \
+              $(BUILD)/src/hardware/f_08008DB0.o \
+              $(BUILD)/src/hardware/f_08008DC0.o \
+              $(BUILD)/src/hardware/f_08008DD0.o \
+              $(BUILD)/src/hardware/f_08008DE0.o \
+              $(BUILD)/src/hardware/f_08008DF0.o \
+              $(BUILD)/src/hardware/f_08008DFC.o \
+              $(BUILD)/src/hardware/f_08008E0C.o \
+              $(BUILD)/src/hardware/f_08008E18.o \
+              $(BUILD)/src/hardware/f_08008E30.o \
+              $(BUILD)/src/hardware/f_08008E6C.o \
+              $(BUILD)/src/hardware/f_08008EC0.o \
+              $(BUILD)/src/hardware/f_08008F14.o \
+              $(BUILD)/src/hardware/f_08008F68.o \
+              $(BUILD)/src/hardware/f_08008FC0.o \
+              $(BUILD)/src/hardware/f_08008FEC.o \
+              $(BUILD)/src/hardware/f_08009024.o \
+              $(BUILD)/src/hardware/f_0800909C.o \
+              $(BUILD)/src/hardware/f_08009134.o \
+              $(BUILD)/src/hardware/f_08009148.o \
+              $(BUILD)/src/hardware/f_0800915C.o \
+              $(BUILD)/src/hardware/f_08009160.o \
+              $(BUILD)/src/hardware/f_08009170.o \
+              $(BUILD)/src/hardware/f_08009184.o \
+              $(BUILD)/src/hardware/f_08009198.o \
+              $(BUILD)/src/hardware/f_080091AC.o \
+              $(BUILD)/src/hardware/f_080091F0.o \
+              $(BUILD)/src/hardware/f_0800922C.o \
+              $(BUILD)/src/hardware/f_08009270.o \
+              $(BUILD)/src/hardware/f_080092D0.o \
+              $(BUILD)/src/hardware/f_08009304.o \
+              $(BUILD)/src/hardware/f_08009308.o \
+              $(BUILD)/src/hardware/f_0800932C.o \
+              $(BUILD)/src/hardware/f_0800934C.o \
+              $(BUILD)/src/hardware/f_08009354.o \
+              $(BUILD)/src/hardware/f_08009380.o \
+              $(BUILD)/src/hardware/f_080093A8.o \
+              $(BUILD)/src/hardware/f_080093B4.o \
+              $(BUILD)/src/hardware/f_080094AC.o \
+              $(BUILD)/src/hardware/f_080094B4.o \
+              $(BUILD)/src/hardware/f_080094C0.o \
+              $(BUILD)/src/hardware/f_080094E8.o \
+              $(BUILD)/src/hardware/f_08009500.o \
+              $(BUILD)/src/hardware/f_08009510.o \
+              $(BUILD)/src/hardware/f_08009524.o \
+              $(BUILD)/src/hardware/f_08009534.o \
+              $(BUILD)/src/hardware/f_08009544.o \
+              $(BUILD)/src/hardware/f_08009550.o \
+              $(BUILD)/src/hardware/f_08009574.o \
+              $(BUILD)/src/hardware/f_080095A4.o \
+              $(BUILD)/src/hardware/f_080095C8.o \
+              $(BUILD)/src/hardware/f_08009604.o \
+              $(BUILD)/src/hardware/f_08009640.o \
+              $(BUILD)/src/hardware/f_0800967C.o \
+              $(BUILD)/src/hardware/f_080096B8.o \
+              $(BUILD)/src/hardware/f_080096F8.o \
+              $(BUILD)/src/hardware/f_08009718.o \
+              $(BUILD)/src/hardware/f_0800974C.o \
+              $(BUILD)/src/hardware/f_08009784.o \
+              $(BUILD)/src/hardware/f_08009798.o \
+              $(BUILD)/src/hardware/f_080097AC.o \
+              $(BUILD)/src/hardware/f_0800983C.o \
+              $(BUILD)/src/hardware/f_0800986C.o \
+              $(BUILD)/src/hardware/f_08009880.o \
+              $(BUILD)/src/hardware/f_080098A0.o \
+              $(BUILD)/src/hardware/f_080098B4.o \
+              $(BUILD)/src/hardware/f_080098E0.o \
+              $(BUILD)/src/hardware/f_080098E4.o \
+              $(BUILD)/src/hardware/f_08009910.o \
+              $(BUILD)/src/hardware/f_08009948.o \
+              $(BUILD)/src/hardware/f_08009970.o \
+              $(BUILD)/src/hardware/f_0800998C.o \
+              $(BUILD)/src/hardware/f_080099B8.o \
+              $(BUILD)/src/hardware/f_080099DC.o \
+              $(BUILD)/src/hardware/f_080099F4.o \
+              $(BUILD)/src/hardware/f_08009A0C.o \
+              $(BUILD)/src/hardware/f_08009A40.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BAD8.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BAE4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BAF4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BB00.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BB0C.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BB7C.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BB98.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BC64.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BD3C.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BD50.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BD64.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BDC4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BDF4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BE18.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BE58.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BE7C.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BEAC.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BEEC.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BF1C.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BF24.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BF48.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809BFEC.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C008.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C024.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C02C.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C038.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C07C.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C0CC.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C0E4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C0E8.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C0F4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C7B0.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C7D0.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C804.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C824.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C854.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C85C.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C868.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C8B4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C8C4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809C96C.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809CBA0.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809CE50.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809CEA8.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809CF38.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D1D4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D210.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D2D8.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D2DC.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D2F0.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D30C.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D320.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D3EC.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D438.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D964.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809D9E4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809DA64.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809DAE4.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809DB50.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809DBAC.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809DBBC.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809DBCC.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809DBDC.o \
+              $(BUILD)/src/code_actor_0809BFE8/f_0809DBEC.o \
+              $(BUILD)/src/code_entities_080320DC/f_080321C0.o \
+              $(BUILD)/src/code_entities_080320DC/f_0803224C.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032250.o \
+              $(BUILD)/src/code_entities_080320DC/f_080322F4.o \
+              $(BUILD)/src/code_entities_080320DC/f_080323A0.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032424.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032694.o \
+              $(BUILD)/src/code_entities_080320DC/f_080326C8.o \
+              $(BUILD)/src/code_entities_080320DC/f_080326F0.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032748.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032760.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032768.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032794.o \
+              $(BUILD)/src/code_entities_080320DC/f_080327C4.o \
+              $(BUILD)/src/code_entities_080320DC/f_080327EC.o \
+              $(BUILD)/src/code_entities_080320DC/f_080327F8.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032818.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032820.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032828.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032830.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032838.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032848.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032888.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032898.o \
+              $(BUILD)/src/code_entities_080320DC/f_080328BC.o \
+              $(BUILD)/src/code_entities_080320DC/f_080328C0.o \
+              $(BUILD)/src/code_entities_080320DC/f_080328D4.o \
+              $(BUILD)/src/code_entities_080320DC/f_080328D8.o \
+              $(BUILD)/src/code_entities_080320DC/f_080328EC.o \
+              $(BUILD)/src/code_entities_080320DC/f_080328F0.o \
+              $(BUILD)/src/code_entities_080320DC/f_080328FC.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032914.o \
+              $(BUILD)/src/code_entities_080320DC/f_0803291C.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032928.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032930.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032938.o \
+              $(BUILD)/src/code_entities_080320DC/f_0803293C.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032940.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032944.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032948.o \
+              $(BUILD)/src/code_entities_080320DC/f_08032E88.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033318.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033518.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033594.o \
+              $(BUILD)/src/code_entities_080320DC/f_080335C4.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033684.o \
+              $(BUILD)/src/code_entities_080320DC/f_080336A8.o \
+              $(BUILD)/src/code_entities_080320DC/f_080336BC.o \
+              $(BUILD)/src/code_entities_080320DC/f_080337C0.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033814.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033878.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033890.o \
+              $(BUILD)/src/code_entities_080320DC/f_080338A4.o \
+              $(BUILD)/src/code_entities_080320DC/f_080338B8.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033910.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033918.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033928.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033F14.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033FDC.o \
+              $(BUILD)/src/code_entities_080320DC/f_08033FF4.o \
+              $(BUILD)/src/code_entities_080320DC/f_0803406C.o \
+              $(BUILD)/src/code_entities_080320DC/f_08034100.o \
+              $(BUILD)/src/code_entities_080320DC/f_080346D4.o \
+              $(BUILD)/src/code_entities_080320DC/f_080347A8.o \
+              $(BUILD)/src/code_entities_080320DC/f_08034834.o \
+              $(BUILD)/src/code_entities_080320DC/f_0803487C.o \
+              $(BUILD)/src/code_entities_080320DC/f_08034990.o \
+              $(BUILD)/src/code_entities_080320DC/f_080349DC.o \
+              $(BUILD)/src/code_entities_080320DC/f_080349E0.o \
+              $(BUILD)/src/code_entities_080320DC/f_080349F8.o \
+              $(BUILD)/src/code_entities/f_08020260.o \
+              $(BUILD)/src/code_entities/f_08022278.o \
+              $(BUILD)/src/code_entities/f_08023194.o \
+              $(BUILD)/src/code_entities/f_080231A8.o \
+              $(BUILD)/src/code_entities/f_0802328C.o \
+              $(BUILD)/src/code_entities/f_080232D8.o \
+              $(BUILD)/src/code_entities/f_080232DC.o \
+              $(BUILD)/src/code_entities/f_08023598.o \
+              $(BUILD)/src/code_entities/f_080235B4.o \
+              $(BUILD)/src/code_entities/f_08023E50.o \
+              $(BUILD)/src/code_entities/f_08023E64.o \
+              $(BUILD)/src/code_entities/f_08023F40.o \
+              $(BUILD)/src/code_entities/f_08023F8C.o \
+              $(BUILD)/src/code_entities/f_08023F90.o \
+              $(BUILD)/src/code_entities/f_080244B8.o \
+              $(BUILD)/src/code_entities/f_08024A64.o \
+              $(BUILD)/src/code_entities/f_08025100.o \
+              $(BUILD)/src/code_entities/f_080258A4.o \
+              $(BUILD)/src/code_entities/f_080258F8.o \
+              $(BUILD)/src/code_entities/f_080260E0.o \
+              $(BUILD)/src/code_entities/f_080265C4.o \
+              $(BUILD)/src/code_entities/f_08026AA8.o \
+              $(BUILD)/src/code_entities/f_08026FA0.o \
+              $(BUILD)/src/code_entities/f_080274B0.o \
+              $(BUILD)/src/code_entities/f_08027990.o \
+              $(BUILD)/src/code_entities/f_080283D8.o \
+              $(BUILD)/src/code_entities/f_080288E4.o \
+              $(BUILD)/src/code_entities/f_08028E68.o \
+              $(BUILD)/src/code_entities/f_080292EC.o \
+              $(BUILD)/src/code_entities/f_08029780.o \
+              $(BUILD)/src/code_entities/f_08029CC4.o \
+              $(BUILD)/src/code_entities/f_0802A31C.o \
+              $(BUILD)/src/code_entities/f_0802A574.o \
+              $(BUILD)/src/code_entities/f_0802A9C0.o \
+              $(BUILD)/src/code_entities/f_0802AC38.o \
+              $(BUILD)/src/code_entities/f_0802AFF4.o \
+              $(BUILD)/src/code_entities/f_0802B200.o \
+              $(BUILD)/src/code_entities/f_0802B2B0.o \
+              $(BUILD)/src/code_entities/f_0802B808.o \
+              $(BUILD)/src/code_entities/f_0802BD78.o \
+              $(BUILD)/src/code_entities/f_0802BFA4.o \
+              $(BUILD)/src/code_entities/f_0802BFBC.o \
+              $(BUILD)/src/code_entities/f_0802BFF8.o \
+              $(BUILD)/src/code_entities/f_0802C030.o \
+              $(BUILD)/src/code_entities/f_0802C068.o \
+              $(BUILD)/src/code_entities/f_0802C074.o \
+              $(BUILD)/src/code_entities/f_0802C718.o \
+              $(BUILD)/src/code_entities/f_0802CB60.o \
+              $(BUILD)/src/code_entities/f_0802CEEC.o \
+              $(BUILD)/src/code_entities/f_0802D330.o \
+              $(BUILD)/src/code_entities/f_0802D740.o \
+              $(BUILD)/src/code_entities/f_0802D984.o \
+              $(BUILD)/src/code_lib_sram/f_080D2F30.o \
+              $(BUILD)/src/code_lib_sram/f_080D2F54.o \
+              $(BUILD)/src/code_lib_sram/f_080D2FB8.o \
+              $(BUILD)/src/code_lib_sram/f_080D2FF8.o \
+              $(BUILD)/src/code_lib_sram/f_080D3028.o \
+              $(BUILD)/src/code_lib_sram/f_080D308C.o \
+              $(BUILD)/src/code_libc_string/f_080D3100.o \
+              $(BUILD)/src/code_libc_string/f_080D314C.o \
+              $(BUILD)/src/code_libc_string/f_080D31B0.o \
+              $(BUILD)/src/code_libc_string/f_080D323C.o \
+              $(BUILD)/src/code_libc_string/f_080D3294.o \
+              $(BUILD)/src/code_libc_string/f_080D32E0.o \
+              $(BUILD)/src/code_libc_string/f_080D3330.o \
+              $(BUILD)/src/cn_fill_033/f_08010EEC.o \
+              $(BUILD)/src/cn_fill_033/f_08011568.o \
+              $(BUILD)/src/cn_fill_033/f_08012A7C.o \
+              $(BUILD)/src/cn_fill_033/f_08013078.o \
+              $(BUILD)/src/cn_fill_033/f_08015BC4.o \
+              $(BUILD)/src/cn_fill_033/f_08016A80.o \
+              $(BUILD)/src/cn_fill_033/f_080171A0.o \
+              $(BUILD)/src/cn_fill_033/f_0801B354.o \
+              $(BUILD)/src/cn_fill_033/f_0801C030.o \
+              $(BUILD)/src/cn_fill_033/f_0801C608.o \
+              $(BUILD)/src/cn_fill_033/f_0801CB50.o \
+              $(BUILD)/src/cn_fill_033/f_0801CE98.o \
+              $(BUILD)/src/cn_fill_033/f_0801D440.o \
+              $(BUILD)/src/cn_fill_033/f_0801D73C.o \
+              $(BUILD)/src/cn_fill_033/f_0801DAC4.o \
+              $(BUILD)/src/cn_fill_033/f_0801DB0C.o \
+              $(BUILD)/src/cn_fill_033/f_0801DBB8.o \
+              $(BUILD)/src/cn_fill_033/f_0801DBDC.o \
+              $(BUILD)/src/cn_fill_033/f_0801DC48.o \
+              $(BUILD)/src/cn_fill_033/f_0801F178.o \
+              $(BUILD)/src/cn_fill_033/f_0801F910.o \
+              $(BUILD)/src/cn_fill_059/f_0809E8DC.o \
+              $(BUILD)/src/cn_fill_059/f_0809FF50.o \
+              $(BUILD)/src/cn_fill_059/f_080A2CDC.o \
+              $(BUILD)/src/cn_fill_059/f_080A362C.o \
+              $(BUILD)/src/cn_fill_059/f_080A3678.o \
+              $(BUILD)/src/cn_fill_059/f_080A36C4.o \
+              $(BUILD)/src/cn_fill_059/f_080A372C.o \
+              $(BUILD)/src/cn_fill_059/f_080A4438.o \
+              $(BUILD)/src/cn_fill_059/f_080A4484.o \
+              $(BUILD)/src/cn_fill_059/f_080A5834.o \
+              $(BUILD)/src/cn_fill_059/f_080A5E58.o \
+              $(BUILD)/src/cn_fill_059/f_080AA974.o \
+              $(BUILD)/src/cn_fill_059/f_080AD15C.o \
+              $(BUILD)/src/cn_fill_059/f_080AD408.o \
+              $(BUILD)/src/cn_fill_059/f_080AD534.o \
+              $(BUILD)/src/cn_fill_059/f_080AD5B0.o \
+              $(BUILD)/src/cn_fill_059/f_080AD638.o \
+              $(BUILD)/src/cn_fill_059/f_080B9BD8.o \
+              $(BUILD)/src/cn_fill_059/f_080BC9E0.o \
+              $(BUILD)/src/cn_fill_059/f_080C7F74.o \
+              $(BUILD)/src/cn_fill_059/f_080C8A2C.o \
+              $(BUILD)/src/cn_fill_059/f_080CBD9C.o \
+              $(BUILD)/src/cn_fill_059/f_080CE3D0.o \
+              $(BUILD)/src/cn_fill_059/f_080CE864.o \
+              $(BUILD)/src/cn_fill_059/f_080CFB50.o \
+              $(BUILD)/src/cn_fill_059/f_080D0558.o
+EXTRA_OBJS += $(MERGED_OBJS)
+
 .PHONY: fill043b-objs
 fill043b-objs: $(FILL043B_OBJS)
 
@@ -2015,6 +2411,30 @@ $(BUILD)/src/cn_fill_059/%.o: $(ROM_DIR)/src/cn_fill_059/%.cc
 	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_059/$*.s
 	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_059/$*.s -o $@
 
+# 个别函数需要 -mlong-calls（调用 IWRAM 中的函数指针）
+$(BUILD)/src/cn_fill_059/f_080A4484.o: $(ROM_DIR)/src/cn_fill_059/f_080A4484.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -mlong-calls -o $(BUILD)/src/cn_fill_059/f_080A4484.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_059/f_080A4484.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_059/f_080A4484.s -o $@
+
+$(BUILD)/src/cn_fill_059/f_080A5834.o: $(ROM_DIR)/src/cn_fill_059/f_080A5834.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -mlong-calls -o $(BUILD)/src/cn_fill_059/f_080A5834.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_059/f_080A5834.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_059/f_080A5834.s -o $@
+
+# f_080A2CDC: 源码自带 @pin（汉化组把 +0x22E 的 bl 改成 nop nop）
+$(BUILD)/src/cn_fill_059/f_080A2CDC.o: $(ROM_DIR)/src/cn_fill_059/f_080A2CDC.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/cn_fill_059/f_080A2CDC.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_059/f_080A2CDC.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_059/f_080A2CDC.s -o $@
+	@python $(ROM_DIR)/analysis/apply_pins.py $< $@
+
 $(BUILD)/src/cn_fill_043b/%.o: $(ROM_DIR)/src/cn_fill_043b/%.c
 	@mkdir -p $(dir $@)
 	@echo "CC $<"
@@ -2028,6 +2448,107 @@ $(BUILD)/src/cn_fill_043b/%.o: $(ROM_DIR)/src/cn_fill_043b/%.cc
 	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/cn_fill_043b/$*.s)
 	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_043b/$*.s
 	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_043b/$*.s -o $@
+
+
+# 新并入区域的宽松告警编译规则（已 MATCH，最终以 make compare 验收）
+
+$(BUILD)/src/hardware/%.o: $(ROM_DIR)/src/hardware/%.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/hardware/$*.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/hardware/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/hardware/$*.s -o $@
+
+$(BUILD)/src/hardware/%.o: $(ROM_DIR)/src/hardware/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/hardware/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/hardware/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/hardware/$*.s -o $@
+
+$(BUILD)/src/code_actor_0809BFE8/%.o: $(ROM_DIR)/src/code_actor_0809BFE8/%.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/code_actor_0809BFE8/$*.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_actor_0809BFE8/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_actor_0809BFE8/$*.s -o $@
+
+$(BUILD)/src/code_actor_0809BFE8/%.o: $(ROM_DIR)/src/code_actor_0809BFE8/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/code_actor_0809BFE8/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_actor_0809BFE8/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_actor_0809BFE8/$*.s -o $@
+
+$(BUILD)/src/code_entities/%.o: $(ROM_DIR)/src/code_entities/%.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/code_entities/$*.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_entities/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_entities/$*.s -o $@
+
+$(BUILD)/src/code_entities/%.o: $(ROM_DIR)/src/code_entities/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/code_entities/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_entities/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_entities/$*.s -o $@
+
+$(BUILD)/src/code_entities_080320DC/%.o: $(ROM_DIR)/src/code_entities_080320DC/%.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/code_entities_080320DC/$*.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_entities_080320DC/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_entities_080320DC/$*.s -o $@
+
+$(BUILD)/src/code_entities_080320DC/%.o: $(ROM_DIR)/src/code_entities_080320DC/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/code_entities_080320DC/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_entities_080320DC/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_entities_080320DC/$*.s -o $@
+
+$(BUILD)/src/code_lib_sram/%.o: $(ROM_DIR)/src/code_lib_sram/%.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/code_lib_sram/$*.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_lib_sram/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_lib_sram/$*.s -o $@
+
+$(BUILD)/src/code_lib_sram/%.o: $(ROM_DIR)/src/code_lib_sram/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/code_lib_sram/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_lib_sram/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_lib_sram/$*.s -o $@
+
+$(BUILD)/src/code_libc_string/%.o: $(ROM_DIR)/src/code_libc_string/%.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/code_libc_string/$*.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_libc_string/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_libc_string/$*.s -o $@
+
+$(BUILD)/src/code_libc_string/%.o: $(ROM_DIR)/src/code_libc_string/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/code_libc_string/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_libc_string/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_libc_string/$*.s -o $@
+
+$(BUILD)/src/code_entities_08034CEC/%.o: $(ROM_DIR)/src/code_entities_08034CEC/%.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/code_entities_08034CEC/$*.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_entities_08034CEC/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_entities_08034CEC/$*.s -o $@
+
+$(BUILD)/src/code_entities_08034CEC/%.o: $(ROM_DIR)/src/code_entities_08034CEC/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/code_entities_08034CEC/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_entities_08034CEC/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/code_entities_08034CEC/$*.s -o $@
 
 $(BUILD)/asm/%.o: $(ROM_DIR)/asm/%.s
 	@mkdir -p $(dir $@)
