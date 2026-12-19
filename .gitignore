@@ -92,3 +92,7 @@ recon/fomt_cn/MAPPING.csv
 矿石镇-改造全流程笔记.md
 github/
 Tool/
+
+# Pinned build toolchain: these binaries/headers are build inputs, not artifacts.
+!toolchain/
+!toolchain/**

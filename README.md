@@ -25,22 +25,30 @@ leaf/old_agbcc 函数（560 B，含 `0x08007580` / `0x08032770`）均已转为 C
 
 ## 构建与验证
 
-仓库只放源码。`make` 前自备：
+仓库包含源码、固定工具链输入和 Python 构建驱动；不需要 GNU Make 或 MSYS。
 
 | 需要 | 位置 |
 |---|---|
-| ARM GNU Toolchain + GNU Make | `PATH` |
-| agbcc 工具链（不入库） | 编译器 `notyourav32bit/`（C 前端 = notyourav/agbcc@cp 本地构建、C++ = vendor 32 位 agbcp）；头/库 `vendor/` |
-| 残留合并的特殊工具链（不入库） | `vendor/tc_longcall/`（带 `long_call` 补丁的 C 前端）、`vendor/fill041_tc/`（STLport 4.1b4 头树） |
+| Python 3.12+ | `PATH` |
+| Arm GNU Toolchain 15.2.Rel1（`arm-none-eabi-as/ld/objcopy/cpp` 与 `cc1`） | `PATH` 或 `ARM_GNU_BIN` |
+| agbcc / old_agbcc / agbcp 与头文件/支持树 | `toolchain/`（构建启动时按 `SHA256SUMS` 校验） |
 | **中文版原版 ROM** | `recon/fomt_cn/rom/HMCN_original.gba` |
 
 ```bash
-sha1sum recon/fomt_cn/rom/HMCN_original.gba   # 必须等于 12671948…c7c7
-cd recon/fomt_cn && make compare              # 期望输出: hmcn.gba: OK
+cd recon/fomt_cn
+python build.py check      # 校验 Python、工具链输入与 ROM
+python build.py compare    # 全量构建并比对；期望输出: hmcn.gba: OK
+python build.py clean      # 清理构建产物
 ```
 
+入口是 `recon/fomt_cn/build.py`，直接以参数数组调用工具，不经过 shell；
+agbcc/ARM 工具链二进制和 Python 脚本都不依赖 MSYS。当前固定的 agbcc
+系列是 Windows 原生程序，构建目标为 Windows。Arm GNU Toolchain 的精确版本
+和哈希记录在 `toolchain/arm-gnu.lock.json`（当前为 15.2.Rel1）。旧的
+`Makefile` 只作为调用 `build.py` 的可选薄包装保留，不再包含构建规则。
+
 ROM 是**构建输入**而不只是比对样本——assets 里 2,296 条 `.incbin`（约 7.45 MB，
-占整颗 ROM 88.8%）都从它取材；SHA1 不符会在 `check-rom` 直接断链。
+占整颗 ROM 88.8%）都从它取材；SHA1 不符会在开始编译前直接失败。
 
 ## 已匹配 / 未匹配
 
@@ -101,12 +109,12 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
 ## 工程结构
 
 - **逐段占位、同名替换**：大块先按函数切成 `.s`（`.byte` 精确复制 ROM 字节，
-  201/201 精确），反编译好一个就用同名 `.cc` 替换，`make compare` 逐字节验证。
+  201/201 精确），反编译好一个就用同名 `.cc` 替换，`python build.py compare` 逐字节验证。
 - **`.s` 机械后处理是合法手段**（不改编译器）：`splice_cn_blobs.py`（C++/CN 字节
   混编）、`fix_end_pool.py`（池重排）、`fix_state_bb_tail.py`（分支极性翻转）、
   `apply_pins.py`（源码 `@pin` 汉化字节覆写，并删除对应重定位）。
-- 残留归档保留了原始特殊依赖：`0x0803B0FC` / `0x0801B77C` 用 `vendor/tc_longcall`
-  的 long_call patched agbcc；`0x0803AEBC` / `0x0801805C` 用 `vendor/fill041_tc`
+- 残留归档保留了原始特殊依赖：`0x0803B0FC` / `0x0801B77C` 用 `toolchain/tc_longcall`
+  的 long_call patched agbcc；`0x0803AEBC` / `0x0801805C` 用 `toolchain/fill041_tc`
   的 STLport 4.1b4；`0x0803ABEC` 用 `-mlong-calls`，`0x080AADB8` 用
   `-fno-strength-reduce`；`f_0809FC30` 的两个入口补了 `extern "C"`。
 - fill066 的 482 个函数：`func_080E03D8` 必须用 `-O1`；`func_0803CEA4` 由
@@ -121,7 +129,7 @@ CN 比美版多出的 32 字节（RunSegment）为 0x6BC0 组的渲染调用增�
   `0x080228CC`）、1 个 `-O1`（`0x08023FB8`）；不能合并成单个编译单元；另补齐
   61 个指向现有对象或数据的符号别名。
 - **编译单元可合并**：同类 `.cc` 合并后逐字节不变（32 个状态函数已实测），
-  合并后必须重跑 `make compare`。
+  合并后必须重跑 `python build.py compare`。
 - `include/smart_ptr.hh` 有 35 行宏门控改动（仅 `scene_main.cc` 启用），
   其余翻译单元字节不变。
 - 已知编译期死锁（源码无解）：寄存器拷贝下沉、常数 CSE、取址方式三类，

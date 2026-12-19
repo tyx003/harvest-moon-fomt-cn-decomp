@@ -1,0 +1,10 @@
+{
+  "version": "Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)",
+  "tools": {
+    "arm-none-eabi-as": "a4759d78629516d2aed889ccb2b7d7677d853b5c706110f09d82f547518ccfaf",
+    "arm-none-eabi-ld": "94749493e74a5fa5de5b2eb7bb0a7f9d04e07694d35668dca93b75b18f35ec7e",
+    "arm-none-eabi-objcopy": "5175e7e7b7a26571ba53752402e8645dd1469f8e881bcb3630147617988c6aaa",
+    "arm-none-eabi-cpp": "f37f3adae6669c00d9287cd4809c6e9762689ec749afecc75f40bdc1ff97883c",
+    "cc1": "ea2b9723ab09655cfd89c08b67f9b4b806d01dca7471059baf4f586a6d7459c4"
+  }
+}

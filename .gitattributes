@@ -1,0 +1,2 @@
+# The build verifies toolchain files against SHA256SUMS; keep their exact bytes.
+toolchain/** -text
