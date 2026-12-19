@@ -74,7 +74,7 @@ SceneDmaTransfer transfer;
 u8 *scene,*entry,*part,*spriteList,*effect,*tileBase;
 void **object;SceneDmaTransfer *pTransfer;
 u32 i,j,src,k;
-u16 count;DrawFnAB drawFn=(DrawFnAB)0x030004DC;
+u16 count;DrawFnAB drawFn=(DrawFnAB)(MEM_IWRAM + 0x4DC);
 i32 destTile,camX,camY,x,y,depth,which,frame;
 scene=*owner;object=*(void***)scene;
 if(scene[5]){

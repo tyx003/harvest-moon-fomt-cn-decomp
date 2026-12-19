@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 
 typedef i32 (*DrawFn9)(i32, i32, i32, i32, u32, void *, u32, i32, void *);
 inline static i32 Draw9(u64 fn, i32 a, i32 b, i32 c, i32 d, u32 e, void *f, u32 g, i32 h, void *i)
@@ -30,7 +31,7 @@ typedef struct
 } Obj;
 void func_08037B08(Obj *obj, i16 *ev)
 {
-  u64 fn = 0x030004DC;
+  u64 fn = (MEM_IWRAM + 0x4DC);
   i16 *p = obj->pos;
   i32 dx = p[5] - ev[6];
   i16 y = p[7];

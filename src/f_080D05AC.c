@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 extern i16 D_08752C7C[];
@@ -12,7 +13,7 @@ i32 func_080D0558(i32);
 i32 func_080D05AC(void *dest, i32 charId) {
     i32 kind, glyphIndex, sjisIndex;
     void *copyGlyph;
-    copyGlyph = (void *)0x03000714;
+    copyGlyph = (void *)(MEM_IWRAM + 0x714);
     kind = 0;
     glyphIndex = -1;
     if (charId == 0x81CD) {
@@ -32,8 +33,8 @@ i32 func_080D05AC(void *dest, i32 charId) {
         }
     }
     if (dest) {
-        void *copyFullwidth = (void *)0x03000714;
-        void *copyHalf = (void *)0x0300085C;
+        void *copyFullwidth = (void *)(MEM_IWRAM + 0x714);
+        void *copyHalf = (void *)(MEM_IWRAM + 0x85C);
         if (glyphIndex >= 0) {
             if (kind != 1) {
                 sub_080D30CC(D_08752E7C + glyphIndex * 24, (i32)dest, copyFullwidth);

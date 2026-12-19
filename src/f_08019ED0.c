@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 
 static inline u8 *Step32(u8 *q) { return q + 32; }
 typedef struct { u8 a:5; u16 b:5; } BlendWeight;
@@ -164,7 +165,7 @@ static inline BlendWeight MakeBlend(u32 a, u32 b) {
     u32 w4_; \
     u32 sh1_ = 1; \
     { u32 x0_ = *(u32 *)buf; if (HZ(x0_)) { *(u32 *)buf = 0; } } \
-    f0_ = 0x03000C2B; \
+    f0_ = (MEM_IWRAM + 0xC2B); \
     { u32 t0_ = 2; z_ = t0_ >> sh1_; } \
     { \
         u32 x1_ = *(u32 *)(buf + 2); \
@@ -195,8 +196,8 @@ void func_08019ED0(u8 *obj, i32 hour, i32 minute, u8 force) {
     u32 i;
     u8 *p;
     u32 n;
-    BlendFnU32 blendFn = (BlendFnU32)0x03000C2C;
-    BlendFn blendFn2 = (BlendFn)0x03000C2C;
+    BlendFnU32 blendFn = (BlendFnU32)(MEM_IWRAM + 0xC2C);
+    BlendFn blendFn2 = (BlendFn)(MEM_IWRAM + 0xC2C);
 
     { i32 o0_ = (i32)obj; W8(initial = D_0801A654(o0_, hour);) }
     if (*(i32 *)(obj + 0x1048) != initial || force) {

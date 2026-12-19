@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 
 void func_0801A674(void *, u32);
 void func_0801EEE0(void *);
@@ -132,7 +133,7 @@ void *func_08017348(u8 *o, u8 *arg1, void *arg2, void **arg3, i32 arg4) {
     do { do { do { func_0801F3A8(o); } while (0); } while (0); } while (0);
     do { do { do { func_0801F510(o); } while (0); } while (0); } while (0);
     {
-        u8 *e0b = *(u8 **)0x0300040C;
+        u8 *e0b = *(u8 **)(MEM_IWRAM + 0x40C);
         u32 i, n6, type;
         void *src;
         Ent175 *entry; Out175 *out;

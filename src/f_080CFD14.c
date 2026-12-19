@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 void func_080D042C(void *);
@@ -25,9 +26,9 @@ typedef struct {
 void func_080CFD14(void *arg0, u32 arg1) {
     Rec rec;
 
-    (*(Obj **)0x03000420)->f14 = 2;
+    (*(Obj **)(MEM_IWRAM + 0x420))->f14 = 2;
     rec.command = 4;
-    rec.ptr = (void *)((u8 *)(*(Obj **)0x03000420) + 0x24);
+    rec.ptr = (void *)((u8 *)(*(Obj **)(MEM_IWRAM + 0x420)) + 0x24);
     rec.mode = 2;
     rec.half = 0;
     func_080D042C(&rec);
@@ -36,7 +37,7 @@ void func_080CFD14(void *arg0, u32 arg1) {
     rec.mode = (arg1 + 1) / 2;
     rec.half = 0;
     func_080D042C(&rec);
-    (*(Obj **)0x03000420)->f1C = 0;
-    (*(Obj **)0x03000420)->f20 = (arg1 + 1) / 2;
-    (*(Obj **)0x03000420)->f184 = 0;
+    (*(Obj **)(MEM_IWRAM + 0x420))->f1C = 0;
+    (*(Obj **)(MEM_IWRAM + 0x420))->f20 = (arg1 + 1) / 2;
+    (*(Obj **)(MEM_IWRAM + 0x420))->f184 = 0;
 }

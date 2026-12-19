@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 
 /* AsZero: (u16)x >> 16 is always 0; this spelling steers agbcc's register
  * allocation, so keep it where the original used it. */
@@ -37,7 +38,7 @@ static inline Frame getframe(u8*p){u8*owner;u32*vt;u32 idx;owner=*(u8**)(p+48);v
  * own cached frame (record at +40) when its dirty byte at +72 is set. */
 void func_08039D24(void*actor,void*camera,void*displayList,void*transferQueue,i32 worldX,i32 worldY,i32 height,i32 colorParam){
 Frame fr;Pair pair;i32 screenX,screenY,depth,raisedY,col,drawn,absHeight;u8*anim,*shadow;Frame*frame; i32 signedHeight;DrawFn39 fn;
-fn=(DrawFn39)0x030004DC;
+fn=(DrawFn39)(MEM_IWRAM + 0x4DC);
 screenX=worldX-((i32(*)(void*))(*(void***)camera)[6])(camera);
 screenY=worldY-((i32(*)(void*))(*(void***)camera)[7])(camera);
 depth=0x8000-worldY;

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 
 /* 美版 sub_08007E38（0x08007E38, 102 B）；CN = US - 0xC。 */
 
@@ -12,7 +13,7 @@ u16 func_08007E2C(i32 unused, u32 arg1) {
     u8 *tbl;
     u32 tmp;
 
-    base = *(u32 **)0x03000408;
+    base = *(u32 **)(MEM_IWRAM + 0x408);
     if (arg1 != 0) {
         tmp = arg1;
         idx = *(u8 *)&tmp;

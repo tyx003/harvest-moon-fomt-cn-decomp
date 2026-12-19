@@ -74,6 +74,6 @@ void *func_08011DA4(void *obj, i32 arg1, Rec *arg2)
     *(u16 *)(p + 0x14) = v;
     REG_DISPSTAT = v;
     *(void **)((u8 *)obj + 4) = p;
-    sub_0803F8B4((u8 *)(*(u32 *)0x0300040C) + 8, obj);
+    sub_0803F8B4((u8 *)(*(u32 *)(MEM_IWRAM + 0x40C)) + 8, obj);
     return obj;
 }

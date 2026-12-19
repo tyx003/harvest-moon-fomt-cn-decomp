@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 extern u8 D_080E79C4[];
 typedef void (*MPlayFunc)();
@@ -24,7 +25,7 @@ M2C_UNK func_08000608(void *);                       /* extern */
 
 void func_080E4C5C(void *arg0, i32 arg1) {
     M2C_FIELD(arg0, i32 *, 4) = D_080E79C4;
-    *(i32 *)0x03000414 = M2C_FIELD(arg0, i32 *, 0);
+    *(i32 *)(MEM_IWRAM + 0x414) = M2C_FIELD(arg0, i32 *, 0);
     if (1 & arg1) {
         func_08000608(arg0);
     }

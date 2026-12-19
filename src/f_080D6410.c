@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 extern u8 D_080E5038[];
 typedef void (*MPlayFunc)();
@@ -80,7 +81,7 @@ u8 **func_080D6410(u8 **out, u8 *arg1) {
         p += 0xC;
         i--;
     } while (i != -1);
-    *(u32 *)0x0300040C = (u32)obj;
+    *(u32 *)(MEM_IWRAM + 0x40C) = (u32)obj;
     *pref = obj;
     val = tmp;
     t.from = &tmp;

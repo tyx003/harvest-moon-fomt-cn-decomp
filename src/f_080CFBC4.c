@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 /* machine draft (m2c), tried by autopilot */
@@ -20,7 +21,7 @@ M2C_UNK func_080D0364();                             /* extern */
 void func_080CFBC4(void) {
     i32 *temp_r1;
 
-    temp_r1 = *(i32 **)0x03000420;
+    temp_r1 = *(i32 **)(MEM_IWRAM + 0x420);
     if (*temp_r1 != 0) {
         *temp_r1 = 0;
         func_080D0364();

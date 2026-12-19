@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 extern u8 D_080E4F7C[];
 extern u8 D_080E4F88[];
@@ -17,7 +18,7 @@ void *func_080D70B0(void*p,i32*a){
  void *prev;
  ((u32*)p)[5]=D_080E4F7C;*(i32*)p=*a;
  *(u16*)((u8*)p+4)=maskInterrupts(1);
- prev=*(void**)0x03000410;*(void**)0x03000410=p;((void**)p)[2]=prev;
+ prev=*(void**)(MEM_IWRAM + 0x410);*(void**)(MEM_IWRAM + 0x410)=p;((void**)p)[2]=prev;
  ((u32*)p)[3]=D_080E4F88;((i32*)p)[4]=func_080D07C4(0,(void*)0x080D7099);
  func_0800050C(1);return p;
 }

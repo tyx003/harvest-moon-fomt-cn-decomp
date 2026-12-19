@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 /* machine draft (m2c), tried by autopilot */
@@ -19,7 +20,7 @@ i32 func_080CFF38(void) {
     i32 var_r1;
 
     var_r1 = 0;
-    if (M2C_FIELD(*(void **)0x03000420, i32 *, 0x14) == 0) {
+    if (M2C_FIELD(*(void **)(MEM_IWRAM + 0x420), i32 *, 0x14) == 0) {
         var_r1 = 1;
     }
     return var_r1;

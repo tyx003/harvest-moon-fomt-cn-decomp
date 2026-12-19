@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 
 extern "C" i32 sub_08038380(void *);
 extern "C" void func_080A4244(void *, i32, void *);
@@ -83,7 +84,7 @@ extern "C" void func_08038344(u8 *holder, u8 *camera)
   u32 *vt;
   void *shadow;
   AnimFrame *fp;
-  renderer = (DrawFn385) 0x030004DC; actor = *((u8 **) holder);
+  renderer = (DrawFn385) (MEM_IWRAM + 0x4DC); actor = *((u8 **) holder);
   x = *((i16 *) (actor + 10));
   screenX = x - (*((i16 *) inline_fn(camera)));
   y = *((i16 *) (actor + 14));

@@ -4,6 +4,7 @@
 //       美版调用符号 -> 中文版地址（见文件内注释）、数据指针 0x080E5C44 -> 0x080E5038。
 
 #include "prelude.h"
+#include "gbaio.h"
 
 void *func_0803F478(void *arg0, i32 arg1);
 void *func_080D3884(u8 *p);
@@ -49,7 +50,7 @@ void *sub_080101B4(u8 *obj, u32 *arg1) {
         p += 0xC;
         i--;
     } while (i != -1);
-    *(u32 *)0x0300040C = (u32)obj;
+    *(u32 *)(MEM_IWRAM + 0x40C) = (u32)obj;
     if (*arg1 != 0)
         func_080D3C38b((u8 *)*arg1, 3);
     return obj;

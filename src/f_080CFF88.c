@@ -19,7 +19,7 @@ void func_080CFF88(void)
 
     result = 0;
     flags = REG_JOYCNT;
-    if (*(i32 *)((u8 *)*(void **)0x03000420 + 0x17C) == 0)
+    if (*(i32 *)((u8 *)*(void **)(MEM_IWRAM + 0x420) + 0x17C) == 0)
     {
         if (flags & 2)
         {
@@ -39,7 +39,7 @@ void func_080CFF88(void)
     }
     REG_JOYCNT = flags;
     {
-        void *base = *(void **)0x03000420;
+        void *base = *(void **)(MEM_IWRAM + 0x420);
         *(i32 *)((u8 *)base + 0xC) = 0;
         *(i32 *)((u8 *)base + 0x10) = 0;
     }

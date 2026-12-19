@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 /* machine draft (m2c), tried by autopilot */
@@ -16,5 +17,5 @@ typedef i32 M2C_UNK32;
 #endif
 
 i32 func_080CFF54(void) {
-    return M2C_FIELD(*(void **)0x03000420, i32 *, 0x18);
+    return M2C_FIELD(*(void **)(MEM_IWRAM + 0x420), i32 *, 0x18);
 }

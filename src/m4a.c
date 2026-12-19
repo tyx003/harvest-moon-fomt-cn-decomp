@@ -5,7 +5,7 @@
 
 #include "data/m4a_config.h"
 
-#define SOUND_INFO_PTR (*(struct SoundInfo **)0x3007FF0)
+#define SOUND_INFO_PTR (*(struct SoundInfo **)(MEM_IWRAM + 0x7FF0))
 
 #define MPLAY_JUMP_TABLE_FUNC(n) (*(gMPlayJumpTable + (n)))
 

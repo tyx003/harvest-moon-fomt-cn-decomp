@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 typedef struct { u32 f0 : 10; u32 f1 : 6; u32 f2 : 10; u32 f3 : 6; u32 f4 : 10; u32 f5 : 6; } AnimDesc0809;
 
 
@@ -120,16 +121,16 @@ u8 *func_08011630(u8 *arg0, i32 arg1, i32 arg2, i32 *arg3) {
     loc_d = zz;
     if ((u8)D_080006E4(arg1, &loc_d, arg2, 4) && (temp_r4 = loc_d) == 0x34F4) {
         if (!(u8)D_080006E4(arg1, (i32 *)arg0, arg2 + 4, temp_r4)) {
-            SetErrB116((u16 *)0x03000400, arg3);
+            SetErrB116((u16 *)(MEM_IWRAM + 0x400), arg3);
             return arg0;
         }
         {i32 off = arg2 + 0x34F8; loc_e = zz; if (!(u8)D_080006E4(arg1, &loc_e, off, 4)) {
-            SetErrC116((u16 *)0x03000400, arg3);
+            SetErrC116((u16 *)(MEM_IWRAM + 0x400), arg3);
             return arg0;
         }}
         if (D_08011568((i32 *)arg0, temp_r4) == loc_e)
             return arg0;
     }
-    SetErrA116((u16 *)0x03000400, arg3);
+    SetErrA116((u16 *)(MEM_IWRAM + 0x400), arg3);
     return arg0;
 }

@@ -4,6 +4,7 @@
 //       美版调用符号 -> 中文版地址（见文件内注释）、数据指针 0x080E5C44 -> 0x080E5038。
 
 #include "prelude.h"
+#include "gbaio.h"
 
 void *func_0803F478(void *arg0, i32 arg1);
 typedef struct { u8 f:2; u8 x:6; u8 y; u16 a:10; u8 b:6; u16 c:10; u8 d:6; u16 e:10; } Obj417C;
@@ -53,6 +54,6 @@ void *sub_0801027C(u8 *obj, i32 arg1, i32 arg2, i32 arg3, i32 arg4) {
         p += 0xC;
         i--;
     } while (i != -1);
-    *(u32 *)0x0300040C = (u32)obj;
+    *(u32 *)(MEM_IWRAM + 0x40C) = (u32)obj;
     return obj;
 }

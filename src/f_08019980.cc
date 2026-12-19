@@ -1,5 +1,6 @@
 // WCFLAGS: -fno-exceptions -fno-rtti -fvtable-thunks
 #include "prelude.h"
+#include "gbaio.h"
 
 extern "C" {
 void sub_0801E690(void *);
@@ -62,7 +63,7 @@ extern "C" void func_08019980(u8 *o, u16 *arg1, u8 flag) {
         it = (void **)(o + 8); end = (void **)(o + 0x198);
         if (it != end) do { void *p = *it; if (p) ((Fn)VT20(p, 20))(p); it++; } while (it != end);
     }
-    e0 = (Ent19C *)(*(u8 **)0x0300040C + 0x4DC);
+    e0 = (Ent19C *)(*(u8 **)(MEM_IWRAM + 0x40C) + 0x4DC);
 
     {
         u32 k = 0;

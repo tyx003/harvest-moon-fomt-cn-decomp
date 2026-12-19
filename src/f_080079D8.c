@@ -3,5 +3,6 @@
  * no return statement is intentional (it reproduces the US/ROM register
  * allocation); same pattern as US sub_080329F0 old_agbcc source. */
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
-u32 func_080079D8(void){ *(u32 *)(*(u32 *)0x03000408 + 0x924) += 1; }
+u32 func_080079D8(void){ *(u32 *)(*(u32 *)(MEM_IWRAM + 0x408) + 0x924) += 1; }

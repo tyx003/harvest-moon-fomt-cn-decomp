@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -42,7 +43,7 @@ return 0;
 void func_08032424(u8 *fx,u8 *camera) {
  DrawFn326 drawFn;
  RenderResult326 result; RenderResult326 *rp; ContextPair326 contexts; void *root; i32 drawX,drawY,depth; u8 *entity; u8 *part; i32 worldX,worldY,offsetX,offsetY; i32 palette; i32 drawn; ContextPair326 *cp,*cp2; i32 mode; i16 *offsets; u32 kind,raw,group,index;
- drawFn=(DrawFn326)0x030004DC;
+ drawFn=(DrawFn326)(MEM_IWRAM + 0x4DC);
  entity=*(u8**)fx; root=*(void**)entity;
  drawX=*(i16*)(entity+10)-*(i16*)(camera+12); drawY=*(i16*)(entity+14)-*(i16*)(camera+14); depth=0x8000-*(i16*)(entity+14);
  context326(&contexts,camera);cp=&contexts;

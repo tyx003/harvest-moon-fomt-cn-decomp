@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
@@ -112,7 +113,7 @@ static inline i32 vcoord(void *obj,u32 off) {
 }
 static inline void drawselected(u8 *root,u8 *sel,RenderArgs *args) {
  ContextPair326 pair; ContextPair326 *pp1, *pp2; i32 x,y; u8 *anim; DrawFn326 fn;
- fn=(DrawFn326)0x030004DC;do{do{do{context326(&pair,(u8*)args);}while(0);}while(0);}while(0);
+ fn=(DrawFn326)(MEM_IWRAM + 0x4DC);do{do{do{context326(&pair,(u8*)args);}while(0);}while(0);}while(0);
  x=vcoord(root,0x18);y=vcoord(root,0x1c);
  anim=F(sel,u8 *,0);
  if((i32)(-(u32)anim|(u32)anim)<0) {

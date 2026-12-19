@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 i32 func_0800E304(void *); u8 *func_080A40D0(u32);
@@ -9,12 +10,12 @@ static inline void FillLine(u16 *first, u16 *last, const u32 *value) { for (; fi
 static inline u8 **DstAA(u8 *o) { return (u8 **)(o + 28); }
 #define BLEND_ROWS(BASE, W, C) ({ u8 *base_ = (BASE); BlendWeight *w_ = (W); u32 color = (C); u32 last; BlendRowFn f; \
     FillLine(line_buf, line_buf + 16, &color); \
-    row_i = 0; dst_row = base_; f = (BlendRowFn)0x03000C2C; \
+    row_i = 0; dst_row = base_; f = (BlendRowFn)(MEM_IWRAM + 0xC2C); \
     do { f(dst_row, line_buf, dst_row, *(u32 *)w_); dst_row += 32; row_i++; last = 15; } while (row_i < last); })
 #define BLOCK_A(A, B, COL) { i32 off_ = block_index << 2; u8 *b_; u8 **dst; BlendWeight wt; BlendWeight *p; do{ b_ = obj + 28; }while(0); dst = (u8 **)(b_ + off_); p = &wt; {u32 a_ = A; p->a = a_;} {u32 b_ = B; p->b = b_;} BLEND_ROWS(*dst, p, COL); }
 #define BLEND_ROWS_B(BASE, W, C) ({ u8 *base_ = (BASE); BlendWeight *w_ = (W); u32 color = (C); u32 last; BlendRowFn f; \
     FillLine(line_buf, line_buf + 16, &color); \
-    row_i = 0; dst_row = base_; f = (BlendRowFn)0x03000C2C; \
+    row_i = 0; dst_row = base_; f = (BlendRowFn)(MEM_IWRAM + 0xC2C); \
     do { f(dst_row, line_buf, dst_row, *(u32 *)w_); dst_row += 32; row_i++; last = 15; } while (row_i < last); })
 #define BLOCK_B(A, B, COL) { i32 off_ = block_index << 2; u8 *b_; u8 **dst; u32 cc_; BlendWeight wt; BlendWeight *p; do{ b_ = obj + 28; }while(0); dst = (u8 **)(b_ + off_); p = &wt; {u32 a_ = A; p->a = a_;} {u32 b_ = B; p->b = b_; cc_=b_<<5;} BLEND_ROWS_B(*dst, p, cc_+35); }
 #define LASTAA 15

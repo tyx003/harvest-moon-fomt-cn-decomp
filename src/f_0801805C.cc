@@ -101,7 +101,7 @@ static inline void DrawAnimatedK(BlitFn*blit,u8*p,const DrawPair&pair,i32 x,i32 
 static inline void DrawAnimatedL(BlitFn*blit,u8*p,const DrawPair&pair,i32 x,i32 y,u32 alpha,i32 order){const Bundle&bundle=Arc(p)->GetBundle(FrameId(p));if(Render(blit,p,pair.batch,bundle,x,y,alpha,order)&&p[0x3c]){if(((u32)(u16)(u32)p)>>16){u32 t=*(u32*)p;func_080A437C(p,0,0);*(u32*)p=t;}func_080A4244(p,pair.uploads,&bundle.b);if(p[0x3d])func_080A437C(p,&bundle.c,1);else if(!p[0x3e]){func_080A437C(p,&bundle.c,1);p[0x3e]=1;}p[0x3c]=0;}}
 static inline void DrawStatic(BlitFn*blit,u8*p,const DrawPair&pair,i32 x,i32 y,u32 a,i32 order){u32 alpha=(a<<2)|a|(a<<4)|(a<<6);Bundle&bundle=Field(p,Bundle,0x28);if(((u32)(u16)(u32)p)>>16){u32 t=*(u32*)p;func_080A437C(p,*(Part**)blit,0);*(u32*)p=t;}if(Render(blit,p,pair.batch,bundle,x,y,alpha,order)&&p[0x48]){func_080A4244(p,pair.uploads,&bundle.b);func_080A437C(p,&bundle.c,1);p[0x48]=0;}}
 static inline void DrawStatic6(BlitFn*blit,u8*p,const DrawPair&pair,i32 x,i32 y,u32 a,i32 order){u32 alpha=(a<<2)|a|(a<<4)|(a<<6);Bundle&bundle=Field(p,Bundle,0x28);if(Render(blit,p,pair.batch,bundle,x,y,alpha,order)&&(({if(((u32)*(u16*)&bundle)>>16){*(i32*)((u8*)&bundle+(u32)blit)=x;}0;}),p[0x48])){func_080A4244(p,pair.uploads,&bundle.b);func_080A437C(p,&bundle.c,1);p[0x48]=0;}}
-#define BLIT ((BlitFn*)0x030004DC)
+#define BLIT ((BlitFn*)(MEM_IWRAM + 0x4DC))
 static inline u8*Ptr(u8**s){return *s;}
 static inline u8*Id(u8*s){return s;}
 #define DrawAnimatedAt(owner,offset,pair,worldX,worldY,alpha) DrawAnimated(BLIT,Ptr(&Field(owner,u8*,offset)),pair,(worldX)-SCENE->CamX(),(worldY)-SCENE->CamY(),alpha,0x1ffffff);
@@ -188,7 +188,7 @@ extern "C" void func_0801805C(u8*const owner,DrawInput*const input){
    u8*entry=owner+0x1084+i*12;
    if(((Obj*)(owner+0x1081+i*12))->Kind()==1){i32 worldX=Field(entry,u16,0)*8+8;i32 worldY=Field(entry,u16,2)*8+8;u8*p=Field(entry,u8*,4);i32 x=worldX-SceneValue(owner,0x18);i32 y=worldY-SceneValue(owner,0x1c);DrawAnimatedK(BLIT,p,pair,x,y,0xaa,0x8000-worldY);}
   }
-  u8*objs=*(u8**)0x0300040C;
+  u8*objs=*(u8**)(MEM_IWRAM + 0x40C);
   u32 n6=6;
   for(u32 i=0;i<n6;++i){
    Obj*entry=(Obj*)(objs+0x4dc+i*12);

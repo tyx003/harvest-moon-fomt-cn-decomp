@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();
@@ -315,7 +316,7 @@ u32 object = func_08009C44(W + 0x14);
 return object != 0 ? func_0809AC60(object) : 0;
 }
 case 0x191: {
-return F(*(i32 *)0x0300040C,u32*,0x368);
+return F(*(i32 *)(MEM_IWRAM + 0x40C),u32*,0x368);
 }
 case 0x46: {
 return func_0804524C(arg0,0x46,0x13,1,false);

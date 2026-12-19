@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct Block { u32 size; u32 used; struct Block *prev; struct Block *next; } Block;
@@ -12,7 +13,7 @@ void *func_080CFA7C(u32 n) {
     u32 rest;
 
     need = ((n + 3) >> 2) << 2;
-    for (b = *(Block **)0x03000418; b != 0; b = b->next) {
+    for (b = *(Block **)(MEM_IWRAM + 0x418); b != 0; b = b->next) {
         used = b->used;
         if (used == 0) {
             size = b->size;

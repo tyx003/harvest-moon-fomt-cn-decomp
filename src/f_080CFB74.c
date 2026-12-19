@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 i32 func_080D0340(void);
@@ -6,7 +7,7 @@ i32 func_080D0398(i32,i32);
 i32 func_080D042C(i32*);
 #define F(p,o) (*(i32*)((u8*)(p)+(o)))
 void func_080CFB74(void) {
- i32 cmd[8]; i32 z; void *p=*(void**)0x03000420;
+ i32 cmd[8]; i32 z; void *p=*(void**)(MEM_IWRAM + 0x420);
  z=F(p,0);
  if(z==0) {
  F(p,0)=1; F(p,0x14)=z; F(p,0x18)=z; F(p,0x1c)=z; F(p,0x20)=1;

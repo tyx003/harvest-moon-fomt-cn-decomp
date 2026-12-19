@@ -5,6 +5,7 @@
 // agbcc+agbcp、未用 this/args、GCSE 桶 bump ×32、预留 r0 式钉桩——均 r0 起点差 5B。
 // 注意：f4c 字段位于 +0x4C（RefCounted 用 pad[0x4C] 表达）。
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 #define EC
 
@@ -18,7 +19,7 @@ EC void func_0800717C(void)
     register RefCounted *h asm("r2");
     {
         register RefCounted **pp asm("r1");
-        pp = (RefCounted **)0x03000404;
+        pp = (RefCounted **)(MEM_IWRAM + 0x404);
         h = *pp;
     }
     {

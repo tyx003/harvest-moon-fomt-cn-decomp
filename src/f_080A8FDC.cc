@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 extern u8 D_080E4E68[];
@@ -34,9 +35,9 @@ struct Iterator95 {Node95*node;bool operator!=(const Iterator95&o)const{return n
 extern "C" {Iterator95 func_080AA948(void*);Iterator95 func_080AA954(void*);Node95*func_080E22C8(Node95*);}
 inline Iterator95&Iterator95::operator++(){node=func_080E22C8(node);return *this;}
 struct Blend95 {u8 a:5;u16 b:5;void Set(u8 x,u16 y){a=x;b=y;}};
-static inline void BlendRow95(void*a,const void*b,void*c,const Blend95&w){((void(*)(void*,const void*,void*,Blend95))0x03000C2C)(a,b,c,w);}
+static inline void BlendRow95(void*a,const void*b,void*c,const Blend95&w){((void(*)(void*,const void*,void*,Blend95))(MEM_IWRAM + 0xC2C))(a,b,c,w);}
 template<class T>static inline void Fill95(T*first,T*last,const u32&value){for(;first!=last;++first)*first=value;}
-static inline void BlendRows95(u8*base,const Blend95&w,u16*colors,u32 first,u32 last){u32 color=0x14A5;Fill95(colors,colors+16,color);u32 i=first;u8*row=base+i*32;void(*f)(void*,const void*,void*,u32)=(void(*)(void*,const void*,void*,u32))0x03000C2C;for(;i<last;row+=32,i++)f(row,colors,row,*(const u32*)&w);}
+static inline void BlendRows95(u8*base,const Blend95&w,u16*colors,u32 first,u32 last){u32 color=0x14A5;Fill95(colors,colors+16,color);u32 i=first;u8*row=base+i*32;void(*f)(void*,const void*,void*,u32)=(void(*)(void*,const void*,void*,u32))(MEM_IWRAM + 0xC2C);for(;i<last;row+=32,i++)f(row,colors,row,*(const u32*)&w);}
 typedef char ArchiveSize95[sizeof(Archive95)==48?1:-1];
 typedef char BundleSize95[sizeof(Bundle95)==32?1:-1];
 typedef char PartSize95[sizeof(Part95)==8?1:-1];

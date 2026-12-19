@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 
 /* 美版 AllocHandle（0x08007380, 114 B）；CN = US - 0xC。
  * 美版源码 src/AllocHandle.c 已是清洗过的版本，只改函数名。 */
@@ -29,7 +30,7 @@ u32 func_08007374(void) {
     u32 hi;
     u32 ret;
 
-    p = *((Pool **)0x03000404);
+    p = *((Pool **)(MEM_IWRAM + 0x404));
     t = p->freeList;
     n = t;
     if (t) {

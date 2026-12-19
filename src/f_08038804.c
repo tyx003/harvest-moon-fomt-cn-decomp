@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
 typedef struct{u32 w[8];}Frame;
@@ -58,7 +59,7 @@ for(i=0;i<5;i++){if(!hidden(g,i))anim(fn,g+4+i*0x40,tab[i].x-x,tab[i].y-y,0x8000
 static inline void rdpair(Pair*out,u8*v){i32 a,b;a=*(i32*)v;b=*(i32*)(v+8);out->q=a;out->c=b;}
 void func_08038804(u8*owner,u8*input){
 i32 x=*(i16*)(input+12),y=*(i16*)(input+14);
-Pair ctx;DrawFn38 fn=(DrawFn38)0x030004DC;u32 gh;u32 gv;
+Pair ctx;DrawFn38 fn=(DrawFn38)(MEM_IWRAM + 0x4DC);u32 gh;u32 gv;
 rdpair(&ctx,input);
 {u32 z=HZ(gh);if(z){owner=(gh+1)*((gh+2)*((gh+3)*(gh+4)));}}gv=HZ(x);if(*(u8**)(owner+20)){u8*g=*(u8**)(owner+20);Pair c2=ctx;u32 i;for(i=0;i<*(u32*)g;i++){u8*q=g+4+i*0x50;u8*o=(g+i*0x50)+4;item(fn,q,o,c2,x,y);gv=HZ(i);}}
 if(*(u8**)(owner+8))fixed(fn,*(u8**)(owner+8),ctx,x,y,gv);

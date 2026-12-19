@@ -29,7 +29,7 @@ void InterruptInit(void) asm("func_080004C4");
 void InterruptInit(void)
 {
     IrqDisableMask(0xFFFF);
-    *(u32 *)0x03007FFC = (u32)func_03000958;
+    *(u32 *)(MEM_IWRAM + 0x7FFC) = (u32)func_03000958;
 
     for (u32 i = 0; i <= 0xD; i++)
         IrqSetHandler(i, 0);
@@ -38,7 +38,7 @@ void InterruptInit(void)
 // 0x080004F4 —— 调 IWRAM 里的中断调度器（掩码在**高半字**）
 u16 IntrCallHigh(u32 mask)
 {
-    return ((u16 (*)(u32))0x03000A1C)(mask << 16);
+    return ((u16 (*)(u32))(MEM_IWRAM + 0xA1C))(mask << 16);
 }
 
 // 0x0800050C —— 确认（清除）中断标志，再走调度器
@@ -51,7 +51,7 @@ u16 IrqAcknowledge(u16 mask)
 // 0x08000528 —— 按掩码屏蔽中断（软复位前传 0xFFFF）
 u16 IrqDisableMask(u16 mask)
 {
-    return ((u16 (*)(u16))0x03000A1C)(mask);
+    return ((u16 (*)(u16))(MEM_IWRAM + 0xA1C))(mask);
 }
 
 u16 IrqSetHandler3(u32 a, u16 b)

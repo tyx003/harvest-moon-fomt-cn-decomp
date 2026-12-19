@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -69,7 +70,7 @@ void func_0802B2B0(u8 *a,u8 *b) {
  i32 x=*(i32*)(w+8); i32 sx=x>>16; i32 y0=*(i32*)(w+12); i32 y=y0; i32 sy=y>>16; DrawFn326 drawFn; i32 k8;
  RenderResult326 result; RenderResult326 *rp,*rq; ContextPair326 contexts; ContextPair326 *cq;
  i32 k,r,dx,dy,z,dy2,v,y2,ex,ey; u32 i; ContextPair326 *cp; u8 *p,*o,*part,*o2; u8 *e,*pt; DrawFn326 drawFn2;
- drawFn=(DrawFn326)0x030004DC; context326(&contexts,b);
+ drawFn=(DrawFn326)(MEM_IWRAM + 0x4DC); context326(&contexts,b);
  r=func_08032694(kind,sx,sy);a[139]=r;p=w+136;
  if(isone(p,0) && w[164]) {
  dx=((x+*(i32*)(p+4))>>16)-*(i16*)(b+12);y2=y+*(i32*)(p+8);dy=(y2>>16)-*(i16*)(b+14);z=0x8000-(y2>>16);
@@ -81,7 +82,7 @@ void func_0802B2B0(u8 *a,u8 *b) {
  result=frame326(a,180);rq=&result;
  if(draw326(drawFn,part,contexts.v[1],dx,dy2,v,z,rq))update326(part,cq,rq);
  }
- drawFn2=(DrawFn326)0x030004DC; k8=0x8000;for(i=0;i<6;i++) {
+ drawFn2=(DrawFn326)(MEM_IWRAM + 0x4DC); k8=0x8000;for(i=0;i<6;i++) {
  cp=&contexts;
  e=a+208+i*72;
  {i32 bx=*(i16*)(b+12),by=*(i16*)(b+14);

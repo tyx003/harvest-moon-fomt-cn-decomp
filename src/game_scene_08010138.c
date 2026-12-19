@@ -4,6 +4,7 @@
 //       美版调用符号 -> 中文版地址（见文件内注释）、数据指针 0x080E5C44 -> 0x080E5038。
 
 #include "prelude.h"
+#include "gbaio.h"
 
 /* machine draft (m2c), tried by autopilot */
 #ifndef M2C_DEFINES
@@ -28,7 +29,7 @@ void sub_0801016C(void *arg0, i32 arg1) {
     i32 temp_r0;
 
     M2C_FIELD(arg0, i32 *, 0) = 0x080E5038;
-    *(i32 *)0x0300040C = 0;
+    *(i32 *)(MEM_IWRAM + 0x40C) = 0;
     func_080D761C(arg0 + 0x378, 2);
     func_0803EB3C(arg0 + 8, 2);
     temp_r0 = M2C_FIELD(arg0, i32 *, 4);

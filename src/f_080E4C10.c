@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 extern u8 D_080E79AC[];
 extern u8 D_080E79C4[];
@@ -31,7 +32,7 @@ void func_080E4C10(void *arg0, i32 arg1) {
     func_08000528(4);
     func_080D07C4(2, M2C_FIELD(arg0, i32 *, 0x10));
     M2C_FIELD(arg0, i32 *, 0xC) = D_080E79C4;
-    *(i32 *)0x03000414 = M2C_FIELD(arg0, i32 *, 8);
+    *(i32 *)(MEM_IWRAM + 0x414) = M2C_FIELD(arg0, i32 *, 8);
     if (M2C_FIELD(arg0, u16 *, 4) != 0) {
         func_080004F4();
     }

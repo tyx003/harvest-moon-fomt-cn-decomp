@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -51,7 +52,7 @@ i32 worldY,mode,flags,drawn,tx,ty;
 u8 *seqdest;
 PosBF *pos;FrameBF*fr;
 u8 *obj;
-drawFn=(DrawFnBF)0x030004DC;base=*(BaseBF**)p;kind=base->kind;do{do{do{do{do{root=base->root;}while(0);}while(0);}while(0);}while(0);}while(0);do{do{do{do{do{do{old=p[0x44];}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);fx=base->x;tx=fx>>16;{i32 t=base->y;fy=t+HZ(t);ty=t>>16;}
+drawFn=(DrawFnBF)(MEM_IWRAM + 0x4DC);base=*(BaseBF**)p;kind=base->kind;do{do{do{do{do{root=base->root;}while(0);}while(0);}while(0);}while(0);}while(0);do{do{do{do{do{do{old=p[0x44];}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);fx=base->x;tx=fx>>16;{i32 t=base->y;fy=t+HZ(t);ty=t>>16;}
 do{pairBF(&pair,input);}while(0);
 seq=func_08032694(kind,tx,ty);
 do{seqdest=p+0x8b;}while(0);*seqdest=(u8)seq;
