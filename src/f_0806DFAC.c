@@ -61,9 +61,9 @@ void func_0806DFAC(u8 *obj)
     {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[13]=*t;}}
     {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[10]=*t;}}
     {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[11]=*t;}}
-    func_08008E6C(D_080F97D4, (void *)0x05000000, 32);
+    func_08008E6C(D_080F97D4, (void *)MEM_PALETTE, 32);
     {
-        vu16 *p = (vu16 *)0x05000040;
+        vu16 *p = (vu16 *)(MEM_PALETTE + 0x40);
         *p = 0x3E0;
         p++;
         *p = zero;
@@ -71,9 +71,9 @@ void func_0806DFAC(u8 *obj)
         *p = 0x4218;
     }
     handle = obj + 32;
-    *(vu16 *)(0x05000200 + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = 0x3E0;
-    *(vu16 *)(0x05000202 + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = zero;
-    *(vu16 *)(0x05000204 + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = 0x4218;
+    *(vu16 *)((MEM_PALETTE + 0x200) + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = 0x3E0;
+    *(vu16 *)((MEM_PALETTE + 0x202) + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = zero;
+    *(vu16 *)((MEM_PALETTE + 0x204) + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = 0x4218;
     i=0;
     ps = &f.size;
     bufp = (void *)((u8 *)f.buf + HZ((u32)dummy));

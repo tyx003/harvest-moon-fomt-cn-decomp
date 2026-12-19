@@ -75,7 +75,7 @@ void func_080CAE4C(u8 *panel,i32 slot,i32 gfx,i32 pal,u32 count){
  func_08008F14(&entry,gfx,(slot<<7)+(MEM_VRAM + 0x680),0x80);
  insertCS(queue,&entry);}
  {VecCS *queue=CF(panel,VecCS*,0x278);
- func_08008F14(&entry,pal,(slot<<5)+0x05000060,0x20);
+ func_08008F14(&entry,pal,(slot<<5)+(MEM_PALETTE + 0x60),0x20);
  insertCS(queue,&entry);}
 
  pos=D_08118A48[slot];

@@ -76,12 +76,12 @@ void func_080C1100(u8 *p) {
  TmpU blk;
  Size size1,size2;
  i32 i,j,k;
- func_08008E6C(*(i32*)0x080F97D4,0x05000360,32);
+ func_08008E6C(*(i32*)0x080F97D4,(MEM_PALETTE + 0x360),32);
  func_080C0EF4(p);
- {vu16 *q=(vu16*)0x0500024A;do{*q=*(u16*)0x05000362;}while(0);q++;do{*q=*(u16*)0x05000364;}while(0);q++;do{*q=31;}while(0);q++;do{*q=0x675e;}while(0);}
+ {vu16 *q=(vu16*)(MEM_PALETTE + 0x24A);do{*q=*(u16*)(MEM_PALETTE + 0x362);}while(0);q++;do{*q=*(u16*)(MEM_PALETTE + 0x364);}while(0);q++;do{*q=31;}while(0);q++;do{*q=0x675e;}while(0);}
  func_08008EC0(0,(i32)(p+0x548),8);
  func_0804E98C(p[0x97b],buf,0);
- {vu16 *q=(vu16*)0x05000240;do{*q=0x3e0;}while(0);q++;do{*q=0x303;}while(0);q++;do{*q=0x4f15;}while(0);q++;do{*q=0x7fff;}while(0);q++;do{*q=0x52f8;}while(0);}
+ {vu16 *q=(vu16*)(MEM_PALETTE + 0x240);do{*q=0x3e0;}while(0);q++;do{*q=0x303;}while(0);q++;do{*q=0x4f15;}while(0);q++;do{*q=0x7fff;}while(0);q++;do{*q=0x52f8;}while(0);}
  {u8 *tiles;i32 one;
  sub_0804E7B4(*(u32*)mkSize(&size1,4,2),p+12,0);tiles=p+12;
  one=1;
@@ -95,20 +95,20 @@ void func_080C1100(u8 *p) {
  SB(0x554)->a=64;SB(0x554)->b=64;
  {Rec *r=SB(0x554);u8 *sl=p+0x844;r->d=TILE(sl);}
  SB(0x554)->c=3;SB(0x554)->j=1;
- UP1(0x550,0x558,0x560,0x844,0x568,0x05000260)
+ UP1(0x550,0x558,0x560,0x844,0x568,(MEM_PALETTE + 0x260))
  /* R2 */
  OWNA(0x578,0x528);OWNR(0x57c);
  func_0805E5A4(SA(0x578),0);
  SB(0x57c)->a=192;SB(0x57c)->b=0;
  {Rec *r=SB(0x57c);u8 *sl=p+0x864;r->d=TILE(sl);}
  SB(0x57c)->c=7;SB(0x57c)->e=1;SB(0x57c)->j=1;
- UP(0x578,0x580,0x588,0x864,0x590,0x050002e0)
+ UP(0x578,0x580,0x588,0x864,0x590,(MEM_PALETTE + 0x2E0))
  /* R3 */
  OWNA(0x728,0x538);OWNR(0x72c);
  func_0805E5A4(SA(0x728),6);
  {Rec *r=SB(0x72c);u8 *sl=p+0x86c;r->d=TILE(sl);}
  SB(0x72c)->c=8;SB(0x72c)->j=1;
- UP(0x728,0x730,0x738,0x86c,0x740,0x05000300)
+ UP(0x728,0x730,0x738,0x86c,0x740,(MEM_PALETTE + 0x300))
  /* R4a */
  {Rec *rec;u8 *sl;
  OWNA(0x5a0,0x52c);
@@ -122,7 +122,7 @@ void func_080C1100(u8 *p) {
  func_0805E5A4(SA(0x5c8),0x91a);
  {Rec *r=SB(0x5cc);u8 *sl=p+0x884;r->d=TILE(sl);}
  SB(0x5cc)->c=10;SB(0x5cc)->e=1;SB(0x5cc)->j=1;
- UP(0x5c8,0x5d0,0x5d8,0x884,0x5e0,0x05000340)
+ UP(0x5c8,0x5d0,0x5d8,0x884,0x5e0,(MEM_PALETTE + 0x340))
  /* R5a */
  OWNA(0x5f0,0x52c);OWNR(0x5f4);
  func_0805E5A4(SA(0x5f0),CF(p,i32,0x980)*84+0x42c);
@@ -141,7 +141,7 @@ void func_080C1100(u8 *p) {
    {Rec *r=*Slot(p,k,0x6a4);u8 *sl=p+0x854;r->d=TILE(sl);}
    (*Slot(p,k,0x6a4))->c=5;(*Slot(p,k,0x6a4))->e=1;(*Slot(p,k,0x6a4))->j=1;
   }
-  UPL(0x6a0,0x708,0x710,0x854,0x718,0x050002a0)
+  UPL(0x6a0,0x708,0x710,0x854,0x718,(MEM_PALETTE + 0x2A0))
  }
  }
  /* R6 */
@@ -156,7 +156,7 @@ void func_080C1100(u8 *p) {
    {Rec *r=*Slot(p,k,0x61c);u8 *sl=p+0x85c;r->d=TILE(sl);}
    (*Slot(p,k,0x61c))->c=6;(*Slot(p,k,0x61c))->e=1;(*Slot(p,k,0x61c))->j=1;
   }
-  UPL(0x618,0x680,0x688,0x85c,0x690,0x050002c0)
+  UPL(0x618,0x680,0x688,0x85c,0x690,(MEM_PALETTE + 0x2C0))
  }
  }
  i=1;i=2;i=3;i=4;i=5;i=6;i=7;i=8;i=9;i=10;i=11;i=12;i=13;i=14;i=15;i=16;i=17;i=18;i=19;i=20;i=21;i=22;i=23;i=24;i=25;i=26;i=27;i=28;i=29;i=30;i=31;i=32;i=33;i=34;i=35;i=36;i=37;i=38;i=39;i=40;i=41;i=42;i=43;i=44;i=45;i=46;i=47;i=48;i=49;i=50;i=51;i=52;i=53;i=54;i=55;i=56;i=57;i=58;i=59;i=60;i=61;i=62;i=63;i=64;i=65;i=66;i=67;i=68;i=69;i=70;i=71;i=72;i=73;i=74;i=75;i=76;i=77;i=78;i=79;i=80;i=81;i=82;i=83;i=84;i=85;i=86;i=87;i=88;i=89;i=90;i=91;i=92;i=93;i=94;i=95;i=96;i=97;i=98;i=99;i=100;i=101;i=102;i=103;i=104;i=105;i=106;i=107;i=108;i=109;i=110;

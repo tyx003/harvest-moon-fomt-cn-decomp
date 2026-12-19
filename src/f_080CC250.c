@@ -166,7 +166,7 @@ void func_080CC250(u8 *renderer, i32 entryIndex, i32 tileSource, i32 paletteSour
   QueueTransfer(queue, &transfer);
   queue = *((TransferQueue **) (renderer + 0x278));
   queueCopy = queue;
-  func_08008F14(&transfer, paletteSource, (paletteSlot << 5) + 0x05000200, 32);
+  func_08008F14(&transfer, paletteSource, (paletteSlot << 5) + (MEM_PALETTE + 0x200), 32);
   QueueTransfer(queueCopy, &transfer);
   positionBytes = (u8 *) (&tilePosition);
   func_080CA670(renderer, TilemapAddress(positionBytes, (MEM_VRAM + 0xF080)), 84, 2, 1, 0, 32);

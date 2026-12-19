@@ -31,7 +31,7 @@ static inline u32 ChunkSizeA2(ChunkA2 *p){return p->p?p->n:0;}
 #define ChunkPtrA2(q) ((q)->p)
 static inline i32 palget(u8 *a){return func_080074C8(a,HandleA2(a));}
 static inline u32 tileget(u8 *a){return func_08007D54(a,HandleA2(a));}
-#define PAL(ch,k) func_08008E6C(ChunkPtrA2(ch),(void*)(0x05000200+(palget(o+(k))<<5)),ChunkSizeA2(ch))
+#define PAL(ch,k) func_08008E6C(ChunkPtrA2(ch),(void*)((MEM_PALETTE + 0x200)+(palget(o+(k))<<5)),ChunkSizeA2(ch))
 #define TILE(ch,k,b,n) func_08008E6C(ChunkPtrA2(ch),(void*)((b)+((tileget(o+(k))+(n))<<5)),ChunkSizeA2(ch))
 #define HZ(x) ((u32)(x)>>16>>16)
 #define TILEH(ch,k,b,n,h) func_08008E6C(ChunkPtrA2(ch),(void*)((b)+((tileget(o+HZ(h)+(k))+(n))<<5)),ChunkSizeA2(ch))
@@ -57,7 +57,7 @@ void func_080A25DC(u8 *o) {
     func_080D07E4((void *)0x084D5458,(void *)(MEM_VRAM + 0xE800));
     func_080D07E4((void *)0x084D5508,(void *)(MEM_VRAM + 0xF000));
     func_080D07E4((void *)0x084D556C,(void *)MEM_VRAM);
-    func_08008E6C((void *)0x084D5808,(void *)0x05000000,0x200);
+    func_08008E6C((void *)0x084D5808,(void *)MEM_PALETTE,0x200);
     { i16 *q=(i16 *)func_08008920((i32 *)o); scratch=0x1E40; fill=0; *(i16 *)q=0x1E40; }
     { i16 *q=(i16 *)func_08008920((i32 *)o); scratch=0x1C43; *(i16 *)((u8 *)q+0xE)=0x1C43; }
     { i16 *q=(i16 *)func_08008920((i32 *)o); scratch=0x1D41; *(i16 *)((u8 *)q+0xC)=0x1D41; }

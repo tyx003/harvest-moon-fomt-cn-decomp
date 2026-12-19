@@ -52,7 +52,7 @@ void func_0805A850(void *arg0) {
     func_080D07E4((void *)0x084B5354, (u8 *)arg0 + 0xACA);
     func_080D07E4((void *)0x084B5D64, (u8 *)arg0 + 0xBCA);
     func_080D07E4((void *)0x084B5384, (void *)MEM_VRAM);
-    func_08008E6C((void *)0x084B5C04, (void *)0x05000000, 0x200);
+    func_08008E6C((void *)0x084B5C04, (void *)MEM_PALETTE, 0x200);
     /* DISPCNT, then BG3CNT/BG2CNT/BG1CNT (map bases E800/D800/C800) */
     ((i16 *)func_08008920(arg0))[0] = (shadow = 0x1E40);
     ((i16 *)func_08008920(arg0))[7] = (shadow = 0x5943);

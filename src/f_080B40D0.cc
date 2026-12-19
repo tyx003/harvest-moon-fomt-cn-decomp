@@ -165,7 +165,7 @@ struct Owners{LockA a;LockB b;};static inline void NewDialog(u8*self);static inl
 struct PalHandle17{void*owner;u32 id;i32 Value(){return func_080074C8(this,id);}};
 #define PaletteValue(self) (F(self,PalHandle17,0x71C).Value())
 #define TileUpload(self,part,tile) {Vec*_q=C17::func_08008918(self);const void*_d=F(self,Part17,part).address;u32 _c=F(self,Part17,part).Size();{Vec*_v=_q;_q=0;Upload17(_v,Elem((i32)_d,(MEM_VRAM + 0x10000)+(tile)*32,_c));}}
-#define PaletteUpload(self,part) {const void*_d;Vec*_q=C17::func_08008918(self);_d=F(self,Part17,part).address;i32 _pl=PaletteValue(self);u32 _c=F(self+((u16)(u32)_pl>>16),Part17,part).Size();{Vec*_v=_q;_q=0;Upload17(_v,Elem((i32)_d,0x05000200+(u32)_pl*32,_c));}}
+#define PaletteUpload(self,part) {const void*_d;Vec*_q=C17::func_08008918(self);_d=F(self,Part17,part).address;i32 _pl=PaletteValue(self);u32 _c=F(self+((u16)(u32)_pl>>16),Part17,part).Size();{Vec*_v=_q;_q=0;Upload17(_v,Elem((i32)_d,(MEM_PALETTE + 0x200)+(u32)_pl*32,_c));}}
 #define DrawPart(self,part,panel) {void*_r=func_08008928(self);const void*_d=F(self,Part17,part).address;u16 _c=F(self,Part17,part).Size();func_0805E6E0(_r,_d,_c,F(self,Panel17*,panel));}
 #define Position(self,i) {F(self,Panel17*,0x924+(i)*4)->x=(F(self,u16,0x8A+(i)*64)>>8)-9;F(self,Panel17*,0x924+(i)*4)->y=(F(self,u16,0x8C+(i)*64)>>8)-32;}
 #define DrawPartZ(self,part,panel) {void*renderer=func_08008928(self);const void*data=F(self+((u16)(u32)renderer>>16),Part17,part).address;u16 count=F(self,Part17,part).Size();func_0805E6E0(renderer,data,count,F(self,Panel17*,panel));}

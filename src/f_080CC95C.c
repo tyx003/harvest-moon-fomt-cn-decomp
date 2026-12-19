@@ -89,7 +89,7 @@ void func_080CC95C(u8 *renderer,i32 unusedTile,i32 unusedPalette,u32 quantity)
  QueueTransfer(queue,&transfer);
  handleSlot=renderer+0x280;sourceAddress=*(i32*)(handleSlot+8);
  queue=*(TransferQueue**)(renderer+0x278);
- func_08008F14(&transfer,sourceAddress,(paletteSlot<<5)+0x05000200,0x20);
+ func_08008F14(&transfer,sourceAddress,(paletteSlot<<5)+(MEM_PALETTE + 0x200),0x20);
  QueueTransfer(queue,&transfer);
  position=OffsetTileColumn((TilePositionBits*)D_08118A44);
  func_080CA670(renderer,TilemapAddress(&position,(u8*)(MEM_VRAM + 0xF080)),0x54,2,1,0,32);

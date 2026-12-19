@@ -74,7 +74,7 @@ entryState=renderer+0x280;func_080CA5B0(entryState);
 sourceAddress=*(i32*)(entryState+4);queue=*(TransferQueue**)(renderer+0x278);
 InitTransfer(&transfer,sourceAddress,(MEM_VRAM + 0x600),128);QueueTransfer(queue,&transfer);
 sourceAddress=GetPaletteSource(renderer+0x280);queue=*(TransferQueue**)(renderer+0x278);
-InitTransfer(&transfer,sourceAddress,0x05000040,32);QueueTransfer(queue,&transfer);
+InitTransfer(&transfer,sourceAddress,(MEM_PALETTE + 0x40),32);QueueTransfer(queue,&transfer);
 tilePosition=D_08118A44;positionBytes=(u8*)&tilePosition;
 { i32 rowOffset2,columnOffset2; rowOffset2=positionBytes[1]*64;columnOffset2=positionBytes[0]*2;columnOffset2+=(MEM_VRAM + 0xF000);rowOffset2+=columnOffset2;func_080CA670(renderer,rowOffset2,48,2,2,2,32); }
 { i32 rowOffset2,columnOffset2; rowOffset2=positionBytes[1]*64;columnOffset2=positionBytes[0]*2;columnOffset2+=(MEM_VRAM + 0xF080);rowOffset2+=columnOffset2;func_080CA670(renderer,rowOffset2,84,2,1,0,32); }

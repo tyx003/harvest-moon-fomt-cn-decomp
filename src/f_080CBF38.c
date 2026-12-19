@@ -180,7 +180,7 @@ void func_080CBF38(u8 *renderer, i32 entryIndex, i32 resourceTable, u16 itemId, 
   dmaSource=record[2];
   queue = *((TransferQueue **) (renderer + 0x278));
   queue2 = queue;
-  Make(&transfer, dmaSource, (paletteSlot << 5) + 0x05000200, 32);
+  Make(&transfer, dmaSource, (paletteSlot << 5) + (MEM_PALETTE + 0x200), 32);
   {DmaTransfer *cp = &transfer; QueueTransfer(queue2, cp);}
   positionBytes = (u8 *) (&slotPosition);
   func_080CA670(renderer, TilemapAddress(positionBytes, (MEM_VRAM + 0xF080)), 84, 2, 1, 0, 32);

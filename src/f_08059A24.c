@@ -52,7 +52,7 @@ void func_08059A24(u8 *o) {
  InitChunk59(&frame.c[3]);
  GetFrame59((Frame59*)&temp,o+0x358);func_080D314C(&temp,&temp,32); frame=temp.f;
  GetFrame59((Frame59*)&temp,o+0x358);func_080D314C(&temp,&temp,32); frame=temp.f;
- func_08008E6C((i32)ChunkPtr59(&frame.c[2]),(0x05000200+(func_080074C8((i32)(o+0x608),Handle59(o+0x608))<<5)),ChunkSize59(&frame.c[2]));
+ func_08008E6C((i32)ChunkPtr59(&frame.c[2]),((MEM_PALETTE + 0x200)+(func_080074C8((i32)(o+0x608),Handle59(o+0x608))<<5)),ChunkSize59(&frame.c[2]));
  base=0;
  for(i=0;i<4;i++){
  func_0805E5A4(o+0x358,i);
@@ -70,11 +70,11 @@ void func_08059A24(u8 *o) {
  REG59(28,zero);REG59(30,zero);
  func_080510AC((void*)(MEM_VRAM + 0xE800),0,0,32,3,0,0);
  REG59(24,zero);REG59(26,zero);REG59(20,zero);REG59(22,zero);
- func_08008E6C((i32)D_080F97D4,0x05000000,32);
- *(u16*)0x05000040=0x3e0;*(u16*)0x05000042=0;*(u16*)0x05000044=0x4218;
- *(u16*)(0x05000200+(func_080074C8((i32)(o+0x618),Handle59(o+0x618))<<5))=0x3e0;
- *(u16*)(0x05000202+(func_080074C8((i32)(o+0x618),Handle59(o+0x618))<<5))=0;
- *(u16*)(0x05000204+(func_080074C8((i32)(o+0x618),Handle59(o+0x618))<<5))=0x4218;
+ func_08008E6C((i32)D_080F97D4,MEM_PALETTE,32);
+ *(u16*)(MEM_PALETTE + 0x40)=0x3e0;*(u16*)(MEM_PALETTE + 0x42)=0;*(u16*)(MEM_PALETTE + 0x44)=0x4218;
+ *(u16*)((MEM_PALETTE + 0x200)+(func_080074C8((i32)(o+0x618),Handle59(o+0x618))<<5))=0x3e0;
+ *(u16*)((MEM_PALETTE + 0x202)+(func_080074C8((i32)(o+0x618),Handle59(o+0x618))<<5))=0;
+ *(u16*)((MEM_PALETTE + 0x204)+(func_080074C8((i32)(o+0x618),Handle59(o+0x618))<<5))=0x4218;
  {u32 z,one,two; u16 *pp; j=(u32)pair; j=0; z=0; one=1; two=2; pp=pair;
  top: do{
   u32 glyph=D_080FA712[j];

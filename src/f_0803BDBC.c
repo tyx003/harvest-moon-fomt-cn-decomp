@@ -52,7 +52,7 @@ static inline void UploadPal(u8 *base, void *queue) {
     frame = GetFrame((Anim *)(p + 0x20), p);
     src = frame.p2.addr; addr = PAL(base);
     size = PartSize(&frame.p2);
-    {Xfer *xx = (Xfer *)(base + 56); SetXfer(xx, src, (addr << 5) + 0x05000200, size);
+    {Xfer *xx = (Xfer *)(base + 56); SetXfer(xx, src, (addr << 5) + (MEM_PALETTE + 0x200), size);
     Submit(queue, xx);}
 }
 i32 func_0803BDBC(u8 *obj, u8 *input, u8 *out, i32 arg3, void *queue, i32 arg5, i32 sound) {

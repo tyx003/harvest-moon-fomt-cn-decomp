@@ -125,7 +125,7 @@ void func_08099120(u8 *ui)
   GetFrame(&assetsCopy, ui + 456, ui, 460);
   func_080D314C(&assetsCopy, &assetsCopy, 32);
   assets = assetsCopy;
-  func_08008E6C(AssetPointer(&assets.p[2]), 0x05000200 + (Hdl98(ui + 744) << 5), AssetSize(&assets.p[2]));
+  func_08008E6C(AssetPointer(&assets.p[2]), (MEM_PALETTE + 0x200) + (Hdl98(ui + 744) << 5), AssetSize(&assets.p[2]));
   vtable = *((void ***) (ui + 248));
   lookup = ((UiAssetLookup (*)(void *, u32)) vtable[3])(ui + 248, 1);
   {
@@ -135,10 +135,10 @@ void func_08099120(u8 *ui)
   }
   func_080D314C(&assetsCopy, &assetsCopy, 32);
   assets = assetsCopy;
-  func_08008E6C(AssetPointer(&assets.p[2]), 0x05000200 + (Hdl98(ui + 800) << 5), AssetSize(&assets.p[2]));
+  func_08008E6C(AssetPointer(&assets.p[2]), (MEM_PALETTE + 0x200) + (Hdl98(ui + 800) << 5), AssetSize(&assets.p[2]));
   func_0805E4D4(&assetsCopy, ui + 200, 0);
   assets = assetsCopy;
-  func_08008E6C(AssetPointer(&assets.p[2]), 0x05000200 + (Hdl98(ui + 760) << 5), AssetSize(&assets.p[2]));
+  func_08008E6C(AssetPointer(&assets.p[2]), (MEM_PALETTE + 0x200) + (Hdl98(ui + 760) << 5), AssetSize(&assets.p[2]));
   func_08008E6C(AssetPointer(&assets.p[1]), (MEM_VRAM + 0x10000) + (Res98(ui + 752) << 5), AssetSize(&assets.p[1]));
   func_08008EC0(0, (MEM_VRAM + 0x10000) + (Res98(ui + 768) << 5), 0x700);
   for (j = 0; j <= 10; j++)
@@ -158,9 +158,9 @@ void func_08099120(u8 *ui)
     }
   }
   h = ui + 776;
-  *(u16 *)(0x05000200 + (Hdl98(h) << 5)) = 0x3e0;
-  *(u16 *)(0x05000202 + (Hdl98(h) << 5)) = 0;
-  *(u16 *)(0x05000204 + (Hdl98(h) << 5)) = 0x4218;
+  *(u16 *)((MEM_PALETTE + 0x200) + (Hdl98(h) << 5)) = 0x3e0;
+  *(u16 *)((MEM_PALETTE + 0x202) + (Hdl98(h) << 5)) = 0;
+  *(u16 *)((MEM_PALETTE + 0x204) + (Hdl98(h) << 5)) = 0x4218;
   func_08008EC0(0x30003, (u32)(ui + 0x2bd0), 768);
   {
   i32 i = 0;

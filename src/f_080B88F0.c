@@ -194,7 +194,7 @@ void func_080B88F0(Obj *o, u8 idx, i32 tile)
             void *p2 = frame.r[2].p;
             i32 idx2 = GetHandleIdx(o, idx);
             u32 sz2 = ResSize(&frame.r[2]);
-            PushDma(v2 + HZ(p2), &e, p2, idx2, 0x05000200, sz2);
+            PushDma(v2 + HZ(p2), &e, p2, idx2, (MEM_PALETTE + 0x200), sz2);
         }
         o->items[idx].flag = 0;
     }

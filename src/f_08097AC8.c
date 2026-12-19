@@ -34,7 +34,7 @@ static inline u16 ASz(E8 *e){return e->p?e->n:0;}
 #define CPF(e, base, slot) { E8 *e_ = (e); void *s_ = e_->p; func_08008E6C((i32)s_, (base) + ((slot) << 5), ASz(e_)); }
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
 static inline u32 Res98(u8 *p){return func_08007D54((i32)p,*(u32*)(p+4));}
-static inline void CopyEntry(E8 *e,u8 *handle,i32 mode){i32 src,dst,n;src=(i32)e->p;if(mode)dst=(func_08007D54((i32)handle,*(u32*)(handle+4))<<5)+(MEM_VRAM + 0x10000);else dst=(func_080074C8((i32)handle,*(u32*)(handle+4))<<5)+0x05000200;n=e->p?e->n:0;func_08008E6C(src,dst,n);}
+static inline void CopyEntry(E8 *e,u8 *handle,i32 mode){i32 src,dst,n;src=(i32)e->p;if(mode)dst=(func_08007D54((i32)handle,*(u32*)(handle+4))<<5)+(MEM_VRAM + 0x10000);else dst=(func_080074C8((i32)handle,*(u32*)(handle+4))<<5)+(MEM_PALETTE + 0x200);n=e->p?e->n:0;func_08008E6C(src,dst,n);}
 void func_08097AC8(u8 *o0)
 {
     S32b *ap; E8 *ep;
@@ -58,10 +58,10 @@ void func_08097AC8(u8 *o0)
     func_08008E6C(*(i32 *)0x080F97CC, MEM_VRAM, *(i32 *)0x080F97D0);
     func_08008EC0(0x30003, (MEM_VRAM + 0xE000), 0x800);
     func_080510AC((u16 *)(MEM_VRAM + 0xF800),z,z,0x20,3,z,z);
-    func_08008E6C(*(i32 *)0x080F97D4, 0x05000000, 0x20);
-    *(u16 *)0x05000040 = 0x3E0;
-    *(u16 *)0x05000042 = z;
-    *(u16 *)0x05000044 = 0x4218;
+    func_08008E6C(*(i32 *)0x080F97D4, MEM_PALETTE, 0x20);
+    *(u16 *)(MEM_PALETTE + 0x40) = 0x3E0;
+    *(u16 *)(MEM_PALETTE + 0x42) = z;
+    *(u16 *)(MEM_PALETTE + 0x44) = 0x4218;
     { u32 kk; kk = 0x15C;
     func_08008EC0(-1, (i32)(o + 0x2BD0), 0x800);
     { u16 tt = 0x2100;
@@ -81,10 +81,10 @@ void func_08097AC8(u8 *o0)
     bp = &b;
     func_080D314C(bp, bp, 0x20);
     a = b.s;
-    CPE(&a.e[2], 0x05000200, Hdl98(o + 0x2E8));
+    CPE(&a.e[2], (MEM_PALETTE + 0x200), Hdl98(o + 0x2E8));
     func_0805E4D4(bp, o + 0xC8, 0);
     a = b.s;
-    CPE(&a.e[2], 0x05000200, Hdl98(o + 0x2F8));
+    CPE(&a.e[2], (MEM_PALETTE + 0x200), Hdl98(o + 0x2F8));
     CPE(&a.e[1], (MEM_VRAM + 0x10000), Res98(o + 0x2F0));
     func_08008EC0(0, (MEM_VRAM + 0x10000) + (Res98(o + 0x300) << 5), 0x700);
     k = 0;
@@ -98,7 +98,7 @@ void func_08097AC8(u8 *o0)
             func_08008E6C((i32)tmp, (MEM_VRAM + 0x10000) + ((Res98(o + 0x300) + k * 4 + HZ(two + k)) << 5), 0x80);
         } }
     }
-    handle=o+0x308;*(u16 *)(0x05000200 + (func_080074C8((i32)handle, *(u32 *)(handle+4)) << 5)) = 0x3E0;
-    *(u16 *)(0x05000202 + (func_080074C8((i32)handle, *(u32 *)(handle+4)) << 5)) = 0;
-    *(u16 *)(0x05000204 + (func_080074C8((i32)handle, *(u32 *)(handle+4)) << 5)) = 0x4218;
+    handle=o+0x308;*(u16 *)((MEM_PALETTE + 0x200) + (func_080074C8((i32)handle, *(u32 *)(handle+4)) << 5)) = 0x3E0;
+    *(u16 *)((MEM_PALETTE + 0x202) + (func_080074C8((i32)handle, *(u32 *)(handle+4)) << 5)) = 0;
+    *(u16 *)((MEM_PALETTE + 0x204) + (func_080074C8((i32)handle, *(u32 *)(handle+4)) << 5)) = 0x4218;
 }}

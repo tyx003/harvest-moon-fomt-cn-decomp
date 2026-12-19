@@ -32,10 +32,10 @@ static inline u32 ChunkSize5B(Chunk5B *p){return p->p?p->n:0;}
 #define ChunkPtr5B(q) ((q)->p)
 static inline i32 palget(u8 *a){return func_080074C8(a,Handle5B(a));}
 static inline i32 tileget(u8 *a){return func_08007D54(a,Handle5B(a));}
-#define PAL(ch,k) func_08008E6C(ChunkPtr5B(ch),(void*)(0x05000200+(palget(o+(k))<<5)),ChunkSize5B(ch))
+#define PAL(ch,k) func_08008E6C(ChunkPtr5B(ch),(void*)((MEM_PALETTE + 0x200)+(palget(o+(k))<<5)),ChunkSize5B(ch))
 #define TILE(ch,k,b,n) func_08008E6C(ChunkPtr5B(ch),(void*)((b)+((tileget(o+(k))+(n))<<5)),ChunkSize5B(ch))
-#define PAL2(k) { u8 *d; d=ChunkPtr5B(&frame.c[2]); func_08008E6C(d,(void*)(0x05000200+(palget(o+(k))<<5)),ChunkSize5B(&frame.c[2])>>1); \
- d=(u8*)ChunkPtr5B(&frame.c[2])+(ChunkSize5B(&frame.c[2])>>1); func_08008E6C(d,(void*)(0x05000200+(palget(o+(k)+8)<<5)),ChunkSize5B(&frame.c[2])>>1); }
+#define PAL2(k) { u8 *d; d=ChunkPtr5B(&frame.c[2]); func_08008E6C(d,(void*)((MEM_PALETTE + 0x200)+(palget(o+(k))<<5)),ChunkSize5B(&frame.c[2])>>1); \
+ d=(u8*)ChunkPtr5B(&frame.c[2])+(ChunkSize5B(&frame.c[2])>>1); func_08008E6C(d,(void*)((MEM_PALETTE + 0x200)+(palget(o+(k)+8)<<5)),ChunkSize5B(&frame.c[2])>>1); }
 #define HZ(x) ((u32)(x)>>16>>16)
 #define TILEH(ch,k,b,n,h) func_08008E6C(ChunkPtr5B(ch),(void*)((b)+((tileget(o+HZ(h)+(k))+(n))<<5)),ChunkSize5B(ch))
 static inline u32 B5B(u8*p){return *p;}

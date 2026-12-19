@@ -39,13 +39,13 @@ i32 i,j,q,r;
 u16 tile;
 if(mode==0){
 func_0805E4D4(&res,obj+0x170,0);
-{Blob59 *bp=&res.pal; void *pp; do{pp=bp->p;}while(0); func_08008E6C(pp,(void*)(0x05000200+(Pal59((Handle59*)(obj+0x648))<<5)),Len59(bp));}
+{Blob59 *bp=&res.pal; void *pp; do{pp=bp->p;}while(0); func_08008E6C(pp,(void*)((MEM_PALETTE + 0x200)+(Pal59((Handle59*)(obj+0x648))<<5)),Len59(bp));}
 func_08008E6C(BlobPtr59(&res.tiles)->p,(void*)((MEM_VRAM + 0x10000)+(Tile59((Handle59*)(obj+0x640))<<5)),Len59(&res.tiles));
 func_08008E6C(D_084D8F38,(void*)((MEM_VRAM + 0x10A00)+(Tile59((Handle59*)(obj+0x610))<<5)),0x80);
-func_08008E6C(D_084D8FB8,(void*)(0x05000200+(Pal59((Handle59*)(obj+0x620))<<5)),0x20);
+func_08008E6C(D_084D8FB8,(void*)((MEM_PALETTE + 0x200)+(Pal59((Handle59*)(obj+0x620))<<5)),0x20);
 }else{
 func_08008E6C(D_084D7918,(void*)((MEM_VRAM + 0x10A00)+(Tile59((Handle59*)(obj+0x610))<<5)),0x80);
-func_08008E6C(D_084D7998,(void*)(0x05000200+(Pal59((Handle59*)(obj+0x620))<<5)),0x20);
+func_08008E6C(D_084D7998,(void*)((MEM_PALETTE + 0x200)+(Pal59((Handle59*)(obj+0x620))<<5)),0x20);
 }
 rec=obj+0x110c;
 k=0;

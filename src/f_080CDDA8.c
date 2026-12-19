@@ -142,7 +142,7 @@ void func_080CDDA8(u8 *p)
   }
   {
     DmaQueue *queueRef = queue;
-    paletteAddr = (paletteSlot << 5) + 0x05000200;
+    paletteAddr = (paletteSlot << 5) + (MEM_PALETTE + 0x200);
     QueuePushBack(queueRef, MakeDmaEntry(&dmaEntry, dmaSrc, paletteAddr, dmaCount));
   }
   zero = 0;

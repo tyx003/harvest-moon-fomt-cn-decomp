@@ -127,11 +127,11 @@ extern "C" u32 func_0804F530(u8*self,u8*input,Sprites47*sprites,u8*display,void*
   if((F47(self,u8,0x1DC)<<31)){if(NZO47(self,0x1D4)&&NZO47(self,0x1E8)){
    if(F47(self,u8,0x500)&&NZO47(self,0x548)){
     u8*sq=self+0x534;St47 st;st.w=func_0805E634(sq);Bundle47 frame=FRAME47(self,sq,0x538);
-    if(((i32)(st.w<<30)<0)){const Part47*pt=&frame.tiles;const void*data=pt->data;u32 n=pt->Size();if(n>256)n=256;u32 tile=Tile47(self,0x1D4);Upload47(self,data,(MEM_VRAM + 0x10F00)+tile*32,n);const Part47*pp=&frame.palette;const void*pdata=pp->data;n=pp->Size();if(n>32)n=32;i32 p=Palette47(self,0x548);Upload47P(self,pdata,0x05000200+p*32,n);}
+    if(((i32)(st.w<<30)<0)){const Part47*pt=&frame.tiles;const void*data=pt->data;u32 n=pt->Size();if(n>256)n=256;u32 tile=Tile47(self,0x1D4);Upload47(self,data,(MEM_VRAM + 0x10F00)+tile*32,n);const Part47*pp=&frame.palette;const void*pdata=pp->data;n=pp->Size();if(n>32)n=32;i32 p=Palette47(self,0x548);Upload47P(self,pdata,(MEM_PALETTE + 0x200)+p*32,n);}
     Panel47 panel;panel.x=52;panel.y=92;panel.tile=Tile47(self,0x1D4)+120;panel.palette=Palette47(self,0x548);panel.mosaic=1;func_0805E6E0(sprites,frame.sprites.Data(),frame.sprites.Size(),&panel);
    }
    Bundle47 frame;func_080AD740(&frame,self+0x1E4);
-   if(((i32)(F47(self,u8,0x1DC)<<30)<0)){const Part47*pt=&frame.tiles;const void*data=pt->data;u32 n=pt->Size();if(n>3072)n=3072;u32 tile=Tile47(self,0x1D4);Upload47(self,data,(MEM_VRAM + 0x10000)+tile*32,n);const Part47*pp=&frame.palette;const void*pdata=pp->data;n=pp->Size();if(n>32)n=32;i32 p=Palette47(self,0x1E8);Upload47P(self,pdata,0x05000200+p*32,n);FL47(self,0x1DC)->b1=0;}
+   if(((i32)(F47(self,u8,0x1DC)<<30)<0)){const Part47*pt=&frame.tiles;const void*data=pt->data;u32 n=pt->Size();if(n>3072)n=3072;u32 tile=Tile47(self,0x1D4);Upload47(self,data,(MEM_VRAM + 0x10000)+tile*32,n);const Part47*pp=&frame.palette;const void*pdata=pp->data;n=pp->Size();if(n>32)n=32;i32 p=Palette47(self,0x1E8);Upload47P(self,pdata,(MEM_PALETTE + 0x200)+p*32,n);FL47(self,0x1DC)->b1=0;}
    Panel47 panel;panel.x=40;panel.y=104;panel.tile=Tile47(self,0x1D4);panel.palette=Palette47(self,0x1E8);panel.mosaic=1;func_0805E6E0(sprites,frame.sprites.Data(),frame.sprites.Size(),&panel);
   }}
   St47 fl;fl.w=F47(self,u8,0x1F0);if((fl.w<<31)&&NZO47(self,0x1D4)){

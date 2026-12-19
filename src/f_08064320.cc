@@ -430,20 +430,20 @@ void *func_08064320(u8 *self, i32 arg1, i32 arg2) {
     DrawC2(self, 0x948, 0x080FB1B4);
     UPLOADP(Acc(self, 0x948), t54, 0x54, 0x300);
     UPLOADT((void *)0x084D84F8, t6C, 0x6C, 0x80);
-    UPLOADL((void *)0x084D8578, 0x05000020, 0x20);
+    UPLOADL((void *)0x084D8578, (MEM_PALETTE + 0x20), 0x20);
     UPLOADT((void *)0x084D8D78, t70, 0x70, 0x20);
     UPLOADT((void *)0x084D8AF8, t71, 0x71, 0x20);
     UPLOADT((void *)0x084D8958, t72, 0x72, 0x20);
     UPLOADT((void *)0x084D8CF8, t73, 0x73, 0x80);
     UPLOADT((void *)0x084D8A78, t77, 0x77, 0x80);
     UPLOADT((void *)0x084D88B8, t7B, 0x7B, 0x80);
-    UPLOADL((void *)0x084D8938, 0x05000040, 0x20);
+    UPLOADL((void *)0x084D8938, (MEM_PALETTE + 0x40), 0x20);
     UPLOADT((void *)0x084D7758, t9C, 0x80, 0x120);
     UPLOADT((void *)0x084D6F38, tA5, 0x89, 0x120);
     UPLOADT((void *)0x084D6DF8, tAE, 0x92, 0x120);
-    UPLOADL((void *)0x084D6F18, 0x05000060, 0x20);
+    UPLOADL((void *)0x084D6F18, (MEM_PALETTE + 0x60), 0x20);
     UPLOADL((void *)0x084D6BF8, (MEM_VRAM + 0x100A0), 0x20);
-    UPLOADL((void *)0x084D6C18, 0x05000220, 0x20);
+    UPLOADL((void *)0x084D6C18, (MEM_PALETTE + 0x220), 0x20);
 
     row = 4;
     for (index = 0; index <= 6; index++) {

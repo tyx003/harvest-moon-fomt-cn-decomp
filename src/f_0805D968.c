@@ -32,9 +32,9 @@ i32 i,row,one;i32 k,j,idx,nextrow;u16 w,h;u8*map;u16 tile,*top,*bottom;u32 next,
 clearDC(&l.rect.a);clearDC(&l.rect.b);clearDC(&l.rect.c);clearDC(&l.rect.d);
 {u8*anim;void*owner,*vt;u16 index;u32 offset;u16**frames;anim=p+128;owner=*(void**)anim;vt=*(void**)owner;index=*(u16*)(anim+12);anim+=4;offset=index*4;frames=(u16**)anim;{u16 fr=*(u16*)((u8*)*frames+offset);func_080D30D0((u8*)&l.tmp+HZ(fr),owner,fr,*(void**)((u8*)vt+16));}}
 func_080D314C(&l.tmp,&l.tmp,32);l.rect=l.tmp;
-func_08008E6C(l.rect.c.data,(void*)(0x05000200+(handleDC(p+0x134)<<5)),lenDC(&l.rect.c));
+func_08008E6C(l.rect.c.data,(void*)((MEM_PALETTE + 0x200)+(handleDC(p+0x134)<<5)),lenDC(&l.rect.c));
 func_0805E4D4(&l.tmp,p+0x50,0);l.rect=l.tmp;
-src=l.rect.c.data;out=(void*)(0x05000200+(handleDC(p+0x144)<<5));func_08008E6C(src,out,lenDC(&l.rect.c));
+src=l.rect.c.data;out=(void*)((MEM_PALETTE + 0x200)+(handleDC(p+0x144)<<5));func_08008E6C(src,out,lenDC(&l.rect.c));
 src=l.rect.b.data;out=(void*)((MEM_VRAM + 0x10000)+(tilesDC(p+0x13C)<<5));func_08008E6C(src,out,lenDC(&l.rect.b));
 one=1;do{k=0;}while(0);do{do{do{sizePtr=&l.size;}while(0);}while(0);}while(0);fillPtr=&l.copy;buffer=l.buf;do{func_0804E5C8(INITM(&l.size,sizePtr),l.buf+HZ(k),0);
 tbl=p+0xAE0;data=D_080FA898+tbl[k]*20;func_0804E780(InitD2((TSDC*)((u8*)&l.copy+HZ(data)),fillPtr),l.buf,0,0,data,0,one);

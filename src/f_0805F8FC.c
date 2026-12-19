@@ -20,8 +20,8 @@ func_08008EC0(0x10661066,(void*)(MEM_VRAM + 0xE000),0x800);
 func_08008EC0(0x10661066,(void*)(MEM_VRAM + 0xE800),0x800);
 func_08008EC0(0x10661066,(void*)(MEM_VRAM + 0xF000),0x800);
 func_080D07E4((void*)0x084C91C0,(void*)MEM_VRAM);
-func_08008E6C((void*)0x084CDB7C,(void*)0x05000000,0x40);
-*(u16*)0x05000000=0x7FFF;
+func_08008E6C((void*)0x084CDB7C,(void*)MEM_PALETTE,0x40);
+*(u16*)MEM_PALETTE=0x7FFF;
 { u16 *p; p=func_08008920(obj); h=7232; z=0; p[0]=7232; }
 { u16 *p; p=func_08008920(obj); h=7747; p[7]=7747; }
 { u16 *p; p=func_08008920(obj); h=7490; p[6]=7490; }

@@ -22,7 +22,7 @@ void func_0806E8F0(u8 *obj) {
 i32 season; u32 zz; u32 m31; u32 y,x,xx,yy,v,raw; u32 k; u8 *base; volatile u32 *cell;  const u8 *p; i32 index; MapIcon *icon;
 {i32 result;result=func_0800E304(*(u8**)(obj+8)+16);{i32 r=0;if(result==3)r=1;season=r;}}
 func_080D07E4((void*)(season?0x082B0BC8:0x082AD72C),(void*)MEM_VRAM);
-func_08008E6C((void*)(season?0x082B2B9C:0x082AF8F0),(void*)0x05000000,512);
+func_08008E6C((void*)(season?0x082B2B9C:0x082AF8F0),(void*)MEM_PALETTE,512);
 func_0806E7CC(obj,28,(void*)(season?0x082B0834:0x082AD394));
 func_0806E7CC(obj,24,(void*)(season?0x082B0948:0x082AD4A4));
 func_0806E7CC(obj,20,(void*)(season?0x082B0B18:0x082AD67C));

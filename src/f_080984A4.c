@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -199,6 +200,6 @@ void func_080984A4(u8 *ui, u16 *itemIds)
   palette = AssetPointer(&assets.p[2]);
   paletteHandle = ui + 800;
   paletteIndex = func_080074C8(paletteHandle, *((u32 *) (paletteHandle + 4)));
-  func_08008E6C(*palettePtr, (void *) (0x05000200 + (paletteIndex * 32)), AssetSize(&assets.p[2]));
+  func_08008E6C(*palettePtr, (void *) ((MEM_PALETTE + 0x200) + (paletteIndex * 32)), AssetSize(&assets.p[2]));
  itemOut=100; itemOut=101; itemOut=102; itemOut=103; itemOut=104; itemOut=105; itemOut=106; itemOut=107; itemOut=108;
     }

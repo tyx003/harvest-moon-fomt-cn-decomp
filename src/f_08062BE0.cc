@@ -105,9 +105,9 @@ void *func_08062BE0(u8 *const object,void *owner,void *state,i32 mode,const void
  Draw22(object,0xC58,(void*)0x080FB16C); UPLOAD(Acc(object,0xC58),(MEM_VRAM + 0xD80),0x80);
  Draw22(object,0xCDC,(void*)0x080FB170); UPLOAD(Acc(object,0xCDC),(MEM_VRAM + 0xE00),0x80);
  UPLOADK((void*)0x084D7918,(MEM_VRAM + 0xE80),0x80);
- UPLOADK((void*)0x084D7998,0x05000020,0x20);
+ UPLOADK((void*)0x084D7998,(MEM_PALETTE + 0x20),0x20);
  UPLOADK((void*)0x084D84F8,(MEM_VRAM + 0xF00),0x20);
- UPLOADK((void*)0x084D8578,0x05000040,0x20);
+ UPLOADK((void*)0x084D8578,(MEM_PALETTE + 0x40),0x20);
   i=100; i=101; i=102; i=103; i=104; i=105; i=106; i=107; i=108; i=109; i=110; i=111; i=112; i=113; i=114; i=115; i=116; i=117; i=118; i=119; i=120; i=121; i=122; i=123; i=124; i=125; i=126; i=127; i=128; i=129; i=130; i=131; i=132; i=133; i=134; i=135; i=136; i=137; i=138; i=139; i=140; i=141; i=142; i=143; i=144; i=145; i=146; i=147; i=148; i=149; i=150; i=151; i=152; i=153; i=154; i=155; i=156; i=157; i=158; i=159; i=160; i=161; i=162; i=163; i=164; i=165; i=166; i=167; i=168; i=169; i=170; i=171; i=172; i=173; i=174; i=175; i=176; i=177; i=178; i=179; i=180; i=181; i=182; i=183; i=184; i=185; i=186; i=187; i=188; i=189; i=190; i=191; i=192; i=193; i=194; i=195; i=196; i=197; i=198; i=199; i=200; i=201; i=202; i=203; i=204; i=205; i=206; i=207; i=208; i=209; i=210; i=211; i=212; i=213; i=214; i=215;
     return object;
 }

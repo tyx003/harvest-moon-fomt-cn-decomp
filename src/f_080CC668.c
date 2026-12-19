@@ -192,7 +192,7 @@ void func_080CC668(u8 *obj, i32 index, u16 flags, u32 count)
   PushBack(queue, &req);
   gfx_src = getSrc(obj + 0x280);
   queue = *((Vec **) (obj + 0x278));
-  func_08008F14(&req, gfx_src, (pal_index << tile_shift) + 0x05000200, 32);
+  func_08008F14(&req, gfx_src, (pal_index << tile_shift) + (MEM_PALETTE + 0x200), 32);
   PushBack(queue, &req);
   t = D_08118A44;
   pos_lo = (u8) (t + 15);

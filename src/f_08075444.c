@@ -64,7 +64,7 @@ pal=paletteSource+(entry->palette*32);
 lower757(&it,pt,&pal);
 if(missing757(&it,&end,pt,&pal)){
 u8 *palettePool;palettePool=obj+20;node=func_08007374(palettePool);
-if(node){tmp=it;pair.key=pal;pair.value=(u32)node;hint=it;func_080E2110(&loc.result,pt,&hint,&pair);func_08008E6C(pal,0x05000200+32*func_080074C8(palettePool,node),32);}
+if(node){tmp=it;pair.key=pal;pair.value=(u32)node;hint=it;func_080E2110(&loc.result,pt,&hint,&pair);func_08008E6C(pal,(MEM_PALETTE + 0x200)+32*func_080074C8(palettePool,node),32);}
 }do{entry++;}while(0);
 }
 }

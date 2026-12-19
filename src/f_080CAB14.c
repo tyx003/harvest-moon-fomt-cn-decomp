@@ -35,7 +35,7 @@ state=(u8*)(index*12+(u32)p);state+=0x218;func_080CA528(state,tiles,pal,count);
 src=*(i32*)(state+4);v=*(Vec**)(p+0x278);
 Build(&e,src,(index<<7)+(MEM_VRAM + 0x680),128);PushBack(v,&e);
 src=GetSrc((u8*)(index*12+(u32)p+0x218));v=*(Vec**)(p+0x278);
-Build(&e,src,(index<<5)+0x05000060,32);PushBack(v,&e);
+Build(&e,src,(index<<5)+(MEM_PALETTE + 0x60),32);PushBack(v,&e);
 pair=D_08118A48[index];pairp=(u8*)&pair;
 {i32 row,col;row=pairp[1]*64;col=pairp[0]*2;{i32 b0=(MEM_VRAM + 0xF000);col+=b0;}dest=row+col;}
 func_080CA670(p,dest,(u16)(index*4+0x34),2,2,(u16)(index+3),32);

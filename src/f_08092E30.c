@@ -68,7 +68,7 @@ void func_08092E30(u8 *o)
  {i16 *r=func_08008920(o); *r=(tmp=0x1640, zero=0, 0x1640);}
  func_08008E6C((void*)D_080F97CC[0],(void*)MEM_VRAM,D_080F97D0[0]);
  func_08008EC0(0x30003,(void*)(MEM_VRAM + 0xF800),0x800);
- func_08008E6C((void*)D_080F97D4[0],(void*)0x5000000,32);
+ func_08008E6C((void*)D_080F97D4[0],(void*)MEM_PALETTE,32);
  func_08008EC0(0x3ff03ff,(void*)(MEM_VRAM + 0xF000),0x800);
  { u8 *anim=o+0x1d0;
  func_08050AE8(anim); func_08050BDC(anim,56);

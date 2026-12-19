@@ -106,11 +106,11 @@ void func_080987B0(u8 *ui)
   func_080D314C(&assetsCopy, &assetsCopy, 32);
   assets = assetsCopy;
   p = AssetPointer(&assets.p[2]);
-  func_08008E6C(p, 0x05000200 + (Hdl98(ui + 800) << 5), AssetSize(&assets.p[2]));
+  func_08008E6C(p, (MEM_PALETTE + 0x200) + (Hdl98(ui + 800) << 5), AssetSize(&assets.p[2]));
   func_0805E4D4(&assetsCopy, ui + 200, 0);
   assets = assetsCopy;
   p = AssetPointer(&assets.p[2]);
-  func_08008E6C(p, 0x05000200 + (Hdl98(ui + 760) << 5), AssetSize(&assets.p[2]));
+  func_08008E6C(p, (MEM_PALETTE + 0x200) + (Hdl98(ui + 760) << 5), AssetSize(&assets.p[2]));
   p = AssetPointer(&assets.p[1]);
   func_08008E6C(p, (MEM_VRAM + 0x10000) + (Res98(ui + 752) << 5), AssetSize(&assets.p[1]));
   func_08008EC0(0, (MEM_VRAM + 0x10000) + (Res98(ui + 768) << 5), 0x700);
@@ -131,7 +131,7 @@ void func_080987B0(u8 *ui)
     }
   }
   h = ui + 776;
-  *(u16 *)(0x05000200 + (Hdl98(h) << 5)) = 0x3e0;
-  *(u16 *)(0x05000202 + (Hdl98(h) << 5)) = 0;
-  *(u16 *)(0x05000204 + (Hdl98(h) << 5)) = 0x4218;
+  *(u16 *)((MEM_PALETTE + 0x200) + (Hdl98(h) << 5)) = 0x3e0;
+  *(u16 *)((MEM_PALETTE + 0x202) + (Hdl98(h) << 5)) = 0;
+  *(u16 *)((MEM_PALETTE + 0x204) + (Hdl98(h) << 5)) = 0x4218;
     }

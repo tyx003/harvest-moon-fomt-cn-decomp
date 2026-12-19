@@ -93,7 +93,7 @@ static inline Size75 *size75c(Size75*a,Size75*xa,Size75*b,u16 x,u16 y){xa->x=x;b
 static inline Size75 *size75(Size75*p,u16 x,u16 y){p->x=x;p->y=y;return p;}
 static inline void build75(Elem*e,i32 src,i32 dest,i32 n){func_08008F14(e,src,dest,n);}
 typedef struct Part75 {i32 ptr;u16 count;} Part75;
-static inline void fromPart75(Elem*e,Part75*p){i32 ptr,n;ptr=p->ptr;n=0;if(ptr)n=p->count;build75(e,ptr,0x5000200,n);}
+static inline void fromPart75(Elem*e,Part75*p){i32 ptr,n;ptr=p->ptr;n=0;if(ptr)n=p->count;build75(e,ptr,(MEM_PALETTE + 0x200),n);}
 static inline void fields75z(Fields75*f,u8 zero){f->a=0;f->b=0;f->c=0;f->d=0;f->e=0;f->f=0;f->g=zero;f->h=zero;f->i=0;f->j=zero;}
 static inline void spr75(Sprite75*s,u16 x,u16 y,void*asset,i32 seq){u8 z=0;s->x=x;s->y=y;anim75(&s->anim,asset,seq);fields75z(&s->fields,z);s->flag=z;}
 Obj75 *func_08075AD8(Obj75*p,u8 flag){
@@ -118,10 +118,10 @@ func_080510AC((void*)(MEM_VRAM + 0xE800),0,29,30,3,0,0);
 func_08008920(p)[13]=(sh=488);
 func_08008EC0(0,(void*)(MEM_VRAM + 0x8000),32);func_08008EC0(0,(void*)(MEM_VRAM + 0xE000),0x800);func_0804E81C((void*)(MEM_VRAM + 0xE008),1,22,2,0,32);
 {u16*r=(u16*)func_08008920(p);*(volatile u16*)&sh=0xfffc;r[9]=0xfffc;}
-pal=D_080F97D4;func_08008E6C(pal,(void*)0x5000000,32);func_08008E6C(pal,(void*)0x5000200,32);
+pal=D_080F97D4;func_08008E6C(pal,(void*)MEM_PALETTE,32);func_08008E6C(pal,(void*)(MEM_PALETTE + 0x200),32);
 ids=D_080FB916;
 {i32 i;u8*buf;Size75*sz,*xa,*base;u16 two;i=0;xa=(Size75*)&size;base=(Size75*)((u8*)&size+((u32)xa>>32)+(((u32)xa&1)>>1));for(;i<10;){u16 id=D_080FB916[i];u32 off=HZ(id)+184;two=2;buf=tiles;sz=base;xa=(Size75*)((u8*)sz+((u32)sz>>32));xa->x=two;do{do{sz->y=two;}while(0);}while(0);func_0804E2D4(*(u32*)xa,tiles,0,0,id+(off-184));func_08008E6C(buf,(u8*)(MEM_VRAM + 0x2400)+i*128,128);do{i++;}while(0);} i=100; i=101; i=102; i=103; i=104;}
 data=frame75(&p->sprites[3].anim);
-{Vec*t=func_08008918(p);Part75*pp=(Part75*)&data.w[4];i32 a=rd75(&pp->ptr);i32 n=0;if(a)n=pp->count;v=t;build75(&elem,a,0x5000200,n);}{Elem*ep=&elem;PushBack(v,ep);} i=100; i=101;
+{Vec*t=func_08008918(p);Part75*pp=(Part75*)&data.w[4];i32 a=rd75(&pp->ptr);i32 n=0;if(a)n=pp->count;v=t;build75(&elem,a,(MEM_PALETTE + 0x200),n);}{Elem*ep=&elem;PushBack(v,ep);} i=100; i=101;
     return p;
 }

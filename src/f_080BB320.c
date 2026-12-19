@@ -29,7 +29,7 @@ static inline u8 *Fi(u8 *o,i32 i,u32 k,u32 off){u8 *b=(u8 *)(i*k+(u32)o);return 
 static inline void MakeElem(Transfer *t,void *src,u32 dst,u32 n){func_08008F14(t,src,dst,n);}
 #define UPTILESI(o,i,K,dst,this) {Transfers *v0=func_08008918(o);u8 *t_=Fi(o,i,32,K);void *d0=*(void **)t_;void *a_;a_=d0;{u32 n_=0;if(a_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)(this),a_,dst,n_);pushTransfer(vv,(Transfer *)(this));}}}
 #define UPTILES(o,f,dst,this) {Transfers *v0=func_08008918(o);u8 *t_=(f)+8;void *d_=*(void **)t_;{u32 n_=0;if(d_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)(this),d_,dst,n_);pushTransfer(vv,(Transfer *)(this));}}}
-#define UPPAL(o,i,k,pal) {Transfers *v_=func_08008918(o);void *s_=*(void **)FIK(o,i,32,kp,k);i32 p_=Pal(pal);u8 *t2=Fi(o,i,32,kp);void *d2=*(void **)t2;u32 n_=0;if(d2)n_=*(u16 *)(t2+4);MakeElem((Transfer *)DATA,s_,0x05000200+p_*32,n_);{Transfer *pv=(Transfer *)DATA;pushTransfer(v_,pv);}}
+#define UPPAL(o,i,k,pal) {Transfers *v_=func_08008918(o);void *s_=*(void **)FIK(o,i,32,kp,k);i32 p_=Pal(pal);u8 *t2=Fi(o,i,32,kp);void *d2=*(void **)t2;u32 n_=0;if(d2)n_=*(u16 *)(t2+4);MakeElem((Transfer *)DATA,s_,(MEM_PALETTE + 0x200)+p_*32,n_);{Transfer *pv=(Transfer *)DATA;pushTransfer(v_,pv);}}
 #define UPQ(o,i,k,spr) {void *q_=func_08008928(o);u32 kq;void *d_=*(void **)FIK(o,i,32,kq,k);u8 *t2=Fi(o,i,32,kq);void *d2=*(void **)t2;u32 n_=0;if(d2)n_=*(u16 *)(t2+4);func_0805E6E0(q_,d_,n_,spr);}
 static inline i32 Pal(u8 *p){return func_080074C8((i32)p,WORD(p,4));}
 static inline FrameData frameOf(Anim *p) {
@@ -103,7 +103,7 @@ void func_080BB320(u8 *o,i32 base) {
  {u8 *f=o+0x8D4;{FrameData *z_;frameOf(ANI(o,0x8CC));}func_080D314C(DATA,DATA,32);
  *(FrameData *)f=*DATA;}
  {Transfer *pt=(Transfer *)DATA;UPTILES(o,o+0x8D4,(MEM_VRAM + 0x10D20)+base*32,pt);}
- {Transfers *v0=func_08008918(o);u8 *t_=o+0x8E4;void *s_=*(void **)t_;i32 p_=Pal(o+0x774);void *e_=*(void **)t_;u32 n_=0;if(e_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)DATA,s_,0x05000200+p_*32,n_);{Transfer *pv=(Transfer *)DATA;pushTransfer(vv,pv);}}}
+ {Transfers *v0=func_08008918(o);u8 *t_=o+0x8E4;void *s_=*(void **)t_;i32 p_=Pal(o+0x774);void *e_=*(void **)t_;u32 n_=0;if(e_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)DATA,s_,(MEM_PALETTE + 0x200)+p_*32,n_);{Transfer *pv=(Transfer *)DATA;pushTransfer(vv,pv);}}}
  }
  {void *q_=func_08008928(o);u8 *t_=o+0x8D4;void *d0=*(void **)t_;void *d_=d0;u32 n_=0;if(d_)n_=*(u16 *)(t_+4);func_0805E6E0(q_,d_,n_,SPR(o,0x8D0));}
 }

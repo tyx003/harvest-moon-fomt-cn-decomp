@@ -38,7 +38,7 @@ static inline u32 ChunkSize(Chunk *p){return p->p?p->n:0;}
 static inline void *ChunkPtr(Chunk *q){return q->p;}
 static inline i32 palget(u8 *a){return func_080074C8(a,Handle(a));}
 static inline i32 tileget(u8 *a){return func_08007D54(a,Handle(a));}
-#define PAL(ch,a) func_08008E6C(ChunkPtr(ch),(void*)(0x05000200+(palget(a)<<5)),ChunkSize(ch))
+#define PAL(ch,a) func_08008E6C(ChunkPtr(ch),(void*)((MEM_PALETTE + 0x200)+(palget(a)<<5)),ChunkSize(ch))
 #define TILE(ch,a,b,n) func_08008E6C(ChunkPtr(ch),(void*)((b)+((tileget(a)+(n))<<5)),ChunkSize(ch))
 #define TILE0(ch,a,b) func_08008E6C(ChunkPtr(ch),(void*)((b)+(tileget(a)<<5)),ChunkSize(ch))
 #define FRAME(a) GetFrame(&temp,(a)); func_080D314C(&temp,&temp,32); frame=temp;

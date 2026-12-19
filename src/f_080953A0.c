@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u16 vu16;
 typedef void (*MPlayFunc)();
@@ -87,7 +88,7 @@ i32 func_080953A0(u8 *p) {
             timer--; if ((i16)timer < 0) {
                 { u16 *temp; u8 *b = func_08008920(p); temp = &t4.h; *temp = 0x1040; *(u16 *)b = *temp; }
                 Clear958((void **)(p + 124)); Clear958((void **)(p + 120));
-                *(vu16 *)0x05000000 = 0;
+                *(vu16 *)MEM_PALETTE = 0;
                 active = 0;
                 { u8 *base = (u8 *)task; i32 key = 0x889; FadeIn958(base, key, 2); } Dispatch958(p, task); state = 5;
             }

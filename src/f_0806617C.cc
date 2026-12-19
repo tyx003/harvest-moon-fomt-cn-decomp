@@ -124,13 +124,13 @@ void *func_0806617C(u8 *const object,void *owner,void *state) {
  i32 pt80_0; i32 pt80_1; i32 pt80_2; i32 pt80_3; i32 pt80_4; i32 pt80_5; i32 pt80_6; i32 pt80_7; i32 pt80_8; i32 pt80_9; i32 pt80_10; i32 pt80_11; i32 pt80_12; i32 pt80_13; i32 pt80_14; i32 pt80_15; i32 pt80_16; i32 pt80_17; i32 pt80_18; i32 pt80_19; i32 pt80_20; i32 pt80_21; i32 pt80_22; i32 pt80_23; i32 pt80_24; i32 pt80_25; i32 pt80_26; i32 pt80_27; i32 pt80_28; i32 pt80_29; i32 pt80_30; i32 pt80_31; i32 pt80_32; i32 pt80_33; i32 pt80_34; i32 pt80_35; i32 pt80_36; i32 pt80_37; i32 pt80_38; i32 pt80_39; i32 pt80_40; i32 pt80_41; i32 pt80_42; i32 pt80_43; i32 pt80_44; i32 pt80_45; i32 pt80_46; i32 pt80_47; i32 pt80_48; i32 pt80_49; i32 pt80_50; i32 pt80_51; i32 pt80_52; i32 pt80_53; i32 pt80_54; i32 pt80_55; i32 pt80_56; i32 pt80_57; i32 pt80_58; i32 pt80_59; i32 t68=0x68; Draw42(object,0xBE4,(void*)0x080FB1E8); UPLOADT(Acc(object,0xBE4),t68,0x68,0x100);
  t70=0x70; Draw42(object,0xCE8,(void*)0x080FB1F0); UPLOADT(Acc(object,0xCE8),t70,0x70,0x100);
  UPLOADK((void*)0x084D8F38,(MEM_VRAM + 0x10200),0x80);
- UPLOADK((void*)0x084D8FB8,0x05000240,0x20);
+ UPLOADK((void*)0x084D8FB8,(MEM_PALETTE + 0x240),0x20);
  UPLOADK((void*)0x084D6C38,(MEM_VRAM + 0x2A00),0x1A0);
  UPLOADK((void*)0x084D7618,(MEM_VRAM + 0x1000),0x120);
  UPLOADK((void*)0x084D7058,(MEM_VRAM + 0x1120),0x120);
- UPLOADK((void*)0x084D7738,0x05000040,0x20);
+ UPLOADK((void*)0x084D7738,(MEM_PALETTE + 0x40),0x20);
  UPLOADK((void*)0x084D6BF8,(MEM_VRAM + 0x100A0),0x20);
- UPLOADK((void*)0x084D6C18,0x05000220,0x20);
+ UPLOADK((void*)0x084D6C18,(MEM_PALETTE + 0x220),0x20);
  i32 prow_0; i32 prow_1; i32 prow_2; i32 prow_3; i32 prow_4; i32 prow_5; i32 prow_6; i32 prow_7; i32 prow_8; i32 prow_9; i32 prow_10; i32 prow_11; i32 prow_12; i32 prow_13; i32 prow_14; i32 prow_15; i32 prow_16; i32 prow_17; i32 prow_18; i32 prow_19; i32 prow_20; i32 prow_21; i32 prow_22; i32 prow_23; i32 prow_24; i32 prow_25; i32 prow_26; i32 prow_27; i32 prow_28; i32 prow_29; i32 prow_30; i32 prow_31; i32 prow_32; i32 prow_33; i32 prow_34; i32 prow_35; i32 prow_36; i32 prow_37; i32 prow_38; i32 prow_39; i32 prow_40; i32 prow_41; i32 prow_42; i32 prow_43; i32 prow_44; i32 prow_45; i32 prow_46; i32 prow_47; i32 prow_48; i32 prow_49; i32 prow_50; i32 prow_51; i32 prow_52; i32 prow_53; i32 prow_54; i32 prow_55; i32 prow_56; i32 prow_57; i32 prow_58; i32 prow_59; i32 prow_60; i32 prow_61; i32 prow_62; i32 prow_63; i32 prow_64; i32 prow_65; i32 prow_66; i32 prow_67; i32 prow_68; i32 prow_69; i32 prow_70; i32 prow_71; i32 prow_72; i32 prow_73; i32 prow_74; i32 prow_75; i32 prow_76; i32 prow_77; i32 prow_78; i32 prow_79; i32 prow_80; i32 prow_81; i32 prow_82; i32 prow_83; i32 prow_84; i32 prow_85; i32 prow_86; i32 prow_87; i32 prow_88; i32 prow_89; i32 prow_90; i32 prow_91; i32 prow_92; i32 prow_93; i32 prow_94; i32 prow_95; i32 prow_96; i32 prow_97; i32 prow_98; i32 prow_99; RowMarker marker; i32 row=4;
  Date date=CLOCK->date;
  u32 year; { Clock *c=CLOCK; year=min((u32)200,c->count()); }

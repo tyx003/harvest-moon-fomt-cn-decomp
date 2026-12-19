@@ -57,7 +57,7 @@ extern "C" EC void func_08006078(u8 *screen, i32 tile)
         *(u32 *)((MEM_VRAM + 0x10000) + vramOff + 224) = 0x88888888;
         word++;
     } while (word <= 7);
-    *(u16 *)0x05000290 = 0x27f;
+    *(u16 *)(MEM_PALETTE + 0x290) = 0x27f;
     ((Screen61 *)screen)->oamB.x = 144;
     ((Screen61 *)screen)->oamB.y = 8;
     ((Screen61 *)screen)->oamA.x = 0;

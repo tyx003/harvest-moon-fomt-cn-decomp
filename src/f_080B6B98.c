@@ -132,13 +132,13 @@ func_080D07E4(D_084B3734,(void*)(MEM_VRAM + 0xF000));
 func_080D07E4(D_084B3798,(void*)(MEM_VRAM + 0xF800));
 func_080D07E4(D_084B3840,(void*)MEM_VRAM);
 func_08008EC0(0,(void*)(MEM_VRAM + 0xBFE0),32);
-func_08008E6C(D_084B3F4C,(void*)0x05000000,512);
+func_08008E6C(D_084B3F4C,(void*)MEM_PALETTE,512);
 {u16 *q=(u16*)func_08008920(o); u16 *t=&H(&tmp.e,0); *t=0x1640; zero=0; q[0]=*t;}
 {u16 *q=(u16*)func_08008920(o); u16 *t=&H(&tmp.e,0); *t=0x1f41; q[5]=*t;}
 {u16 *q=(u16*)func_08008920(o); u16 *t=&H(&tmp.e,0); *t=0x1e42; q[6]=*t;}
 {u16 *q=(u16*)func_08008920(o); u16 *t=&H(&tmp.e,0); *t=zero; q[10]=*t;}
 {u16 *q=(u16*)func_08008920(o); u16 *t=&H(&tmp.e,0); *t=zero; q[11]=*t;}
-{u32 z=HZ(o);pal=(u16*)0x05000200;*pal++=0x3e0;*pal++=0xfffe;*pal=0x7f34;
+{u32 z=HZ(o);pal=(u16*)(MEM_PALETTE + 0x200);*pal++=0x3e0;*pal++=0xfffe;*pal=0x7f34;
 i=zero;if(z){o=(u8*)pal;}o=(u8*)((u32)o+HZ(o));}
 for(;i<=2;i++) {
 Size a,b;

@@ -66,7 +66,7 @@ i32 func_080853E4(u8 *o,i32 mode) {
   func_0804E81C(*(u8**)(W(o,28)+24)+(row<<6)+12,(u16)tile,12,2,0,32); }
   t2=808;
   { v=func_08008918(o); {UploadRec *x=MakeUpload(&rec,(i32)D_084D84F8,MEM_VRAM+(t2<<5),128); PushBack(v,x);} }
-  v=func_08008918(o); {UploadRec *x=MakeUpload(&rec,(i32)D_084D8578,0x05000020,32); PushBack(v,x);}
+  v=func_08008918(o); {UploadRec *x=MakeUpload(&rec,(i32)D_084D8578,(MEM_PALETTE + 0x20),32); PushBack(v,x);}
   if(mode==30){for(j=0;j<func_08085A3C(o,func_0809AC60(item1));j++)func_0804E81C(*(u8**)(W(o,28)+24)+((row+1)<<6)+38+j*2,(u16)t2,1,1,1,32);}
   else{for(k=0;k<func_08085A3C(o,func_0809AC60(item2));k++)func_0804E81C(*(u8**)(W(o,28)+24)+((row+1)<<6)+38+k*2,(u16)t2,1,1,1,32);}
   row+=2;i++;bb=B(o);

@@ -27,7 +27,7 @@ i32 season,winter;void *tiles,*palette,*tilemapBank30,*tilemapBank29;
 season=func_0800E304(*(u8**)(scene+8)+16);
 winter=isThree(season);
 tiles=(u8*)0x084DB7F4;if(winter)tiles=(u8*)0x084DE1D8;func_080D07E4(tiles,(void*)MEM_VRAM);
-palette=(u8*)0x084DDA8C;if(winter)palette=(u8*)0x084E0304;func_08008E6C(palette,(void*)0x05000020,192);
+palette=(u8*)0x084DDA8C;if(winter)palette=(u8*)0x084E0304;func_08008E6C(palette,(void*)(MEM_PALETTE + 0x20),192);
 tilemapBank30=D_084DB1DC;if(winter)tilemapBank30=D_084DDBC0;func_080779BC(scene,30,tilemapBank30);
 tilemapBank29=D_084DB4E8;if(winter)tilemapBank29=D_084DDECC;func_080779BC(scene,29,tilemapBank29);
 if(season==0)func_080779EC(scene,30,10,10,5,3,(i32)(u8*)0x084DDB84); /* spring patch */

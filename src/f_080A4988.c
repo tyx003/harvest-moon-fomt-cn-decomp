@@ -105,7 +105,7 @@ void func_080A4988(u8 *p,Vec *v,u8 *io,u8 *cb) {
  }
  if(p[0x28]) {((void(*)(void*,void*))(*(void***)(p+0x90))[7])(p,v);p[0x28]=0;}
  if(p[0x2A]) {
-  Upload(v,*(void**)(p+0x24),0x5000020,480);
+  Upload(v,*(void**)(p+0x24),(MEM_PALETTE + 0x20),480);
   p[0x2A]=0;
  }
  switch(*(u32*)(p+4)) {

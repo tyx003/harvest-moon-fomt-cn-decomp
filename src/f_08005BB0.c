@@ -112,7 +112,7 @@ EC void func_08005BB0(u8 *p)
 
     kc = 0x43B0;
     func_08008E6C((const void *)gUnk_080F97CC, (MEM_VRAM + 0x4B00), gUnk_080F97D0);
-    func_08008E6C((const void *)gUnk_080F97D4, 0x05000000, 32);
+    func_08008E6C((const void *)gUnk_080F97D4, MEM_PALETTE, 32);
     {
         struct { u16 value; u16 pad; struct { u8 q[3]; } z[0]; } l;
         { u16 *r = func_08008920(p); u16 *t = &l.value; *t = 0x1740; zero = 0; r[0] = *t; }

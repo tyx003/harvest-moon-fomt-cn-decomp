@@ -47,7 +47,7 @@ void *func_08004588(u32 *out,u8 *p){
  one=1;
  display=func_08008920(p);
  {u16 *t=&lc.tmp;*t=0x1C40;z=0;display[0]=*t;}
- func_08008E6C(D_080F97D4,(void*)0x05000000,D_080F97D8);
+ func_08008E6C(D_080F97D4,(void*)MEM_PALETTE,D_080F97D8);
  Set798(display+7,&lc.tmp,0x1E4C);
  func_08008E6C(D_080F97CC,(void*)(MEM_VRAM + 0xC000),D_080F97D0);
  D_080510AC((void*)(MEM_VRAM + 0xF000),0,0,30,20,z,z);
@@ -60,7 +60,7 @@ void *func_08004588(u32 *out,u8 *p){
  D_08003F04(p);
  D_0805E4D4(&lc.bundle,p+28,0);
  {void *s=lc.bundle.b.p;u8 *q=p+76;func_08008E6C(s,(void*)((ResolveTileSlot(q,W(q,4))<<5)+(MEM_VRAM + 0x10000)),128);}
- {void *s=lc.bundle.c.p;u8 *q=p+84;func_08008E6C(s,(void*)((HandleToIndex(q,W(q,4))<<5)+0x05000200),32);}
+ {void *s=lc.bundle.c.p;u8 *q=p+84;func_08008E6C(s,(void*)((HandleToIndex(q,W(q,4))<<5)+(MEM_PALETTE + 0x200)),32);}
  for(i=0;i<=5;i++)D_08003E08(p,i,W(p,92),W(p,96));
  D_08003B58(p);
  statep=(i32*)(p+140);

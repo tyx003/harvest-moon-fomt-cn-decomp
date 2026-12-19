@@ -577,7 +577,7 @@ i32 func_080536F0(u8 *self) {
                 cnt = res.pal.ptr != 0 ? pal->count : 0;
                 {
                     Vec *saved; i32 d2; do { do { do { do { saved = queue; } while (0); } while (0); } while (0); } while (0);
-                    d2 = (dest << 5) + 0x05000200;
+                    d2 = (dest << 5) + (MEM_PALETTE + 0x200);
                     MakeUp(&e, src, d2, cnt); PushBack(saved, ep);
                 }
 

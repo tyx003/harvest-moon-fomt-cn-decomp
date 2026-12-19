@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
@@ -859,7 +860,7 @@ void **func_080D7930(void **out, u8 *scene)
                     *w = z; H(scene, 0x62) = *(volatile u16 *)tA;
                     STATE = 2;
                 } else {
-                    PushRecR((RVec *)scene, tA_.w, H(scene, 0xEC), 0x05000002);
+                    PushRecR((RVec *)scene, tA_.w, H(scene, 0xEC), (MEM_PALETTE + 0x2));
                     {
                         u32 tv = D_080EFE2B[B(scene, 0xEF)]; B(scene, 0xEE) = tv;
                         { u16 *w = TWV(tv); *w = B(scene, 0xEE) + 0x1000; } H(scene, 0x62) = *(volatile u16 *)tA;
@@ -888,7 +889,7 @@ void **func_080D7930(void **out, u8 *scene)
         }
         if (B(scene, 0xE8) != 0) {
             u32 col; { u32 e9 = B(scene, 0xE9); col = 0xFFFF; if (e9 != 0) { col = 0; } }
-            PushRecR2((RVec *)scene, tA_.w, col, 0x05000000);
+            PushRecR2((RVec *)scene, tA_.w, col, MEM_PALETTE);
         } else {
             Init4((void **)tA_.w, scene, scene + 0x10, buf, Spr(scene));
             VC0(MAP, 16, FnP)(MAP, tA_.w);

@@ -101,7 +101,7 @@ held=panel+0x280;func_080CA528(held,unusedArg,mode);
 src=*(i32*)(held+4);queue=*(Vec**)(panel+0x278);
 BuildUpload(&entry,src,(MEM_VRAM + 0x600),0x80);PushBack(queue,&entry);
 src=getPal(panel+0x280);queue=*(Vec**)(panel+0x278);
-BuildUpload(&entry,src,0x05000040,0x20);PushBack(queue,&entry);
+BuildUpload(&entry,src,(MEM_PALETTE + 0x40),0x20);PushBack(queue,&entry);
 pos=D_08118A44;posp=(u8*)&pos;
 { i32 row2,col2; row2=posp[1]*64;col2=posp[0]*2;col2+=(MEM_VRAM + 0xF000);row2+=col2;func_080CA670(panel,row2,0x30,2,2,2,32); }
 { i32 row2,col2; row2=posp[1]*64;col2=posp[0]*2;col2+=(MEM_VRAM + 0xF080);row2+=col2;func_080CA670(panel,row2,0x54,2,1,0,32); }

@@ -35,7 +35,7 @@ func_08008E6C(scene+0x1D5A,(void*)(MEM_VRAM + 0xE800),0xC0);
 func_080D07E4((void*)0x084BEE30,scene+0x1D5A);
 func_080D07E4((void*)0x084BEE58,scene+0x1D5A);
 func_080D07E4((void*)0x084BEE84,(void*)MEM_VRAM);
-func_08008E6C((void*)0x084BFB2C,(void*)0x05000000,0x200);
+func_08008E6C((void*)0x084BFB2C,(void*)MEM_PALETTE,0x200);
 func_080D07E4((void*)0x084BFBCC,scene+0x558);
 { u16 *displayRegs; displayRegs=func_08008920(scene); regValue=0x1E40; zero=0; displayRegs[0]=0x1E40; }
 { u16 *displayRegs; displayRegs=func_08008920(scene); regValue=0x1C43; displayRegs[7]=0x1C43; }

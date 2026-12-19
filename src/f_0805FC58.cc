@@ -2574,13 +2574,13 @@ void *func_0805FC58(u8 *self, i32 arg1, i32 arg2) {
     Draw22(self, 0x8D4, 0x080FB140);
     UPLOADT(AccessorFamily_0805FF28(self, 0x8D4), t50, 0x50, 0x80);
     UPLOADT((void *)0x084D7918, t54, 0x54, 0x80);
-    UPLOADA((void *)0x084D7998, 0x05000020, 0x20);
+    UPLOADA((void *)0x084D7998, (MEM_PALETTE + 0x20), 0x20);
     UPLOADT((void *)0x084D84F8, t58, 0x58, 0x20);
-    UPLOADA((void *)0x084D8578, 0x05000040, 0x20);
+    UPLOADA((void *)0x084D8578, (MEM_PALETTE + 0x40), 0x20);
     UPLOADT((void *)0x084D9078, t5C, 0x5C, 0x20);
-    UPLOADA((void *)0x084D90F8, 0x05000060, 0x20);
+    UPLOADA((void *)0x084D90F8, (MEM_PALETTE + 0x60), 0x20);
     UPLOADT((void *)0x084D9438, t5D, 0x5D, 0x20);
-    UPLOADA((void *)0x084D94B8, 0x05000080, 0x20);
+    UPLOADA((void *)0x084D94B8, (MEM_PALETTE + 0x80), 0x20);
 
     row = 4;
     { Elem *ip = &xfer; ip->y = row * 8; ip->x = 0; ip->tiles = (u32)D_084D8F38; ip->pal = (u32)D_084D8FB8; } ((Vec *)(self + 0x594))->push_back(xfer);

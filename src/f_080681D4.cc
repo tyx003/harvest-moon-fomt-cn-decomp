@@ -67,7 +67,7 @@ static inline void Draw82(u8 *self, u32 off, u32 text) { func_0804E718(Size(8, 2
 static inline void Make(Elem *x, void *buf, i32 addr, u32 bytes) { func_08008F14(x, buf, addr, bytes); }
 #define UPLOADP(buf, t, k, bytes) { Elem xfer; Vec *v; t = k; { Vec *result = func_08008918(FIELD(self, 0x0)); i32 size = bytes; v = result; Make(&xfer, buf, MEM_VRAM + t * 0x20, size); } { Elem *p = &xfer; v->push_back(*p); } }
 #define UPLOADT(buf, t, k, bytes) { Elem xfer; Vec *v; void *src; t = k; v = func_08008918(FIELD(self, 0x0)); src = buf; Make(&xfer, src, MEM_VRAM + t * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
-#define UPLOADL(buf, p1, bytes) { Elem xfer; Vec *v; void *src; v = func_08008918(FIELD(self, 0x0)); src = buf; Make(&xfer, src, 0x05000000 + p1 * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
+#define UPLOADL(buf, p1, bytes) { Elem xfer; Vec *v; void *src; v = func_08008918(FIELD(self, 0x0)); src = buf; Make(&xfer, src, MEM_PALETTE + p1 * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
 static inline u32 Map(u8 *w) { return FIELD(w, 0x18); }
 #define TILES(r, c, id, w, h, pal) func_0804E81C(Map(win) + ((r) << 6) + (c), id, w, h, pal, 0x20)
 #define CELL(r) (Map(win) + ((r) << 6))

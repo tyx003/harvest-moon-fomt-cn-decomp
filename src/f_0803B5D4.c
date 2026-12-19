@@ -14,4 +14,4 @@ static inline void Fill(u32*p,void*d,u32 v){*p=v;func_080D2F04(p,d,0x10000A0);}
 i32 func_0803B5D4(Obj*o){u32 a;u32 v,c;void*d;
 v=((u16)(o->b+3)&1023)|(o->c<<12);v|=v<<16;d=(void*)((o->a<<11)+MEM_VRAM);Fill(&a,d,v);
 func_080510AC((void*)((o->a<<11)+MEM_VRAM),o->x,0,o->y,o->z,o->b,o->c);
-c=o->c;func_080D2F04(D_080F97D4,(void*)((c<<5)+0x5000000),8);return 0;}
+c=o->c;func_080D2F04(D_080F97D4,(void*)((c<<5)+MEM_PALETTE),8);return 0;}

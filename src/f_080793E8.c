@@ -34,12 +34,12 @@ Set798(func_08008920(screen)+5,&temp,0x1e42);
 func_08008E6C(D_080F97CC,(void*)MEM_VRAM,D_080F97D0);
 func_08008EC0(0x30003,(void*)(MEM_VRAM + 0xE000),0x800);
 func_080510AC((void*)(MEM_VRAM + 0xE800),0,0,32,3,0,0);
-func_08008E6C(D_080F97D4,(void*)0x5000000,32);
-*(u16*)0x5000040=0x3e0;*(u16*)0x5000042=0;*(u16*)0x5000044=0x4218;
+func_08008E6C(D_080F97D4,(void*)MEM_PALETTE,32);
+*(u16*)(MEM_PALETTE + 0x40)=0x3e0;*(u16*)(MEM_PALETTE + 0x42)=0;*(u16*)(MEM_PALETTE + 0x44)=0x4218;
 selector=screen+0x828;
-*(u16*)(0x5000200+(func_080074C8(selector,*(i32*)(selector+4))<<5))=0x3e0;
-*(u16*)(0x5000202+(func_080074C8(selector,*(i32*)(selector+4))<<5))=0;
-*(u16*)(0x5000204+(func_080074C8(selector,*(i32*)(selector+4))<<5))=0x4218;
+*(u16*)((MEM_PALETTE + 0x200)+(func_080074C8(selector,*(i32*)(selector+4))<<5))=0x3e0;
+*(u16*)((MEM_PALETTE + 0x202)+(func_080074C8(selector,*(i32*)(selector+4))<<5))=0;
+*(u16*)((MEM_PALETTE + 0x204)+(func_080074C8(selector,*(i32*)(selector+4))<<5))=0x4218;
 func_08008EC0(-1,buf,0x800);
 {u16 *bp;tileId=0x2060;row=0;bp=buf;rowBase=buf+1;
 loop:

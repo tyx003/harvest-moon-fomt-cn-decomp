@@ -148,9 +148,9 @@ struct PalHandle17{void*owner;u32 id;i32 Value(){return func_080074C8(this,id);}
 static inline void Transfer(Vec*q,const void*data,u32 dest,u32 count){Elem e((i32)data,dest,count);PushBack(q,&e);q=0;}
 #define UploadFixed(self,part,tile) {Vec*q=C17::func_08008918(self);const void*data=F(self,Part17,part).address;u32 t=(tile);u32 count=F(self,Part17,part).Size();Transfer(q,data,(MEM_VRAM + 0x10000)+t*32,count);}
 #define UploadHandle(self,part,tiles) {Vec*q=C17::func_08008918(self);const void*data=F(self,Part17,part).address;u32 tile=(tiles).Value();u32 count=F(self,Part17,part).Size();Transfer(q,data,(MEM_VRAM + 0x10000)+tile*32,count);}
-#define UploadColor(self,part,handle) {Vec*q=C17::func_08008918(self);const void*data=F(self,Part17,part).address;i32 pal=PaletteValue(self,handle);u32 count=F(self,Part17,part).Size();Transfer(q,data,0x05000200+(u32)pal*32,count);}
+#define UploadColor(self,part,handle) {Vec*q=C17::func_08008918(self);const void*data=F(self,Part17,part).address;i32 pal=PaletteValue(self,handle);u32 count=F(self,Part17,part).Size();Transfer(q,data,(MEM_PALETTE + 0x200)+(u32)pal*32,count);}
 #define DrawPart(self,part,panel) {void*renderer=func_08008928(self);const void*data=F(self,Part17,part).address;u16 count=F(self,Part17,part).Size();func_0805E6E0(renderer,data,count,F(self,Panel17*,panel));}
-#define UploadColorZ(self,part,handle) {const void*data;Vec*q=C17::func_08008918(self);data=F(self,Part17,part).address;i32 pal=PaletteValue(self,handle);u32 count=F(self+((u16)(u32)pal>>16),Part17,part).Size();Transfer(q,data,0x05000200+(u32)pal*32,count);}
+#define UploadColorZ(self,part,handle) {const void*data;Vec*q=C17::func_08008918(self);data=F(self,Part17,part).address;i32 pal=PaletteValue(self,handle);u32 count=F(self+((u16)(u32)pal>>16),Part17,part).Size();Transfer(q,data,(MEM_PALETTE + 0x200)+(u32)pal*32,count);}
 #define DrawPartZ(self,part,panel) {void*renderer=func_08008928(self);const void*data=F(self+((u16)(u32)renderer>>16),Part17,part).address;u16 count=F(self,Part17,part).Size();func_0805E6E0(renderer,data,count,F(self,Panel17*,panel));}
 struct PanelArr17{u8 p[0xAEC];Panel17*v[10];};
 #define PNL(i) ((Panel17**)(self+0xAEC))[i]

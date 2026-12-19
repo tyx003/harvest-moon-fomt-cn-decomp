@@ -104,7 +104,7 @@ static inline i32 tileget(u8 *a){return func_08007D54(a,*(i32*)(a+4));}
 #define FRAME(a,k) GetF(&temp,o,a,k); func_080D314C(&temp,&temp,32); parts=temp.b;
 #define DRAW {void*root=func_08008928(o);void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_0805E6E0(root,qq,m,&panel);}
 #define PUSHT(q) {Vec*v=func_08008918(o);void*p1=parts.b.p;u32 val=tileget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.b),(MEM_VRAM + 0x10000));}
-#define PUSHP(q) {Vec*v=func_08008918(o);void*p1=parts.c.p;u32 val=palget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.c),0x05000200);}
+#define PUSHP(q) {Vec*v=func_08008918(o);void*p1=parts.c.p;u32 val=palget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.c),(MEM_PALETTE + 0x200));}
 #define STATE(n,off) \
     func_0805E4D4(&temp,o+(off),0); parts=temp.b; \
     if(W(0x2260)!=(n)){ PUSHT(o+0x498) PUSHP(o+0x4a0) W(0x2260)=(n); }
@@ -171,8 +171,8 @@ if(HU(0x2330)<=255){
     panel.b=func_08007D54(q,*(i32*)(q+4)); panel.a=palget(o+0x548); panel.h=1;
     if((i32)(B(0x230)<<30)<0){
         PUSHT(q)
-        {Vec*v=func_08008918(o);void*p1=parts.c.p;u32 val=palget(o+0x548);PushC(&temp.e,v,p1,val,ResSize(&parts.c)>>1,0x05000200);}
-        {Vec*v=func_08008918(o);u8*pp;u32 h;u32 val;pp=PP(&parts.c);h=ResSize(&parts.c)>>1;val=palget(o+0x550);PushCH(&temp.e,v,pp,h,val,ResSize(&parts.c)>>1,0x05000200);}
+        {Vec*v=func_08008918(o);void*p1=parts.c.p;u32 val=palget(o+0x548);PushC(&temp.e,v,p1,val,ResSize(&parts.c)>>1,(MEM_PALETTE + 0x200));}
+        {Vec*v=func_08008918(o);u8*pp;u32 h;u32 val;pp=PP(&parts.c);h=ResSize(&parts.c)>>1;val=palget(o+0x550);PushCH(&temp.e,v,pp,h,val,ResSize(&parts.c)>>1,(MEM_PALETTE + 0x200));}
     }
     {void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_08057744(o,qq,m,&panel,o+0x540);}
 }

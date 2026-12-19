@@ -247,7 +247,7 @@ static inline void Print2(u8 *t,void *str,i32 a,i32 b){Size s; func_0804E780(SZ(
 static inline void AddTile(Vec *v,void *src,i32 tile,i32 n){Elem r; u32 base; u32 d=tile<<5; base=MEM_VRAM; lblA: d+=base; func_08008F14(&r,src,d,n); PushBack(v,&r);}
 static inline void AddTileP(Vec *v,void *src,i32 tile,i32 n){Elem r; u8 pad[12]; u32 base; u32 d=tile<<5; base=MEM_VRAM; lblA: d+=base; func_08008F14(&r,src,d,n); PushBack(v,&r);}
 static inline void AddObj(Vec *v,void *src,i32 tile,i32 n){Elem r; func_08008F14(&r,src,(MEM_VRAM + 0x10000)+(tile<<5),n); PushBack(v,&r);}
-static inline void AddPal(Vec *v,void *src,i32 pal,i32 n){Elem r; func_08008F14(&r,src,0x05000200+(pal<<5),n); PushBack(v,&r);}
+static inline void AddPal(Vec *v,void *src,i32 pal,i32 n){Elem r; func_08008F14(&r,src,(MEM_PALETTE + 0x200)+(pal<<5),n); PushBack(v,&r);}
 static inline void AddRaw(Vec *v,void *src,i32 dest,i32 n){Elem r; func_08008F14(&r,src,dest,n); PushBack(v,&r);}
 
 void **func_0806A084(void **out, u8 *o) {
@@ -308,11 +308,11 @@ void **func_0806A084(void **out, u8 *o) {
     n+=4;
     { i32 t4; t4=n+32;
     {Vec *v=func_08008918(o); AddTile(v,Gfx((void*)0x084d7918),t4,0x80);}
-    {Vec *v=func_08008918(o); AddRaw(v,Gfx((void*)0x084d7998),0x05000020,32);}
+    {Vec *v=func_08008918(o); AddRaw(v,Gfx((void*)0x084d7998),(MEM_PALETTE + 0x20),32);}
     n+=4;
     { i32 t5; t5=n+32;
     {Vec *v=func_08008918(o); AddTile(v,Gfx((void*)0x084d84f8),t5,32);}
-    {Vec *v=func_08008918(o); AddRaw(v,Gfx((void*)0x84d8578),0x05000040,32);}
+    {Vec *v=func_08008918(o); AddRaw(v,Gfx((void*)0x84d8578),(MEM_PALETTE + 0x40),32);}
     func_08008EC0(0x03ff03ff,(MEM_VRAM + 0xF000),0x800);
     {void *np=func_080005D4(76); i32 a=func_08008954(o); void *b=func_08008920(o);
     u8 *nt=func_0807575C(np,100,a,b,(MEM_VRAM + 0xF000));

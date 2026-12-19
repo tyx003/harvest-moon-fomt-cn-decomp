@@ -19,7 +19,7 @@ void func_080AE208(i32 *obj) {
     func_080D07E4(0x084B5D9C, (MEM_VRAM + 0xF800));
     func_080D07E4(0x084B5FD4, (MEM_VRAM + 0xF000));
     func_080D07E4(0x084B6060, MEM_VRAM);
-    func_08008E6C(0x084B7AA8, 0x05000000, 0x200);
+    func_08008E6C(0x084B7AA8, MEM_PALETTE, 0x200);
     *(i16 *)func_08008920(obj) = v = 0x1640;
     *(i16 *)((u8 *)func_08008920(obj) + 0xA) = v = 0x1E41;
     *(i16 *)((u8 *)func_08008920(obj) + 0xC) = v = 0x1F42;

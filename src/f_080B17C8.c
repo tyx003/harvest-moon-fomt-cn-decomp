@@ -73,7 +73,7 @@ void func_080B17C8(u8 *p) {
  *dest=tmp.rd;
  }
  {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*f1=p+0x4c0;i32 p1=CF(f1,i32,0);u8*sl=p+0x890;u32 val=func_08007D54((i32)sl,CF(sl,i32,4));PushC((EntryCS*)&tmp,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
- PushE((EntryCS*)&tmp,(VecCS *)func_08008918((i32 *)p),p+0x4c8,0x05000260);
+ PushE((EntryCS*)&tmp,(VecCS *)func_08008918((i32 *)p),p+0x4c8,(MEM_PALETTE + 0x260));
  func_080AF24C(p);
  while(CF(p,i32,0x838)==3){
   func_080087D0((u8 **)p);func_080088C0((i32 *)p);

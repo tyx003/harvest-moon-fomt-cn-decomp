@@ -129,28 +129,28 @@ typedef char TileHandleSize17[sizeof(TileHandle17)==8?1:-1];
 
 namespace C17 {extern "C" void func_080BC8FC(void*);}
 extern "C" void func_080BCA98(u8*const self){
- C17::func_08008E6C(*(const void**)0x080F97D4,0x05000320,32);C17::func_080BC8FC(self);
- *(u16*)0x0500024A=*(u16*)0x05000322;*(u16*)0x0500024C=*(u16*)0x05000324;*(u16*)0x0500024E=31;*(u16*)0x05000250=0x675E;
+ C17::func_08008E6C(*(const void**)0x080F97D4,(MEM_PALETTE + 0x320),32);C17::func_080BC8FC(self);
+ *(u16*)(MEM_PALETTE + 0x24A)=*(u16*)(MEM_PALETTE + 0x322);*(u16*)(MEM_PALETTE + 0x24C)=*(u16*)(MEM_PALETTE + 0x324);*(u16*)(MEM_PALETTE + 0x24E)=31;*(u16*)(MEM_PALETTE + 0x250)=0x675E;
  C17::func_08008EC0(0,self+0x440,8);u8 decimal[8];C17::func_0804E98C(F(self,u8,0x5FD),decimal,0);
- *(u16*)0x05000240=0x3E0;*(u16*)0x05000242=0x303;*(u16*)0x05000244=0x4F15;*(u16*)0x05000246=0x7FFF;*(u16*)0x05000248=0x52F8;
+ *(u16*)(MEM_PALETTE + 0x240)=0x3E0;*(u16*)(MEM_PALETTE + 0x242)=0x303;*(u16*)(MEM_PALETTE + 0x244)=0x4F15;*(u16*)(MEM_PALETTE + 0x246)=0x7FFF;*(u16*)(MEM_PALETTE + 0x248)=0x52F8;
  C17::func_0804E5C8(Size17(4,2),self+12,0);u32 color=1;C17::func_0804E780(Size17(4,2),self+12,0,0,decimal,0,color);
  {u32 tile;u32 size;Upload17(C17::func_08008918(self),Elem((i32)(self+12),(tile=Tile17(self,0x5B0),size=256,(MEM_VRAM + 0x10000)+tile*32),size));}
  F(self,Sprite17,0x440)=C17::func_0804E8BC(200,8,Tile17(self,0x5B0),2,0,2,1);
  NewController17(self,0x41C,0x460);NewPanel17(self,0x464);C17::func_0805E5A4(F(self,Controller17*,0x460),0);
  F(self,Panel17*,0x464)->x=64;F(self,Panel17*,0x464)->y=64;
  Panel17*panel=F(self,Panel17*,0x464);panel->tile=Tile17(self,0x5B8);F(self,Panel17*,0x464)->palette=3;
- Refresh17(self,0x460,0x468);UploadTiles17(self,0x468,0x5B8);UploadPalette17(self,0x468,0x05000260);
+ Refresh17(self,0x460,0x468);UploadTiles17(self,0x468,0x5B8);UploadPalette17(self,0x468,(MEM_PALETTE + 0x260));
  NewController17(self,0x428,0x4B0);NewPanel17(self,0x4B4);C17::func_0805E5A4(F(self,Controller17*,0x4B0),0);
  F(self,Panel17*,0x4B4)->x=192;F(self,Panel17*,0x4B4)->y=0;
  panel=F(self,Panel17*,0x4B4);panel->tile=Tile17(self,0x5D0);F(self,Panel17*,0x4B4)->palette=5;F(self,Panel17*,0x4B4)->priority=1;F(self,Panel17*,0x4B4)->mosaic=true;
- Refresh17(self,0x4B0,0x4B8);UploadTiles17(self,0x4B8,0x5D0);UploadPalette17(self,0x4B8,0x050002A0);
+ Refresh17(self,0x4B0,0x4B8);UploadTiles17(self,0x4B8,0x5D0);UploadPalette17(self,0x4B8,(MEM_PALETTE + 0x2A0));
  NewController17(self,0x430,0x528);NewPanel17(self,0x52C);C17::func_0805E5A4(F(self,Controller17*,0x528),0);
  F(self,Panel17*,0x52C)->x=128;F(self,Panel17*,0x52C)->y=48;
  panel=F(self,Panel17*,0x52C);panel->tile=Tile17(self,0x5D8);F(self,Panel17*,0x52C)->palette=6;
- Refresh17(self,0x528,0x530);UploadTiles17(self,0x530,0x5D8);UploadPalette17(self,0x530,0x050002C0);
+ Refresh17(self,0x528,0x530);UploadTiles17(self,0x530,0x5D8);UploadPalette17(self,0x530,(MEM_PALETTE + 0x2C0));
  NewController17(self,0x42C,0x4D8);panel=NewPanel17(self,0x4DC);panel->x=133;panel->y=80;panel->tile=Tile17(self,0x5F0);
  F(self,Panel17*,0x4DC)->palette=10;F(self,Panel17*,0x4DC)->priority=1;F(self,Panel17*,0x4DC)->mosaic=true;
  NewController17(self,0x42C,0x500);NewPanel17(self,0x504);C17::func_0805E5A4(F(self,Controller17*,0x500),0x91A);
  panel=F(self,Panel17*,0x504);panel->tile=Tile17(self,0x5E8);F(self,Panel17*,0x504)->palette=8;F(self,Panel17*,0x504)->priority=1;F(self,Panel17*,0x504)->mosaic=true;
- Refresh17(self,0x500,0x508);UploadTiles17(self,0x508,0x5E8);UploadPalette17(self,0x508,0x05000300);
+ Refresh17(self,0x500,0x508);UploadTiles17(self,0x508,0x5E8);UploadPalette17(self,0x508,(MEM_PALETTE + 0x300));
 }

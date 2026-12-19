@@ -54,8 +54,8 @@ void func_0805147C(u8 *o){
  func_08008E6C(D_080F97CC,(void*)MEM_VRAM,D_080F97D0);
  func_08008EC0(0x30003,(void*)(MEM_VRAM + 0xE000),0x800);
  func_080510AC((void*)(MEM_VRAM + 0xE800),0,0,32,3,z0,z0);
- func_08008E6C(D_080F97D4,(void*)0x05000000,32);
- *(u16*)0x05000040=0x3E0;*(u16*)0x05000042=z0;*(u16*)0x05000044=0x4218;
+ func_08008E6C(D_080F97D4,(void*)MEM_PALETTE,32);
+ *(u16*)(MEM_PALETTE + 0x40)=0x3E0;*(u16*)(MEM_PALETTE + 0x42)=z0;*(u16*)(MEM_PALETTE + 0x44)=0x4218;
  { i32 i1=0; {u32 off8=8;for(;i1<=12;i1++){u32 ch=D_080F996C[i1];i32 one=1;func_0804E3D4(Make517(&d1,2,2),(u8*)&work+off8,0,0,ch,0,one);func_08008E6C(work.s.glyph,(void*)((MEM_VRAM + 0x1800)+i1*128),128);}}
  } func_08008EC0(0x03FF03FF,o+184,0x800);
  {Rec517 *rp=&record;record.kind=0;rp->value=0;}group=0;previous=1000;i=0;{u32 offA=140,offB=140;i32 one2=1;
@@ -86,7 +86,7 @@ void func_0805147C(u8 *o){
  {u16 tile2=0x2100;i32 j2=0;i32 t27=tile2+22;bottom=(u16*)(o+320);{u8 *r1=(u8*)((u32)(o+248)|((u32)bottom>>31>>1));top=(u16*)((u32)(r1+8)|((u32)bottom>>31>>1));}for(;j2<=21;j2++){top[j2]=tile2+j2;*bottom++=t27++;}}
  func_08008E6C(o+184,(void*)(MEM_VRAM + 0xF800),0x800);
  GetF(&work.b,o,o+64,68);
- {void *s=work.b.c.p;u8 *r=o+176;func_08008E6C(s,(void*)((func_080074C8(r,*(i32*)(r+4))<<5)+0x05000200),ASz(&work.b.c));}
+ {void *s=work.b.c.p;u8 *r=o+176;func_08008E6C(s,(void*)((func_080074C8(r,*(i32*)(r+4))<<5)+(MEM_PALETTE + 0x200)),ASz(&work.b.c));}
  
 
 

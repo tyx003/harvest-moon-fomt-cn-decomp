@@ -43,7 +43,7 @@ EC void func_08000F5C(void * ctx)
     func_08008EC0(0, (void *)(MEM_VRAM + 0x7FE0), 0x20);
     func_08008EC0(0xFFFFFFFF, (void *)(MEM_VRAM + 0xF800), 0x800);
     Unpack(GFX_TILES, (void *)MEM_VRAM);
-    func_08008E6C(GFX_PALETTE, (void *)0x05000000, 0x20);
+    func_08008E6C(GFX_PALETTE, (void *)MEM_PALETTE, 0x20);
     Unpack(GFX_MAP, (void *)(MEM_VRAM + 0xF800));
 
     {

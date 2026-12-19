@@ -22,7 +22,7 @@ enum DisplayRegIndex {
     DISP_REG_BG3VOFS = 15
 };
 #define VRAM_BASE    MEM_VRAM
-#define PALETTE_BASE 0x05000000
+#define PALETTE_BASE MEM_PALETTE
 
 extern u16 *func_08008920(void *);
 extern void func_08008EC0(i32,void*,u32);

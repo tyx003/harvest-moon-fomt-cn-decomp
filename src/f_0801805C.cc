@@ -18,6 +18,7 @@
 #include <new>
 #include <vector>
 #include "prelude.h"
+#include "gbaio.h"
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
@@ -74,7 +75,7 @@ struct PalSet { u8 used[32]; PalArr pals; PalEntry entries[13]; u8 count; u8 pre
    Pal*palette=&pals[entry->index];
    if(!palette->f82&&entry->flag)continue;
    void*source=palette->alt;if(!other)source=palette->data;
-   Elem transfer((i32)source,0x05000200+(entry->slot<<5),32);
+   Elem transfer((i32)source,(MEM_PALETTE + 0x200)+(entry->slot<<5),32);
    queue->push_back(transfer);
    palette->f82=0;
    if(!entry->flag&&!((u8)entry->index>>7))entry->flag=1;

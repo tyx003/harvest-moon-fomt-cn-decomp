@@ -25,8 +25,8 @@ e2=&b.p2;
 
 {Frame0807A88C *fr;void *r;u32 *vt;u32 idx,table;u16 v;u8 *tp;
 fr=(Frame0807A88C *)(obj+0x774);r=fr->object;vt=*(u32 **)r;idx=fr->index;tp=obj+0x778;idx<<=2;table=*(u32 *)tp;v=*(u16 *)(table+idx);b=runVirtual0807A88C(r,v,vt);}
-{u8 *at,*dst;u32 val,n;val=e2->value;at=obj+0x818;dst=(u8 *)0x05000200+func_080074C8((i32)at,*(i32 *)(at+4))*32;n=e2->value?e2->count:0;func_08008E6C(val,(i32)dst,n);}
+{u8 *at,*dst;u32 val,n;val=e2->value;at=obj+0x818;dst=(u8 *)(MEM_PALETTE + 0x200)+func_080074C8((i32)at,*(i32 *)(at+4))*32;n=e2->value?e2->count:0;func_08008E6C(val,(i32)dst,n);}
 b=func_0805E4D4(obj+0x744,0);
-{u8 *at,*dst;u32 val,n;val=e2->value;at=obj+0x838;dst=(u8 *)0x05000200+func_080074C8((i32)at,*(i32 *)(at+4))*32;n=e2->value?e2->count:0;func_08008E6C(val,(i32)dst,n);}
+{u8 *at,*dst;u32 val,n;val=e2->value;at=obj+0x838;dst=(u8 *)(MEM_PALETTE + 0x200)+func_080074C8((i32)at,*(i32 *)(at+4))*32;n=e2->value?e2->count:0;func_08008E6C(val,(i32)dst,n);}
 {u8 *at,*dst;u32 val,n;val=e1->value;at=obj+0x830;dst=(u8 *)(MEM_VRAM + 0x10000)+func_08007D54((i32)at,*(i32 *)(at+4))*32;n=e1->value?e1->count:0;func_08008E6C(val,(i32)dst,n);}}
 }

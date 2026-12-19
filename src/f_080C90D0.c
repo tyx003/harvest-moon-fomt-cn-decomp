@@ -131,7 +131,7 @@ i32 pdi0; i32 pdi1; i32 pdi2; i32 pdi3; i32 pdi4; i32 pdi5; i32 pdi6; i32 pdi7; 
     if(At(LIST,i)->x>HS(p,12)+104)continue;
      tile=TILE(p+0x3a4+nt*8);pal=PAL(p+0x3ec+nt*8);
      {Vec*v=func_08008918(p);PushK(&r,v,&At(LIST,i)->tileKey,tile,128,(MEM_VRAM + 0x10000));}
-     {Vec*v=func_08008918(p);PushK(&r,v,&At(LIST,i)->palKey,pal,32,0x05000200);}
+     {Vec*v=func_08008918(p);PushK(&r,v,&At(LIST,i)->palKey,pal,32,(MEM_PALETTE + 0x200));}
      {u8 *list=func_08008928(p);PushSprite(list,(RetCC*)({func_0804E8BC(At(LIST,i)->z,At(LIST,i)->x-HS(p,12),tile,pal,2,1,0).w;}));}
      nt++;
     }

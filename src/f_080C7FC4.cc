@@ -129,8 +129,8 @@ static inline Elem *MakeUp(Elem *e,i32 a,i32 b,i32 c){func_08008F14(e,a,b,c);ret
 static inline void PushC(Vec*v0,i32 p,u32 val,u32 n,i32 base){Elem e;Vec*v=v0;PushBack(v,MakeUp(&e,p,(val<<5)+base,n));}
 static inline void PushE(Vec*v0,const Part60*t,u32 val,i32 base){Elem r;Vec*v=v0;i32 data=(i32)t->address;PushBack(v,MakeUp(&r,data,(val<<5)+base,t->Size()));}
 #define GETFRAME(c) ((c).archive->GetBundle((c).sequence.At((c).index).id))
-#define MAKEN(b) (n=b.palette.Size(),MakeUp(&e,data,(val<<5)+0x05000200,n))
-#define MAKEN2 (MakeUp(&e,data,(val<<5)+0x05000200,n))
+#define MAKEN(b) (n=b.palette.Size(),MakeUp(&e,data,(val<<5)+(MEM_PALETTE + 0x200),n))
+#define MAKEN2 (MakeUp(&e,data,(val<<5)+(MEM_PALETTE + 0x200),n))
 #define TILE(sl) C85::func_08007D54((sl),F(sl,u32,4))
 #define TILEB(sl) C85::func_080074C8((sl),F(sl,u32,4))
 
@@ -147,7 +147,7 @@ extern "C" void func_080C7FC4(u8*const self){u32 z;u32 one;
  C85::func_08008E6C(*(void**)0x080F97CC,(void*)MEM_VRAM,*(u32*)0x080F97D0);
  C85::func_08008EC0(0x00030003,(void*)(MEM_VRAM + 0xF000),0x800);
  C85::func_080510AC((void*)(MEM_VRAM + 0xF000),0,0,30,3,z,z);
- C85::func_08008E6C(*(void**)0x080F97D4,(void*)0x05000000,32);
+ C85::func_08008E6C(*(void**)0x080F97D4,(void*)MEM_PALETTE,32);
  C85::func_08008EC0(0x03FF03FF,(void*)(MEM_VRAM + 0xE800),0x800);
  SetReg16(C85::func_08008920(self)+15,0x1EB);
  u8 pad4[4];u8 buf[128];Elem e;
@@ -166,7 +166,7 @@ extern "C" void func_080C7FC4(u8*const self){u32 z;u32 one;
  C85::func_0804E81C((void*)(MEM_VRAM + 0xFFB4),32,2,2,0,32);
  C85::func_080C7F74(self);
  {Vec*v0=C85::func_08008918(self);u8*sl=self+0x354;u32 val=TILE(sl);Vec*v=v0;i32 data=0x084D8F38;PushBack(v,MakeUp(&e,data,(val<<5)+(MEM_VRAM + 0x10000),128));}
- {Vec*v0=C85::func_08008918(self);u8*sl=self+0x35C;u32 val=TILEB(sl);Vec*v=v0;i32 data=0x084D8FB8;PushBack(v,MakeUp(&e,data,(val<<5)+0x05000200,32));}
+ {Vec*v0=C85::func_08008918(self);u8*sl=self+0x35C;u32 val=TILEB(sl);Vec*v=v0;i32 data=0x084D8FB8;PushBack(v,MakeUp(&e,data,(val<<5)+(MEM_PALETTE + 0x200),32));}
  {
   TilePool *t=new TilePool(100,(int)C85::func_08008954(self),(int)C85::func_08008920(self),(MEM_VRAM + 0xE800));
   TilePool **slot=(TilePool**)(self+28);

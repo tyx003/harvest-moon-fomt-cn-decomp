@@ -19,10 +19,10 @@ u32 a[9];u32 entry[12];u32 v,c;void*d;
 v=((u16)(o->b+3)&1023)|(o->c<<12); v|=v<<16; d=(void*)((o->a<<11)+MEM_VRAM);Fill(a,d,v);
 func_080510AC((void*)((o->a<<11)+MEM_VRAM),16,0,14,3,o->b,o->c);
 func_080510AC((void*)((o->a<<11)+MEM_VRAM),0,3,30,7,o->b,o->c);
-c=o->c;func_080D2F04(D_080F97D4,(void*)((c<<5)+0x5000000),8);
+c=o->c;func_080D2F04(D_080F97D4,(void*)((c<<5)+MEM_PALETTE),8);
 func_0805E410(entry,0x84AE370);
 func_0805E4D4(a+1,entry,0);
-func_080D2F04((void*)a[5],(void*)((o->d<<5)+0x5000200),8);
+func_080D2F04((void*)a[5],(void*)((o->d<<5)+(MEM_PALETTE + 0x200)),8);
 entry[0]=(u32)D_080E4E68;
 return 0;
 }

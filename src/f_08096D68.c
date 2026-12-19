@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u16 vu16;
 typedef void (*MPlayFunc)();
@@ -49,7 +50,7 @@ i32 func_08096D68(u8 *p)
  case 1: if((i8)p[0x33d2]==2) { choice=(i8)p[0x33d3]; if(choice==0) state=2; else if(choice>=0) {if(choice > 2) goto choiceDone; result=choice;state=7;} choiceDone: func_08050B18(p+0x80,(u8*)0x081005D8); } break;
  case 2: {u8 *base=obj;i32 key=0x889;Fade972(base,key,2);} dispatch(func_08008948(p),&obj); state=3; break;
  case 3: if(busy((u32*)obj)>=0) { func_08008B74(p+0x94,0xad); timer=120; state=4; } break;
- case 4: timer--; if((i16)timer<0) { {u16 *temp;q=func_08008920(p);temp=(u16*)&value;*temp=0x1040;*(u16*)q=*temp;} clear((u8**)(p+0x7c)); clear((u8**)(p+0x78)); *(vu16*)0x05000000=0; active=0; {u8 *base=obj;i32 key=0x889;FadeIn972(base,key,2);} dispatch(func_08008948(p),&obj); state=5; } break;
+ case 4: timer--; if((i16)timer<0) { {u16 *temp;q=func_08008920(p);temp=(u16*)&value;*temp=0x1040;*(u16*)q=*temp;} clear((u8**)(p+0x7c)); clear((u8**)(p+0x78)); *(vu16*)MEM_PALETTE=0; active=0; {u8 *base=obj;i32 key=0x889;FadeIn972(base,key,2);} dispatch(func_08008948(p),&obj); state=5; } break;
  case 5: if(busy((u32*)obj)>=0) { choice=func_080970B0(p);result=4; if(choice!=3) result=3; state=6; } break;
  case 6: if((i8)p[0x33d2]==2) { func_08050B18(p+0x80,(u8*)0x081005D8); state=7; } break;
  case 7: {u8 *base=obj;i32 key=0x889;Fade972(base,key,1);} dispatch(func_08008948(p),&obj); state=8; break;

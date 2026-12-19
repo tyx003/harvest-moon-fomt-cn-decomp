@@ -168,20 +168,20 @@ extern "C" void func_080C2780(u8 *o) {
   F(o,Panel17*,0x72C)->x=o[0x8B4]-8;
   F(o,Panel17*,0x72C)->y=o[0x8B5]-32;
   {Controller17**an=(Controller17**)(o+0x728);u32 st=C84::func_0805E634(*an);
-   if((i32)(st<<30)<0){if((i32)(st<<29)<0)(*an)->step=0;FRAME(an,0x730) PUSHES(0x738,o+0x86C,0x740,0x05000300)}}
+   if((i32)(st<<30)<0){if((i32)(st<<29)<0)(*an)->step=0;FRAME(an,0x730) PUSHES(0x738,o+0x86C,0x740,(MEM_PALETTE + 0x300))}}
   DRAW(0x730,0x72C)
  }
  if(o[0x8C5]) {
   i32 st=WORD(o,0x89C);
   if(st!=2 && st!=0) { F(o,Panel17*,0x5F4)->x=o[0x8B4];F(o,Panel17*,0x5F4)->y=o[0x8B5]+15; }
   else { F(o,Panel17*,0x5F4)->x=o[0x97D];F(o,Panel17*,0x5F4)->y=o[0x97E]; }
-  {Controller17**an=(Controller17**)(o+0x5F0);if((i32)(C84::func_0805E634(*an)<<30)<0){FRAME(an,0x5F8) PUSHES(0x600,o+0x84C,0x608,0x05000280)}}
+  {Controller17**an=(Controller17**)(o+0x5F0);if((i32)(C84::func_0805E634(*an)<<30)<0){FRAME(an,0x5F8) PUSHES(0x600,o+0x84C,0x608,(MEM_PALETTE + 0x280))}}
   DRAW(0x5F8,0x5F4)
  }
  F(o,Panel17*,0x5A4)->x=o[0x8B4];
  F(o,Panel17*,0x5A4)->y=o[0x8B5];
  if(o[0x8C4]) { Controller17*controller=F(o,Controller17*,0x5A0);u16 sequence=C84::func_080C755C(o);C17::func_0805E5A4(controller,sequence);o[0x8C4]=0; }
- {Controller17**an=(Controller17**)(o+0x5A0);if((i32)(C84::func_0805E634(*an)<<30)<0){FRAME(an,0x5A8) PUSHES(0x5B0,o+0x87C,0x5B8,0x05000380)}}
+ {Controller17**an=(Controller17**)(o+0x5A0);if((i32)(C84::func_0805E634(*an)<<30)<0){FRAME(an,0x5A8) PUSHES(0x5B0,o+0x87C,0x5B8,(MEM_PALETTE + 0x380))}}
  DRAW(0x5A8,0x5A4)
  positions=(i16 **)(o+0x6A4);flags=o+0x905;i=24;
  do {if(*flags)DRAWP(0x708,positions);positions++;flags+=4;do{do{i--;}while(0);}while(0);}while(i>=0);

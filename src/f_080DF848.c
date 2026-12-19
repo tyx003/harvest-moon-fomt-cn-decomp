@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
@@ -177,7 +178,7 @@ void **func_080DF848(void **out, u8 *p)
         if (!blocked) { void *input; SetP(&input, func_080088E4(io)); VC0(OBJ, 12, FnP)(OBJ, &input); }
         if (B(p, 0x3A0)) {
             RVec *v = func_08008918(io);
-            { u8 cc = B(p, 0x3A1); u32 h = 0xffff; if (cc) h = 0; PushRecR(v, s.r.w, h, 0x5000000); }
+            { u8 cc = B(p, 0x3A1); u32 h = 0xffff; if (cc) h = 0; PushRecR(v, s.r.w, h, MEM_PALETTE); }
         } else {
             void *v0, *v1, *v2, *v3;
             v0 = func_08008918(io); v1 = func_08008920(io); v2 = func_08008928(io); v3 = func_08008948(io);

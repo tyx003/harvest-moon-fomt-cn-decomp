@@ -84,7 +84,7 @@ p=*(u8**)(o+4);
 SetHalf((u16*)(p+0x18),(u16*)&sc,0x1f0c);
 *(volatile u16*)&sc=0;ctrl->x=0;
 *(volatile u16*)&sc=0;H(p,0x22)=0;
-PushRec((Vec*)p,&e1,H(p,0xec),0x05000002,2);
+PushRec((Vec*)p,&e1,H(p,0xec),(MEM_PALETTE + 0x2),2);
 }
 
 #define tilebase (tileidx<<9)

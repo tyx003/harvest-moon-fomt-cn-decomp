@@ -60,12 +60,12 @@ void func_0805D708(u8 *scene){
  SETR(26,zero)
  SETR(20,zero)
  SETR(22,zero)
- func_08008E6C((void*)D_080F97D4,0x5000000,32);
- {vu16 *pp=(vu16*)0x5000040; colorA[0]=0x3e0; *pp++=colorA[0]; *pp++=zero; colorB[0]=0x4218; *pp++=colorB[0];}
+ func_08008E6C((void*)D_080F97D4,MEM_PALETTE,32);
+ {vu16 *pp=(vu16*)(MEM_PALETTE + 0x40); colorA[0]=0x3e0; *pp++=colorA[0]; *pp++=zero; colorB[0]=0x4218; *pp++=colorB[0];}
  {u8 *q=scene+292;
- *(u16*)((func_080074C8(q,*(i32*)(q+4))<<5)+0x5000200)=colorA[0];
- *(u16*)((func_080074C8(q,*(i32*)(q+4))<<5)+0x5000202)=zero;
- *(u16*)((func_080074C8(q,*(i32*)(q+4))<<5)+0x5000204)=colorB[0];}
+ *(u16*)((func_080074C8(q,*(i32*)(q+4))<<5)+(MEM_PALETTE + 0x200))=colorA[0];
+ *(u16*)((func_080074C8(q,*(i32*)(q+4))<<5)+(MEM_PALETTE + 0x202))=zero;
+ *(u16*)((func_080074C8(q,*(i32*)(q+4))<<5)+(MEM_PALETTE + 0x204))=colorB[0];}
  glyphIndex=0;
  {i32 z; z=0;
  do {

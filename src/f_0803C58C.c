@@ -81,7 +81,7 @@ void func_0803C58C(Obj **arg0, i32 arg1, i32 arg2, u8 *oamBuf, void *dma) {
         int busy = Busy(&obj->palX);
         if (!busy) {
             b = func_0805E4D4(obj, 0);
-            SetXfer(&obj->palX, b.p2.addr, (pal << 5) + 0x05000200, 0x20);
+            SetXfer(&obj->palX, b.p2.addr, (pal << 5) + (MEM_PALETTE + 0x200), 0x20);
             Submit(dma, &obj->palX);
             obj->palDirty = busy;
         }
@@ -139,7 +139,7 @@ void func_0803C58C(Obj **arg0, i32 arg1, i32 arg2, u8 *oamBuf, void *dma) {
                     Submit(dma, &obj->x4);
                 }
                 if (!Busy(&obj->x4pal)) {
-                    SetXfer(&obj->x4pal, b.p2.addr, (pal2 << 5) + 0x05000200, 0x20);
+                    SetXfer(&obj->x4pal, b.p2.addr, (pal2 << 5) + (MEM_PALETTE + 0x200), 0x20);
                     Submit(dma, &obj->x4pal);
                 }
                 obj->d4 = 0;

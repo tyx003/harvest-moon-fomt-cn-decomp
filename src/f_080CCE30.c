@@ -63,7 +63,7 @@ void func_080CCE30(u8 *o){
  func_08008EC0(-1,(void*)(MEM_VRAM + 0xF800),0x800);
  func_08008EC0(0,(void*)MEM_VRAM,0x8000);
  {u16 *r=func_08008920(o); u16 *t=(u16*)regValue; *t=0x1640; r[0]=*t;}
- func_08008E6C(D_080F97D4,(void*)0x05000000,32);
+ func_08008E6C(D_080F97D4,(void*)MEM_PALETTE,32);
  func_08008E6C(D_080F97CC,(void*)MEM_VRAM,D_080F97D0);
  func_08008EC0(0x30003,(void*)(MEM_VRAM + 0xF800),0x800);
  
@@ -76,7 +76,7 @@ void func_080CCE30(u8 *o){
  childObj=o+0x44;animObj=o+0x80;
  {void *obj=*(void**)(o+0x44); void *vt=*(void**)obj; u32 idx=*(u16*)(*(u32*)(o+0x48)+(*(u16*)((u8*)childObj+12)<<2)); *AsP(&pair)=((P8(*)(void*,i32))*(void**)((u8*)vt+16))(obj,idx);}
  func_08008E6C(tileAsset.ptr,(void*)(MEM_VRAM + 0x380),ASz(&tileAsset));
- func_08008E6C(palAsset.ptr,(void*)0x05000020,ASz(&palAsset));
+ func_08008E6C(palAsset.ptr,(void*)(MEM_PALETTE + 0x20),ASz(&palAsset));
  func_08050AE8(animObj);
  i=1; i=2; i=3; i=4; i=5; i=6; i=7; i=8; i=9;
 }

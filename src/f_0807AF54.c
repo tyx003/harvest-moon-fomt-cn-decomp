@@ -125,7 +125,7 @@ i32 func_0807AF54(u8 *o) {
   Transfer(&cmd,D_084D84F8,MEM_VRAM+icon*32,128);
   PushBack(queue,Ref(&cmd));
   queue=func_08008918(o);
-  Transfer(&cmd,D_084D8578,0x05000020,32);
+  Transfer(&cmd,D_084D8578,(MEM_PALETTE + 0x20),32);
   PushBack(queue,Ref(&cmd));
   for (j=0; j<func_0807B498((i32)o,item); j++)
    func_0804E81C(TMAP(o)+(row+1)*64+38+j*2,icon,1,1,1,32);

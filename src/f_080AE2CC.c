@@ -79,12 +79,12 @@ void func_080AE2CC(u8 *p) {
     u16 pb[2];
     i32 i;
 
-    func_08008E6C(*(u32*)0x080F97D4, 0x050003C0, 0x20);
+    func_08008E6C(*(u32*)0x080F97D4, (MEM_PALETTE + 0x3C0), 0x20);
     func_080AE104(p);
-    *(u16*)0x0500024A=*(u16*)0x050003C2;*(u16*)0x0500024C=*(u16*)0x050003C4;*(u16*)0x0500024E=31;*(u16*)0x05000250=0x675E;
+    *(u16*)(MEM_PALETTE + 0x24A)=*(u16*)(MEM_PALETTE + 0x3C2);*(u16*)(MEM_PALETTE + 0x24C)=*(u16*)(MEM_PALETTE + 0x3C4);*(u16*)(MEM_PALETTE + 0x24E)=31;*(u16*)(MEM_PALETTE + 0x250)=0x675E;
     func_08008EC0(0, p+0x440, 8);
     func_0804E98C(p[0x90B], buf, 0);
-    *(u16*)0x05000240=0x3E0;*(u16*)0x05000242=0x303;*(u16*)0x05000244=0x4F15;*(u16*)0x05000246=0x7FFF;*(u16*)0x05000248=0x52F8;
+    *(u16*)(MEM_PALETTE + 0x240)=0x3E0;*(u16*)(MEM_PALETTE + 0x242)=0x303;*(u16*)(MEM_PALETTE + 0x244)=0x4F15;*(u16*)(MEM_PALETTE + 0x246)=0x7FFF;*(u16*)(MEM_PALETTE + 0x248)=0x52F8;
     Box(p, buf, pa, 4, 2, 0);
 
 
@@ -101,7 +101,7 @@ void func_080AE2CC(u8 *p) {
       SP(0x4B4)->c = 3;
       LOADREC1(r1, &SL(0x4B0), p+0x4B8);
       {VecCS*v1=func_08008918(p);u8*f1=p+0x4c0;i32 p1=CF(f1,i32,0);u32 val=Tile(p+0x890);PushC(&e,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
-      PushE(&e,func_08008918(p),p+0x4c8,0x05000260);
+      PushE(&e,func_08008918(p),p+0x4c8,(MEM_PALETTE + 0x260));
     }
     {
       Reset(&SL(0x4D8), func_0805E568(func_080005D4(0x14), CF(p,i32,0x424), 0, 0x100));
@@ -112,7 +112,7 @@ void func_080AE2CC(u8 *p) {
       SP(0x4DC)->c = 4; SP(0x4DC)->e = 1; SP(0x4DC)->j = 1;
       LOADREC(e, EntryCS, &SL(0x4D8), p+0x4E0, *(BlockCS*)&e);
       {VecCS*v1=func_08008918(p);u8*f1=p+0x4e8;i32 p1=CF(f1,i32,0);u32 val=Tile(p+0x8A0);PushC(&e,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
-      PushE(&e,func_08008918(p),p+0x4f0,0x05000280);
+      PushE(&e,func_08008918(p),p+0x4f0,(MEM_PALETTE + 0x280));
     }
     {
       Reset(&SL(0x500), func_0805E568(func_080005D4(0x14), CF(p,i32,0x428), 0, 0x100));
@@ -127,7 +127,7 @@ void func_080AE2CC(u8 *p) {
       func_0805E5A4(a, 0x91A);
       LOADREC(e, EntryCS, &SL(0x528), p+0x530, *(BlockCS*)&e);
       {VecCS*v1=func_08008918(p);u8*f1=p+0x538;i32 p1=CF(f1,i32,0);u32 val=Tile(p+0x8A8);PushCJ(&e,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
-      PushE(&e,func_08008918(p),p+0x540,0x050003A0);
+      PushE(&e,func_08008918(p),p+0x540,(MEM_PALETTE + 0x3A0));
     }
     { Spr *s = NewSpr();
       Reset(&SL(0x52C), s);
