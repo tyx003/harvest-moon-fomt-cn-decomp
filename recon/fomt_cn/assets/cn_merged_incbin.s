@@ -21,12 +21,6 @@
     .section .cn_gap_08009A34,"a",%progbits
     .incbin "rom/HMCN_original.gba", 0x9A34, 0xC
 
-    .section .cn_gap_0801B77C,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0x1B77C, 0x6F8
-
-    .section .cn_gap_0801F970,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0x1F970, 0x130
-
     .section .cn_gap_08032770,"a",%progbits
     .incbin "rom/HMCN_original.gba", 0x32770, 0x24
 
@@ -35,30 +29,3 @@
 
     .section .cn_gap_08039634,"a",%progbits
     .incbin "rom/HMCN_original.gba", 0x39634, 0x4
-
-    .section .cn_gap_080AD1AC,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0xAD1AC, 0x4
-
-    .section .cn_gap_080B9C28,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0xB9C28, 0x4
-
-    .section .cn_gap_080BCA98,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0xBCA98, 0x4
-
-    .section .cn_gap_080C7FC4,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0xC7FC4, 0x14
-
-    .section .cn_gap_080C90D0,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0xC90D0, 0x2C
-
-    .section .cn_gap_080CBF1C,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0xCBF1C, 0x14
-
-    .section .cn_gap_080CE86C,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0xCE86C, 0x21C
-
-    .section .cn_gap_080CFB70,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0xCFB70, 0x4
-
-    .section .cn_gap_080D05AC,"a",%progbits
-    .incbin "rom/HMCN_original.gba", 0xD05AC, 0x14

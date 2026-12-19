@@ -14452,3 +14452,341 @@
 @ f_08006AC0 数据表地址
 	.global D_080E7E2E
 	.set D_080E7E2E, 0x080E7E2E
+
+@ 残留 incbin 438/041/033r/059r 新增符号
+	.global D_080F11E0_STR
+	.set D_080F11E0_STR, 0x080F11E0
+	.global __vt_19TilemapClearCommand
+	.set __vt_19TilemapClearCommand, 0x080E6B98
+	.global __8TilePooliiiUi
+	.set __8TilePooliiiUi, 0x0807575C
+
+@ 残留 incbin 归档补齐符号（由原 ROM 重定位反推）
+	.global D_080E4FF4
+	.set D_080E4FF4, 0x080E4FF4
+	.global D_080E5018
+	.set D_080E5018, 0x080E5018
+	.global D_080E6B88
+	.set D_080E6B88, 0x080E6B88
+	.global D_080E6B98
+	.set D_080E6B98, 0x080E6B98
+	.global D_080E6BA8
+	.set D_080E6BA8, 0x080E6BA8
+	.global D_080E6BE4
+	.set D_080E6BE4, 0x080E6BE4
+	.global D_080E6C78
+	.set D_080E6C78, 0x080E6C78
+	.global D_080E6C88
+	.set D_080E6C88, 0x080E6C88
+	.global D_080E6C98
+	.set D_080E6C98, 0x080E6C98
+	.global D_080E6CB8
+	.set D_080E6CB8, 0x080E6CB8
+	.global D_080E6CC8
+	.set D_080E6CC8, 0x080E6CC8
+	.global D_080E6CD8
+	.set D_080E6CD8, 0x080E6CD8
+	.global D_080E6D20
+	.set D_080E6D20, 0x080E6D20
+	.global D_080EFF5D
+	.set D_080EFF5D, 0x080EFF5D
+	.global D_080F11A8
+	.set D_080F11A8, 0x080F11A8
+	.global D_080F11D4
+	.set D_080F11D4, 0x080F11D4
+	.global D_080F11E4
+	.set D_080F11E4, 0x080F11E4
+	.global D_080F1290
+	.set D_080F1290, 0x080F1290
+	.global D_080F12C2
+	.set D_080F12C2, 0x080F12C2
+	.global D_080F12DC
+	.set D_080F12DC, 0x080F12DC
+	.global D_080F181C
+	.set D_080F181C, 0x080F181C
+	.global D_080F2068
+	.set D_080F2068, 0x080F2068
+	.global D_080F2354
+	.set D_080F2354, 0x080F2354
+	.global D_080F261C
+	.set D_080F261C, 0x080F261C
+	.global D_080F286C
+	.set D_080F286C, 0x080F286C
+	.global D_080F2C14
+	.set D_080F2C14, 0x080F2C14
+	.global D_080F2C64
+	.set D_080F2C64, 0x080F2C64
+	.global D_080F2E40
+	.set D_080F2E40, 0x080F2E40
+	.global D_080F3834
+	.set D_080F3834, 0x080F3834
+	.global D_080F3B4C
+	.set D_080F3B4C, 0x080F3B4C
+	.global D_080F3C38
+	.set D_080F3C38, 0x080F3C38
+	.global D_080F41D0
+	.set D_080F41D0, 0x080F41D0
+	.global D_080F421C
+	.set D_080F421C, 0x080F421C
+	.global D_080F45D0
+	.set D_080F45D0, 0x080F45D0
+	.global D_080F4D9C
+	.set D_080F4D9C, 0x080F4D9C
+	.global D_080F51D8
+	.set D_080F51D8, 0x080F51D8
+	.global D_080F5228
+	.set D_080F5228, 0x080F5228
+	.global D_080F55F0
+	.set D_080F55F0, 0x080F55F0
+	.global D_080F5A58
+	.set D_080F5A58, 0x080F5A58
+	.global D_080F5BCC
+	.set D_080F5BCC, 0x080F5BCC
+	.global D_080F5F20
+	.set D_080F5F20, 0x080F5F20
+	.global D_080F636C
+	.set D_080F636C, 0x080F636C
+	.global D_080F63A8
+	.set D_080F63A8, 0x080F63A8
+	.global D_080F6644
+	.set D_080F6644, 0x080F6644
+	.global D_080F6854
+	.set D_080F6854, 0x080F6854
+	.global D_080F6AF0
+	.set D_080F6AF0, 0x080F6AF0
+	.global D_080F7058
+	.set D_080F7058, 0x080F7058
+	.global D_080F739C
+	.set D_080F739C, 0x080F739C
+	.global D_080F7A18
+	.set D_080F7A18, 0x080F7A18
+	.global D_080F7ED4
+	.set D_080F7ED4, 0x080F7ED4
+	.global D_080F96D4
+	.set D_080F96D4, 0x080F96D4
+	.global D_080F9714
+	.set D_080F9714, 0x080F9714
+	.global D_080F9721
+	.set D_080F9721, 0x080F9721
+	.global D_080F9735
+	.set D_080F9735, 0x080F9735
+	.global D_080F973C
+	.set D_080F973C, 0x080F973C
+	.global D_080F9750
+	.set D_080F9750, 0x080F9750
+	.global D_080F9784
+	.set D_080F9784, 0x080F9784
+	.global D_080F9788
+	.set D_080F9788, 0x080F9788
+	.global D_080F9798
+	.set D_080F9798, 0x080F9798
+	.global D_081189DE
+	.set D_081189DE, 0x081189DE
+	.global D_08118B94
+	.set D_08118B94, 0x08118B94
+	.global D_08118BA4
+	.set D_08118BA4, 0x08118BA4
+	.global D_08118BAC
+	.set D_08118BAC, 0x08118BAC
+	.global D_08118BB0
+	.set D_08118BB0, 0x08118BB0
+	.global D_08118BB4
+	.set D_08118BB4, 0x08118BB4
+	.global D_08118BBC
+	.set D_08118BBC, 0x08118BBC
+	.global D_08118BC8
+	.set D_08118BC8, 0x08118BC8
+	.global D_08118BD4
+	.set D_08118BD4, 0x08118BD4
+	.global D_08118BD8
+	.set D_08118BD8, 0x08118BD8
+	.global D_08118BDC
+	.set D_08118BDC, 0x08118BDC
+	.global D_08118BE0
+	.set D_08118BE0, 0x08118BE0
+	.global D_08118BE8
+	.set D_08118BE8, 0x08118BE8
+	.global D_08118BF4
+	.set D_08118BF4, 0x08118BF4
+	.global D_08118BFC
+	.set D_08118BFC, 0x08118BFC
+	.global D_08118C04
+	.set D_08118C04, 0x08118C04
+	.global D_08118C0C
+	.set D_08118C0C, 0x08118C0C
+	.global D_08118C18
+	.set D_08118C18, 0x08118C18
+	.global D_08118C20
+	.set D_08118C20, 0x08118C20
+	.global D_08118C2C
+	.set D_08118C2C, 0x08118C2C
+	.global D_08118C34
+	.set D_08118C34, 0x08118C34
+	.global D_08118C3C
+	.set D_08118C3C, 0x08118C3C
+	.global D_08118C58
+	.set D_08118C58, 0x08118C58
+	.global D_08118D00
+	.set D_08118D00, 0x08118D00
+	.global D_084AE488
+	.set D_084AE488, 0x084AE488
+	.global D_084AF4E4
+	.set D_084AF4E4, 0x084AF4E4
+	.global D_084E03EC
+	.set D_084E03EC, 0x084E03EC
+	.global D_087515A8
+	.set D_087515A8, 0x087515A8
+	.global D_08752C7C
+	.set D_08752C7C, 0x08752C7C
+	.global D_08752E7C
+	.set D_08752E7C, 0x08752E7C
+	.global D_0877B76C
+	.set D_0877B76C, 0x0877B76C
+	.global __14HardwareHandleUc
+	.set __14HardwareHandleUc, 0x08008B5C
+	.global __15HardwareContext
+	.set __15HardwareContext, 0x0800844C
+	.global __16ScriptEngineBase
+	.set __16ScriptEngineBase, 0x0803EB08
+	.global __vt_11ScriptScene
+	.set __vt_11ScriptScene, 0x080E6B68
+	.global __vt_11ScriptScene.15HardwareContext
+	.set __vt_11ScriptScene.15HardwareContext, 0x080E6B48
+	.global __vt_11ScriptScene.16ScriptEngineBase
+	.set __vt_11ScriptScene.16ScriptEngineBase, 0x080E6B54
+	.global __vt_17SceneIntermediate
+	.set __vt_17SceneIntermediate, 0x080E6B78
+	.global __vt_9SceneBase
+	.set __vt_9SceneBase, 0x080E4E0C
+	.global func_08009B28
+	.set func_08009B28, 0x08009B28
+	.global func_08009C68
+	.set func_08009C68, 0x08009C68
+	.global func_0800B13C
+	.set func_0800B13C, 0x0800B13C
+	.global func_0800B16C
+	.set func_0800B16C, 0x0800B16C
+	.global func_0800B1AC
+	.set func_0800B1AC, 0x0800B1AC
+	.global func_0800B798
+	.set func_0800B798, 0x0800B798
+	.global func_0800BB54
+	.set func_0800BB54, 0x0800BB54
+	.global func_0800BF84
+	.set func_0800BF84, 0x0800BF84
+	.global func_0800BFA4
+	.set func_0800BFA4, 0x0800BFA4
+	.global func_0800C0F8
+	.set func_0800C0F8, 0x0800C0F8
+	.global func_0800C114
+	.set func_0800C114, 0x0800C114
+	.global func_0800C13C
+	.set func_0800C13C, 0x0800C13C
+	.global func_0800C158
+	.set func_0800C158, 0x0800C158
+	.global func_0800C174
+	.set func_0800C174, 0x0800C174
+	.global func_0800C20C
+	.set func_0800C20C, 0x0800C20C
+	.global func_0800C218
+	.set func_0800C218, 0x0800C218
+	.global func_0800C224
+	.set func_0800C224, 0x0800C224
+	.global func_0800C25C
+	.set func_0800C25C, 0x0800C25C
+	.global func_0800C284
+	.set func_0800C284, 0x0800C284
+	.global func_0800C29C
+	.set func_0800C29C, 0x0800C29C
+	.global func_0800C2B4
+	.set func_0800C2B4, 0x0800C2B4
+	.global func_0800C2CC
+	.set func_0800C2CC, 0x0800C2CC
+	.global func_0800C2E4
+	.set func_0800C2E4, 0x0800C2E4
+	.global func_0800C2FC
+	.set func_0800C2FC, 0x0800C2FC
+	.global func_0800C314
+	.set func_0800C314, 0x0800C314
+	.global func_0800C32C
+	.set func_0800C32C, 0x0800C32C
+	.global func_0800C344
+	.set func_0800C344, 0x0800C344
+	.global func_0800C700
+	.set func_0800C700, 0x0800C700
+	.global func_0800CBAC
+	.set func_0800CBAC, 0x0800CBAC
+	.global func_0800D138
+	.set func_0800D138, 0x0800D138
+	.global func_0800D400
+	.set func_0800D400, 0x0800D400
+	.global func_0800D888
+	.set func_0800D888, 0x0800D888
+	.global func_0800F694
+	.set func_0800F694, 0x0800F694
+	.global func_0800FA40
+	.set func_0800FA40, 0x0800FA40
+	.global func_0803AEBC
+	.set func_0803AEBC, 0x0803AEBC
+	.global func_080452AC
+	.set func_080452AC, 0x080452AC
+	.global func_0809AC70
+	.set func_0809AC70, 0x0809AC70
+	.global func_0809ACC8
+	.set func_0809ACC8, 0x0809ACC8
+	.global func_0809ACE0
+	.set func_0809ACE0, 0x0809ACE0
+	.global func_0809AF4C
+	.set func_0809AF4C, 0x0809AF4C
+	.global func_0809B30C
+	.set func_0809B30C, 0x0809B30C
+	.global func_0809B648
+	.set func_0809B648, 0x0809B648
+	.global func_0809DD78
+	.set func_0809DD78, 0x0809DD78
+	.global func_0809DD80
+	.set func_0809DD80, 0x0809DD80
+	.global func_0809DD88
+	.set func_0809DD88, 0x0809DD88
+	.global func_0809DD90
+	.set func_0809DD90, 0x0809DD90
+	.global func_0809DD98
+	.set func_0809DD98, 0x0809DD98
+	.global func_0809DDD0
+	.set func_0809DDD0, 0x0809DDD0
+	.global func_0809DDD4
+	.set func_0809DDD4, 0x0809DDD4
+	.global func_0809DE04
+	.set func_0809DE04, 0x0809DE04
+	.global func_0809DEDC
+	.set func_0809DEDC, 0x0809DEDC
+	.global func_0809DEEC
+	.set func_0809DEEC, 0x0809DEEC
+	.global func_0809DF2C
+	.set func_0809DF2C, 0x0809DF2C
+	.global func_0809DF30
+	.set func_0809DF30, 0x0809DF30
+	.global func_0809DF58
+	.set func_0809DF58, 0x0809DF58
+	.global func_0809E0B8
+	.set func_0809E0B8, 0x0809E0B8
+	.global func_0809E0FC
+	.set func_0809E0FC, 0x0809E0FC
+	.global func_0809E124
+	.set func_0809E124, 0x0809E124
+	.global func_080E03D8
+	.set func_080E03D8, 0x080E03D8
+	.global func_080E0510
+	.set func_080E0510, 0x080E0510
+	.global func_080E069C
+	.set func_080E069C, 0x080E069C
+	.global func_080E07FC
+	.set func_080E07FC, 0x080E07FC
+	.global func_080E6CF0
+	.set func_080E6CF0, 0x080E6CF0
+	.global sub_030004DC
+	.set sub_030004DC, 0x030004DC
+	.global sub_03000C2C
+	.set sub_03000C2C, 0x03000C2C
+	.global sub_080D30CC
+	.set sub_080D30CC, 0x080D30CC

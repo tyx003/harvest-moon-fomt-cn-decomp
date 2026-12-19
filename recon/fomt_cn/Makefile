@@ -2556,6 +2556,301 @@ $(BUILD)/asm/%.o: $(ROM_DIR)/asm/%.s
 	@$(AS) $(ASFLAGS) $< -o $@
 
 
+# ---------------------------------------------------------------------------
+# 残留 incbin 归档（2026-12-19）：043a1 / 041 / 043a2，以及 fill033、fill059 的残留
+# ---------------------------------------------------------------------------
+$(BUILD)/src/cn_fill_043a1/%.o: $(ROM_DIR)/src/cn_fill_043a1/%.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/cn_fill_043a1/$*.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_043a1/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_043a1/$*.s -o $@
+
+$(BUILD)/src/cn_fill_043a1/%.o: $(ROM_DIR)/src/cn_fill_043a1/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/cn_fill_043a1/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_043a1/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_043a1/$*.s -o $@
+
+$(BUILD)/src/cn_fill_043a2/%.o: $(ROM_DIR)/src/cn_fill_043a2/%.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/cn_fill_043a2/$*.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_043a2/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_043a2/$*.s -o $@
+
+$(BUILD)/src/cn_fill_043a2/%.o: $(ROM_DIR)/src/cn_fill_043a2/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/cn_fill_043a2/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_043a2/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_043a2/$*.s -o $@
+
+$(BUILD)/src/cn_fill_041/%.o: $(ROM_DIR)/src/cn_fill_041/%.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -o $(BUILD)/src/cn_fill_041/$*.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_041/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_041/$*.s -o $@
+
+$(BUILD)/src/cn_fill_041/%.o: $(ROM_DIR)/src/cn_fill_041/%.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/cn_fill_041/$*.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_041/$*.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_041/$*.s -o $@
+
+# 0803ABEC：// WCFLAGS: -mlong-calls
+$(BUILD)/src/cn_fill_041/f_0803ABEC.o: $(ROM_DIR)/src/cn_fill_041/f_0803ABEC.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -mlong-calls -o $(BUILD)/src/cn_fill_041/f_0803ABEC.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_041/f_0803ABEC.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_041/f_0803ABEC.s -o $@
+
+# 0803B0FC：// WVFX_TC: .../tc_longcall，使用带 long_call 补丁的 agbcc
+$(BUILD)/src/cn_fill_041/f_0803B0FC.o: $(ROM_DIR)/src/cn_fill_041/f_0803B0FC.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) -I "$(TOOLS)/tc_longcall/include" -I "$(TOOLS)/libagbc++" -I "$(TOOLS)/libsix/include" -iquote $(ROM_DIR) -iquote $(ROM_DIR)/include -Wno-trigraphs -fno-exceptions $< | $(TOOLS)/tc_longcall/bin/agbcc$(EXE) $(CFLAGS_NOWERROR) -o $(BUILD)/src/cn_fill_041/f_0803B0FC.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_041/f_0803B0FC.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_041/f_0803B0FC.s -o $@
+
+# 0803AEBC：// WCINC: .../fill041/tc/stlport
+$(BUILD)/src/cn_fill_041/f_0803AEBC.o: $(ROM_DIR)/src/cn_fill_041/f_0803AEBC.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) -I "$(TOOLS)/fill041_tc/stlport" -I "$(TOOLS)/fill041_tc/cpp-include" -I "$(TOOLS)/fill041_tc/include" $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/cn_fill_041/f_0803AEBC.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_041/f_0803AEBC.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_041/f_0803AEBC.s -o $@
+
+# 033r 0801B77C：// WVFX_TC long_call 变体
+$(BUILD)/src/cn_fill_033/f_0801B77C.o: $(ROM_DIR)/src/cn_fill_033/f_0801B77C.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) -I "$(TOOLS)/tc_longcall/include" -I "$(TOOLS)/libagbc++" -I "$(TOOLS)/libsix/include" -iquote $(ROM_DIR) -iquote $(ROM_DIR)/include -Wno-trigraphs -fno-exceptions $< | $(TOOLS)/tc_longcall/bin/agbcc$(EXE) $(CFLAGS_NOWERROR) -o $(BUILD)/src/cn_fill_033/f_0801B77C.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_033/f_0801B77C.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_033/f_0801B77C.s -o $@
+
+# 033r 0801805C：// WCINC STLport
+$(BUILD)/src/cn_fill_033/f_0801805C.o: $(ROM_DIR)/src/cn_fill_033/f_0801805C.cc
+	@mkdir -p $(dir $@)
+	@echo "CP $<"
+	@$(CPP) -I "$(TOOLS)/fill041_tc/stlport" -I "$(TOOLS)/fill041_tc/cpp-include" -I "$(TOOLS)/fill041_tc/include" $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/cn_fill_033/f_0801805C.s)
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_033/f_0801805C.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_033/f_0801805C.s -o $@
+
+# 059r 080AADB8：// WCFLAGS: -fno-strength-reduce
+$(BUILD)/src/cn_fill_059/f_080AADB8.o: $(ROM_DIR)/src/cn_fill_059/f_080AADB8.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -fno-strength-reduce -o $(BUILD)/src/cn_fill_059/f_080AADB8.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/cn_fill_059/f_080AADB8.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/cn_fill_059/f_080AADB8.s -o $@
+
+
+
+# ---------------------------------------------------------------------------
+# 残留 incbin 归档对象（2026-12-19）：195 个
+# ---------------------------------------------------------------------------
+RESIDUAL_OBJS := \
+    $(BUILD)/src/cn_fill_043a1/f_0803F550.o \
+    $(BUILD)/src/cn_fill_043a1/f_080451F8.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804524C.o \
+    $(BUILD)/src/cn_fill_043a1/f_080452AC.o \
+    $(BUILD)/src/cn_fill_043a1/f_08045734.o \
+    $(BUILD)/src/cn_fill_043a1/f_08048E24.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804DF20.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804DFA4.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804DFFC.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E054.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E0E8.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E17C.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E200.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E2D4.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E3D4.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E5C8.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E604.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E718.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E780.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E7F0.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E7F4.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E7F8.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E81C.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E880.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E8A8.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E8BC.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804E98C.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EAAC.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EB50.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EBA4.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EBC8.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EBDC.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EC10.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EC34.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EC48.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EC68.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EC88.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804ECAC.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804ED38.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EDE4.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EDEC.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EE6C.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EEE8.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EEEC.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EF00.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EF04.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804EF28.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804F014.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804F428.o \
+    $(BUILD)/src/cn_fill_043a1/f_0804F530.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050128.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050170.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050188.o \
+    $(BUILD)/src/cn_fill_043a1/f_0805019C.o \
+    $(BUILD)/src/cn_fill_043a1/f_080501B0.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050204.o \
+    $(BUILD)/src/cn_fill_043a1/f_080503F0.o \
+    $(BUILD)/src/cn_fill_043a1/f_0805055C.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050584.o \
+    $(BUILD)/src/cn_fill_043a1/f_080505F4.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050864.o \
+    $(BUILD)/src/cn_fill_043a1/f_080508C8.o \
+    $(BUILD)/src/cn_fill_043a1/f_080508DC.o \
+    $(BUILD)/src/cn_fill_043a1/f_080509A4.o \
+    $(BUILD)/src/cn_fill_043a1/f_080509B8.o \
+    $(BUILD)/src/cn_fill_043a1/f_080509F0.o \
+    $(BUILD)/src/cn_fill_043a1/f_080509FC.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050A3C.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050A4C.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050A98.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050AC0.o \
+    $(BUILD)/src/cn_fill_043a1/f_08050AC8.o \
+    $(BUILD)/src/cn_fill_041/f_0803A638.o \
+    $(BUILD)/src/cn_fill_041/f_0803A8C4.o \
+    $(BUILD)/src/cn_fill_041/f_0803AA0C.o \
+    $(BUILD)/src/cn_fill_041/f_0803AA6C.o \
+    $(BUILD)/src/cn_fill_041/f_0803ABEC.o \
+    $(BUILD)/src/cn_fill_041/f_0803AC34.o \
+    $(BUILD)/src/cn_fill_041/f_0803AE3C.o \
+    $(BUILD)/src/cn_fill_041/f_0803AEBC.o \
+    $(BUILD)/src/cn_fill_041/f_0803B03C.o \
+    $(BUILD)/src/cn_fill_041/f_0803B0FC.o \
+    $(BUILD)/src/cn_fill_041/f_0803B1E8.o \
+    $(BUILD)/src/cn_fill_041/f_0803B208.o \
+    $(BUILD)/src/cn_fill_041/f_0803B244.o \
+    $(BUILD)/src/cn_fill_041/f_0803B270.o \
+    $(BUILD)/src/cn_fill_041/f_0803B44C.o \
+    $(BUILD)/src/cn_fill_041/f_0803B490.o \
+    $(BUILD)/src/cn_fill_041/f_0803B4AC.o \
+    $(BUILD)/src/cn_fill_041/f_0803B5D4.o \
+    $(BUILD)/src/cn_fill_041/f_0803B660.o \
+    $(BUILD)/src/cn_fill_041/f_0803B840.o \
+    $(BUILD)/src/cn_fill_041/f_0803BA8C.o \
+    $(BUILD)/src/cn_fill_041/f_0803BAF4.o \
+    $(BUILD)/src/cn_fill_041/f_0803BB1C.o \
+    $(BUILD)/src/cn_fill_041/f_0803BB4C.o \
+    $(BUILD)/src/cn_fill_041/f_0803BB78.o \
+    $(BUILD)/src/cn_fill_041/f_0803BB80.o \
+    $(BUILD)/src/cn_fill_041/f_0803BB90.o \
+    $(BUILD)/src/cn_fill_041/f_0803BBE4.o \
+    $(BUILD)/src/cn_fill_041/f_0803BC30.o \
+    $(BUILD)/src/cn_fill_041/f_0803BC44.o \
+    $(BUILD)/src/cn_fill_041/f_0803BC50.o \
+    $(BUILD)/src/cn_fill_041/f_0803BC5C.o \
+    $(BUILD)/src/cn_fill_041/f_0803BC68.o \
+    $(BUILD)/src/cn_fill_041/f_0803BC74.o \
+    $(BUILD)/src/cn_fill_041/f_0803BC80.o \
+    $(BUILD)/src/cn_fill_041/f_0803BC88.o \
+    $(BUILD)/src/cn_fill_041/f_0803BC90.o \
+    $(BUILD)/src/cn_fill_041/f_0803BC9C.o \
+    $(BUILD)/src/cn_fill_041/f_0803BCA8.o \
+    $(BUILD)/src/cn_fill_041/f_0803BD0C.o \
+    $(BUILD)/src/cn_fill_041/f_0803BD5C.o \
+    $(BUILD)/src/cn_fill_041/f_0803BD84.o \
+    $(BUILD)/src/cn_fill_041/f_0803BDA0.o \
+    $(BUILD)/src/cn_fill_041/f_0803BDBC.o \
+    $(BUILD)/src/cn_fill_041/f_0803C2AC.o \
+    $(BUILD)/src/cn_fill_041/f_0803C2C0.o \
+    $(BUILD)/src/cn_fill_041/f_0803C2D4.o \
+    $(BUILD)/src/cn_fill_041/f_0803C2D8.o \
+    $(BUILD)/src/cn_fill_041/f_0803C2E0.o \
+    $(BUILD)/src/cn_fill_041/f_0803C31C.o \
+    $(BUILD)/src/cn_fill_041/f_0803C344.o \
+    $(BUILD)/src/cn_fill_041/f_0803C564.o \
+    $(BUILD)/src/cn_fill_041/f_0803C58C.o \
+    $(BUILD)/src/cn_fill_041/f_0803CB10.o \
+    $(BUILD)/src/cn_fill_041/f_0803CD90.o \
+    $(BUILD)/src/cn_fill_041/f_0803CE00.o \
+    $(BUILD)/src/cn_fill_041/f_0803CF5C.o \
+    $(BUILD)/src/cn_fill_041/f_0803CFB4.o \
+    $(BUILD)/src/cn_fill_041/f_0803D014.o \
+    $(BUILD)/src/cn_fill_041/f_0803D078.o \
+    $(BUILD)/src/cn_fill_041/f_0803D0B4.o \
+    $(BUILD)/src/cn_fill_041/f_0803D0D8.o \
+    $(BUILD)/src/cn_fill_041/f_0803D0E4.o \
+    $(BUILD)/src/cn_fill_041/f_0803D0F0.o \
+    $(BUILD)/src/cn_fill_041/f_0803D0FC.o \
+    $(BUILD)/src/cn_fill_041/f_0803D108.o \
+    $(BUILD)/src/cn_fill_041/f_0803D118.o \
+    $(BUILD)/src/cn_fill_041/f_0803D124.o \
+    $(BUILD)/src/cn_fill_041/f_0803D130.o \
+    $(BUILD)/src/cn_fill_041/f_0803D13C.o \
+    $(BUILD)/src/cn_fill_041/f_0803D14C.o \
+    $(BUILD)/src/cn_fill_041/f_0803D1A0.o \
+    $(BUILD)/src/cn_fill_041/f_0803D2B8.o \
+    $(BUILD)/src/cn_fill_041/f_0803D2FC.o \
+    $(BUILD)/src/cn_fill_041/f_0803D458.o \
+    $(BUILD)/src/cn_fill_043a2/f_08050B18.o \
+    $(BUILD)/src/cn_fill_043a2/f_08050B2C.o \
+    $(BUILD)/src/cn_fill_043a2/f_08050B40.o \
+    $(BUILD)/src/cn_fill_043a2/f_08050B54.o \
+    $(BUILD)/src/cn_fill_043a2/f_08050B64.o \
+    $(BUILD)/src/cn_fill_043a2/f_08050B70.o \
+    $(BUILD)/src/cn_fill_043a2/f_08050B7C.o \
+    $(BUILD)/src/cn_fill_043a2/f_08050B98.o \
+    $(BUILD)/src/cn_fill_043a2/f_08050BBC.o \
+    $(BUILD)/src/cn_fill_033/f_0801805C.o \
+    $(BUILD)/src/cn_fill_033/f_0801B77C.o \
+    $(BUILD)/src/cn_fill_033/f_0801F970.o \
+    $(BUILD)/src/cn_fill_033/f_0801F97C.o \
+    $(BUILD)/src/cn_fill_033/f_0801F988.o \
+    $(BUILD)/src/cn_fill_033/f_0801F994.o \
+    $(BUILD)/src/cn_fill_033/f_0801F9A0.o \
+    $(BUILD)/src/cn_fill_033/f_0801F9D0.o \
+    $(BUILD)/src/cn_fill_033/f_0801F9DC.o \
+    $(BUILD)/src/cn_fill_033/f_0801F9E8.o \
+    $(BUILD)/src/cn_fill_033/f_0801F9F4.o \
+    $(BUILD)/src/cn_fill_033/f_0801FA00.o \
+    $(BUILD)/src/cn_fill_033/f_0801FA0C.o \
+    $(BUILD)/src/cn_fill_033/f_0801FA34.o \
+    $(BUILD)/src/cn_fill_033/f_0801FA38.o \
+    $(BUILD)/src/cn_fill_033/f_0801FA48.o \
+    $(BUILD)/src/cn_fill_033/f_0801FA70.o \
+    $(BUILD)/src/cn_fill_033/f_0801FA88.o \
+    $(BUILD)/src/cn_fill_033/f_0801FA94.o \
+    $(BUILD)/src/cn_fill_033/f_0801FAA0.o \
+    $(BUILD)/src/cn_fill_033/f_0801FAC4.o \
+    $(BUILD)/src/cn_fill_033/f_0801FAD0.o \
+    $(BUILD)/src/cn_fill_033/f_0801FADC.o \
+    $(BUILD)/src/cn_fill_033/f_0801FAE4.o \
+    $(BUILD)/src/cn_fill_033/f_0801FAEC.o \
+    $(BUILD)/src/cn_fill_033/f_0801FAF4.o \
+    $(BUILD)/src/cn_fill_033/f_0801FB00.o \
+    $(BUILD)/src/cn_fill_059/f_0809FC30.o \
+    $(BUILD)/src/cn_fill_059/f_080AADB8.o \
+    $(BUILD)/src/cn_fill_059/f_080AD1AC.o \
+    $(BUILD)/src/cn_fill_059/f_080B9C28.o \
+    $(BUILD)/src/cn_fill_059/f_080BCA98.o \
+    $(BUILD)/src/cn_fill_059/f_080C7FC4.o \
+    $(BUILD)/src/cn_fill_059/f_080C90D0.o \
+    $(BUILD)/src/cn_fill_059/f_080CBF1C.o \
+    $(BUILD)/src/cn_fill_059/f_080CE86C.o \
+    $(BUILD)/src/cn_fill_059/f_080CEF10.o \
+    $(BUILD)/src/cn_fill_059/f_080CFB70.o \
+    $(BUILD)/src/cn_fill_059/f_080D05AC.o
+EXTRA_OBJS += $(RESIDUAL_OBJS)
 
 hmcn.elf: $(OBJS) $(EXTRA_OBJS) fomt_cn.lds
 	@echo "LD $@"

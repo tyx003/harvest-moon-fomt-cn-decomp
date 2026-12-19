@@ -1,93 +1,9 @@
 @ fill059 未接线占位（vfx DIFF/缺文件），边界按 wired 对象实际长度重排
-	.section .cn_059_0009FC30,"a",%progbits
-	.global func_0809FC30
-	.thumb_func
-func_0809FC30:
-	.incbin "rom/HMCN_original.gba", 0x9FC30, 0x124
-
-	.section .cn_059_000AADB8,"a",%progbits
-	.global func_080AADB8
-	.thumb_func
-func_080AADB8:
-	.incbin "rom/HMCN_original.gba", 0xAADB8, 0x90
-
 	.section .cn_059_000AC648,"a",%progbits
 	.global func_080AC648
 	.thumb_func
 func_080AC648:
 	.incbin "rom/HMCN_original.gba", 0xAC648, 0x7A0
-
-	.section .cn_059_000BCA9C,"a",%progbits
-	.global func_080BCA9C
-	.thumb_func
-func_080BCA9C:
-	.incbin "rom/HMCN_original.gba", 0xBCA9C, 0xED8
-
-	.section .cn_059_000C7FD8,"a",%progbits
-	.global func_080C7FD8
-	.thumb_func
-func_080C7FD8:
-	.incbin "rom/HMCN_original.gba", 0xC7FD8, 0xA54
-
-	.section .cn_059_000C90FC,"a",%progbits
-	.global func_080C90FC
-	.thumb_func
-func_080C90FC:
-	.incbin "rom/HMCN_original.gba", 0xC90FC, 0xDE8
-
-	.section .cn_059_000CEA88,"a",%progbits
-	.global func_080CEA88
-	.thumb_func
-func_080CEA88:
-	.incbin "rom/HMCN_original.gba", 0xCEA88, 0x4
-
-	.section .cn_059_000CEA8C,"a",%progbits
-	.global func_080CEA8C
-	.thumb_func
-func_080CEA8C:
-	.incbin "rom/HMCN_original.gba", 0xCEA8C, 0x8
-
-	.section .cn_059_000CEA94,"a",%progbits
-	.global func_080CEA94
-	.thumb_func
-func_080CEA94:
-	.incbin "rom/HMCN_original.gba", 0xCEA94, 0x620
-
-	.section .cn_059_000CF0B4,"a",%progbits
-	.global func_080CF0B4
-	.thumb_func
-func_080CF0B4:
-	.incbin "rom/HMCN_original.gba", 0xCF0B4, 0x208
-
-	.section .cn_059_000D05C0,"a",%progbits
-	.global func_080D05C0
-	.thumb_func
-func_080D05C0:
-	.incbin "rom/HMCN_original.gba", 0xD05C0, 0x20
-
-	.section .cn_059_000D05E0,"a",%progbits
-	.global func_080D05E0
-	.thumb_func
-func_080D05E0:
-	.incbin "rom/HMCN_original.gba", 0xD05E0, 0x38
-
-	.section .cn_059_000D0618,"a",%progbits
-	.global func_080D0618
-	.thumb_func
-func_080D0618:
-	.incbin "rom/HMCN_original.gba", 0xD0618, 0x30
-
-	.section .cn_059_000D0648,"a",%progbits
-	.global func_080D0648
-	.thumb_func
-func_080D0648:
-	.incbin "rom/HMCN_original.gba", 0xD0648, 0x1C
-
-	.section .cn_059_000D0664,"a",%progbits
-	.global func_080D0664
-	.thumb_func
-func_080D0664:
-	.incbin "rom/HMCN_original.gba", 0xD0664, 0x10
 
 	.section .cn_059_000D0674,"a",%progbits
 	.global func_080D0674
