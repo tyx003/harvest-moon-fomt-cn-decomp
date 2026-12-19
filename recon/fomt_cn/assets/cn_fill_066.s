@@ -1,6 +1,6 @@
 @ ==================================================================
 @ fill066 raw data/vtable: .cn_fill_066 0x0E4E0C-0x0E6F8C (0x2180), .cn_fill_066_b 0x0E6F98-0x0E7A40 (0xAA8)
-@ 482 code functions 0x0D3378-0x0E4E0C moved to src/cn_fill_066/
+@ 482 code functions 0x0D3378-0x0E4E0C moved to src/ (flat layout)
 @ ==================================================================
 
 	.section .cn_fill_066,"a",%progbits
