@@ -252,7 +252,6 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_syscall.o \
               $(BUILD)/src/f_0803A0E4.o \
               $(BUILD)/src/f_0803A128.o \
               $(BUILD)/src/f_0803A52C.o \
-              $(BUILD)/src/code_entities.o \
               $(BUILD)/src/field.o \
               $(BUILD)/src/game_scene_0801002C.o \
               $(BUILD)/src/gs_gap_080100D0.o \
@@ -2320,13 +2319,10 @@ $(BUILD)/src/f_%.o: $(ROM_DIR)/src/f_%.cpp
 # old_agbcc 特例：0x08007580 / 0x08032770（WVFX_TC tc_old，与 notyourav32bit/bin/old_agbcc.exe 相同）
 $(BUILD)/src/f_08007580.o: CC1 := $(OLD_CC1)
 $(BUILD)/src/f_08032770.o: CC1 := $(OLD_CC1)
+$(BUILD)/src/f_08020034.o: CC1 := $(OLD_CC1)
+$(BUILD)/src/f_08021390.o: CC1 := $(OLD_CC1)
+$(BUILD)/src/f_080228CC.o: CC1 := $(OLD_CC1)
 
-$(BUILD)/src/code_entities.o: $(ROM_DIR)/src/code_entities.cc
-	@mkdir -p $(dir $@)
-	@echo "CP $<"
-	@$(CPP) $(CPPFLAGS) $< | ($(CC1PLUS) $(CXXFLAGS_LENIENT) -o $(BUILD)/src/code_entities.s)
-	@$(TOOLS)/align_sections.sh $(BUILD)/src/code_entities.s
-	@$(AS) $(ASFLAGS) $(BUILD)/src/code_entities.s -o $@
 
 $(BUILD)/src/%.o: $(ROM_DIR)/src/%.c
 	@mkdir -p $(dir $@)
@@ -2528,6 +2524,13 @@ $(BUILD)/src/f_080E03D8.o: $(ROM_DIR)/src/f_080E03D8.c
 	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -O1 -o $(BUILD)/src/f_080E03D8.s
 	@$(TOOLS)/align_sections.sh $(BUILD)/src/f_080E03D8.s
 	@$(AS) $(ASFLAGS) $(BUILD)/src/f_080E03D8.s -o $@
+$(BUILD)/src/f_08023FB8.o: $(ROM_DIR)/src/f_08023FB8.c
+	@mkdir -p $(dir $@)
+	@echo "CC $<"
+	@$(CPP) $(CPPFLAGS) $< | $(CC1) $(CFLAGS_NOWERROR) -O1 -o $(BUILD)/src/f_08023FB8.s
+	@$(TOOLS)/align_sections.sh $(BUILD)/src/f_08023FB8.s
+	@$(AS) $(ASFLAGS) $(BUILD)/src/f_08023FB8.s -o $@
+
 
 # 残留 incbin 归档对象（2026-12-19）：195 个
 # ---------------------------------------------------------------------------
@@ -3232,6 +3235,221 @@ LEAF_OBJS := \
     $(BUILD)/src/f_080349D4.o \
     $(BUILD)/src/f_08039634.o
 EXTRA_OBJS += $(LEAF_OBJS)
+
+# code_entities.cc 美版逐函数重移植：211 个函数
+CODE_ENTITIES_OBJS := \
+    $(BUILD)/src/f_0801FDF4.o \
+    $(BUILD)/src/f_0801FE14.o \
+    $(BUILD)/src/f_0801FE58.o \
+    $(BUILD)/src/f_0801FEC4.o \
+    $(BUILD)/src/f_0801FF04.o \
+    $(BUILD)/src/f_08020034.o \
+    $(BUILD)/src/f_08020058.o \
+    $(BUILD)/src/f_0802005C.o \
+    $(BUILD)/src/f_08020060.o \
+    $(BUILD)/src/f_08020064.o \
+    $(BUILD)/src/f_08020068.o \
+    $(BUILD)/src/f_0802006C.o \
+    $(BUILD)/src/f_08020070.o \
+    $(BUILD)/src/f_08020074.o \
+    $(BUILD)/src/f_08020078.o \
+    $(BUILD)/src/f_0802007C.o \
+    $(BUILD)/src/f_08020080.o \
+    $(BUILD)/src/f_08020084.o \
+    $(BUILD)/src/f_08020088.o \
+    $(BUILD)/src/f_0802008C.o \
+    $(BUILD)/src/f_08020090.o \
+    $(BUILD)/src/f_08020094.o \
+    $(BUILD)/src/f_08020098.o \
+    $(BUILD)/src/f_0802009C.o \
+    $(BUILD)/src/f_080200A0.o \
+    $(BUILD)/src/f_080200A4.o \
+    $(BUILD)/src/f_08020138.o \
+    $(BUILD)/src/f_080201A4.o \
+    $(BUILD)/src/f_080201F4.o \
+    $(BUILD)/src/f_08020208.o \
+    $(BUILD)/src/f_0802023C.o \
+    $(BUILD)/src/f_08020EA0.o \
+    $(BUILD)/src/f_08020EC4.o \
+    $(BUILD)/src/f_08020F78.o \
+    $(BUILD)/src/f_08020FF8.o \
+    $(BUILD)/src/f_08021054.o \
+    $(BUILD)/src/f_08021138.o \
+    $(BUILD)/src/f_08021144.o \
+    $(BUILD)/src/f_080211D8.o \
+    $(BUILD)/src/f_080212B0.o \
+    $(BUILD)/src/f_08021390.o \
+    $(BUILD)/src/f_080213B0.o \
+    $(BUILD)/src/f_080213B4.o \
+    $(BUILD)/src/f_080213C8.o \
+    $(BUILD)/src/f_08021450.o \
+    $(BUILD)/src/f_080214D0.o \
+    $(BUILD)/src/f_0802153C.o \
+    $(BUILD)/src/f_08021580.o \
+    $(BUILD)/src/f_08021C3C.o \
+    $(BUILD)/src/f_08021C74.o \
+    $(BUILD)/src/f_08021CD0.o \
+    $(BUILD)/src/f_08021D1C.o \
+    $(BUILD)/src/f_08021D40.o \
+    $(BUILD)/src/f_08021DDC.o \
+    $(BUILD)/src/f_08021E68.o \
+    $(BUILD)/src/f_08021E94.o \
+    $(BUILD)/src/f_08021EE8.o \
+    $(BUILD)/src/f_08021EF8.o \
+    $(BUILD)/src/f_08021F30.o \
+    $(BUILD)/src/f_08021F84.o \
+    $(BUILD)/src/f_0802203C.o \
+    $(BUILD)/src/f_08022088.o \
+    $(BUILD)/src/f_080220B4.o \
+    $(BUILD)/src/f_080220C8.o \
+    $(BUILD)/src/f_080220DC.o \
+    $(BUILD)/src/f_0802213C.o \
+    $(BUILD)/src/f_08022184.o \
+    $(BUILD)/src/f_080221D8.o \
+    $(BUILD)/src/f_0802221C.o \
+    $(BUILD)/src/f_08022250.o \
+    $(BUILD)/src/f_08022648.o \
+    $(BUILD)/src/f_080226E4.o \
+    $(BUILD)/src/f_08022714.o \
+    $(BUILD)/src/f_08022738.o \
+    $(BUILD)/src/f_0802274C.o \
+    $(BUILD)/src/f_08022750.o \
+    $(BUILD)/src/f_0802275C.o \
+    $(BUILD)/src/f_0802278C.o \
+    $(BUILD)/src/f_0802281C.o \
+    $(BUILD)/src/f_08022840.o \
+    $(BUILD)/src/f_080228CC.o \
+    $(BUILD)/src/f_080228EC.o \
+    $(BUILD)/src/f_080228F0.o \
+    $(BUILD)/src/f_08022904.o \
+    $(BUILD)/src/f_080229AC.o \
+    $(BUILD)/src/f_080229F4.o \
+    $(BUILD)/src/f_08022A48.o \
+    $(BUILD)/src/f_08022A8C.o \
+    $(BUILD)/src/f_0802309C.o \
+    $(BUILD)/src/f_0802310C.o \
+    $(BUILD)/src/f_08023148.o \
+    $(BUILD)/src/f_08023304.o \
+    $(BUILD)/src/f_08023314.o \
+    $(BUILD)/src/f_08023320.o \
+    $(BUILD)/src/f_0802332C.o \
+    $(BUILD)/src/f_0802335C.o \
+    $(BUILD)/src/f_080233EC.o \
+    $(BUILD)/src/f_080233F8.o \
+    $(BUILD)/src/f_08023458.o \
+    $(BUILD)/src/f_08023478.o \
+    $(BUILD)/src/f_0802349C.o \
+    $(BUILD)/src/f_08023528.o \
+    $(BUILD)/src/f_08023584.o \
+    $(BUILD)/src/f_0802363C.o \
+    $(BUILD)/src/f_08023688.o \
+    $(BUILD)/src/f_080236DC.o \
+    $(BUILD)/src/f_08023720.o \
+    $(BUILD)/src/f_08023D44.o \
+    $(BUILD)/src/f_08023DB4.o \
+    $(BUILD)/src/f_08023DF0.o \
+    $(BUILD)/src/f_08023FB8.o \
+    $(BUILD)/src/f_08023FC8.o \
+    $(BUILD)/src/f_08023FD4.o \
+    $(BUILD)/src/f_08023FE0.o \
+    $(BUILD)/src/f_08024010.o \
+    $(BUILD)/src/f_080240A0.o \
+    $(BUILD)/src/f_080240AC.o \
+    $(BUILD)/src/f_0802410C.o \
+    $(BUILD)/src/f_0802414C.o \
+    $(BUILD)/src/f_08024170.o \
+    $(BUILD)/src/f_080241FC.o \
+    $(BUILD)/src/f_08024258.o \
+    $(BUILD)/src/f_0802426C.o \
+    $(BUILD)/src/f_08024280.o \
+    $(BUILD)/src/f_08024308.o \
+    $(BUILD)/src/f_0802431C.o \
+    $(BUILD)/src/f_08024330.o \
+    $(BUILD)/src/f_08024360.o \
+    $(BUILD)/src/f_08024374.o \
+    $(BUILD)/src/f_08024450.o \
+    $(BUILD)/src/f_08024708.o \
+    $(BUILD)/src/f_08024814.o \
+    $(BUILD)/src/f_08024930.o \
+    $(BUILD)/src/f_0802497C.o \
+    $(BUILD)/src/f_08024990.o \
+    $(BUILD)/src/f_080249E8.o \
+    $(BUILD)/src/f_080249F8.o \
+    $(BUILD)/src/f_08024A08.o \
+    $(BUILD)/src/f_08024A1C.o \
+    $(BUILD)/src/f_08024A2C.o \
+    $(BUILD)/src/f_08024A34.o \
+    $(BUILD)/src/f_08024DAC.o \
+    $(BUILD)/src/f_08024DFC.o \
+    $(BUILD)/src/f_08024F90.o \
+    $(BUILD)/src/f_08024FDC.o \
+    $(BUILD)/src/f_08025028.o \
+    $(BUILD)/src/f_08025564.o \
+    $(BUILD)/src/f_080255CC.o \
+    $(BUILD)/src/f_08025634.o \
+    $(BUILD)/src/f_080256D8.o \
+    $(BUILD)/src/f_080257D4.o \
+    $(BUILD)/src/f_08025890.o \
+    $(BUILD)/src/f_08025BCC.o \
+    $(BUILD)/src/f_08025C90.o \
+    $(BUILD)/src/f_08025D58.o \
+    $(BUILD)/src/f_08025E1C.o \
+    $(BUILD)/src/f_08025EE4.o \
+    $(BUILD)/src/f_08026058.o \
+    $(BUILD)/src/f_08028E10.o \
+    $(BUILD)/src/f_08029764.o \
+    $(BUILD)/src/f_0802A194.o \
+    $(BUILD)/src/f_0802A254.o \
+    $(BUILD)/src/f_0802A2A4.o \
+    $(BUILD)/src/f_0802A56C.o \
+    $(BUILD)/src/f_0802A818.o \
+    $(BUILD)/src/f_0802A92C.o \
+    $(BUILD)/src/f_0802AB14.o \
+    $(BUILD)/src/f_0802ADE8.o \
+    $(BUILD)/src/f_0802B148.o \
+    $(BUILD)/src/f_0802B680.o \
+    $(BUILD)/src/f_0802B69C.o \
+    $(BUILD)/src/f_0802B6D8.o \
+    $(BUILD)/src/f_0802B754.o \
+    $(BUILD)/src/f_0802B7A4.o \
+    $(BUILD)/src/f_0802B7BC.o \
+    $(BUILD)/src/f_0802B9DC.o \
+    $(BUILD)/src/f_0802BA38.o \
+    $(BUILD)/src/f_0802BAE4.o \
+    $(BUILD)/src/f_0802BBFC.o \
+    $(BUILD)/src/f_0802BC90.o \
+    $(BUILD)/src/f_0802BCC0.o \
+    $(BUILD)/src/f_0802BD34.o \
+    $(BUILD)/src/f_0802C070.o \
+    $(BUILD)/src/f_0802C5F4.o \
+    $(BUILD)/src/f_0802C69C.o \
+    $(BUILD)/src/f_0802D5D8.o \
+    $(BUILD)/src/f_0802D67C.o \
+    $(BUILD)/src/f_0802DC28.o \
+    $(BUILD)/src/f_0802DE90.o \
+    $(BUILD)/src/f_0802E994.o \
+    $(BUILD)/src/f_0802EE80.o \
+    $(BUILD)/src/f_08031CB4.o \
+    $(BUILD)/src/f_08031CC4.o \
+    $(BUILD)/src/f_08031CFC.o \
+    $(BUILD)/src/f_08031D34.o \
+    $(BUILD)/src/f_08031D60.o \
+    $(BUILD)/src/f_08031D70.o \
+    $(BUILD)/src/f_08031DA8.o \
+    $(BUILD)/src/f_08031DAC.o \
+    $(BUILD)/src/f_08031DB4.o \
+    $(BUILD)/src/f_08031DBC.o \
+    $(BUILD)/src/f_08031DC0.o \
+    $(BUILD)/src/f_08031DC8.o \
+    $(BUILD)/src/f_08031DD0.o \
+    $(BUILD)/src/f_08031DD8.o \
+    $(BUILD)/src/f_08031DE0.o \
+    $(BUILD)/src/f_08031DE8.o \
+    $(BUILD)/src/f_08031DF0.o \
+    $(BUILD)/src/f_08031E08.o \
+    $(BUILD)/src/f_08031E10.o \
+    $(BUILD)/src/f_08031E24.o
+EXTRA_OBJS += $(CODE_ENTITIES_OBJS)
 
 hmcn.elf: $(OBJS) $(EXTRA_OBJS) fomt_cn.lds
 	@echo "LD $@"

@@ -14968,3 +14968,133 @@
 @ leaf helper 0x08008E24 的常数地址占位符
 	.global D_000000D3
 	.set D_000000D3, 0x000000D3
+
+@ code_entities.cc 美版逐函数重移植新增数据别名
+	.global D_080F1200
+	.set D_080F1200, 0x080F0A14
+	.global D_080E67B8
+	.set D_080E67B8, 0x080E5BAC
+
+@ code_entities.cc 美版逐函数重移植：补齐未解析的引用符号
+	.global D_080E5A34
+	.set D_080E5A34, 0x080E5A34
+	.global D_080E5A84
+	.set D_080E5A84, 0x080E5A84
+	.global D_080E5A98
+	.set D_080E5A98, 0x080E5A98
+	.global D_080E5B5C
+	.set D_080E5B5C, 0x080E5B5C
+	.global D_080F0168
+	.set D_080F0168, 0x080F0168
+	.global D_080F019C
+	.set D_080F019C, 0x080F019C
+	.global D_080F020C
+	.set D_080F020C, 0x080F020C
+	.global D_080F02C8
+	.set D_080F02C8, 0x080F02C8
+	.global D_080F02DC
+	.set D_080F02DC, 0x080F02DC
+	.global D_080F049C
+	.set D_080F049C, 0x080F049C
+	.global D_080F04D4
+	.set D_080F04D4, 0x080F04D4
+	.global D_080F0694
+	.set D_080F0694, 0x080F0694
+	.global D_080F06E0
+	.set D_080F06E0, 0x080F06E0
+	.global D_080F09D0
+	.set D_080F09D0, 0x080F09D0
+	.global D_080F09D8
+	.set D_080F09D8, 0x080F09D8
+	.global D_080F09DE
+	.set D_080F09DE, 0x080F09DE
+	.global D_080F0A1C
+	.set D_080F0A1C, 0x080F0A1C
+	.global D_080F0A40
+	.set D_080F0A40, 0x080F0A40
+	.global D_080F0A84
+	.set D_080F0A84, 0x080F0A84
+	.global D_080F0A90
+	.set D_080F0A90, 0x080F0A90
+	.global func_08009B68
+	.set func_08009B68, 0x08009B68
+	.global func_08009F88
+	.set func_08009F88, 0x08009F88
+	.global func_0800B234
+	.set func_0800B234, 0x0800B234
+	.global func_0800B3E8
+	.set func_0800B3E8, 0x0800B3E8
+	.global func_0800C998
+	.set func_0800C998, 0x0800C998
+	.global func_0800D0B0
+	.set func_0800D0B0, 0x0800D0B0
+	.global func_0800D844
+	.set func_0800D844, 0x0800D844
+	.global func_0800E0D0
+	.set func_0800E0D0, 0x0800E0D0
+	.global func_0800E174
+	.set func_0800E174, 0x0800E174
+	.global func_0800E178
+	.set func_0800E178, 0x0800E178
+	.global func_0800F848
+	.set func_0800F848, 0x0800F848
+	.global func_0801FB54
+	.set func_0801FB54, 0x0801FB54
+	.global func_0801FC28
+	.set func_0801FC28, 0x0801FC28
+	.global func_0809AC68
+	.set func_0809AC68, 0x0809AC68
+	.global func_0809ACB0
+	.set func_0809ACB0, 0x0809ACB0
+	.global func_0809AD14
+	.set func_0809AD14, 0x0809AD14
+	.global func_0809ADE8
+	.set func_0809ADE8, 0x0809ADE8
+	.global func_0809ADF4
+	.set func_0809ADF4, 0x0809ADF4
+	.global func_0809AF54
+	.set func_0809AF54, 0x0809AF54
+	.global func_0809AFB4
+	.set func_0809AFB4, 0x0809AFB4
+	.global func_0809B040
+	.set func_0809B040, 0x0809B040
+	.global func_0809B05C
+	.set func_0809B05C, 0x0809B05C
+	.global func_0809B070
+	.set func_0809B070, 0x0809B070
+	.global func_0809B07C
+	.set func_0809B07C, 0x0809B07C
+	.global func_0809B2F4
+	.set func_0809B2F4, 0x0809B2F4
+	.global func_0809B328
+	.set func_0809B328, 0x0809B328
+	.global func_0809B334
+	.set func_0809B334, 0x0809B334
+	.global func_0809B384
+	.set func_0809B384, 0x0809B384
+	.global func_0809B3A0
+	.set func_0809B3A0, 0x0809B3A0
+	.global func_0809B58C
+	.set func_0809B58C, 0x0809B58C
+	.global func_0809B59C
+	.set func_0809B59C, 0x0809B59C
+	.global func_0809B5A8
+	.set func_0809B5A8, 0x0809B5A8
+	.global func_0809B65C
+	.set func_0809B65C, 0x0809B65C
+	.global func_0809B668
+	.set func_0809B668, 0x0809B668
+	.global func_0809B678
+	.set func_0809B678, 0x0809B678
+	.global func_0809B758
+	.set func_0809B758, 0x0809B758
+	.global func_0809B764
+	.set func_0809B764, 0x0809B764
+	.global func_0809B7F8
+	.set func_0809B7F8, 0x0809B7F8
+	.global func_0809B87C
+	.set func_0809B87C, 0x0809B87C
+	.global func_0809B950
+	.set func_0809B950, 0x0809B950
+	.global func_0809B9BC
+	.set func_0809B9BC, 0x0809B9BC
