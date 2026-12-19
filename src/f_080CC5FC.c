@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 extern u32 D_08118A48[];
@@ -10,7 +11,7 @@ static inline void *tile(u8 *pos) {
     int x;
     y = pos[1] << 6;
     x = pos[0] * 2;
-    x += (int)0x0600F080;
+    x += (int)(MEM_VRAM + 0xF080);
     return (void *)(y + x);
 }
 

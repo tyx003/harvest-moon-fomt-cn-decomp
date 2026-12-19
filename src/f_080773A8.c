@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -20,7 +21,7 @@ enum DisplayRegIndex {
     DISP_REG_BG3HOFS = 14,
     DISP_REG_BG3VOFS = 15
 };
-#define VRAM_BASE    0x06000000
+#define VRAM_BASE    MEM_VRAM
 #define PALETTE_BASE 0x05000000
 
 extern u16 *func_08008920(void *);

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -53,10 +54,10 @@ size=(shapeBits>>((entry->shape)*4))&15;
 tile=tileSource+(entry->tileIndex*32);
 lower757(&it,t,&tile);
 if(missing757(&it,&end,t,&tile)){
-node=func_08007B5C(obj,size);if(node){tmp=it;pair.key=tile;pair.value=(u32)node;hint=it;func_080E1BE4(&loc.result,t,&hint,&pair);func_08008E6C(tile,0x06010000+32*func_08007D54(obj,node),32<<size);}
+node=func_08007B5C(obj,size);if(node){tmp=it;pair.key=tile;pair.value=(u32)node;hint=it;func_080E1BE4(&loc.result,t,&hint,&pair);func_08008E6C(tile,(MEM_VRAM + 0x10000)+32*func_08007D54(obj,node),32<<size);}
 }else if(func_08007DC0(obj,it.node->value)<size){
 void *replacement;func_08007C30(obj,it.node->value);replacement=func_08007B5C(obj,size);
-if(replacement)func_08008E6C(tile,0x06010000+32*func_08007D54(obj,replacement),32<<size);
+if(replacement)func_08008E6C(tile,(MEM_VRAM + 0x10000)+32*func_08007D54(obj,replacement),32<<size);
 else erase757(t,&it,&tmp,&loc.result);
 }
 pal=paletteSource+(entry->palette*32);

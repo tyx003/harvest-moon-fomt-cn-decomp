@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -82,7 +83,7 @@ initRes(&res.a);initRes(&res.b);initRes(&res.c);initRes(&res.d);
  draw.b=tileget(obj+0x12c)+4;
  draw.a=palget(obj+0x134);
  draw.c=2;draw.h=1;
- {UploadVec*v=func_08008918(obj);u32 p1=res.b.data;u32 val=tileget(obj+0x12c);PushC((Upload*)&tmp,v,p1,val,ResSize(&res.b),0x06010080);}
+ {UploadVec*v=func_08008918(obj);u32 p1=res.b.data;u32 val=tileget(obj+0x12c);PushC((Upload*)&tmp,v,p1,val,ResSize(&res.b),(MEM_VRAM + 0x10080));}
  {void*root=func_08008928(obj);void*q0=(void*)res.a.data;void*qq=q0;u32 m=0;if(qq)m=res.a.count;func_0805E6E0(root,(u32)qq,m,&draw);}
  }
  if(*(u16*)(obj+0x14c)<=31) {
@@ -92,7 +93,7 @@ initRes(&res.a);initRes(&res.b);initRes(&res.c);initRes(&res.d);
  draw.b=tileget(obj+0x12c)+8;
  draw.a=palget(obj+0x134);
  draw.c=2;draw.h=1;
- {UploadVec*v=func_08008918(obj);u32 p1=res.b.data;u32 val=tileget(obj+0x12c);PushC((Upload*)&tmp,v,p1,val,ResSize(&res.b),0x06010100);}
+ {UploadVec*v=func_08008918(obj);u32 p1=res.b.data;u32 val=tileget(obj+0x12c);PushC((Upload*)&tmp,v,p1,val,ResSize(&res.b),(MEM_VRAM + 0x10100));}
  {void*root=func_08008928(obj);void*q0=(void*)res.a.data;void*qq=q0;u32 m=0;if(qq)m=res.a.count;func_0805E6E0(root,(u32)qq,m,&draw);}
  }
  sprite.affine=0;sprite.mode=0;sprite.mosaic=1;sprite.colors=0;sprite.shape=0;

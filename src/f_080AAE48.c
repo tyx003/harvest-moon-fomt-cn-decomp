@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 /* func_080AAE48 (080AB440): flushes queued scene-resource DMA transfers from
@@ -85,7 +86,7 @@ part=(u8*)(j*32)+(u32)entry;src=*(u32*)(part+12);
 part=entry+j*8+68;
 destTile=func_08007D54(part,*(i32*)(part+4));
 {u8 *t;u32 n;u16 c;t=(u8*)(j*32);t+=(u32)entry;t+=12;n=*(u32*)t;c=0;if(n)c=*(u16*)(t+4);count=c;}
-func_08008F14(&transfer,src,(destTile<<5)+0x06010000,count);
+func_08008F14(&transfer,src,(destTile<<5)+(MEM_VRAM + 0x10000),count);
 pTransfer=&transfer;PushTransfer(v,pTransfer);
 }
 entry[1]=0;

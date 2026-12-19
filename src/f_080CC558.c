@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 extern u32 D_08118A48[];
@@ -27,8 +28,8 @@ void func_080CC558(void *p, i32 index, u32 arg2) {
     lo = v + 0xF;
     v &= 0xFFFFFF00;
     pos = v | lo;
-    func_080CA670(p, tile((u8 *)&pos, 0x0600F080), 0x54, 2, 1, 0, 0x20);
+    func_080CA670(p, tile((u8 *)&pos, (MEM_VRAM + 0xF080)), 0x54, 2, 1, 0, 0x20);
     if (arg2 > 1) {
-        func_080CA6FC(p, arg2, tile((u8 *)&pos, 0x0600F082), 0x20, 0, 0x20);
+        func_080CA6FC(p, arg2, tile((u8 *)&pos, (MEM_VRAM + 0xF082)), 0x20, 0, 0x20);
     }
 }

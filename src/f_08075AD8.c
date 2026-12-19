@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -108,18 +109,18 @@ func_08008920(p)[5]=(sh=0x1e41);
 func_08008920(p)[6]=(sh=0x1d40);
 func_08008920(p)[7]=(sh=0x3f42);
 func_08008920(p)[4]=(sh=0x1c48);
-func_08008EC0(-1,(void*)0x600e000,0x2000);func_08008EC0(0,(void*)0x6007fe0,32);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xE000),0x2000);func_08008EC0(0,(void*)(MEM_VRAM + 0x7FE0),32);
 func_08008920(p)[0]=(sh=0x1f40);
-func_08008E6C(D_080F97CC,(void*)0x6000000,D_080F97D0);
-func_08008EC0(0x30003,(void*)0x600f800,0x800);
+func_08008E6C(D_080F97CC,(void*)MEM_VRAM,D_080F97D0);
+func_08008EC0(0x30003,(void*)(MEM_VRAM + 0xF800),0x800);
 func_08008920(p)[15]=(sh=0);
-func_080510AC((void*)0x600e800,0,29,30,3,0,0);
+func_080510AC((void*)(MEM_VRAM + 0xE800),0,29,30,3,0,0);
 func_08008920(p)[13]=(sh=488);
-func_08008EC0(0,(void*)0x6008000,32);func_08008EC0(0,(void*)0x600e000,0x800);func_0804E81C((void*)0x600e008,1,22,2,0,32);
+func_08008EC0(0,(void*)(MEM_VRAM + 0x8000),32);func_08008EC0(0,(void*)(MEM_VRAM + 0xE000),0x800);func_0804E81C((void*)(MEM_VRAM + 0xE008),1,22,2,0,32);
 {u16*r=(u16*)func_08008920(p);*(volatile u16*)&sh=0xfffc;r[9]=0xfffc;}
 pal=D_080F97D4;func_08008E6C(pal,(void*)0x5000000,32);func_08008E6C(pal,(void*)0x5000200,32);
 ids=D_080FB916;
-{i32 i;u8*buf;Size75*sz,*xa,*base;u16 two;i=0;xa=(Size75*)&size;base=(Size75*)((u8*)&size+((u32)xa>>32)+(((u32)xa&1)>>1));for(;i<10;){u16 id=D_080FB916[i];u32 off=HZ(id)+184;two=2;buf=tiles;sz=base;xa=(Size75*)((u8*)sz+((u32)sz>>32));xa->x=two;do{do{sz->y=two;}while(0);}while(0);func_0804E2D4(*(u32*)xa,tiles,0,0,id+(off-184));func_08008E6C(buf,(u8*)0x6002400+i*128,128);do{i++;}while(0);} i=100; i=101; i=102; i=103; i=104;}
+{i32 i;u8*buf;Size75*sz,*xa,*base;u16 two;i=0;xa=(Size75*)&size;base=(Size75*)((u8*)&size+((u32)xa>>32)+(((u32)xa&1)>>1));for(;i<10;){u16 id=D_080FB916[i];u32 off=HZ(id)+184;two=2;buf=tiles;sz=base;xa=(Size75*)((u8*)sz+((u32)sz>>32));xa->x=two;do{do{sz->y=two;}while(0);}while(0);func_0804E2D4(*(u32*)xa,tiles,0,0,id+(off-184));func_08008E6C(buf,(u8*)(MEM_VRAM + 0x2400)+i*128,128);do{i++;}while(0);} i=100; i=101; i=102; i=103; i=104;}
 data=frame75(&p->sprites[3].anim);
 {Vec*t=func_08008918(p);Part75*pp=(Part75*)&data.w[4];i32 a=rd75(&pp->ptr);i32 n=0;if(a)n=pp->count;v=t;build75(&elem,a,0x5000200,n);}{Elem*ep=&elem;PushBack(v,ep);} i=100; i=101;
     return p;

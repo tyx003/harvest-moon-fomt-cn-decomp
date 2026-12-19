@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 void func_080CA48C(void*,i32,u16,u32);
@@ -174,7 +175,7 @@ void func_080CBF38(u8 *renderer, i32 entryIndex, i32 resourceTable, u16 itemId, 
   slotPosition = (packedPosition & 0xFFFFFF00) | column;
   dmaSource=record[1];
   queue = *((TransferQueue **) (renderer + 0x278));
-  Make(&transfer, dmaSource, (tileSlot << 5) + 0x06010000, 128);
+  Make(&transfer, dmaSource, (tileSlot << 5) + (MEM_VRAM + 0x10000), 128);
   {DmaTransfer *cp = &transfer; QueueTransfer(queue, cp);}
   dmaSource=record[2];
   queue = *((TransferQueue **) (renderer + 0x278));
@@ -182,9 +183,9 @@ void func_080CBF38(u8 *renderer, i32 entryIndex, i32 resourceTable, u16 itemId, 
   Make(&transfer, dmaSource, (paletteSlot << 5) + 0x05000200, 32);
   {DmaTransfer *cp = &transfer; QueueTransfer(queue2, cp);}
   positionBytes = (u8 *) (&slotPosition);
-  func_080CA670(renderer, TilemapAddress(positionBytes, 0x0600F080), 84, 2, 1, 0, 32);
+  func_080CA670(renderer, TilemapAddress(positionBytes, (MEM_VRAM + 0xF080)), 84, 2, 1, 0, 32);
   if (quantity > 1)
   {
-    func_080CA6FC(renderer, quantity, TilemapAddress(positionBytes, 0x0600F082), 32, 0, 32);
+    func_080CA6FC(renderer, quantity, TilemapAddress(positionBytes, (MEM_VRAM + 0xF082)), 32, 0, 32);
   }
 }

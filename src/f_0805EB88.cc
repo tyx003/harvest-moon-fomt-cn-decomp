@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();
@@ -103,8 +104,8 @@ extern "C" void**func_0805EB88(void**arg0,u8*p){
  }
  if(image!=-1){
  {IntroVector*v=func_08008918(p);
- introMk(&fr.v,image*1280+p+0x20,(void*)0x0600f000,1280);{x1=pd;PUSHC(v,x1,fr.count,fr.one)}}
- {IntroVector*v=func_08008918(p);introMk(&fr.v,image*1280+p+0x520,(void*)0x0600e800,1280);{IntroUpload*x=pd;PUSHC(v,x,fr.count2,fr.one2)}}
+ introMk(&fr.v,image*1280+p+0x20,(void*)(MEM_VRAM + 0xF000),1280);{x1=pd;PUSHC(v,x1,fr.count,fr.one)}}
+ {IntroVector*v=func_08008918(p);introMk(&fr.v,image*1280+p+0x520,(void*)(MEM_VRAM + 0xE800),1280);{IntroUpload*x=pd;PUSHC(v,x,fr.count2,fr.one2)}}
  {u16*d_=(u16*)func_08008920(p);u16*t_=&fr.h.value;*t_=0x1c40;*d_=*t_;}
  }
  }}break;

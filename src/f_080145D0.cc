@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 
 extern "C" {
 typedef struct { i16 a; i32 b, c, d; } Elem;
@@ -75,7 +76,7 @@ static inline void SetHalf(u16 *dst,u16 *scratch,u16 v){*scratch=v;*dst=v;}
 #define W(p,o) (*(i32*)((u8*)(p)+(o)))
 typedef union { u32 v; u16 h; struct { u8 q[3]; } e[0]; } Scr;
 void func_080145D0(u8 *o,u16 color){
-u8 *p;Control *ctrl;u32 tilebase,palbase,mapbase;u32 val;u32 tileidx=3,palidx=0,mapidx=31;u32 k1e8=0x1e8,kvr=0x06000000;
+u8 *p;Control *ctrl;u32 tilebase,palbase,mapbase;u32 val;u32 tileidx=3,palidx=0,mapidx=31;u32 k1e8=0x1e8,kvr=MEM_VRAM;
 
 p=*(u8**)(o+4);
 ((Screen*)p)->Enable();((Screen*)p)->SetColor(color);ctrl=(Control*)(p+0x10);{u32 f=ctrl->flags;ctrl->flags=f|0x100;}

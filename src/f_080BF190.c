@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 #define CF(p,t,o) (*(t *)((u8 *)(p)+(o)))
@@ -63,7 +64,7 @@ static inline void PushE(VecCS*v0,u8*t,i32 d){EntryCS r;VecCS*v;i32 data=CF(t,i3
 #define TILE(sl) func_08007D54((i32)(sl),CF(sl,i32,4))
 #define VCALL(AN,OUTEXPR) {TmpU T;void *root,*vt;u32 idx;u8 *frames;{void*an=AN;root=CF(an,void *,0);vt=CF(root,void *,0);idx=CF(an,u16,12)*4;frames=CF(an,u8*,4);}\
  T=((TmpU (*)(void *,i32))CF(vt,void *,16))(root,CF(frames,u16,idx));func_080D314C(&T,&T,32);OUTEXPR=T.block;}
-#define PUSHC(F1,SL) {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*f1=p+F1;i32 p1=CF(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC(v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}
+#define PUSHC(F1,SL) {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*f1=p+F1;i32 p1=CF(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC(v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
 #define PUSHES(F1,SL,F2,PAL) PUSHC(F1,SL) PushE((VecCS *)func_08008918((i32 *)p),p+F2,PAL);
 #define UP(AN,OUT,F1,SLO,F2,PAL) {BlockCS *out=(BlockCS*)(p+OUT);VCALL(CF(p,void*,AN),*out)} PUSHES(F1,p+SLO,F2,PAL)
 static inline TmpU *const AsU(void *q){return (TmpU*)q;}
@@ -81,7 +82,7 @@ static inline void DrawNumberS(u8*self,u32 index,i32 number,u8*text,u8*sl){
  {u8*b=(u8*)(index*0x104+(u32)self);func_0804E5C8(*(u32*)mkSize(&s1,4,2),b+=0x110,0);}
  if(index!=1){u32 x=32-func_080D3330(text)*8;u8*b=(u8*)(index*0x104+(u32)self);i32 color=5;func_0804E780(*(u32*)mkSize(&s2,4,2),b+=0x110,x,0,text,0,color);}
  else{u32 x=32-func_080D3330(text)*8;i32 color=7;func_0804E780(*(u32*)mkSize(&s3,4,2),self+0x214,x,0,text,0,color);}
- {VecCS*v1=(VecCS*)func_08008918((i32*)self);u8*b=Buf(self,index);u32 val=index*8+TILE(sl);u32 n=256;PushC(v1,(i32)b,val,n,0x06010000);}
+ {VecCS*v1=(VecCS*)func_08008918((i32*)self);u8*b=Buf(self,index);u32 val=index*8+TILE(sl);u32 n=256;PushC(v1,(i32)b,val,n,(MEM_VRAM + 0x10000));}
 }
 static inline void DrawNumber(u8*self,u32 index,i32 number,u8*text){
  Size s1,s2,s3;
@@ -89,7 +90,7 @@ static inline void DrawNumber(u8*self,u32 index,i32 number,u8*text){
  {u8*b=(u8*)(index*0x104+(u32)self);func_0804E5C8(*(u32*)mkSize(&s1,4,2),b+=0x110,0);}
  if(index!=1){u32 x=32-func_080D3330(text)*8;u8*b=(u8*)(index*0x104+(u32)self);i32 color=5;func_0804E780(*(u32*)mkSize(&s2,4,2),b+=0x110,x,0,text,0,color);}
  else{u32 x=32-func_080D3330(text)*8;i32 color=7;func_0804E780(*(u32*)mkSize(&s3,4,2),self+0x214,x,0,text,0,color);}
- {VecCS*v1=(VecCS*)func_08008918((i32*)self);u8*b=Buf(self,index);u8*sl=self+((u16)index>>16)+0x5c8;u32 val=index*8+TILE(sl);u32 n=256;PushC(v1,(i32)b,val,n,0x06010000);}
+ {VecCS*v1=(VecCS*)func_08008918((i32*)self);u8*b=Buf(self,index);u8*sl=self+((u16)index>>16)+0x5c8;u32 val=index*8+TILE(sl);u32 n=256;PushC(v1,(i32)b,val,n,(MEM_VRAM + 0x10000));}
 }
 static inline void DrawNumberC(u8*self,u32 index,i32 number,u8*text){
  Size s1,s2,s3;
@@ -97,7 +98,7 @@ static inline void DrawNumberC(u8*self,u32 index,i32 number,u8*text){
  {u8*b=(u8*)(index*0x104+(u32)self);func_0804E5C8(*(u32*)mkSize(&s1,4,2),b+=0x110,0);}
  if(index!=1){u32 x=32-func_080D3330(text)*8;u8*b=(u8*)(index*0x104+(u32)self);i32 color=5;func_0804E780(*(u32*)mkSize(&s2,4,2),b+=0x110,x,0,text,0,color);}
  else{u32 x=32-func_080D3330(text)*8;i32 color=7;func_0804E780(*(u32*)mkSize(&s3,4,2),self+0x214,x,0,text,0,color);}
- {VecCS*v1=(VecCS*)func_08008918((i32*)self);u8*b=Buf(self,index);u8*sl=self+((u16)index>>16)+0x5c8;u32 val=index*8+TILE(sl);u32 n=((u16)index>>16)+256;PushC(v1,(i32)b,val,n,0x06010000);}
+ {VecCS*v1=(VecCS*)func_08008918((i32*)self);u8*b=Buf(self,index);u8*sl=self+((u16)index>>16)+0x5c8;u32 val=index*8+TILE(sl);u32 n=((u16)index>>16)+256;PushC(v1,(i32)b,val,n,(MEM_VRAM + 0x10000));}
 }
 void func_080BF190(u8 *p){
  Three target;Three snapshot;

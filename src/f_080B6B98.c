@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct { i16 a; i32 b, c, d; } Elem;
@@ -127,10 +128,10 @@ void func_080B6B98(u8 *o,i32 tile){
 union {Elem e;struct {u16 scratch;Elem e1;} first;} tmp;
 i32 i,off,two,eight,next;u16 zero;u8 *buf;void *data;Vec *v;u16 *pal;void *regs;
 func_0800872C(o);
-func_080D07E4(D_084B3734,(void*)0x0600f000);
-func_080D07E4(D_084B3798,(void*)0x0600f800);
-func_080D07E4(D_084B3840,(void*)0x06000000);
-func_08008EC0(0,(void*)0x0600bfe0,32);
+func_080D07E4(D_084B3734,(void*)(MEM_VRAM + 0xF000));
+func_080D07E4(D_084B3798,(void*)(MEM_VRAM + 0xF800));
+func_080D07E4(D_084B3840,(void*)MEM_VRAM);
+func_08008EC0(0,(void*)(MEM_VRAM + 0xBFE0),32);
 func_08008E6C(D_084B3F4C,(void*)0x05000000,512);
 {u16 *q=(u16*)func_08008920(o); u16 *t=&H(&tmp.e,0); *t=0x1640; zero=0; q[0]=*t;}
 {u16 *q=(u16*)func_08008920(o); u16 *t=&H(&tmp.e,0); *t=0x1f41; q[5]=*t;}
@@ -146,7 +147,7 @@ buf=(u8*)(off+(u32)o);func_0804E5C8(*(u32*)MakeSize(&a,4,2),buf+=0xf0,0);
 two=i*2;data=func_080BBC88(o,2,two,o+0x9e);
 buf=(u8*)(off+(u32)o);func_0804E780(*(u32*)MakeSize(&b,4,2),buf+=0xf0,0,0,data,0,1);
 {Vec *t0=func_08008918(o);
-off+=(u32)o;off+=0xf0;eight=i*8;{i32 sum=eight+tile;i32 a2;v=t0;a2=(sum<<5)+0x06010000;func_08008F14((Elem*)((u8*)&tmp+HZ(a2)+4),off,a2,256);}}
+off+=(u32)o;off+=0xf0;eight=i*8;{i32 sum=eight+tile;i32 a2;v=t0;a2=(sum<<5)+(MEM_VRAM + 0x10000);func_08008F14((Elem*)((u8*)&tmp+HZ(a2)+4),off,a2,256);}}
 PushBack(v,&tmp.first.e1);
 {
 Size c,d;i32 off2,two2,eight2;
@@ -155,7 +156,7 @@ buf=(u8*)(off2+(u32)o);buf+=0x3f8;func_0804E5C8(*(u32*)MakeSize(&c,4,2),buf+=4,0
 two2=i*2;data=func_080BBC88(o,2,two2,o+0xde);
 buf=(u8*)(off2+(u32)o);buf+=0x3f8;{i32 one=1;func_0804E780(*(u32*)MakeSize(&d,4,2),buf+=4,0,0,data,0,one);}
 {Vec *v2;Vec *t0=func_08008918(o);
-off2+=(u32)o;off2+=0x3f8;off2+=4;eight2=i*8;v2=t0;{i32 sum;i32 sh;sum=eight2+tile;sh=sum<<5;sum=sh+0x06010300;func_08008F14(&tmp.e,off2,sum,256);}
+off2+=(u32)o;off2+=0x3f8;off2+=4;eight2=i*8;v2=t0;{i32 sum;i32 sh;sum=eight2+tile;sh=sum<<5;sum=sh+(MEM_VRAM + 0x10300);func_08008F14(&tmp.e,off2,sum,256);}
 PushBack2(v2,&tmp.e);}
 }
 }

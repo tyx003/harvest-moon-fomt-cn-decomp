@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -61,10 +62,10 @@ i32 func_080853E4(u8 *o,i32 mode) {
   ClearRow(o,i,0x770);
   if(mode==30)PrintRow(o,i,func_0809AC2C(item1),0x770);else PrintRow(o,i,func_0809AC2C(item2),0x770);
   { i32 tile=(i+9)*24+0xD0; Vec *t=func_08008918(o); u8 *src=(u8*)(i*0x304+(u32)o)+0x774; v=t;
-  {UploadRec *x=MakeUpload(&rec,(i32)src,0x06000000+(tile<<5),0x300); PushBack2(v,x);}
+  {UploadRec *x=MakeUpload(&rec,(i32)src,MEM_VRAM+(tile<<5),0x300); PushBack2(v,x);}
   func_0804E81C(*(u8**)(W(o,28)+24)+(row<<6)+12,(u16)tile,12,2,0,32); }
   t2=808;
-  { v=func_08008918(o); {UploadRec *x=MakeUpload(&rec,(i32)D_084D84F8,0x06000000+(t2<<5),128); PushBack(v,x);} }
+  { v=func_08008918(o); {UploadRec *x=MakeUpload(&rec,(i32)D_084D84F8,MEM_VRAM+(t2<<5),128); PushBack(v,x);} }
   v=func_08008918(o); {UploadRec *x=MakeUpload(&rec,(i32)D_084D8578,0x05000020,32); PushBack(v,x);}
   if(mode==30){for(j=0;j<func_08085A3C(o,func_0809AC60(item1));j++)func_0804E81C(*(u8**)(W(o,28)+24)+((row+1)<<6)+38+j*2,(u16)t2,1,1,1,32);}
   else{for(k=0;k<func_08085A3C(o,func_0809AC60(item2));k++)func_0804E81C(*(u8**)(W(o,28)+24)+((row+1)<<6)+38+k*2,(u16)t2,1,1,1,32);}

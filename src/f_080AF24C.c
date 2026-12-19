@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 #define CF(p,t,o) (*(t *)((u8 *)(p)+(o)))
@@ -65,7 +66,7 @@ void func_080AF24C(u8 *p) {
  }
  if((func_0805E634(CF(p,void*,0x500))<<30)<0) {
   LOADREC(p+0x508,p+0x500);
-  {VecCS*v1=func_08008918(p);u8*f1=p+0x510;i32 p1=CF(f1,i32,0);u8*sl=p+0x8b0;u32 val=func_08007D54(sl,CF(sl,i32,4));PushC(&tmp.ent,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}
+  {VecCS*v1=func_08008918(p);u8*f1=p+0x510;i32 p1=CF(f1,i32,0);u8*sl=p+0x8b0;u32 val=func_08007D54(sl,CF(sl,i32,4));PushC(&tmp.ent,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
   PushE(&tmp.ent,func_08008918(p),p+0x518,0x050002A0);
  }
  ENQ2(0x508,0x504,lq2);
@@ -78,7 +79,7 @@ void func_080AF24C(u8 *p) {
    {u8 *fl=Ix(p+0x91f,i); u8 c=*fl; q=(u8*)(o+(i32)p); if(c){func_0805E5A4(CF(q,void*,0x6f4),func_080B3428(p,i));*fl=zz[0];}}
    if((func_0805E634(CF(q,void*,0x6f4))<<30)<0) {
     off=i*32; LOADREC(p+0x71c+off,q+0x6f4);
-    {VecCS*v1=func_08008918(p);u8*f1=p+0x724+off;i32 p1=CF(f1,i32,0);u8*sl=p+0x8c8;u32 val=o+func_08007D54(sl,CF(sl,i32,4));PushC(&tmp.ent,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}
+    {VecCS*v1=func_08008918(p);u8*f1=p+0x724+off;i32 p1=CF(f1,i32,0);u8*sl=p+0x8c8;u32 val=o+func_08007D54(sl,CF(sl,i32,4));PushC(&tmp.ent,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
     PUSHE2(i*32,0x72c,0x05000360);
    }
    ENQ3(i*32,0x71c,a708[i]);
@@ -93,7 +94,7 @@ void func_080AF24C(u8 *p) {
    {u8 *fl=Ix(p+0x91a,i); u8 c=*fl; q=(u8*)(o+(i32)p); if(c){func_0805E5A4(CF(q,void*,0x618),func_080B340C(p,i));*fl=zz[0];}}
    if((func_0805E634(CF(q,void*,0x618))<<30)<0) {
     off=i*32; LOADREC(p+0x640+off,q+0x618);
-    {VecCS*v1=func_08008918(p);u8*f1=p+0x648+off;i32 p1=CF(f1,i32,0);u8*sl=p+0x8c0;u32 val=o+func_08007D54(sl,CF(sl,i32,4));PushC(&tmp.ent,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}
+    {VecCS*v1=func_08008918(p);u8*f1=p+0x648+off;i32 p1=CF(f1,i32,0);u8*sl=p+0x8c0;u32 val=o+func_08007D54(sl,CF(sl,i32,4));PushC(&tmp.ent,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
     PUSHE2(i*32,0x650,0x05000340);
    }
    ENQ3(i*32,0x640,a62c[i]);
@@ -117,7 +118,7 @@ void func_080AF24C(u8 *p) {
    if(st<0) {
     q=(u8*)(o4+(i32)p); b=(u8*)(off+(i32)p);
     LOADREC(b+0x578,q+0x550);
-    {VecCS*v1=func_08008918(p);u8*f1;i32 p1;u8*sl;u32 val;b+=0x580;f1=b;p1=CF(f1,i32,0);sl=p+0x8b8;val=i*4+func_08007D54(sl,CF(sl,i32,4));PushC(&tmp.ent,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}
+    {VecCS*v1=func_08008918(p);u8*f1;i32 p1;u8*sl;u32 val;b+=0x580;f1=b;p1=CF(f1,i32,0);sl=p+0x8b8;val=i*4+func_08007D54(sl,CF(sl,i32,4));PushC(&tmp.ent,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
     PUSHE2(i*32,0x588,0x05000320);
    }
    {u8 *qq=func_08008928(p); u32 res; u16 idx; res=*AT(u32,i*32,0x578); {u32 x; b=(u8*)(i*32+(i32)p); b+=0x578; x=*(u32*)b; idx=0; if(x) idx=*(u16*)(b+4);} func_0805E6E0(qq,res,idx,*AT(void*,i*4,0x564));}

@@ -6,6 +6,7 @@
 //   attr2 = {tile:10, priority:2, palette:4}
 // oamA@0x4548, oamB@0x4554（-0xC0）
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 #define EC
 
@@ -46,14 +47,14 @@ extern "C" EC void func_08006078(u8 *screen, i32 tile)
     do
     {
         vramOff = (tile << 5) + word * 4;
-        *(u32 *)(0x06010000 + vramOff + 0) = 0x88888888;
-        *(u32 *)(0x06010000 + vramOff + 32) = 0x88888888;
-        *(u32 *)(0x06010000 + vramOff + 64) = 0x88888888;
-        *(u32 *)(0x06010000 + vramOff + 96) = 0x88888888;
-        *(u32 *)(0x06010000 + vramOff + 128) = 0x88888888;
-        *(u32 *)(0x06010000 + vramOff + 160) = 0x88888888;
-        *(u32 *)(0x06010000 + vramOff + 192) = 0x88888888;
-        *(u32 *)(0x06010000 + vramOff + 224) = 0x88888888;
+        *(u32 *)((MEM_VRAM + 0x10000) + vramOff + 0) = 0x88888888;
+        *(u32 *)((MEM_VRAM + 0x10000) + vramOff + 32) = 0x88888888;
+        *(u32 *)((MEM_VRAM + 0x10000) + vramOff + 64) = 0x88888888;
+        *(u32 *)((MEM_VRAM + 0x10000) + vramOff + 96) = 0x88888888;
+        *(u32 *)((MEM_VRAM + 0x10000) + vramOff + 128) = 0x88888888;
+        *(u32 *)((MEM_VRAM + 0x10000) + vramOff + 160) = 0x88888888;
+        *(u32 *)((MEM_VRAM + 0x10000) + vramOff + 192) = 0x88888888;
+        *(u32 *)((MEM_VRAM + 0x10000) + vramOff + 224) = 0x88888888;
         word++;
     } while (word <= 7);
     *(u16 *)0x05000290 = 0x27f;

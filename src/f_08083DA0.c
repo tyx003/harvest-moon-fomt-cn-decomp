@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 i32 func_0800F170();
 typedef void (*MPlayFunc)();
@@ -146,7 +147,7 @@ static inline void InitRow(u8 *o,u32 i,u32 off) {
  ClearRow(o,i,off);
  PrintRow(o,i,&entry,off);
  { i32 tile=i*36+0xD0; Vec *t=func_08008918(o); u8 *src; { u8 *b=(u8*)(i*0x484+(u32)o); b+=off; src=b+4; } v=t;
- x=MakeUpload(&rec,(i32)src,0x06000000+(tile<<5),0x480); PushBack(v,x); }
+ x=MakeUpload(&rec,(i32)src,MEM_VRAM+(tile<<5),0x480); PushBack(v,x); }
 }
 #define BAL(b,f) do{do{do{do{b=B(o);}while(0);}while(0);}while(0);}while(0); { balance=W(b,0x1AA8); f=0; if(balance<e->price) f=1; }
 #define TAIL99 cat99(buf,D_08118A10); cat99(buf,num); cat99(buf,D_081189FC); func_080CA3FC(o,o+0x6A4);

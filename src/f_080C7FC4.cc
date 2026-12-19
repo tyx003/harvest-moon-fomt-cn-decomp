@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();
@@ -138,36 +139,36 @@ extern "C" void func_080C7FC4(u8*const self){u32 z;u32 one;
  SetReg16(C85::func_08008920(self)+5,0x1D42);
  SetReg16(C85::func_08008920(self)+6,0x3E41);
  SetReg16(C85::func_08008920(self)+7,0x1F40);
- C85::func_08008EC0(0xFFFFFFFF,(void*)0x0600E800,0x800);
- C85::func_08008EC0(0xFFFFFFFF,(void*)0x0600F000,0x800);
- C85::func_08008EC0(0xFFFFFFFF,(void*)0x0600F800,0x800);
- C85::func_08008EC0(0,(void*)0x06000000,0x8000);
+ C85::func_08008EC0(0xFFFFFFFF,(void*)(MEM_VRAM + 0xE800),0x800);
+ C85::func_08008EC0(0xFFFFFFFF,(void*)(MEM_VRAM + 0xF000),0x800);
+ C85::func_08008EC0(0xFFFFFFFF,(void*)(MEM_VRAM + 0xF800),0x800);
+ C85::func_08008EC0(0,(void*)MEM_VRAM,0x8000);
  SetDisp16(C85::func_08008920(self)+0,0x1E40);
- C85::func_08008E6C(*(void**)0x080F97CC,(void*)0x06000000,*(u32*)0x080F97D0);
- C85::func_08008EC0(0x00030003,(void*)0x0600F000,0x800);
- C85::func_080510AC((void*)0x0600F000,0,0,30,3,z,z);
+ C85::func_08008E6C(*(void**)0x080F97CC,(void*)MEM_VRAM,*(u32*)0x080F97D0);
+ C85::func_08008EC0(0x00030003,(void*)(MEM_VRAM + 0xF000),0x800);
+ C85::func_080510AC((void*)(MEM_VRAM + 0xF000),0,0,30,3,z,z);
  C85::func_08008E6C(*(void**)0x080F97D4,(void*)0x05000000,32);
- C85::func_08008EC0(0x03FF03FF,(void*)0x0600E800,0x800);
+ C85::func_08008EC0(0x03FF03FF,(void*)(MEM_VRAM + 0xE800),0x800);
  SetReg16(C85::func_08008920(self)+15,0x1EB);
  u8 pad4[4];u8 buf[128];Elem e;
  {
   i32 i=0;
   do{
    Glyph(Size60(2,2),buf,0,0,D_081189DE[i],0,1);
-   C85::func_08008E6C(buf,(u8*)0x06001400+i*128,128);
+   C85::func_08008E6C(buf,(u8*)(MEM_VRAM + 0x1400)+i*128,128);
    i++;
   }while(i<=9);
  }
  C85::func_08050AE8(self+0x348);
  C85::func_0804E5C8(Size60(2,2),self+0x454,0);
  {const u8*d=(const u8*)0x081189F4;one=1;C85::func_0804E780(Size60(2,2),self+0x454,0,0,d,0,one);}
- {Vec*v=C85::func_08008918(self);PushBack(v,MakeUp(&e,(i32)(self+0x454),0x06000400,128));}
- C85::func_0804E81C((void*)0x0600FFB4,32,2,2,0,32);
+ {Vec*v=C85::func_08008918(self);PushBack(v,MakeUp(&e,(i32)(self+0x454),(MEM_VRAM + 0x400),128));}
+ C85::func_0804E81C((void*)(MEM_VRAM + 0xFFB4),32,2,2,0,32);
  C85::func_080C7F74(self);
- {Vec*v0=C85::func_08008918(self);u8*sl=self+0x354;u32 val=TILE(sl);Vec*v=v0;i32 data=0x084D8F38;PushBack(v,MakeUp(&e,data,(val<<5)+0x06010000,128));}
+ {Vec*v0=C85::func_08008918(self);u8*sl=self+0x354;u32 val=TILE(sl);Vec*v=v0;i32 data=0x084D8F38;PushBack(v,MakeUp(&e,data,(val<<5)+(MEM_VRAM + 0x10000),128));}
  {Vec*v0=C85::func_08008918(self);u8*sl=self+0x35C;u32 val=TILEB(sl);Vec*v=v0;i32 data=0x084D8FB8;PushBack(v,MakeUp(&e,data,(val<<5)+0x05000200,32));}
  {
-  TilePool *t=new TilePool(100,(int)C85::func_08008954(self),(int)C85::func_08008920(self),0x0600E800);
+  TilePool *t=new TilePool(100,(int)C85::func_08008954(self),(int)C85::func_08008920(self),(MEM_VRAM + 0xE800));
   TilePool **slot=(TilePool**)(self+28);
   TilePool *n=t;
   TilePool *o=*slot;

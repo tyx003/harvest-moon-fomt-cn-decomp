@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -78,7 +79,7 @@ extern "C" u32 func_0804F530(u8*self,u8*input,Sprites47*sprites,u8*display,void*
  if(F47(self,u32,8)!=0){
  if(F47(self,u32,8)==6||(F47(self,u32,8)==5&&F47(self,u8,0xD))){
   u8*sq=self+0x1C0;St47 st;st.w=func_0805E634(sq);Bundle47 frame=FRAME47(self,sq,0x1C4);
-  if(((i32)(st.w<<30)<0)){const void*data=frame.tiles.Data();u32 tile=Tile47(self,0x18);Upload47(self,data,0x06010000+tile*32,frame.tiles.Size());}
+  if(((i32)(st.w<<30)<0)){const void*data=frame.tiles.Data();u32 tile=Tile47(self,0x18);Upload47(self,data,(MEM_VRAM + 0x10000)+tile*32,frame.tiles.Size());}
   OamU47 sprite;sprite.d=*(const u64*)frame.sprites.data;
   if(F47(self,u32,8)==6){u32 pos=func_0805055C(F47(self,u32,0x15C),F47(self,u32,0x158));u32 y=sprite.f.y+0x73;sprite.f.y=y+((pos<<30)>>30)*17;{u32 x=sprite.f.x+8;x+=((pos<<25)>>27)<<3;sprite.f.x=x;}}
   else{sprite.f.x=sprite.f.x+236;sprite.f.y=sprite.f.y+160;if(!(st.w<<31)&&(i32)(st.w<<30)<0&&({u32 k_=FL550(self);k_&8;})&&sound)func_08008B74(sound,0xCA);}
@@ -126,16 +127,16 @@ extern "C" u32 func_0804F530(u8*self,u8*input,Sprites47*sprites,u8*display,void*
   if((F47(self,u8,0x1DC)<<31)){if(NZO47(self,0x1D4)&&NZO47(self,0x1E8)){
    if(F47(self,u8,0x500)&&NZO47(self,0x548)){
     u8*sq=self+0x534;St47 st;st.w=func_0805E634(sq);Bundle47 frame=FRAME47(self,sq,0x538);
-    if(((i32)(st.w<<30)<0)){const Part47*pt=&frame.tiles;const void*data=pt->data;u32 n=pt->Size();if(n>256)n=256;u32 tile=Tile47(self,0x1D4);Upload47(self,data,0x06010F00+tile*32,n);const Part47*pp=&frame.palette;const void*pdata=pp->data;n=pp->Size();if(n>32)n=32;i32 p=Palette47(self,0x548);Upload47P(self,pdata,0x05000200+p*32,n);}
+    if(((i32)(st.w<<30)<0)){const Part47*pt=&frame.tiles;const void*data=pt->data;u32 n=pt->Size();if(n>256)n=256;u32 tile=Tile47(self,0x1D4);Upload47(self,data,(MEM_VRAM + 0x10F00)+tile*32,n);const Part47*pp=&frame.palette;const void*pdata=pp->data;n=pp->Size();if(n>32)n=32;i32 p=Palette47(self,0x548);Upload47P(self,pdata,0x05000200+p*32,n);}
     Panel47 panel;panel.x=52;panel.y=92;panel.tile=Tile47(self,0x1D4)+120;panel.palette=Palette47(self,0x548);panel.mosaic=1;func_0805E6E0(sprites,frame.sprites.Data(),frame.sprites.Size(),&panel);
    }
    Bundle47 frame;func_080AD740(&frame,self+0x1E4);
-   if(((i32)(F47(self,u8,0x1DC)<<30)<0)){const Part47*pt=&frame.tiles;const void*data=pt->data;u32 n=pt->Size();if(n>3072)n=3072;u32 tile=Tile47(self,0x1D4);Upload47(self,data,0x06010000+tile*32,n);const Part47*pp=&frame.palette;const void*pdata=pp->data;n=pp->Size();if(n>32)n=32;i32 p=Palette47(self,0x1E8);Upload47P(self,pdata,0x05000200+p*32,n);FL47(self,0x1DC)->b1=0;}
+   if(((i32)(F47(self,u8,0x1DC)<<30)<0)){const Part47*pt=&frame.tiles;const void*data=pt->data;u32 n=pt->Size();if(n>3072)n=3072;u32 tile=Tile47(self,0x1D4);Upload47(self,data,(MEM_VRAM + 0x10000)+tile*32,n);const Part47*pp=&frame.palette;const void*pdata=pp->data;n=pp->Size();if(n>32)n=32;i32 p=Palette47(self,0x1E8);Upload47P(self,pdata,0x05000200+p*32,n);FL47(self,0x1DC)->b1=0;}
    Panel47 panel;panel.x=40;panel.y=104;panel.tile=Tile47(self,0x1D4);panel.palette=Palette47(self,0x1E8);panel.mosaic=1;func_0805E6E0(sprites,frame.sprites.Data(),frame.sprites.Size(),&panel);
   }}
   St47 fl;fl.w=F47(self,u8,0x1F0);if((fl.w<<31)&&NZO47(self,0x1D4)){
    F47(display,u16,0x48)|=0x3F00;F47(display,u16,0x4A)|=(0x3F&~(1<<H8_47(self)->layer))<<8;WR47(0x42,0x80F0);WR47(0x46,0x5068);
-   if(((i32)(fl.w<<30)<0)){u32 tile=Tile47(self,0x1D4);u32 i=0;Queue47*qu=&F47(self,Queue47,0x3C);u32 destination=0x06010C00+tile*32;u8*source=self+0x1F8;do{Command47 c(source,destination,256);if(F47(self,u32,0x3C)<=7){Command47*p;do{do{do{do{do{p=qu->commands+F47(self,u32,0x3C);}while(0);}while(0);}while(0);}while(0);}while(0);if(p)*p=c;++F47(self,u32,0x3C);}destination+=256;source+=0x104;i++;}while(i<=2);FL47(self,0x1F0)->b1=0;}
+   if(((i32)(fl.w<<30)<0)){u32 tile=Tile47(self,0x1D4);u32 i=0;Queue47*qu=&F47(self,Queue47,0x3C);u32 destination=(MEM_VRAM + 0x10C00)+tile*32;u8*source=self+0x1F8;do{Command47 c(source,destination,256);if(F47(self,u32,0x3C)<=7){Command47*p;do{do{do{do{do{p=qu->commands+F47(self,u32,0x3C);}while(0);}while(0);}while(0);}while(0);}while(0);if(p)*p=c;++F47(self,u32,0x3C);}destination+=256;source+=0x104;i++;}while(i<=2);FL47(self,0x1F0)->b1=0;}
    {OamU47 s;s.d=0;s.f.y=0x54;s.f.x=0x88;s.f.shape=1;s.f.size=2;s.f.tile=((Tile47(self,0x1D4)+0x60)<<22)>>22;s.f.pal=(u16)Palette47(self,0x10);s.f.mosaic=1;u8*sp8=(u8*)&s;u32 i;XT47*xt;for(i=0,xt=(XT47*)&s;i<=2;++i){u32 count=*(u8*)sprites;if(count<=127){u8*q=(u8*)sprites+((count<<3)+4);*(u32*)q=s.w.a;*(u16*)(q+4)=*(volatile u16*)((u8*)&s+4);*(u8*)sprites=count+1;}xt->x+=32;xt->tile+=8;}}
   }
   else{WR47(0x42,0xF0F0);WR47(0x46,0xA0A0);}

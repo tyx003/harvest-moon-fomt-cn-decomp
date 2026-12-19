@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -25,7 +26,7 @@ void func_08077A48(u8 *scene){
 i32 season,winter;void *tiles,*palette,*tilemapBank30,*tilemapBank29;
 season=func_0800E304(*(u8**)(scene+8)+16);
 winter=isThree(season);
-tiles=(u8*)0x084DB7F4;if(winter)tiles=(u8*)0x084DE1D8;func_080D07E4(tiles,(void*)0x06000000);
+tiles=(u8*)0x084DB7F4;if(winter)tiles=(u8*)0x084DE1D8;func_080D07E4(tiles,(void*)MEM_VRAM);
 palette=(u8*)0x084DDA8C;if(winter)palette=(u8*)0x084E0304;func_08008E6C(palette,(void*)0x05000020,192);
 tilemapBank30=D_084DB1DC;if(winter)tilemapBank30=D_084DDBC0;func_080779BC(scene,30,tilemapBank30);
 tilemapBank29=D_084DB4E8;if(winter)tilemapBank29=D_084DDECC;func_080779BC(scene,29,tilemapBank29);

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -56,7 +57,7 @@ if(item.visible){u8 *destBase=obj+i*0x504;u32 size; u16 *sz=sizes+4; sz[0]=c20; 
 else{j=0;while(*name){temp.names.text[j]=0x81;temp.names.text[j+1]=0x48;name+=2;j+=2;}temp.names.text[j]=0;{u8 *destBase=obj+i*0x504;u32 size;u16 *sz=sizes+6;*(u16*)((u8*)&item+(60|HZ(j)))=c20;sz[1]=c2;size=*(u32*)sz;func_0804E780(size,destBase+0x374,0,0,temp.names.text,0,c1);}}
 obj[0x365]++;
 }
-{V955 *t=func_08008918(obj); func_08008F14(&temp.record,obj+i*0x504+0x374,(v=t,0x06002000+i*0x500),0x500);}
+{V955 *t=func_08008918(obj); func_08008F14(&temp.record,obj+i*0x504+0x374,(v=t,(MEM_VRAM + 0x2000)+i*0x500),0x500);}
 record=food;Append955(v,record,c1);
 }
 last=obj[0x365]-1;obj[0x365]=last;if(obj[0x364]>obj[0x365])obj[0x364]=last;

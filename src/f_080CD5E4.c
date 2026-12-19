@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct {u32 a,b,c,d;} Rec;
@@ -40,6 +41,6 @@ frame=GetFrame(o,a0);}{
 d=*(Draw*)(o+0x6c);d.x=*x;d.y=*y;d.c=(one[0]=1,flag);
 a=o+0x1c;d.a=func_080074C8(a,W(a,4));b=o+0x14;d.b=func_08007D54(b,W(b,4));d.h=one[0];
 root=func_08008928(P(o,0));{void*q=frame.r0.p;Res*fr=&frame.r0;u32 m=0;a2=a;if(q)m=fr->n;func_0805E6E0(root,q,m,&d);}}
-{Vec*v=func_08008918(P(o,0));void*p1=(&frame.r1)->p;u32 val;do{val=func_08007D54(b,W(b,4));}while(0);PushC(&r,v,p1,val,ResSize(&frame.r1),0x06010000);}
+{Vec*v=func_08008918(P(o,0));void*p1=(&frame.r1)->p;u32 val;do{val=func_08007D54(b,W(b,4));}while(0);PushC(&r,v,p1,val,ResSize(&frame.r1),(MEM_VRAM + 0x10000));}
 {Vec*v=func_08008918(P(o,0));void*p2=(&frame.r2)->p;u32 val=func_080074C8(a2,W(a2,4));PushC(&r,v,p2,val,ResSize(&frame.r2),0x05000200);}
 }

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u16 vu16;
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -12,12 +13,12 @@ i32 func_08008920(i32 *obj);
 
 void func_080AE208(i32 *obj) {
     vu16 v;
-    func_08008EC0(0, 0x06007FE0, 0x20);
-    func_08008EC0(-1, 0x0600F000, 0x800);
-    func_08008EC0(-1, 0x0600F800, 0x800);
-    func_080D07E4(0x084B5D9C, 0x0600F800);
-    func_080D07E4(0x084B5FD4, 0x0600F000);
-    func_080D07E4(0x084B6060, 0x06000000);
+    func_08008EC0(0, (MEM_VRAM + 0x7FE0), 0x20);
+    func_08008EC0(-1, (MEM_VRAM + 0xF000), 0x800);
+    func_08008EC0(-1, (MEM_VRAM + 0xF800), 0x800);
+    func_080D07E4(0x084B5D9C, (MEM_VRAM + 0xF800));
+    func_080D07E4(0x084B5FD4, (MEM_VRAM + 0xF000));
+    func_080D07E4(0x084B6060, MEM_VRAM);
     func_08008E6C(0x084B7AA8, 0x05000000, 0x200);
     *(i16 *)func_08008920(obj) = v = 0x1640;
     *(i16 *)((u8 *)func_08008920(obj) + 0xA) = v = 0x1E41;

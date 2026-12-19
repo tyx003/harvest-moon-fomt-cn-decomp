@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -124,7 +125,7 @@ void func_08082204(u8 *obj)
  ClearRow826(obj,slot,off);d1=tile^y;d2=d1^i;d1=d2^tile;d2=d1^y;d1=d2^i;d2=d1^tile;d1=d2^y;d2=d1^i;d1=d2^tile;d2=d1^y;d1=d2^i;d2=d1^tile;
  PrintRow826(obj,slot,&row,off);
  { Vec826 *t=func_08008918(obj); u8 *src; { u8 *b=(u8*)(*slot*0x604+(u32)obj); b+=off; src=b+4; } v=t;
- do{up=MakeUpload826(&upload,src,(tile<<5)+0x6000000,0x600);}while(0); PushBack(v,up,1); }
+ do{up=MakeUpload826(&upload,src,(tile<<5)+MEM_VRAM,0x600);}while(0); PushBack(v,up,1); }
  if(row.kind==0) func_0804E81C(*(u8 **)(*(u8 **)(obj+28)+24)+(y<<6)+4,(u16)tile,24,2,0,32);
  else func_0804E81C(*(u8 **)(*(u8 **)(obj+28)+24)+(y<<6)+8,(u16)tile,24,2,0,32);
  }

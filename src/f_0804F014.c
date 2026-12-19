@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -103,7 +104,7 @@ bank=((u32)H(p,0)<<23)>>30;tile=((RBits*)p)->d;
 count=D_080F97D0>>5;
 do{fl=0;if(d==1)fl=1;}while(0);
 other=p+304;
-{u32 data=D_080F97CC;u32 dest=(bank<<14)+(tile<<5)+0x6000000;
+{u32 data=D_080F97CC;u32 dest=(bank<<14)+(tile<<5)+MEM_VRAM;
 W(other,0)=z;W(other,4)=z;W(other,8)=(u32)D_080E6D10;W(other,12)=data;W(other,16)=dest;}
 ((DestFlags*)(other+20))->count=count;
 ((DestFlags*)(other+20))->flag=0;

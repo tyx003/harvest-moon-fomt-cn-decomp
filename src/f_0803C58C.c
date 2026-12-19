@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -46,7 +47,7 @@ static inline void DrawTiles(TileSpr *t, i32 x, i32 y, i32 pal, u8 *oamBuf, void
         if (t->dirty) {
             int busy = Busy(&t->xfer);
             if (!busy) {
-                SetXfer(&t->xfer, (u32)t->tiles, (tile << 5) + 0x06010000, 0x100);
+                SetXfer(&t->xfer, (u32)t->tiles, (tile << 5) + (MEM_VRAM + 0x10000), 0x100);
                 Submit(dma, &t->xfer);
                 t->dirty = busy;
             }
@@ -103,7 +104,7 @@ void func_0803C58C(Obj **arg0, i32 arg1, i32 arg2, u8 *oamBuf, void *dma) {
                 int busy = Busy(&obj->x3);
                 if (!busy) {
                     b = Load(obj, obj->frame3);
-                    SetXfer(&obj->x3, b.p1.addr, (tile << 5) + 0x06010000, 0x80);
+                    SetXfer(&obj->x3, b.p1.addr, (tile << 5) + (MEM_VRAM + 0x10000), 0x80);
                     Submit(dma, &obj->x3);
                     obj->d3 = busy;
                 }
@@ -134,7 +135,7 @@ void func_0803C58C(Obj **arg0, i32 arg1, i32 arg2, u8 *oamBuf, void *dma) {
             if (obj->d4) {
                 b = Load(&obj->vtB, obj->frame4);
                 if (!Busy(&obj->x4)) {
-                    SetXfer(&obj->x4, b.p1.addr, (tile << 5) + 0x06010000, 0x80);
+                    SetXfer(&obj->x4, b.p1.addr, (tile << 5) + (MEM_VRAM + 0x10000), 0x80);
                     Submit(dma, &obj->x4);
                 }
                 if (!Busy(&obj->x4pal)) {
@@ -156,7 +157,7 @@ void func_0803C58C(Obj **arg0, i32 arg1, i32 arg2, u8 *oamBuf, void *dma) {
                     int busy = Busy(&obj->x5);
                     if (!busy) {
                         b = Load(obj, 5);
-                        SetXfer(&obj->x5, b.p1.addr, (tile << 5) + 0x06010000, 0x80);
+                        SetXfer(&obj->x5, b.p1.addr, (tile << 5) + (MEM_VRAM + 0x10000), 0x80);
                         Submit(dma, &obj->x5);
                         obj->d5 = busy;
                     }

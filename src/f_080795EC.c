@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -76,10 +77,10 @@ void func_080795EC(u8 *o) {
     func_0804E780(HMGetSize(one,2,(HMSize*)((u8*)&b + HZ(j1))),o+0x14,0,0,text,0,k1);
    }
   }
-  func_08008E6C(o+0x14,0x6000c00+(((*(u16*)(o+0x840)>>4)+j1)&15)*0x700,0x700);
+  func_08008E6C(o+0x14,(MEM_VRAM + 0xC00)+(((*(u16*)(o+0x840)>>4)+j1)&15)*0x700,0x700);
   j1++;
  }while(j1<=10);
- func_08008EC0(0,0x6010000+(TB(o+0x820)<<5),0x700);
+ func_08008EC0(0,(MEM_VRAM + 0x10000)+(TB(o+0x820)<<5),0x700);
  j2=0;
  do {
   text[0]=ch=D_080FD0B0[j2*2+(o[0xa57]&1)*9];
@@ -89,7 +90,7 @@ void func_080795EC(u8 *o) {
   two=2;
   col=(text[0]<<8)|text[1];
   DGT(HMGetSizeP(&d,two,two),tiles,col);
-  func_08008E6C(tiles,0x6010000+((TB(o+0x820)+j2*4+HZ(two+j2)+HZ(j2))<<5),0x80);
+  func_08008E6C(tiles,(MEM_VRAM + 0x10000)+((TB(o+0x820)+j2*4+HZ(two+j2)+HZ(j2))<<5),0x80);
   j2++;
  }while(j2<=8);
  done:

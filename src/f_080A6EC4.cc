@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 
 #define DEADS season=1;season=2;season=3;season=4;season=5;season=6;season=7;season=8;season=9;season=10;season=11;season=12;season=13;season=14;season=15;season=16;season=17;season=18;season=19;season=20;season=21;season=22;season=23;season=24;season=25;season=26;season=27;season=28;season=29;season=30;season=31;season=32;season=33;season=34;season=35;season=36;season=37;season=38;season=39;season=40;season=41;season=42;season=43;season=44;season=45;season=46;season=47;season=48;season=49;season=50;season=51;season=52;season=53;season=54;season=55;season=56;season=57;season=58;season=59;season=60;season=61;season=62;season=63;season=64;season=65;season=66;season=67;season=68;season=69;season=70;season=71;season=72;season=73;season=74;season=75;season=76;season=77;season=78;season=79;season=80;season=81;season=82;season=83;season=84;season=85;season=86;season=87;season=88;season=89;season=90;
 #ifdef __cplusplus
@@ -140,7 +141,7 @@ static inline void Upload(Vec *out,const void *source,u32 destination,u32 length
 }
 static inline void LoadGraphics(const u8 *table) {
     const void *source=*(const void **)(table+0x18);
-    if(source)func_080D07E4(source,(void *)(0x06000000+(*(u32 *)(table+0x1c)<<5)));
+    if(source)func_080D07E4(source,(void *)(MEM_VRAM+(*(u32 *)(table+0x1c)<<5)));
 }
 static inline void SetPaletteRectangle(MapRenderer *self,u32 x0,u32 x1,u32 y0,u32 y1,const u8 *palette,i32 which) {
     u32 y,x;u32 k5;
@@ -168,22 +169,22 @@ void func_080A6EC4(MapRenderer *self,Vec *out) {
     switch(self->tileset) {
     case 42:case 43: { ResourceBundle copy; u8 *house; InitBundle(&copy);
         house=self->world+0x1f4;
-        if(func_0800BFD4(house))UploadArchive(out,&archive,&copy,0x1d8,0x060045a0);
-        if(func_0800BFB4(house))UploadArchive(out,&archive,&copy,0x109,0x06004620);
-        if(func_0800BFC4(house))UploadArchive(out,&archive,&copy,0x15a,0x060046a0);
-        if(func_0800BFBC(house))UploadArchive(out,&archive,&copy,0xcc,0x06004720);
-        if(func_0800BFE4(house))UploadArchive(out,&archive,&copy,0x147,0x060047a0);
-        if(func_0800BFDC(house))UploadArchive(out,&archive,&copy,0x139,0x06004820);
-        if(func_0800BFCC(house))UploadArchive(out,&archive,&copy,0x40,0x060048a0);
-        if(func_0800BFEC(house))UploadArchive(out,&archive,&copy,0x190,0x06004920);
+        if(func_0800BFD4(house))UploadArchive(out,&archive,&copy,0x1d8,(MEM_VRAM + 0x45A0));
+        if(func_0800BFB4(house))UploadArchive(out,&archive,&copy,0x109,(MEM_VRAM + 0x4620));
+        if(func_0800BFC4(house))UploadArchive(out,&archive,&copy,0x15a,(MEM_VRAM + 0x46A0));
+        if(func_0800BFBC(house))UploadArchive(out,&archive,&copy,0xcc,(MEM_VRAM + 0x4720));
+        if(func_0800BFE4(house))UploadArchive(out,&archive,&copy,0x147,(MEM_VRAM + 0x47A0));
+        if(func_0800BFDC(house))UploadArchive(out,&archive,&copy,0x139,(MEM_VRAM + 0x4820));
+        if(func_0800BFCC(house))UploadArchive(out,&archive,&copy,0x40,(MEM_VRAM + 0x48A0));
+        if(func_0800BFEC(house))UploadArchive(out,&archive,&copy,0x190,(MEM_VRAM + 0x4920));
         break;
     }
     case 0:
-        Upload(out,D_0845B664,0x06005fc0,0xe60);
+        Upload(out,D_0845B664,(MEM_VRAM + 0x5FC0),0xe60);
         switch(season) {
-        case 0:Upload(out,D_0841EF70,0x06006e20,0x11e0);break;
-        case 1:Upload(out,D_08420200,0x06006e20,0x11e0);break;
-        case 2:Upload(out,D_0841DA7C,0x06006e20,0x11e0);break;
+        case 0:Upload(out,D_0841EF70,(MEM_VRAM + 0x6E20),0x11e0);break;
+        case 1:Upload(out,D_08420200,(MEM_VRAM + 0x6E20),0x11e0);break;
+        case 2:Upload(out,D_0841DA7C,(MEM_VRAM + 0x6E20),0x11e0);break;
         }
         func_080A54E8(self,D_08106C8C,0,out);
         func_080A54E8(self,D_08106C24,func_0800BF54(self->world+0x1f4),out);
@@ -193,7 +194,7 @@ void func_080A6EC4(MapRenderer *self,Vec *out) {
         func_080A54E8(self,D_08106C44,func_0800BF4C(self->world+0x1f4),out);
         break;
     case 1:
-        Upload(out,D_0845C7F4,0x06005fc0,0xe60);
+        Upload(out,D_0845C7F4,(MEM_VRAM + 0x5FC0),0xe60);
         func_080A54E8(self,D_08106C94,0,out);
         func_080A54E8(self,D_08106C2C,func_0800BF54(self->world+0x1f4),out);
         SetPaletteRectangle(self,34,35,6,8,D_08106F76+6,0);
@@ -203,19 +204,19 @@ void func_080A6EC4(MapRenderer *self,Vec *out) {
         break;
     case 51: { ResourceBundle copy; InitBundle(&copy);
         switch(season) {
-        case 0:UploadArchive(out,&archive,&copy,0x12f,0x06003000);break;
-        case 1:UploadArchive(out,&archive,&copy,0x151,0x06003000);break;
-        case 2:UploadArchive(out,&archive,&copy,0x110,0x06003000);break;
+        case 0:UploadArchive(out,&archive,&copy,0x12f,(MEM_VRAM + 0x3000));break;
+        case 1:UploadArchive(out,&archive,&copy,0x151,(MEM_VRAM + 0x3000));break;
+        case 2:UploadArchive(out,&archive,&copy,0x110,(MEM_VRAM + 0x3000));break;
         }
         break;
     }
     case 6:
-        if(season==1)Upload(out,(void *)0x06007d00,0x06007c80,0x80);
+        if(season==1)Upload(out,(void *)(MEM_VRAM + 0x7D00),(MEM_VRAM + 0x7C80),0x80);
     case 4: { ResourceBundle copy; InitBundle(&copy);
         switch(season) {
-        case 0:UploadArchive(out,&archive,&copy,0x12f,0x06007c00);break;
-        case 1:UploadArchive(out,&archive,&copy,0x151,0x06007c00);break;
-        case 2:UploadArchive(out,&archive,&copy,0x110,0x06007c00);break;
+        case 0:UploadArchive(out,&archive,&copy,0x12f,(MEM_VRAM + 0x7C00));break;
+        case 1:UploadArchive(out,&archive,&copy,0x151,(MEM_VRAM + 0x7C00));break;
+        case 2:UploadArchive(out,&archive,&copy,0x110,(MEM_VRAM + 0x7C00));break;
         }
         break;
     }
@@ -242,7 +243,7 @@ void func_080A6EC4(MapRenderer *self,Vec *out) {
     while(IteratorDifferent(node,end)) {
             u16 id=func_080AA960(node.node->kind,0);
         ResourceBundle resource=GetBundleV(&archive,id); Elem elem;
-        {const u8 *data=PartData(&resource.section1);u32 tile=node.node->tile;ResourcePart *part=&resource.section1;u32 count=0;if(data)count=part->count;func_08008F14(&elem,(i32)data,0x06000000+(tile<<5),count);PushBack(out,(Elem *)((u8 *)&archive+80+((u32)(u16)(u32)out>>16)));}
+        {const u8 *data=PartData(&resource.section1);u32 tile=node.node->tile;ResourcePart *part=&resource.section1;u32 count=0;if(data)count=part->count;func_08008F14(&elem,(i32)data,MEM_VRAM+(tile<<5),count);PushBack(out,(Elem *)((u8 *)&archive+80+((u32)(u16)(u32)out>>16)));}
         node.node=func_080E22C8(node.node);
     }
     archive.vtable=(ResourceArchiveVTable *)D_080E4E68;

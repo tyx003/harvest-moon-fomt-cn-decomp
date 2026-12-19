@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -210,5 +211,5 @@ void func_08054E3C(u8 *scene, i32 level)
     while (row > 5);
   }
   v = func_08008918(scene);
-  PushBack(v, MakeUp(&e, (i32) (scene + 0x1D5A), 0x0600F000, 0x500));
+  PushBack(v, MakeUp(&e, (i32) (scene + 0x1D5A), (MEM_VRAM + 0xF000), 0x500));
 }

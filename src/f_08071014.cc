@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 void func_08008918();
 void func_08008918();
 void func_08008918();
@@ -72,13 +73,13 @@ static inline const void*Addr713(const Part713&p){return p.address;}
 static inline void Pad713(NameRow713*l,const char*name){for(u32 i=0;i<17-N713::func_080D3330(name);++i)l->text.Append(N713::D_080FB7A4);{const char*s=name;l->text.Append(s);}}
 extern "C" void*func_08071014(u8*self,void*owner,void*state){
  N713::func_08070880(self,owner,state,0x1A1,(void*)0x080FB770);F(self,u32*,0x5B4)=N713::D_080E6F3C;
- Label713(self,0x427C,4,(void*)0x080FB778,0x06000700,256);
- Label713(self,0x4380,10,(void*)0x080FB780,0x06000800,640);
- Label713(self,0x4604,4,(void*)0x080FB78C,0x06000A80,256);
- Label713(self,0x4708,2,(void*)0x080FB794,0x06000B80,128);
- Label713(self,0x478C,2,(void*)0x080FB798,0x06000C00,128);
- Label713(self,0x4810,4,(void*)0x080FB79C,0x06000C80,256);
- Label713(self,0x4914,2,(void*)0x080FB76C,0x06000D80,128);
+ Label713(self,0x427C,4,(void*)0x080FB778,(MEM_VRAM + 0x700),256);
+ Label713(self,0x4380,10,(void*)0x080FB780,(MEM_VRAM + 0x800),640);
+ Label713(self,0x4604,4,(void*)0x080FB78C,(MEM_VRAM + 0xA80),256);
+ Label713(self,0x4708,2,(void*)0x080FB794,(MEM_VRAM + 0xB80),128);
+ Label713(self,0x478C,2,(void*)0x080FB798,(MEM_VRAM + 0xC00),128);
+ Label713(self,0x4810,4,(void*)0x080FB79C,(MEM_VRAM + 0xC80),256);
+ Label713(self,0x4914,2,(void*)0x080FB76C,(MEM_VRAM + 0xD80),128);
  {i32 p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21;} Resource713 archive;N713::func_0805E410(&archive,(void*)0x083ED9FC);i32 row=4;u32 count=0;
  for(i32 id=0;id<=58;++id){void*view=F(self,void*,4);i32 fish=id;if(!N713::func_0809C854((u8*)F(self,void*,0x58C)+0x2C80,fish))continue;
   if(id>52){
@@ -92,7 +93,7 @@ extern "C" void*func_08071014(u8*self,void*owner,void*state){
   Pad713(&line,name.data);u32 bank=count&7;line.bank=bank;F(self,NameRow713,0x5B8+count*44)=line;
   NameUpload713 command;command.row=row*8;command.source=(u8*)(bank*0x504+(u32)self)+0x1A5C;
   u32 tile=bank*40+384;Tiles713(TP713(view,row,11),tile,20);
-  command.destination=0x06000000+tile*32;command.bytes=1280;PushBack(&F(self,Vector<NameUpload713>::type,0x5A4),&command);
+  command.destination=MEM_VRAM+tile*32;command.bytes=1280;PushBack(&F(self,Vector<NameUpload713>::type,0x5A4),&command);
   i32 middle=row+2;Tiles713(TP713(view,middle,2),64,10);u32 amount=N713::func_0809C85C((u8*)F(self,void*,0x58C)+0x2C80,fish);
   if(amount){i32 column=24;u32 remainder=N713::func_080D0706(amount,100);if(remainder){Number713(view,middle,24,remainder);Tiles713(TP713(view,middle,24),100,4);column=18;}u32 whole=N713::func_080D0692(amount,100);if(whole){Number713(view,middle,column,whole);Tiles713(TP713(view,middle,column),96,2);}}
   i32 bottom=row+4;Tiles713(TP713(view,bottom,2),84,4);u32 value=N713::func_0809C854((u8*)F(self,void*,0x58C)+0x2C80,fish);Number713(view,bottom,26,value);if(id<=7)Tiles713(TP713(view,bottom,26),108,2);else Tiles713(TP713(view,bottom,26),92,2);

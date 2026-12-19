@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct 
@@ -161,16 +162,16 @@ void func_080CC250(u8 *renderer, i32 entryIndex, i32 tileSource, i32 paletteSour
   lowByte = (u8) (tableValue + 15);
   tilePosition = (tableValue & 0xFFFFFF00) | lowByte;
   queue = *((TransferQueue **) (renderer + 0x278));
-  func_08008F14(&transfer, tileSource, (tileSlot << 5) + 0x06010000, 128);
+  func_08008F14(&transfer, tileSource, (tileSlot << 5) + (MEM_VRAM + 0x10000), 128);
   QueueTransfer(queue, &transfer);
   queue = *((TransferQueue **) (renderer + 0x278));
   queueCopy = queue;
   func_08008F14(&transfer, paletteSource, (paletteSlot << 5) + 0x05000200, 32);
   QueueTransfer(queueCopy, &transfer);
   positionBytes = (u8 *) (&tilePosition);
-  func_080CA670(renderer, TilemapAddress(positionBytes, 0x0600F080), 84, 2, 1, 0, 32);
+  func_080CA670(renderer, TilemapAddress(positionBytes, (MEM_VRAM + 0xF080)), 84, 2, 1, 0, 32);
   if (quantity > 1)
   {
-    func_080CA6FC(renderer, quantity, TilemapAddress(positionBytes, 0x0600F082), 32, 0, 32);
+    func_080CA6FC(renderer, quantity, TilemapAddress(positionBytes, (MEM_VRAM + 0xF082)), 32, 0, 32);
   }
 }

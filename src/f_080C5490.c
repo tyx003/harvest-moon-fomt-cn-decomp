@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -83,7 +84,7 @@ void func_080C5490(u8 *o){
     {Anim *a=func_0805E568(__builtin_new(20),PTR(o,0x520),0,256);Anim **s=(Anim **)(o+0x550);if(a!=*s)func_08000608(*s);*s=a;}
     func_0805E5A4(ANI(o,0x550),0);
     {u8 *f=o+0x558;frameV(ANI(o,0x550));func_080D314C(DATA,DATA,32);*(FrameData *)f=*DATA;}
-    {Transfers *v0=func_08008918(o);u8 *t_=o+0x560;void *s_=*(void **)t_;Handle *hd=(Handle *)(o+0x844);i32 p_=func_08007D54(hd,hd->id);void *d2=*(void **)t_;u32 n_=0;if(d2)n_=*(u16 *)(t_+4);MakeElem((Transfer *)DATA,s_,0x06010000+p_*32,n_);pushTransfer(v0,(Transfer *)DATA);}
+    {Transfers *v0=func_08008918(o);u8 *t_=o+0x560;void *s_=*(void **)t_;Handle *hd=(Handle *)(o+0x844);i32 p_=func_08007D54(hd,hd->id);void *d2=*(void **)t_;u32 n_=0;if(d2)n_=*(u16 *)(t_+4);MakeElem((Transfer *)DATA,s_,(MEM_VRAM + 0x10000)+p_*32,n_);pushTransfer(v0,(Transfer *)DATA);}
     {Transfers *v0=func_08008918(o);u8 *t_=o+0x568;void *d2=*(void **)t_;void *s_=d2;u32 n_=0;if(d2)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)DATA,s_,0x05000260,n_);pushTransfer(vv,(Transfer *)DATA);}}
     o[0x96e]+=o[0x96f];o[0x96f]=zz;o[0x979]=zz;o[0x97a]=zz;o[0x8c5]=zz;
    }
@@ -99,6 +100,6 @@ void func_080C5490(u8 *o){
   SetDec(o+0x97b,25,text);
   {u16 *p=(u16 *)&size1;u32 a=4,b=2;p[0]=a;p[1]=b;}sub_0804E7B4(size1,o+12,0);{i32 one=1;
   {u16 *p=(u16 *)&size2;p[0]=4;p[1]=2;}func_0804E780(size2,o+12,0,0,text,zero,one);}
-  {Transfers *v0=func_08008918(o);Handle *hd=(Handle *)(o+0x83c);i32 p_=func_08007D54(hd,hd->id);{Transfers *vv=v0;MakeElem((Transfer *)DATA,o+12,0x06010000+p_*32,full);pushTransfer(vv,(Transfer *)DATA);}}}
+  {Transfers *v0=func_08008918(o);Handle *hd=(Handle *)(o+0x83c);i32 p_=func_08007D54(hd,hd->id);{Transfers *vv=v0;MakeElem((Transfer *)DATA,o+12,(MEM_VRAM + 0x10000)+p_*32,full);pushTransfer(vv,(Transfer *)DATA);}}}
  }
 }

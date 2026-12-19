@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();
@@ -27,5 +28,5 @@ fr=(Frame0807A88C *)(obj+0x774);r=fr->object;vt=*(u32 **)r;idx=fr->index;tp=obj+
 {u8 *at,*dst;u32 val,n;val=e2->value;at=obj+0x818;dst=(u8 *)0x05000200+func_080074C8((i32)at,*(i32 *)(at+4))*32;n=e2->value?e2->count:0;func_08008E6C(val,(i32)dst,n);}
 b=func_0805E4D4(obj+0x744,0);
 {u8 *at,*dst;u32 val,n;val=e2->value;at=obj+0x838;dst=(u8 *)0x05000200+func_080074C8((i32)at,*(i32 *)(at+4))*32;n=e2->value?e2->count:0;func_08008E6C(val,(i32)dst,n);}
-{u8 *at,*dst;u32 val,n;val=e1->value;at=obj+0x830;dst=(u8 *)0x06010000+func_08007D54((i32)at,*(i32 *)(at+4))*32;n=e1->value?e1->count:0;func_08008E6C(val,(i32)dst,n);}}
+{u8 *at,*dst;u32 val,n;val=e1->value;at=obj+0x830;dst=(u8 *)(MEM_VRAM + 0x10000)+func_08007D54((i32)at,*(i32 *)(at+4))*32;n=e1->value?e1->count:0;func_08008E6C(val,(i32)dst,n);}}
 }

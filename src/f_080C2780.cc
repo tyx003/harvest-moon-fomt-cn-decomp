@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();
@@ -139,7 +140,7 @@ struct Sprite84 {u32 first;u16 second;};
 static inline Elem *MakeUp(Elem *e,i32 a,i32 b,i32 c){func_08008F14(e,a,b,c);return e;}
 static inline void PushC(Vec*v0,i32 p,u32 val,u32 n,i32 base){Elem e;Vec*v=v0;PushBack(v,MakeUp(&e,p,(val<<5)+base,n));}
 static inline void PushE(Vec*v0,u8*t,i32 d){Elem r;Vec*v;i32 data=F(t,i32,0);i32 a;lblE:a=data;{u32 count=0;if(a)count=F(t,u16,4);v=v0;{Elem*e=MakeUp(&r,a,d,count);PushBack(v,e);}}}
-#define PUSHES(F1,SL,F2,PAL) {Vec*v1=C17::func_08008918(o);u8*f1=o+F1;i32 p1=F(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC(v1,p1,val,F(f1,i32,0)?F(f1,u16,4):0,0x06010000);} PushE(C17::func_08008918(o),o+F2,PAL);
+#define PUSHES(F1,SL,F2,PAL) {Vec*v1=C17::func_08008918(o);u8*f1=o+F1;i32 p1=F(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC(v1,p1,val,F(f1,i32,0)?F(f1,u16,4):0,(MEM_VRAM + 0x10000));} PushE(C17::func_08008918(o),o+F2,PAL);
 #define FRAME(an,OUT) {Bundle17 *out=(Bundle17*)(o+OUT);*out=(*an)->GetFrame();}
 static inline void AppendSprite84(u8*q,const Part17*r){u32 n=*q;if(n<=127){u8*p=q+4+n*8;F(p,u32,0)=(u32)r->address;F(p,u16,4)=r->count;*q=n+1;}}
 extern "C" void func_080C2780(u8 *o) {

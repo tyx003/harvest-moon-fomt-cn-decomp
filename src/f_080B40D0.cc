@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();
@@ -138,7 +139,7 @@ static inline u32 Tile17(u8*self,u32 handle){return F(self,TileHandle17,handle).
 #define Refresh17(self,C,B) (F(self,Bundle17,B)=F(self,Controller17*,C)->GetFrame())
 static inline void UploadTiles17(u8*self,u32 bundle,u32 handle){
  Vec*queue=C17::func_08008918(self);const void*source=F(self,Bundle17,bundle).tiles.address;
- u32 tile=Tile17(self,handle);u32 size=F(self,Bundle17,bundle).tiles.Size();Upload17(queue,Elem((i32)source,0x06010000+tile*32,size));
+ u32 tile=Tile17(self,handle);u32 size=F(self,Bundle17,bundle).tiles.Size();Upload17(queue,Elem((i32)source,(MEM_VRAM + 0x10000)+tile*32,size));
 }
 static inline void UploadPalette17(u8*self,u32 bundle,u32 destination){
  Vec*queue=C17::func_08008918(self);const void*source=F(self,Bundle17,bundle).palette.address;u32 size=F(self,Bundle17,bundle).palette.Size();Upload17(queue,Elem((i32)source,destination,size));
@@ -163,7 +164,7 @@ extern "C" void func_080BBCBC(void*,Palette);
 struct Owners{LockA a;LockB b;};static inline void NewDialog(u8*self);static inline void Reset46(void**slot,void*value){void*old=*slot;if(value!=old&&old)func_08050A98(old,3);*slot=value;}static inline void SetDialog(u8*self,void*value){void*old=F(self,void*,0x718);if(value!=old&&old)func_08050A98(old,3);F(self,void*,0x718)=value;}
 struct PalHandle17{void*owner;u32 id;i32 Value(){return func_080074C8(this,id);}};
 #define PaletteValue(self) (F(self,PalHandle17,0x71C).Value())
-#define TileUpload(self,part,tile) {Vec*_q=C17::func_08008918(self);const void*_d=F(self,Part17,part).address;u32 _c=F(self,Part17,part).Size();{Vec*_v=_q;_q=0;Upload17(_v,Elem((i32)_d,0x06010000+(tile)*32,_c));}}
+#define TileUpload(self,part,tile) {Vec*_q=C17::func_08008918(self);const void*_d=F(self,Part17,part).address;u32 _c=F(self,Part17,part).Size();{Vec*_v=_q;_q=0;Upload17(_v,Elem((i32)_d,(MEM_VRAM + 0x10000)+(tile)*32,_c));}}
 #define PaletteUpload(self,part) {const void*_d;Vec*_q=C17::func_08008918(self);_d=F(self,Part17,part).address;i32 _pl=PaletteValue(self);u32 _c=F(self+((u16)(u32)_pl>>16),Part17,part).Size();{Vec*_v=_q;_q=0;Upload17(_v,Elem((i32)_d,0x05000200+(u32)_pl*32,_c));}}
 #define DrawPart(self,part,panel) {void*_r=func_08008928(self);const void*_d=F(self,Part17,part).address;u16 _c=F(self,Part17,part).Size();func_0805E6E0(_r,_d,_c,F(self,Panel17*,panel));}
 #define Position(self,i) {F(self,Panel17*,0x924+(i)*4)->x=(F(self,u16,0x8A+(i)*64)>>8)-9;F(self,Panel17*,0x924+(i)*4)->y=(F(self,u16,0x8C+(i)*64)>>8)-32;}
@@ -206,7 +207,7 @@ extern "C" void func_080B40D0(u8*self){using namespace P46;
   }
   func_080BB320(self,backgroundTile);func_080B94F4(self);
   for(i32 i=0;i<2;++i){func_080B88F0(self,i,numberTile);u32 a=i*64;if(F(self+a,u8,0xAB)){F(self+((u16)(u32)self>>16),Panel17*,0x924+i*4)->x=(F(self+a,u16,0x8A)>>8)-9;F(self+((u8)(u32)self>>8),Panel17*,0x924+i*4)->y=(F(self+a,u16,0x8C)>>8)-32;
-    if((i32)(func_0805E634(F(self+((u16)((u32)self>>16)>>16),void*,0x91C+i*4))<<30)<0){F(self,Bundle17,0x92C+i*32)=F(self+((u8)((u32)self>>8)>>8),Controller17*,0x91C+i*4)->GetFrame();{Vec*q=C17::func_08008918(self);const void*data=F(self,Part17,0x934+i*32).address;const void*d2=data;u32 t=(i*4+effectTile);u32 count=F(self,Part17,0x934+i*32).Size();{Vec*_v=q;q=0;Upload17(_v,Elem((i32)d2,0x06010000+t*32,count));}}PaletteUpload(self,0x93C+i*32);}DrawPartZ(self,0x92C+i*32,0x924+i*4);}}
+    if((i32)(func_0805E634(F(self+((u16)((u32)self>>16)>>16),void*,0x91C+i*4))<<30)<0){F(self,Bundle17,0x92C+i*32)=F(self+((u8)((u32)self>>8)>>8),Controller17*,0x91C+i*4)->GetFrame();{Vec*q=C17::func_08008918(self);const void*data=F(self,Part17,0x934+i*32).address;const void*d2=data;u32 t=(i*4+effectTile);u32 count=F(self,Part17,0x934+i*32).Size();{Vec*_v=q;q=0;Upload17(_v,Elem((i32)d2,(MEM_VRAM + 0x10000)+t*32,count));}}PaletteUpload(self,0x93C+i*32);}DrawPartZ(self,0x92C+i*32,0x924+i*4);}}
   DrawActors(self);
   if(!started){void*fade=F(self,void*,0x7A0);u32 snd=0x889;func_08009354((u8*)fade+12,snd,1,1);void*queue=func_08008948(self);QueueFade(queue,F(self,void*,0x7A0));started=1;}
  }

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();
@@ -140,7 +141,7 @@ static inline bool SameId(const ShopTool&t,const u32&id){return Shop::func_0800D
 
 extern "C" i32 func_0807BA6C(u8*const self){
  Shop::func_0800872C(self);Shop::func_080C7FC4(self);F(self,ShopIds<40>,0x2A4).Append(0);F(self,ShopIds<40>,0x2A4).Append(1);F(self,ShopIds<40>,0x2A4).Append(2);F(self,ShopIds<40>,0x2A4).Append(3);
- for(u32 i=0;i<5;++i){u32 zr=0,on=1;ShopProduct product=D_080fd0ec[i];SLOTP(self,i)->Clear();if(i>1){SLOTP(self,i)->Draw(product.label,zr,on);}u32 tile=208+i*24;Vec*q0=Shop::func_08008918(self);i32 src=(i32)SLOTP(self,i)->Bitmap();Vec*queue=q0;PushBack(queue,Ref(Elem(src,0x06000000+tile*32,768)));}
+ for(u32 i=0;i<5;++i){u32 zr=0,on=1;ShopProduct product=D_080fd0ec[i];SLOTP(self,i)->Clear();if(i>1){SLOTP(self,i)->Draw(product.label,zr,on);}u32 tile=208+i*24;Vec*q0=Shop::func_08008918(self);i32 src=(i32)SLOTP(self,i)->Bitmap();Vec*queue=q0;PushBack(queue,Ref(Elem(src,MEM_VRAM+tile*32,768)));}
  i32 height=Shop::func_0807AD2C(self);Shop::func_080758E4(F(self,void*,0x1C),F(self,i16,12));Shop::func_08075A80(F(self,void*,0x1C),(i16)((height+8)*8));Shop::func_0807B4C4(self,ITEM(self));
  {u8*regs=(u8*)Shop::func_08008920(self);F(regs,R16,0x50)=R16(63);}EvRef event;ShopEvent*e=(ShopEvent*)Shop::func_080005D4(16);void*display=Shop::func_08008920(self);e->busy=0;e->word4=0;e->table=(void*)0x080e4fc0;Shop::func_08009308(&e->sound,display);event.p=e;Shop::func_08009354(&event->sound,0x889,1,1);EnqueueO(self,event);bool closing=false;u32 capacity;
  for(;;){Shop::func_080087D0(self);Shop::func_080088C0(self);if(BUSY(event)){Shop::func_080C90D0(self);continue;}if(closing){event->Destroy();return -1;}

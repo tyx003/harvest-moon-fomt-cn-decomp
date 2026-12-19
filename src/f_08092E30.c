@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u16 vu16;
 typedef void (*MPlayFunc)();
@@ -61,14 +62,14 @@ void func_08092E30(u8 *o)
  setup93394(func_08008920(o),&tmp,0x1d40,8);
  setup93394(func_08008920(o),&tmp,0x1e41,10);
  setup93394(func_08008920(o),&tmp,0x1f42,12);
- func_08008EC0(-1,(void*)0x600f000,0x800);
- func_08008EC0(-1,(void*)0x600f800,0x800);
- func_08008EC0(0,(void*)0x6007fe0,0x8000);
+ func_08008EC0(-1,(void*)(MEM_VRAM + 0xF000),0x800);
+ func_08008EC0(-1,(void*)(MEM_VRAM + 0xF800),0x800);
+ func_08008EC0(0,(void*)(MEM_VRAM + 0x7FE0),0x8000);
  {i16 *r=func_08008920(o); *r=(tmp=0x1640, zero=0, 0x1640);}
- func_08008E6C((void*)D_080F97CC[0],(void*)0x6000000,D_080F97D0[0]);
- func_08008EC0(0x30003,(void*)0x600f800,0x800);
+ func_08008E6C((void*)D_080F97CC[0],(void*)MEM_VRAM,D_080F97D0[0]);
+ func_08008EC0(0x30003,(void*)(MEM_VRAM + 0xF800),0x800);
  func_08008E6C((void*)D_080F97D4[0],(void*)0x5000000,32);
- func_08008EC0(0x3ff03ff,(void*)0x600f000,0x800);
+ func_08008EC0(0x3ff03ff,(void*)(MEM_VRAM + 0xF000),0x800);
  { u8 *anim=o+0x1d0;
  func_08050AE8(anim); func_08050BDC(anim,56);
  func_08050BF4(anim,func_0809F874(P(o,0x1cc)+0x1cd4,31));

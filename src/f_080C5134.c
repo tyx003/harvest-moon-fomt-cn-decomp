@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 #define CF(p,t,o) (*(t *)((u8 *)(p)+(o)))
@@ -64,7 +65,7 @@ void func_080C5134(u8 *p) {
  idx=CF(an,u16,12)*4;frames=CF(an,u8*,4);}
  tmp=((TmpU (*)(void *,i32))CF(vt,void *,16))(root,CF(frames,u16,idx));
  func_080D314C(&tmp,&tmp,32);*out=tmp.block;
- {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*f1=p+0x560;i32 p1=CF(f1,i32,0);u8*sl=p+0x844;u32 val=func_08007D54((i32)sl,CF(sl,i32,4));PushC((EntryCS*)&tmp,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}
+ {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*f1=p+0x560;i32 p1=CF(f1,i32,0);u8*sl=p+0x844;u32 val=func_08007D54((i32)sl,CF(sl,i32,4));PushC((EntryCS*)&tmp,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
  PushE((EntryCS*)&tmp,(VecCS *)func_08008918((i32 *)p),p+0x568,0x05000260);
  func_080C2780(p);
  while(CF(p,i32,0x89c)==4){

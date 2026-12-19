@@ -4,6 +4,7 @@
 //   Fill4bppTiles->func_0804E5C8, sub_0804E904->func_0804E718,
 //   D_080E8750->gUnk_080E7B34
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 #define EC
 
@@ -44,8 +45,8 @@ EC void func_08003C98(void)
     u32 rowBytes;
     void **labels;
     void *text;
-    tilemap = (u16 *)0x0600E800;
-    func_08008EC0(0, (void *)0x06007FE0, 0x20);
+    tilemap = (u16 *)(MEM_VRAM + 0xE800);
+    func_08008EC0(0, (void *)(MEM_VRAM + 0x7FE0), 0x20);
     func_08008EC0(-1, tilemap, 0x800);
     tileIndex = 0;
     row = 0;
@@ -97,5 +98,5 @@ EC void func_08003C98(void)
         tableOffset += 0xC;
     }
 
-    func_08008E6C((i32)tileData[0], 0x06000000, 0x2D00);
+    func_08008E6C((i32)tileData[0], MEM_VRAM, 0x2D00);
 }

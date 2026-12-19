@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -54,7 +55,7 @@ value=*count;digitTiles=self+12;
 if(value>9){pal=1;func_0804E780(*(u32*)mkSize(&sizeHi,4,2),digitTiles,0,0,text,zero,pal);}
 else{pal=3;func_0804E780(*(u32*)mkSize(&sizeLo,4,2),digitTiles,0,0,text,0,pal);}
 uploads=func_08008918(self);
-{i32 vramSlot;u8 *alloc;alloc=self+0x5B0;vramSlot=func_08007D54(alloc,*(i32*)(alloc+4));size=256;uploads2=uploads;newReq=MakeUpload(&req,(i32)digitTiles,0x06010000+(vramSlot<<5),size);PushBack(uploads2,newReq);}
+{i32 vramSlot;u8 *alloc;alloc=self+0x5B0;vramSlot=func_08007D54(alloc,*(i32*)(alloc+4));size=256;uploads2=uploads;newReq=MakeUpload(&req,(i32)digitTiles,(MEM_VRAM + 0x10000)+(vramSlot<<5),size);PushBack(uploads2,newReq);}
 if(self[0x5FD]==0){*(i32*)(self+0x5A0)=4;*(i32*)(self+0x5AC)=0;D_08008C30((i32*)(self+0x578),256);func_08008B74(self+0x580,187);}
 }
 }

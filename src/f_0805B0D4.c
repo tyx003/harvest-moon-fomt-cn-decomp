@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
@@ -59,7 +60,7 @@ void func_0805B0D4(u8 *o) {
  for(i=0;i<=3;i++){
   func_0805E5A4(o+0x1D0,i);
   FRAME(0x1D0)
-  TILEH(&frame.c[1],0x5C0,0x06010000,n,i);
+  TILEH(&frame.c[1],0x5C0,(MEM_VRAM + 0x10000),n,i);
   n+=ChunkSize5B(&frame.c[1])>>5;
  }
  FRAME(0x208) PAL2(0x660)
@@ -69,9 +70,9 @@ void func_0805B0D4(u8 *o) {
  FRAME(0x2B0) PAL2(0x6A8)
  func_0805E4D4(&temp,o+0x50,0); frame=temp;
  PAL(&frame.c[2],0x5D8);
- TILE(&frame.c[1],0x5D0,0x06010000,0);
+ TILE(&frame.c[1],0x5D0,(MEM_VRAM + 0x10000),0);
  func_0805E4D4(&temp,o+0x50,1); frame=temp;
- TILE(&frame.c[1],0x5D0,0x06010100,0);
+ TILE(&frame.c[1],0x5D0,(MEM_VRAM + 0x10100),0);
  q=(u16*)(o+0x6B8);
  {i32 k; for(k=0;k<=31;k++){ ((E5B*)q)[k].x=-1; ((E5B*)q)[k].y=(k>>3)*24+64; }}
  FRAME(0x320) PAL(&frame.c[2],0x5E8);
@@ -82,13 +83,13 @@ void func_0805B0D4(u8 *o) {
    seq=((SF5B)v[3])(obj,j);
    {u32 ix=SeqE5B(&seq,i); ((VF5B)v[4])((u8*)&frame+HZ(i)+32,obj,ix);}
    func_080D314C(tp,tp,32); frame=*tp;
-   TILEH(&frame.c[1],0x5E0,0x06010000,n,i);
+   TILEH(&frame.c[1],0x5E0,(MEM_VRAM + 0x10000),n,i);
    n+=ChunkSize5B(&frame.c[1])>>5;
   }
  }}
  func_0805E4D4(&temp,o+0xE0,0); frame=temp;
  PAL(&frame.c[2],0x5F8);
- TILE(&frame.c[1],0x5F0,0x06010000,0);
+ TILE(&frame.c[1],0x5F0,(MEM_VRAM + 0x10000),0);
  n=0;
  {i32 i; for(i=0;i<=3;i++){
   {u32 t=i*2; *(u16*)(({u8*b=o+0x8BA+HZ(i); b;})+t)=n;}
@@ -96,7 +97,7 @@ void func_0805B0D4(u8 *o) {
    seq2=((SF5B)v[3])(obj,0);
    {u32 ix=SeqE5B(&seq2,i); ((VF5B)v[4])((u8*)&frame+HZ(i)+32,obj,ix);} }
   func_080D314C(&temp,&temp,32); frame=temp;
-  TILE(&frame.c[1],0x628,0x06010000,n);
+  TILE(&frame.c[1],0x628,(MEM_VRAM + 0x10000),n);
   n+=ChunkSize5B(&frame.c[1])>>5;
  }}
  FRAME(0x470) PAL(&frame.c[2],0x638);
@@ -107,8 +108,8 @@ void func_0805B0D4(u8 *o) {
    seq3=((SF5B)v[3])(obj,0);
    {u32 ix=SeqE5B(&seq3,i); ((VF5B)v[4])((u8*)&frame+HZ(i)+32,obj,ix);} }
   func_080D314C(&temp,&temp,32); frame=temp;
-  TILE(&frame.c[1],0x630,0x06010000,n);
+  TILE(&frame.c[1],0x630,(MEM_VRAM + 0x10000),n);
   n+=ChunkSize5B(&frame.c[1])>>5;
  }}
- FRAME(0x588) TILE(&frame.c[1],0x650,0x06010000,0);
+ FRAME(0x588) TILE(&frame.c[1],0x650,(MEM_VRAM + 0x10000),0);
 }

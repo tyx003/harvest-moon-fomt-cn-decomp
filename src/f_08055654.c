@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -102,7 +103,7 @@ static inline i32 tileget(u8 *a){return func_08007D54(a,*(i32*)(a+4));}
 #define B(k) (*(u8*)(o+(k)))
 #define FRAME(a,k) GetF(&temp,o,a,k); func_080D314C(&temp,&temp,32); parts=temp.b;
 #define DRAW {void*root=func_08008928(o);void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_0805E6E0(root,qq,m,&panel);}
-#define PUSHT(q) {Vec*v=func_08008918(o);void*p1=parts.b.p;u32 val=tileget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.b),0x06010000);}
+#define PUSHT(q) {Vec*v=func_08008918(o);void*p1=parts.b.p;u32 val=tileget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.b),(MEM_VRAM + 0x10000));}
 #define PUSHP(q) {Vec*v=func_08008918(o);void*p1=parts.c.p;u32 val=palget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.c),0x05000200);}
 #define STATE(n,off) \
     func_0805E4D4(&temp,o+(off),0); parts=temp.b; \

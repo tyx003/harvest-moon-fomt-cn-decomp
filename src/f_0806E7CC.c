@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -100,7 +101,7 @@ void func_0806E7CC(u32 unused, u32 mapBase, const void *src)
       y &= 0x1F;
       do
       {
-        dst = Add(0x06000000, y << 6);
+        dst = Add(MEM_VRAM, y << 6);
         do
         {
           *((u16 *) (Add(((new_var2 + (x2 >> 5)) + mapBase) << 11, dst) + ((x2 & 0x1F) << 1))) = *(new_var = src2);

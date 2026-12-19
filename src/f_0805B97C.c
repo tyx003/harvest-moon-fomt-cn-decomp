@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -96,7 +97,7 @@ static inline i32 RowX(u8 *r) { return *(i16*)(r+2); }
 #define FRAMEX(bb,aa,kk) GetF(&temp,bb,aa,kk); func_080D314C(&temp,&temp,32); parts=temp.b;
 #define FRAME(a,k) GetF(&temp,o,a,k); func_080D314C(&temp,&temp,32); parts=temp.b;
 #define DRAW {void*root=func_08008928(o);void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_0805E6E0(root,qq,m,&panel);}
-#define PUSHT(q) {Vec*v=func_08008918(o);void*p1=parts.b.p;u32 val=tileget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.b),0x06010000);}
+#define PUSHT(q) {Vec*v=func_08008918(o);void*p1=parts.b.p;u32 val=tileget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.b),(MEM_VRAM + 0x10000));}
 void func_0805B97C(u8 *o)
 {
  Panel panel;

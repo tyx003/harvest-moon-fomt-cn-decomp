@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -111,8 +112,8 @@ void func_080987B0(u8 *ui)
   p = AssetPointer(&assets.p[2]);
   func_08008E6C(p, 0x05000200 + (Hdl98(ui + 760) << 5), AssetSize(&assets.p[2]));
   p = AssetPointer(&assets.p[1]);
-  func_08008E6C(p, 0x06010000 + (Res98(ui + 752) << 5), AssetSize(&assets.p[1]));
-  func_08008EC0(0, 0x06010000 + (Res98(ui + 768) << 5), 0x700);
+  func_08008E6C(p, (MEM_VRAM + 0x10000) + (Res98(ui + 752) << 5), AssetSize(&assets.p[1]));
+  func_08008EC0(0, (MEM_VRAM + 0x10000) + (Res98(ui + 768) << 5), 0x700);
   i = 0;
   ab = (u8 *)&assets;
   one = 1;
@@ -126,7 +127,7 @@ void func_080987B0(u8 *ui)
       Prep98s(&sz0, 2, 2); Fill98(sz0.word, tiles);
       c = (ab[0] << 8) | ab[1];
       Prep98(sz1.half, 2, 2); Draw98(*(u32 *)sz1.half, tiles, c, one);
-          func_08008E6C(tiles, 0x06010000 + ((Res98(ui + 768) + i * 20 + j * 4) << 5), 128);
+          func_08008E6C(tiles, (MEM_VRAM + 0x10000) + ((Res98(ui + 768) + i * 20 + j * 4) << 5), 128);
     }
   }
   h = ui + 776;

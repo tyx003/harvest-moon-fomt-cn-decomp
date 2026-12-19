@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct { u32 a,b,c,d; } TransferCD;
@@ -58,23 +59,23 @@ void func_080CCE30(u8 *o){
  {u16 *r=func_08008920(o); u16 *t=(u16*)regValue; *t=0x1D40; r[4]=*t;}
  {u16 *r=func_08008920(o); u16 *t=(u16*)regValue; *t=0x1E41; r[5]=*t;}
  {u16 *r=func_08008920(o); u16 *t=(u16*)regValue; *t=0x3F42; r[6]=*t;}
- func_08008EC0(-1,(void*)0x0600F000,0x800);
- func_08008EC0(-1,(void*)0x0600F800,0x800);
- func_08008EC0(0,(void*)0x06000000,0x8000);
+ func_08008EC0(-1,(void*)(MEM_VRAM + 0xF000),0x800);
+ func_08008EC0(-1,(void*)(MEM_VRAM + 0xF800),0x800);
+ func_08008EC0(0,(void*)MEM_VRAM,0x8000);
  {u16 *r=func_08008920(o); u16 *t=(u16*)regValue; *t=0x1640; r[0]=*t;}
  func_08008E6C(D_080F97D4,(void*)0x05000000,32);
- func_08008E6C(D_080F97CC,(void*)0x06000000,D_080F97D0);
- func_08008EC0(0x30003,(void*)0x0600F800,0x800);
+ func_08008E6C(D_080F97CC,(void*)MEM_VRAM,D_080F97D0);
+ func_08008EC0(0x30003,(void*)(MEM_VRAM + 0xF800),0x800);
  
  {void *t=restPad;}
- for(i=0;i<20;i++){((u16*)0x0600F81C)[i*32]=8;((u16*)0x0600F81C)[i*32+1]=2;}
- func_08008EC0(0x03FF03FF,(void*)0x0600F000,0x800);
+ for(i=0;i<20;i++){((u16*)(MEM_VRAM + 0xF81C))[i*32]=8;((u16*)(MEM_VRAM + 0xF81C))[i*32+1]=2;}
+ func_08008EC0(0x03FF03FF,(void*)(MEM_VRAM + 0xF000),0x800);
  queue=func_08008918(o);
- LoadT(&transfer,D_084D6C38,(void*)0x06000400,0x1C0);
+ LoadT(&transfer,D_084D6C38,(void*)(MEM_VRAM + 0x400),0x1C0);
  {TransferCD *cp=&transfer; PushBack(queue,cp);}
  childObj=o+0x44;animObj=o+0x80;
  {void *obj=*(void**)(o+0x44); void *vt=*(void**)obj; u32 idx=*(u16*)(*(u32*)(o+0x48)+(*(u16*)((u8*)childObj+12)<<2)); *AsP(&pair)=((P8(*)(void*,i32))*(void**)((u8*)vt+16))(obj,idx);}
- func_08008E6C(tileAsset.ptr,(void*)0x06000380,ASz(&tileAsset));
+ func_08008E6C(tileAsset.ptr,(void*)(MEM_VRAM + 0x380),ASz(&tileAsset));
  func_08008E6C(palAsset.ptr,(void*)0x05000020,ASz(&palAsset));
  func_08050AE8(animObj);
  i=1; i=2; i=3; i=4; i=5; i=6; i=7; i=8; i=9;

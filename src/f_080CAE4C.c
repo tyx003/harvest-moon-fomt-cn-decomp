@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 /* Heap used by the upload-queue vector: func_080CFA7C = allocate (NULL when
@@ -71,17 +72,17 @@ void func_080CAE4C(u8 *panel,i32 slot,i32 gfx,i32 pal,u32 count){
  EntryCS entry;u32 pos;
  func_080CA5B0((void*)(slot*12+(u32)panel+0x218),gfx,pal,count);
  {VecCS *queue=CF(panel,VecCS*,0x278);
- func_08008F14(&entry,gfx,(slot<<7)+0x06000680,0x80);
+ func_08008F14(&entry,gfx,(slot<<7)+(MEM_VRAM + 0x680),0x80);
  insertCS(queue,&entry);}
  {VecCS *queue=CF(panel,VecCS*,0x278);
  func_08008F14(&entry,pal,(slot<<5)+0x05000060,0x20);
  insertCS(queue,&entry);}
 
  pos=D_08118A48[slot];
- { i32 row,col; row=((u8*)&pos)[1]*64; col=((u8*)&pos)[0]*2; col+=0x0600F000; row+=col;
+ { i32 row,col; row=((u8*)&pos)[1]*64; col=((u8*)&pos)[0]*2; col+=(MEM_VRAM + 0xF000); row+=col;
  func_080CA670(panel,row,(u16)(slot*4+0x34),2,2,(u16)(slot+3),32); }
- { i32 row,col; row=((u8*)&pos)[1]*64; col=((u8*)&pos)[0]*2; col+=0x0600F080; row+=col;
+ { i32 row,col; row=((u8*)&pos)[1]*64; col=((u8*)&pos)[0]*2; col+=(MEM_VRAM + 0xF080); row+=col;
  func_080CA670(panel,row,0x54,2,1,0,32); }
- if(count>1){ i32 row,col; row=((u8*)&pos)[1]*64; col=((u8*)&pos)[0]*2; col+=0x0600F082; row+=col;
+ if(count>1){ i32 row,col; row=((u8*)&pos)[1]*64; col=((u8*)&pos)[0]*2; col+=(MEM_VRAM + 0xF082); row+=col;
  func_080CA6FC(panel,count,row,32,0,32); }
 }

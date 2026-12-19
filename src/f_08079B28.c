@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -61,17 +62,17 @@ i=0;if(i<lineCount) {itop:
 {u8 *s2;do{s2=LINE_TEXT[i+1];}while(0);if(((s2[0]<<8)|s2[1])==0x819A){do{do{do{win.val=i;}while(0);}while(0);}while(0);VecAppend((VecA*)(scene+0xA60),&win.val);}
 }i++;
 if(i<lineCount) goto itop;}
-func_08008EC0(0,(void*)0x6000C00,0xE00);
+func_08008EC0(0,(void*)(MEM_VRAM + 0xC00),0xE00);
 {i32 one,zz;one=1;zz=0;offC=184;row=0;do {
 {u16 vx=28,vy=2;func_0804E5C8(PackTileSizeSplit((u16*)((u8*)&win+offC),&win.sizes[0],vx,vy),scene+20,0);}
 {u8*ln;u16*q2;if(row<lineCount && LINE_TEXT[row+1]) {
 {func_0807A2B0(scene,LINE_TEXT[row+1],(ln=win.text.part.line,q2=&win.sizes[2],ln));
 func_0804E780(PackTileSize(q2,28,2),scene+20,0,0,ln,zz,one);}}
 }
-func_08008E6C(scene+20,(void*)(0x6001A00+row*0x700),0x700);
+func_08008E6C(scene+20,(void*)((MEM_VRAM + 0x1A00)+row*0x700),0x700);
 row++;}while(row<=8);
 }
-{u8 *tb=scene+0x820; func_08008EC0(0,(void*)((func_08007D54(tb,*(i32*)(tb+4))<<5)+0x6010000),0x700);}
+{u8 *tb=scene+0x820; func_08008EC0(0,(void*)((func_08007D54(tb,*(i32*)(tb+4))<<5)+(MEM_VRAM + 0x10000)),0x700);}
 if(LINE_TEXT[0]) {
 func_0807A2B0(scene,LINE_TEXT[0],win.text.title);
 glyph=0;offA=40;offB=40;
@@ -82,7 +83,7 @@ gb[1]=win.text.title[glyph*2+1];
 {u8*b1,*b2;i32 zg;func_0804E5C8(SZK(&win.sizes[4],b1,offA),b1,0);
 ch=((u32)gb[0]<<8)|gb[1];
 func_0804E3D4(SZKZ(&win.sizes[6],b2,offB,zg),b2,0,0,ch,zg,1);}
-{u8 *tb=scene+0x820; func_08008E6C(win.tile,(void*)(((func_08007D54(tb,*(i32*)(tb+4))+glyph*4)<<5)+0x6010000),128);}
+{u8 *tb=scene+0x820; func_08008E6C(win.tile,(void*)(((func_08007D54(tb,*(i32*)(tb+4))+glyph*4)<<5)+(MEM_VRAM + 0x10000)),128);}
 } gdone:;
 }
 out=func_08008920(scene);*(u16*)win.text.title=0x1E40;*out=0x1E40;

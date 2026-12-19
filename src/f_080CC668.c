@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct 
@@ -187,7 +188,7 @@ void func_080CC668(u8 *obj, i32 index, u16 flags, u32 count)
   gfx_src = *((i32 *) (state + 4));
   queue = *((Vec **) (obj + 0x278));
   tile_shift = 5;
-  func_08008F14(&req, gfx_src, (tile_index << tile_shift) + 0x06010000, 128);
+  func_08008F14(&req, gfx_src, (tile_index << tile_shift) + (MEM_VRAM + 0x10000), 128);
   PushBack(queue, &req);
   gfx_src = getSrc(obj + 0x280);
   queue = *((Vec **) (obj + 0x278));
@@ -197,11 +198,11 @@ void func_080CC668(u8 *obj, i32 index, u16 flags, u32 count)
   pos_lo = (u8) (t + 15);
   tile_xy = (t & 0xFFFFFF00) | pos_lo;
   tile_xy_p = (u8 *) (pos_ptr = &tile_xy);
-  vram_dst = TileDest(tile_xy_p, 0x0600F080);
+  vram_dst = TileDest(tile_xy_p, (MEM_VRAM + 0xF080));
   func_080CA670(obj, vram_dst, 84, 2, 1, 0, 32);
   if (count > 1)
   {
-    vram_dst = TileDest(tile_xy_p, 0x0600F082);
+    vram_dst = TileDest(tile_xy_p, (MEM_VRAM + 0xF082));
     func_080CA6FC(obj, count, vram_dst, row_bytes = 32, 0, 32);
   }
 }

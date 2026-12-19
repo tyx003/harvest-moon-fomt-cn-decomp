@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct { i16 a; i32 b; i32 c; i32 d; } DmaEntry;
@@ -149,7 +150,7 @@ void func_080CDDA8(u8 *p)
   *((u16 *) (p + off4e)) = 40;
   *((u16 *) (p + off84)) = 232;
   *((u16 *) (p + off86)) = 80;
-  func_080CDD20(p, (*((i32 *) (p + offbc))) + 1, 0x0600f0f6, 32, zero, 32);
-  func_080CDC90(p, 0x0600f0f8, 45, 1, 1, zero, 32);
-  func_080CDD20(p, 8, 0x0600f0fa, 32, zero, 32);
+  func_080CDD20(p, (*((i32 *) (p + offbc))) + 1, (MEM_VRAM + 0xF0F6), 32, zero, 32);
+  func_080CDC90(p, (MEM_VRAM + 0xF0F8), 45, 1, 1, zero, 32);
+  func_080CDD20(p, 8, (MEM_VRAM + 0xF0FA), 32, zero, 32);
 }

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
@@ -33,7 +34,7 @@ static inline u16 ASz(E8 *e){return e->p?e->n:0;}
 #define CPF(e, base, slot) { E8 *e_ = (e); void *s_ = e_->p; func_08008E6C((i32)s_, (base) + ((slot) << 5), ASz(e_)); }
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
 static inline u32 Res98(u8 *p){return func_08007D54((i32)p,*(u32*)(p+4));}
-static inline void CopyEntry(E8 *e,u8 *handle,i32 mode){i32 src,dst,n;src=(i32)e->p;if(mode)dst=(func_08007D54((i32)handle,*(u32*)(handle+4))<<5)+0x06010000;else dst=(func_080074C8((i32)handle,*(u32*)(handle+4))<<5)+0x05000200;n=e->p?e->n:0;func_08008E6C(src,dst,n);}
+static inline void CopyEntry(E8 *e,u8 *handle,i32 mode){i32 src,dst,n;src=(i32)e->p;if(mode)dst=(func_08007D54((i32)handle,*(u32*)(handle+4))<<5)+(MEM_VRAM + 0x10000);else dst=(func_080074C8((i32)handle,*(u32*)(handle+4))<<5)+0x05000200;n=e->p?e->n:0;func_08008E6C(src,dst,n);}
 void func_08097AC8(u8 *o0)
 {
     S32b *ap; E8 *ep;
@@ -49,14 +50,14 @@ void func_08097AC8(u8 *o0)
     u8 c; i32 one,two; S32b2 *bp; u32 *entriesPtr;
     o = o0 + HZ(o0);
     SETREG(0xA, 0) SETREG(0xB, 0) SETREG(0xC, 0) SETREG(0xD, 0) SETREG(0xE, 0) SETREG(0xF, 0)
-    func_08008EC0(0, 0x06000000, 0x8000);
-    func_08008EC0(-1, 0x0600E000, 0x800);
-    func_08008EC0(-1, 0x0600F800, 0x800);
-    func_08008EC0(-1, 0x0600F000, 0x800);
+    func_08008EC0(0, MEM_VRAM, 0x8000);
+    func_08008EC0(-1, (MEM_VRAM + 0xE000), 0x800);
+    func_08008EC0(-1, (MEM_VRAM + 0xF800), 0x800);
+    func_08008EC0(-1, (MEM_VRAM + 0xF000), 0x800);
     {i16 *q;q=(i16*)func_08008920((i32*)o);v=0x1E40;z=0;*q=0x1E40;} SETREG(7, 0x1C43) SETREG(6, 0x1F41) SETREG(5, 0x1E42)
-    func_08008E6C(*(i32 *)0x080F97CC, 0x06000000, *(i32 *)0x080F97D0);
-    func_08008EC0(0x30003, 0x0600E000, 0x800);
-    func_080510AC((u16 *)0x0600F800,z,z,0x20,3,z,z);
+    func_08008E6C(*(i32 *)0x080F97CC, MEM_VRAM, *(i32 *)0x080F97D0);
+    func_08008EC0(0x30003, (MEM_VRAM + 0xE000), 0x800);
+    func_080510AC((u16 *)(MEM_VRAM + 0xF800),z,z,0x20,3,z,z);
     func_08008E6C(*(i32 *)0x080F97D4, 0x05000000, 0x20);
     *(u16 *)0x05000040 = 0x3E0;
     *(u16 *)0x05000042 = z;
@@ -72,8 +73,8 @@ void func_08097AC8(u8 *o0)
         } }
         tt += 40;
     } }
-    func_08008E6C((i32)(o + 0x2BD0), 0x0600F000, 0x800);
-    func_08008E6C(0x084D6C38, 0x06010000 + (Res98(o + 0x310) << 5), 0x1C0);
+    func_08008E6C((i32)(o + 0x2BD0), (MEM_VRAM + 0xF000), 0x800);
+    func_08008E6C(0x084D6C38, (MEM_VRAM + 0x10000) + (Res98(o + 0x310) << 5), 0x1C0);
     InitEntry(&a.e[0]); InitEntry(&a.e[1]); InitEntry(&a.e[2]); InitEntry(&a.e[3]);
     { u8 *q = o + 0x158; void *obj = *(void **)q; void **vt = *(void ***)obj;
     { u32 ix = *(u16 *)(q + 12) * 4; u32 ent = *(u16 *)(*(u32 *)(o + kk) + ix); { u32 off = (ent >> 16) + 36; ((Ctor3964)vt[4])((u8 *)&v + off, obj, ent); } } }
@@ -84,8 +85,8 @@ void func_08097AC8(u8 *o0)
     func_0805E4D4(bp, o + 0xC8, 0);
     a = b.s;
     CPE(&a.e[2], 0x05000200, Hdl98(o + 0x2F8));
-    CPE(&a.e[1], 0x06010000, Res98(o + 0x2F0));
-    func_08008EC0(0, 0x06010000 + (Res98(o + 0x300) << 5), 0x700);
+    CPE(&a.e[1], (MEM_VRAM + 0x10000), Res98(o + 0x2F0));
+    func_08008EC0(0, (MEM_VRAM + 0x10000) + (Res98(o + 0x300) << 5), 0x700);
     k = 0;
     for (; k <= 10; k++) {
         { c = D_08100B50[k * 2]; ((u8 *)&v)[0] = c;
@@ -94,7 +95,7 @@ void func_08097AC8(u8 *o0)
             one=1;
             { u16 *pp = p1.half; two=2; pp[0] = two; p1.half[1] = two; Fill98(*(u32 *)pp, tmp); }
             { u16 *pp = p2.half; u16 col = (((u8 *)&v)[0] << 8) | ((u8 *)&v)[1]; pp[0] = two; p2.half[1] = two; Draw98(*(u32 *)pp, tmp, col, one); }
-            func_08008E6C((i32)tmp, 0x06010000 + ((Res98(o + 0x300) + k * 4 + HZ(two + k)) << 5), 0x80);
+            func_08008E6C((i32)tmp, (MEM_VRAM + 0x10000) + ((Res98(o + 0x300) + k * 4 + HZ(two + k)) << 5), 0x80);
         } }
     }
     handle=o+0x308;*(u16 *)(0x05000200 + (func_080074C8((i32)handle, *(u32 *)(handle+4)) << 5)) = 0x3E0;

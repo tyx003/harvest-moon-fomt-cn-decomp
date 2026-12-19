@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();
@@ -160,7 +161,7 @@ static inline void PushE(Vec*v0,u8*t,i32 d){Elem r;Vec*v;i32 data=F(t,i32,0);i32
 #define SB(K) F(self,Panel60*,K)
 #define OWNA(K,SRC) Own((void**)(self+K),NEWANIM(SRC))
 #define OWNR(K) Own((void**)(self+K),init(C60::func_080005D4(28)))
-#define PUSHES(F1,SL,F2,PAL) {Vec*v1=C60::func_08008918(self);u8*f1=self+F1;i32 p1=F(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC(v1,p1,val,F(f1,i32,0)?F(f1,u16,4):0,0x06010000);}\
+#define PUSHES(F1,SL,F2,PAL) {Vec*v1=C60::func_08008918(self);u8*f1=self+F1;i32 p1=F(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC(v1,p1,val,F(f1,i32,0)?F(f1,u16,4):0,(MEM_VRAM + 0x10000));}\
  PushE(C60::func_08008918(self),self+F2,PAL);
 #define UP(AN,OUT,F1,SLO,F2,PAL) {Bundle60 *out=(Bundle60*)(self+OUT);*out=SA(AN)->GetFrame();} PUSHES(F1,self+SLO,F2,PAL)
 static inline u8 *Row(u8*self,u32 index){return (u8*)(index*0x104+(u32)self);}
@@ -171,7 +172,7 @@ static inline void DrawNumber60(u8*self,u32 index,i32 number,u8*text){
  {u8*b=Row(self,index);C60::func_0804E5C8(Size60(4,2),b+=0x110,0);}
  if(index!=2){u32 x=32-C60::func_080D3330(text)*8;u8*b=RowZ(self,index,((u32)(u16)x)>>16);i32 color=5;C60::func_0804E780(Size60(4,2),b+=0x110,x,0,text,0,color);}
  else{u32 x=32-C60::func_080D3330(text)*8;i32 color=7;C60::func_0804E780(Size60(4,index),self+0x318,x,0,text,0,color);}
- {Vec*v1=C60::func_08008918(self);u8*b=Buf(self,index);u32 c=0x88c;u8*sl;lblS:sl=self+c;u32 val=index*8+TILE(sl);u32 n=256;PushC(v1,(i32)b,val,n,0x06010000);}
+ {Vec*v1=C60::func_08008918(self);u8*b=Buf(self,index);u32 c=0x88c;u8*sl;lblS:sl=self+c;u32 val=index*8+TILE(sl);u32 n=256;PushC(v1,(i32)b,val,n,(MEM_VRAM + 0x10000));}
 }
 
 extern "C" void func_080C5AB0(u8*const self){

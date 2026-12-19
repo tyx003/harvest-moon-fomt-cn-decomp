@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 /* Queue-uploader for an area's graphics: func_080A58D8 pushes the common upload
@@ -34,7 +35,7 @@ void func_080CF500(u8 *object,Vec *v){
 Elem cmd;
 func_080A58D8(object,v);
 if(*(i32*)(object+4)==0x3E){
-MakeCmd(&cmd,(i32)D_0845B664,0x06005FC0,0xE60);PushBack(v,&cmd);
-MakeCmd(&cmd,(i32)D_0841EF70,0x06006E20,0x11E0);PushBack(v,&cmd);
+MakeCmd(&cmd,(i32)D_0845B664,(MEM_VRAM + 0x5FC0),0xE60);PushBack(v,&cmd);
+MakeCmd(&cmd,(i32)D_0841EF70,(MEM_VRAM + 0x6E20),0x11E0);PushBack(v,&cmd);
 }
 }

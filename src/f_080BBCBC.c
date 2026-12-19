@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct {u32 a,b,c,d;} Transfer;
@@ -85,10 +86,10 @@ void func_080BBCBC(u8 *o,Handle *h){
  {Anim *a=func_0805E568(func_080005D4(20),PTR(o,0x77C),0,256);Anim **s=(Anim **)(o+0xAC8);if(a!=*s)func_08000608(*s);*s=a;}
  func_0805E5A4(ANI(o,0xAA4),0x91A);func_0805E5A4(ANI(o,0xAC8),0x91B);
  {u8 *f=o+0xAA8;frameV(ANI(o,0xAA4));func_080D314C(DATA,DATA,32);*(FrameData *)f=*DATA;}
- {Transfers *v0=func_08008918(o);u8 *t_=o+0xAB0;void *s_=*(void **)t_;i32 p_=func_08007D54(&hs.a,hs.a.id);void *d2=*(void **)t_;u32 n_=0;if(d2)n_=*(u16 *)(t_+4);MakeElem((Transfer *)DATA,s_,0x06010000+p_*32,n_);pushTransfer(v0,(Transfer *)DATA);}
+ {Transfers *v0=func_08008918(o);u8 *t_=o+0xAB0;void *s_=*(void **)t_;i32 p_=func_08007D54(&hs.a,hs.a.id);void *d2=*(void **)t_;u32 n_=0;if(d2)n_=*(u16 *)(t_+4);MakeElem((Transfer *)DATA,s_,(MEM_VRAM + 0x10000)+p_*32,n_);pushTransfer(v0,(Transfer *)DATA);}
  {Transfers *v0=func_08008918(o);u8 *t_=o+0xAB8;void *s_=*(void **)t_;i32 p_=func_080074C8(h,h->id);void *d2=*(void **)t_;u32 n_=0;if(d2)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)DATA,s_,0x05000200+p_*32,n_);pushTransfer(vv,(Transfer *)DATA);}}
  {u8 *f=o+0xACC;{FrameData *z_;frameOf(ANI(o,0xAC8));}func_080D314C(DATA,DATA,32);*(FrameData *)f=*DATA;}
- {Transfers *v0=func_08008918(o);u8 *t_=o+0xAD4;void *s_=*(void **)t_;i32 p_=func_08007D54(&hs.b,hs.b.id);void *d2=*(void **)t_;u32 n_=0;if(d2)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)DATA,s_,0x06010000+p_*32,n_);pushTransfe2(vv,(Transfer *)DATA);}}
+ {Transfers *v0=func_08008918(o);u8 *t_=o+0xAD4;void *s_=*(void **)t_;i32 p_=func_08007D54(&hs.b,hs.b.id);void *d2=*(void **)t_;u32 n_=0;if(d2)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)DATA,s_,(MEM_VRAM + 0x10000)+p_*32,n_);pushTransfe2(vv,(Transfer *)DATA);}}
  i=0;slot=(SpriteParams **)(o+0xAEC);pos=o-374;off=0;
  for(;i<=9;i++){
   SpriteParams *s=func_080005D4(28);

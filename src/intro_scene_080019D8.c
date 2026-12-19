@@ -26,6 +26,7 @@
 //   do-while 链等「形状」写法，这些是为了让 agbcc 生成与 ROM 一致的字节。
 
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 #define EC
 
@@ -64,12 +65,12 @@ i16 *cnt;
 u32 base;
 u32 z;
 i32 jn;
-func_08008EC0(0,(void*)0x06007FE0,32);
-func_08008EC0(-1,(void*)0x0600C000,4096);
-func_08008EC0(-1,(void*)0x0600D000,4096);
-func_08008EC0(-1,(void*)0x0600E000,4096);
-func_08008EC0(-1,(void*)0x0600F000,4096);
-Unpack((void*)0x084D1154,(void*)0x06000000);
+func_08008EC0(0,(void*)(MEM_VRAM + 0x7FE0),32);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xC000),4096);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xD000),4096);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xE000),4096);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xF000),4096);
+Unpack((void*)0x084D1154,(void*)MEM_VRAM);
 func_08008E6C((void*)0x084D4AC4,(void*)0x05000000,512);
 ({u16 tiles[2048];
 for(i=0;i<4;i++){
@@ -79,8 +80,8 @@ for(j=0;j<32;j=jn){
 {u32 t;offset=(j<<6);c=(u16*)((j<<7)+(u32)(tiles+32+(((u32)(u16)(u32)(jn=j+1))>>16)));a=(u16*)((j<<7)+(u32)tiles);t=base+0xC000;offset+=t;}
 k=31;
 loop:
-*(u16*)(0x06000000+offset)=*a;
-*(u16*)(0x06000800+offset)=*c;
+*(u16*)(MEM_VRAM+offset)=*a;
+*(u16*)((MEM_VRAM + 0x800)+offset)=*c;
 c++;a++;offset+=2;
 k--;
 if(k>=0)goto loop;
@@ -103,12 +104,12 @@ WR16(&func_08008920(p)[15],z);
 clear19z(&r.a,z);clear19z(&r.b,z);clear19z(&r.c,z);clear19z(&r.d,z);
 fetch19p(tmp,(Anim19*)(p+0x6ba0));r=tmp;
 func_08008E6C((u8*)r.c.data+0x120,(void*)0x05000320,0xE0);
-func_08008E6C(r.b.data,(void*)0x06010000,size19(&r.b));
+func_08008E6C(r.b.data,(void*)(MEM_VRAM + 0x10000),size19(&r.b));
 {i16 n=size19(&r.b)>>5;*(i16*)(p+0x6c60)=n;}
 *(i32*)(p+0x6bb8)=0x780000;
 *(i32*)(p+0x6bbc)=0xffc80000;
 fetch19(tmp,(Anim19*)(p+0x6bc0));r=tmp;
-func_08008E6C(r.b.data,(void*)(0x06010000+(*(i16*)(p+0x6c60)<<5)),size19(&r.b));
+func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(*(i16*)(p+0x6c60)<<5)),size19(&r.b));
 *(i32*)(p+0x6bd8)=0x780000;
 *(i32*)(p+0x6bdc)=0x580000;
 func_0805E5A4(p+0x6aa0,352);
@@ -145,30 +146,30 @@ func_08008E6C(r.c.data,(void*)(0x05000200+(pal19(p+0x6cc8)<<5)),size19(&r.c));
 func_0805E5A4(p+0x6b80,2330);
 fetch19(tmp,(Anim19*)(p+0x6b80));r=tmp;
 func_08008E6C(r.c.data,(void*)(0x05000200+(pal19(p+0x6ce8)<<5)),size19(&r.c));
-func_08008E6C(r.b.data,(void*)(0x06010000+(obj19(p+0x6cd0)<<5)),size19(&r.b));
+func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cd0)<<5)),size19(&r.b));
 func_0805E5A4(p+0x6b80,2331);
 fetch19(tmp,(Anim19*)(p+0x6b80));r=tmp;
-func_08008E6C(r.b.data,(void*)(0x06010000+(obj19(p+0x6cd8)<<5)),size19(&r.b));
+func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cd8)<<5)),size19(&r.b));
 func_0805E5A4(p+0x6b80,2332);
 fetch19(tmp,(Anim19*)(p+0x6b80));r=tmp;
-func_08008E6C(r.b.data,(void*)(0x06010000+(obj19(p+0x6ce0)<<5)),size19(&r.b));
+func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6ce0)<<5)),size19(&r.b));
 func_0805E5A4(p+0x6be0,2);
 fetch19(tmp,(Anim19*)(p+0x6be0));r=tmp;
 func_08008E6C(r.c.data,(void*)(0x05000200+(pal19(p+0x6d00)<<5)),size19(&r.c));
-func_08008E6C(r.b.data,(void*)(0x06010000+(obj19(p+0x6cf0)<<5)),size19(&r.b));
+func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cf0)<<5)),size19(&r.b));
 *(i32*)(p+0x6bfc)=0x700000;
 func_0805E5A4(p+0x6c00,5);
 fetch19(tmp,(Anim19*)(p+0x6c00));r=tmp;
-func_08008E6C(r.b.data,(void*)(0x06010000+(obj19(p+0x6cf8)<<5)),size19(&r.b));
+func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cf8)<<5)),size19(&r.b));
 *(i32*)(p+0x6c1c)=0x700000;
 fetch19(tmp,(Anim19*)(p+0x6c20));r=tmp;
 func_08008E6C(r.c.data,(void*)(0x05000200+(pal19(p+0x6d10)<<5)),size19(&r.c));
-func_08008E6C(r.b.data,(void*)(0x06010000+(obj19(p+0x6d08)<<5)),size19(&r.b));
+func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6d08)<<5)),size19(&r.b));
 *(i32*)(p+0x6c38)=0x780000;
 *(i32*)(p+0x6c3c)=0x900000;
 func_0805E4D4(&tmp,p+0x6a40,0);r=tmp;
 func_08008E6C(r.c.data,(void*)(0x05000200+(pal19(p+0x6d20)<<5)),size19(&r.c));
-func_08008E6C(r.b.data,(void*)(0x06010000+(obj19(p+0x6d18)<<5)),size19(&r.b));
+func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6d18)<<5)),size19(&r.b));
 *(i32*)(p+0x6c5c)=0x780000;
  k=100; k=101; k=102; k=103; k=104; k=105; k=106; k=107; k=108; k=109; k=110; k=111;
     0;});

@@ -23,6 +23,7 @@
 //   不同，用符号会写错池字。
 // ===========================================================================
 #include "prelude.h"
+#include "gbaio.h"
 
 // --- 被调函数 ---------------------------------------------------------------
 EC void func_08008EC0(u32 value, void * dst, u32 len);   // 0x08008EC0 DMA 填充
@@ -39,11 +40,11 @@ EC void func_08000F5C(void * ctx)
     u16 v;      // 只作写寄存器的中转值，必须落栈（ROM 里是 sp+0 的 strh）
     u16 zero;   // ROM 的 `movs r4,#0` 出现在第 1 组两条 strh 之间
 
-    func_08008EC0(0, (void *)0x06007FE0, 0x20);
-    func_08008EC0(0xFFFFFFFF, (void *)0x0600F800, 0x800);
-    Unpack(GFX_TILES, (void *)0x06000000);
+    func_08008EC0(0, (void *)(MEM_VRAM + 0x7FE0), 0x20);
+    func_08008EC0(0xFFFFFFFF, (void *)(MEM_VRAM + 0xF800), 0x800);
+    Unpack(GFX_TILES, (void *)MEM_VRAM);
     func_08008E6C(GFX_PALETTE, (void *)0x05000000, 0x20);
-    Unpack(GFX_MAP, (void *)0x0600F800);
+    Unpack(GFX_MAP, (void *)(MEM_VRAM + 0xF800));
 
     {
         u16 * pv;

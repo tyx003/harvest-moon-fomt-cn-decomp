@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -35,7 +36,7 @@ static inline void DrawPart(u8 *p, u32 x, i32 pal, u8 *out, void *queue) {
     b = GetFrame(a, p);
     if (dirty) {
         u32 src = b.p1.addr; i32 tile = func_08007D54(p, W(p, 4)); u32 size = PartSize(&b.p1);
-        {Xfer *xx = (Xfer *)(p + 8); SetXfer(xx, src, (tile << 5) + 0x06010000, size);
+        {Xfer *xx = (Xfer *)(p + 8); SetXfer(xx, src, (tile << 5) + (MEM_VRAM + 0x10000), size);
         Submit(queue, xx);}
     }
     o.all = *(u64 *)b.p0.addr;
@@ -100,7 +101,7 @@ i32 func_0803BDBC(u8 *obj, u8 *input, u8 *out, i32 arg3, void *queue, i32 arg5, 
             if (flags) {
                 u32 j, k, k4;
                 b116 = base + 116;
-                for (j = 0, k = i * 2 + HZ(i), k4 = i * 4 + HZ(i); j <= 1; j++) { u32 sz = 128; Xfer *xf = (Xfer *)((u8 *)(q + 0x31c) + ((k4 + k) * 8 + j * 24)); SetXfer(xf, (u32)(b116 + (k + j * 6) * 64), ((tile + j * 4) << 5) + 0x06010000, sz); Submit(queue, xf); }
+                for (j = 0, k = i * 2 + HZ(i), k4 = i * 4 + HZ(i); j <= 1; j++) { u32 sz = 128; Xfer *xf = (Xfer *)((u8 *)(q + 0x31c) + ((k4 + k) * 8 + j * 24)); SetXfer(xf, (u32)(b116 + (k + j * 6) * 64), ((tile + j * 4) << 5) + (MEM_VRAM + 0x10000), sz); Submit(queue, xf); }
             }
             text.f.tile = (u16)tile;
             text.f.x = i * 32 + 136;

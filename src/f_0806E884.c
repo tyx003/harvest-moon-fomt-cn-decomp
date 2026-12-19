@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -7,7 +8,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 inline static u32 rb(u32 y)
 {
-  return ((y & 31) * 64) + 0x06000000;
+  return ((y & 31) * 64) + MEM_VRAM;
 }
 
 void func_0806E884(void *u, u32 block, u32 sx, u32 y, u32 w, u32 h, u16 *src)
@@ -34,7 +35,7 @@ void func_0806E884(void *u, u32 block, u32 sx, u32 y, u32 w, u32 h, u16 *src)
         row = ((y >> 2) >> 3) * 2;
         mask = 31;
         y &= mask;
-        base = (y * 64) + 0x06000000;
+        base = (y * 64) + MEM_VRAM;
         do
         {
           {

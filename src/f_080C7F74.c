@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 /* machine draft (m2c), tried by autopilot */
@@ -19,7 +20,7 @@ M2C_UNK func_08008EC0(i32, i32, i32);                /* extern */
 M2C_UNK func_0804EB50(i32, i32, i32, i32, i32);      /* extern */
 
 void func_080C7F74(void *arg0) {
-    func_08008EC0(0x03FF03FF, 0x0600FF8A, 0x28);
-    func_08008EC0(0x03FF03FF, 0x0600FFCA, 0x28);
-    func_0804EB50(M2C_FIELD(M2C_FIELD(arg0, void **, 8), i32 *, 0x1AA8), 0x0600FFB2, 0xA0, 0, 0x20);
+    func_08008EC0(0x03FF03FF, (MEM_VRAM + 0xFF8A), 0x28);
+    func_08008EC0(0x03FF03FF, (MEM_VRAM + 0xFFCA), 0x28);
+    func_0804EB50(M2C_FIELD(M2C_FIELD(arg0, void **, 8), i32 *, 0x1AA8), (MEM_VRAM + 0xFFB2), 0xA0, 0, 0x20);
 }

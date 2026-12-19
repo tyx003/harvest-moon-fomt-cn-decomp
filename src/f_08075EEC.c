@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -40,22 +41,22 @@ void func_08075EEC(u8 *o){
  {void *a=o+0xe8; func_0805E634(a); f0=GetFrame(o,a,0xe8);}
  d=*(Draw*)(o+0xfc); d.x=H(o,0xe4); d.y=H(o,0xe6); d.a=0; d.b=0;
  {void *root=func_08008928(o); func_0805E6E0(root,ResPtr(&f0.r[0]),ResSize(&f0.r[0]),&d);}
- {Vec *v=func_08008918(o); PushC(&r,v,ResPtr(&f0.r[1]),ResSize(&f0.r[1]),0x06010000);}
+ {Vec *v=func_08008918(o); PushC(&r,v,ResPtr(&f0.r[1]),ResSize(&f0.r[1]),(MEM_VRAM + 0x10000));}
  {void *a=o+0xb0; func_0805E634(a); f1=GetFrame(o,a,0xb0);}
  d=*(Draw*)(o+0xc4); d.x=H(o,0xac); d.y=H(o,0xae); d.a=0; d.b=1;
  {void *root=func_08008928(o); func_0805E6E0(root,ResPtr(&f1.r[0]),ResSize(&f1.r[0]),&d);}
- {Vec *v=func_08008918(o); PushC(&r,v,ResPtr(&f1.r[1]),ResSize(&f1.r[1]),0x06010020);}
+ {Vec *v=func_08008918(o); PushC(&r,v,ResPtr(&f1.r[1]),ResSize(&f1.r[1]),(MEM_VRAM + 0x10020));}
  {void *a=o+0x40; func_0805E634(a);
  if(o[0x70]){ Frame f2; f2=GetFrame(o,a,0x40);
  d=*(Draw*)(o+0x54); d.x=H(o,0x3c); d.y=H(o,0x3e); d.a=0; d.b=2;
  {void *root=func_08008928(o); func_0805E6E0(root,ResPtr(&f2.r[0]),ResSize(&f2.r[0]),&d);}
- {Vec *v=func_08008918(o); PushC(&r,v,ResPtr(&f2.r[1]),ResSize(&f2.r[1]),0x06010040);}
+ {Vec *v=func_08008918(o); PushC(&r,v,ResPtr(&f2.r[1]),ResSize(&f2.r[1]),(MEM_VRAM + 0x10040));}
  }}
  {void *a=o+0x78; func_0805E634(a);
  if(o[0xa8]){ Frame f3; f3=GetFrame(o,a,0x78);
  d=*(Draw*)(o+0x8c); d.x=H(o,0x74); d.y=H(o,0x76); d.a=0; d.b=3;
  {void *root=func_08008928(o); func_0805E6E0(root,ResPtr(&f3.r[0]),ResSize(&f3.r[0]),&d);}
- {Vec *v=func_08008918(o); PushC(&r,v,ResPtr(&f3.r[1]),ResSize(&f3.r[1]),0x06010060);}
+ {Vec *v=func_08008918(o); PushC(&r,v,ResPtr(&f3.r[1]),ResSize(&f3.r[1]),(MEM_VRAM + 0x10060));}
  }}
  {void *ow=P(o,8); ((void (*)(void*))(*(void***)((u8*)ow+0x5B4))[3])(ow);}
 

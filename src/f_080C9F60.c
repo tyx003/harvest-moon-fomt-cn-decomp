@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct {i32 a,b,c,d;} Elem;
@@ -15,5 +16,5 @@ static inline void Destroy(Elem*f,Elem*l){for(;f!=l;f++){}}
 static inline void Deallocate(Elem*p){if(p)func_080CFAE4(p);}
 static inline void FillInsert(Vec*v,Elem*pos,u32 n,const Elem*x){u32 old_size=v->end-v->begin;u32 len=old_size+*Max(&old_size,&n);Elem*new_start=AllocElems(len);Elem*new_finish;new_finish=new_start;new_finish=UCopy(v->begin,pos,new_finish);if(n==1){if(new_finish)*new_finish=*x;new_finish++;}else new_finish=UFillN(n,new_finish,x);{Elem*l=v->end;Destroy(v->begin,l);}Deallocate(v->begin);{Elem*ec=(Elem*)(len*16+(u32)new_start);v->begin=new_start;v->end=new_finish;v->cap=ec;}}
 static inline void PushBack(Vec*v,const Elem*x){if(v->end!=v->cap){if(v->end)*v->end=*x;v->end++;}else FillInsert(v,v->end,1,x);}
-static inline void Load(Elem*e,i32 src){func_08008F14(e,src,0x06000480,0x1C0);}
+static inline void Load(Elem*e,i32 src){func_08008F14(e,src,(MEM_VRAM + 0x480),0x1C0);}
 Obj *func_080C9F60(Obj*arg0,i32 arg1){Elem e;Vec*v;i32 src;arg0->f0=0;arg0->f4=99;arg0->f8=0;arg0->fC=0;arg0->f10=0;arg0->f14=1;arg0->f18=arg1;v=func_08008918(arg1);src=0x084D6C38;Load(&e,src);PushBack(v,&e);return arg0;}

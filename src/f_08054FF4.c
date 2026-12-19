@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -59,7 +60,7 @@ void func_08054FF4(u8 *o)
   func_0805E5A4(o+0x270,i);
   FRAME(o+0x270)
   ((Obj2334 *)o)->arr[i+HZ(i)]=n;
-  TILE(&frame.c[1],o+0x478,0x06010000,n);
+  TILE(&frame.c[1],o+0x478,(MEM_VRAM + 0x10000),n);
   do{n+=ChunkSize(&frame.c[1])>>5;}while(0);
  }}
  do{FRAME(o+0x2A8);}while(0); PAL(&frame.c[2],o+0x490);
@@ -67,13 +68,13 @@ void func_08054FF4(u8 *o)
  n=0;
  for(i=0;i<=2;i++){
   func_0805E4D4(&temp,o+0x80,i); frame=temp;
-  TILE(&frame.c[1],o+0x488,0x06010000,n);
+  TILE(&frame.c[1],o+0x488,(MEM_VRAM + 0x10000),n);
   {u32 sz=ChunkSize(&frame.c[1])>>5; do{n+=sz;}while(0);}
  }}
  func_0805E5A4(o+0x2E0,0x91A);
- FRAME(o+0x2E0) PAL(&frame.c[2],o+0x4B0); TILE0(&frame.c[1],o+0x4A8,0x06010000);
+ FRAME(o+0x2E0) PAL(&frame.c[2],o+0x4B0); TILE0(&frame.c[1],o+0x4A8,(MEM_VRAM + 0x10000));
  func_0805E5A4(o+0x2E0,0x91B);
- FRAME(o+0x2E0) TILE0(&frame.c[1],o+0x4A8,0x06010040);
+ FRAME(o+0x2E0) TILE0(&frame.c[1],o+0x4A8,(MEM_VRAM + 0x10040));
  FRAME(o+0x318) PAL(&frame.c[2],o+0x4C0);
  o[0x34C]=0;
  FRAME(o+0x350) PAL(&frame.c[2],o+0x4D8);
@@ -84,7 +85,7 @@ void func_08054FF4(u8 *o)
    u8 *h = b + 0x508;
    func_080073E8(h, *(u32*)(h+4)); *(u32*)(h+4)=func_08007374(h);
    func_0805E5A4(o+0x3C0,D_080F9BA4[i+HZ(i)]);
-   FRAME(o+0x3C0) PAL(&frame.c[2],h); TILE0(&frame.c[1],b+0x500,0x06010000);
+   FRAME(o+0x3C0) PAL(&frame.c[2],h); TILE0(&frame.c[1],b+0x500,(MEM_VRAM + 0x10000));
   }}
   {
    i32 i; i16 x=40;
@@ -98,7 +99,7 @@ void func_08054FF4(u8 *o)
  } else {
   u8 *q=o+0x4E8;
   func_080073E8(q,*(u32*)(q+4)); *(u32*)(q+4)=func_08007374(q);
-  FRAME(o+0x3F8) PAL(&frame.c[2],q); TILE0(&frame.c[1],o+0x4E0,0x06010000);
+  FRAME(o+0x3F8) PAL(&frame.c[2],q); TILE0(&frame.c[1],o+0x4E0,(MEM_VRAM + 0x10000));
   o[0x42C]=0;
   q=o+0x4F8;
   func_080073E8(q,*(u32*)(q+4)); *(u32*)(q+4)=func_08007374(q);

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef struct { u32 f0 : 10; u32 f1 : 6; u32 f2 : 10; u32 f3 : 6; u32 f4 : 10; u32 f5 : 6; } AnimDesc0809;
 typedef void (*MPlayFunc)();
@@ -189,7 +190,7 @@ static inline void InitRow(u8 *o,u32 i,u32 ro) {
  ClearRow(o,i,ro);
  if(entry.kind!=0 && entry.kind!=2) PrintRow(o,i,&entry,ro);
  { i32 tile=i*24+0xD0; Vec *t=func_08008918(o); u8 *src=((Obj86*)o)->rows[i].tiles; v=t;
- x=MakeUpload(&rec,(i32)src,0x06000000+(tile<<5),0x300); PushBack(v,x); }
+ x=MakeUpload(&rec,(i32)src,MEM_VRAM+(tile<<5),0x300); PushBack(v,x); }
 }
 #define TAIL99 cat99(buf,D_081189FC); func_080CA3FC(o,o+0x3B34); func_080CA0A4(o+0x684,entry.price,amount,5); STATE=2;
 static inline void GiveTool(u8 *dst,i32 id,u32 n) {

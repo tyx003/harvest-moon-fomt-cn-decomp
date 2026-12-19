@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct { i16 a; i32 b, c, d; } DmaTransfer;
@@ -84,13 +85,13 @@ void func_080CC95C(u8 *renderer,i32 unusedTile,i32 unusedPalette,u32 quantity)
  handleSlot=renderer+0x2A4;paletteSlot=func_080074C8(handleSlot,*(i32*)(handleSlot+4));{TilePositionBits *positionCopy=&position;position=*positionCopy;}
  sourceAddress=*(i32*)(entryState+4);
  queue=*(TransferQueue**)(renderer+0x278);
- func_08008F14(&transfer,sourceAddress,(tileSlot<<5)+0x06010000,0x80);
+ func_08008F14(&transfer,sourceAddress,(tileSlot<<5)+(MEM_VRAM + 0x10000),0x80);
  QueueTransfer(queue,&transfer);
  handleSlot=renderer+0x280;sourceAddress=*(i32*)(handleSlot+8);
  queue=*(TransferQueue**)(renderer+0x278);
  func_08008F14(&transfer,sourceAddress,(paletteSlot<<5)+0x05000200,0x20);
  QueueTransfer(queue,&transfer);
  position=OffsetTileColumn((TilePositionBits*)D_08118A44);
- func_080CA670(renderer,TilemapAddress(&position,(u8*)0x0600F080),0x54,2,1,0,32);
- if(quantity>1)func_080CA6FC(renderer,quantity,TilemapAddress(&position,(u8*)0x0600F082),32,0,32);
+ func_080CA670(renderer,TilemapAddress(&position,(u8*)(MEM_VRAM + 0xF080)),0x54,2,1,0,32);
+ if(quantity>1)func_080CA6FC(renderer,quantity,TilemapAddress(&position,(u8*)(MEM_VRAM + 0xF082)),32,0,32);
 }

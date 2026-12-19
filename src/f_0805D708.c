@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u16 vu16;
 typedef void (*MPlayFunc)();
@@ -42,19 +43,19 @@ void func_0805D708(u8 *scene){
  SETR(26,0)
  SETR(28,0)
  SETR(30,0)
- func_08008EC0(0,0x6007fe0,32);
- func_08008EC0(-1,0x600e000,2048);
- func_08008EC0(-1,0x600e800,2048);
- func_08008EC0(-1,0x600f000,2048);
+ func_08008EC0(0,(MEM_VRAM + 0x7FE0),32);
+ func_08008EC0(-1,(MEM_VRAM + 0xE000),2048);
+ func_08008EC0(-1,(MEM_VRAM + 0xE800),2048);
+ func_08008EC0(-1,(MEM_VRAM + 0xF000),2048);
  {u16 *r=func_08008920(scene); u16 *t=&l.value; *t=0x1e40; zero=0; r[0]=*t;}
  SETR(14,0x5c43)
  SETR(12,0x1d41)
  SETR(10,0x5e42)
- func_08008E6C((void*)D_080F97CC,0x6000000,D_080F97D0);
- func_08008EC0(0x30003,0x600e000,2048);
+ func_08008E6C((void*)D_080F97CC,MEM_VRAM,D_080F97D0);
+ func_08008EC0(0x30003,(MEM_VRAM + 0xE000),2048);
  SETR(28,zero)
  SETR(30,zero)
- func_080510AC(0x600e800,0,0,32,3,zero,zero);
+ func_080510AC((MEM_VRAM + 0xE800),0,0,32,3,zero,zero);
  SETR(24,zero)
  SETR(26,zero)
  SETR(20,zero)
@@ -71,7 +72,7 @@ void func_0805D708(u8 *scene){
   u32 charId; one=1; two=2;
   charId=PrepGlyph(glyphSize.half,two,two,glyphIndex);
   DrawGlyphZ(glyphSize.word,tileBuf,charId,z,one);
-  {u8 *q=scene+284;func_08008E6C(tileBuf,((func_08007D54(q,*(i32*)(q+4))+glyphIndex*4)<<5)+0x6010000,128);}
+  {u8 *q=scene+284;func_08008E6C(tileBuf,((func_08007D54(q,*(i32*)(q+4))+glyphIndex*4)<<5)+(MEM_VRAM + 0x10000),128);}
   glyphIndex++;
  }while(glyphIndex<=19);
  }

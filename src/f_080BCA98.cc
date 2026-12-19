@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();
@@ -122,7 +123,7 @@ struct TileHandle17 {
 typedef char TileHandleSize17[sizeof(TileHandle17)==8?1:-1];
 #define Tile17(self,handle) (C17::func_08007D54(&F(self,TileHandle17,handle),F(self,TileHandle17,handle).id))
 #define Refresh17(self,controller,bundle) (F(self,Bundle17,bundle)=F(self,Controller17*,controller)->GetFrame())
-#define UploadTiles17(self,bundle,handle) ({Vec*_q=C17::func_08008918(self);u8*_f=&F(self,u8,(bundle)+8);i32 _p=*(i32*)_f;u8*_h=&F(self,u8,handle);u32 _t=C17::func_08007D54(_h,*(u32*)(_h+4));Upload17(_q,Elem(_p,0x06010000+_t*32,*(i32*)_f?*(u16*)(_f+4):0));})
+#define UploadTiles17(self,bundle,handle) ({Vec*_q=C17::func_08008918(self);u8*_f=&F(self,u8,(bundle)+8);i32 _p=*(i32*)_f;u8*_h=&F(self,u8,handle);u32 _t=C17::func_08007D54(_h,*(u32*)(_h+4));Upload17(_q,Elem(_p,(MEM_VRAM + 0x10000)+_t*32,*(i32*)_f?*(u16*)(_f+4):0));})
 #define UploadPalette17(self,bundle,destination) ({Vec*_v0=C17::func_08008918(self);u8*_t=&F(self,u8,(bundle)+16);i32 _d=*(i32*)_t;i32 _a;_a=_d;{u32 _n=0;if(_a)_n=*(u16*)(_t+4);Vec*_v=_v0;Upload17(_v,Elem(_a,destination,_n));}})
 
 
@@ -133,7 +134,7 @@ extern "C" void func_080BCA98(u8*const self){
  C17::func_08008EC0(0,self+0x440,8);u8 decimal[8];C17::func_0804E98C(F(self,u8,0x5FD),decimal,0);
  *(u16*)0x05000240=0x3E0;*(u16*)0x05000242=0x303;*(u16*)0x05000244=0x4F15;*(u16*)0x05000246=0x7FFF;*(u16*)0x05000248=0x52F8;
  C17::func_0804E5C8(Size17(4,2),self+12,0);u32 color=1;C17::func_0804E780(Size17(4,2),self+12,0,0,decimal,0,color);
- {u32 tile;u32 size;Upload17(C17::func_08008918(self),Elem((i32)(self+12),(tile=Tile17(self,0x5B0),size=256,0x06010000+tile*32),size));}
+ {u32 tile;u32 size;Upload17(C17::func_08008918(self),Elem((i32)(self+12),(tile=Tile17(self,0x5B0),size=256,(MEM_VRAM + 0x10000)+tile*32),size));}
  F(self,Sprite17,0x440)=C17::func_0804E8BC(200,8,Tile17(self,0x5B0),2,0,2,1);
  NewController17(self,0x41C,0x460);NewPanel17(self,0x464);C17::func_0805E5A4(F(self,Controller17*,0x460),0);
  F(self,Panel17*,0x464)->x=64;F(self,Panel17*,0x464)->y=64;

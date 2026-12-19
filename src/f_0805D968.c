@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 void func_0804E5C8(u32 size, void *dest, u32 color);
 typedef void (*MPlayFunc)();
@@ -34,13 +35,13 @@ func_080D314C(&l.tmp,&l.tmp,32);l.rect=l.tmp;
 func_08008E6C(l.rect.c.data,(void*)(0x05000200+(handleDC(p+0x134)<<5)),lenDC(&l.rect.c));
 func_0805E4D4(&l.tmp,p+0x50,0);l.rect=l.tmp;
 src=l.rect.c.data;out=(void*)(0x05000200+(handleDC(p+0x144)<<5));func_08008E6C(src,out,lenDC(&l.rect.c));
-src=l.rect.b.data;out=(void*)(0x06010000+(tilesDC(p+0x13C)<<5));func_08008E6C(src,out,lenDC(&l.rect.b));
+src=l.rect.b.data;out=(void*)((MEM_VRAM + 0x10000)+(tilesDC(p+0x13C)<<5));func_08008E6C(src,out,lenDC(&l.rect.b));
 one=1;do{k=0;}while(0);do{do{do{sizePtr=&l.size;}while(0);}while(0);}while(0);fillPtr=&l.copy;buffer=l.buf;do{func_0804E5C8(INITM(&l.size,sizePtr),l.buf+HZ(k),0);
 tbl=p+0xAE0;data=D_080FA898+tbl[k]*20;func_0804E780(InitD2((TSDC*)((u8*)&l.copy+HZ(data)),fillPtr),l.buf,0,0,data,0,one);
-{u8*b2=buffer+HZ(k);do{func_08008E6C(b2,(void*)(0x06002800+k*896),896);}while(0);}k++;}while(k<=9);
+{u8*b2=buffer+HZ(k);do{func_08008E6C(b2,(void*)((MEM_VRAM + 0x2800)+k*896),896);}while(0);}k++;}while(k<=9);
 func_08008EC0(-1,p+0x2D0+HZ(p[1])+HZ(p[2])+HZ(p[3])+HZ(p[4])+HZ(p[5])+HZ(p[6])+HZ(p[7])+HZ(p[8])+HZ(p[9])+HZ(p[10])+HZ(p[11])+HZ(p[12])+HZ(p[13])+HZ(p[14]),2048);
 tile=0x2140;i=0;map=p+0x2D4;
 do{j=0;row=i*2;next=tile+28;nextrow=i+1;
 do{((u16*)(map+((row+4)<<6)))[j]=tile+j;((u16*)(((row+5)<<6)+(u32)map))[j]=tile+14+j;j++;}while(j<=13);tile=next;i=nextrow;}while(i<=9);
-func_08008E6C(p+0x2D0+HZ((u32)buffer+p[0]),(void*)0x0600F000,2048);
+func_08008E6C(p+0x2D0+HZ((u32)buffer+p[0]),(void*)(MEM_VRAM + 0xF000),2048);
 }

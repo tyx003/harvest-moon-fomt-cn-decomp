@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -74,7 +75,7 @@ void func_08097EB4(u8 *p) {
  s.d.x=0; s.d.y=8; s.d.tile=TILE(0x2e0); s.d.pal=PAL(0x2e8); s.d.prio=1; s.d.e=1;
  if((i32)(CF(p,u8,0x188)<<30)<0) {
   VecCS*v1=func_08008918(p); i32 p1=s.parts[1].w; u32 val=TILE(0x2e0);
-  PushC(&tmp.ent,v1,p1,val,piecesize(&s.parts[1]),0x06010000);
+  PushC(&tmp.ent,v1,p1,val,piecesize(&s.parts[1]),(MEM_VRAM + 0x10000));
  }
  draw(p,&s);
  Tick((i32*)(p+0x1c0),p+0x190);
@@ -82,7 +83,7 @@ void func_08097EB4(u8 *p) {
  s.d.x=232; s.d.y=8; s.d.tile=TILE(0x2e0)+2; s.d.pal=PAL(0x2e8); s.d.prio=1; s.d.e=1;
  if((i32)(CF(p,u8,0x1c0)<<30)<0) {
   VecCS*v1=func_08008918(p); i32 p1=s.parts[1].w; u32 val=TILE(0x2e0);
-  PushC(&tmp.ent,v1,p1,val,piecesize(&s.parts[1]),0x06010040);
+  PushC(&tmp.ent,v1,p1,val,piecesize(&s.parts[1]),(MEM_VRAM + 0x10040));
  }
  draw(p,&s);
  func_08099E18(p);

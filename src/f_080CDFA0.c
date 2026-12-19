@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 static inline u32 *MaxCE(u32 *a,u32 *b) { return *a < *b ? b : a; }
@@ -31,7 +32,7 @@ void *func_08008928(void *base);
 void *func_08008918(void *base);
 void func_0805E6E0(void *oam, void *entries, u32 count, CfgCE *cfg);
 void func_08008F14(ElemCE *out, void *src, u32 vram, u16 count);
-static inline void F20(ElemCE *out, void *s, u32 v, u32 c) { func_08008F14(out, s, 0x06010000 + (v << 5), c); }
+static inline void F20(ElemCE *out, void *s, u32 v, u32 c) { func_08008F14(out, s, (MEM_VRAM + 0x10000) + (v << 5), c); }
 void *func_080CFA7C(i32 size);
 void *func_080D3378(i32 size);
 void func_080CFAE4(void *ptr);
@@ -64,7 +65,7 @@ static inline void insertCS(VecCS *v,EntryCS *val){
  else FillInsertCS(v,v->end,1,val);
 }
 
-static inline void F20V(VecCS *v0, ElemCE *out, void *s, u32 v, u32 c) { VecCS *vv = v0; func_08008F14(out, s, 0x06010000 + (v << 5), c); { ElemCE *cp = out; insertCS(vv, cp); } }
+static inline void F20V(VecCS *v0, ElemCE *out, void *s, u32 v, u32 c) { VecCS *vv = v0; func_08008F14(out, s, (MEM_VRAM + 0x10000) + (v << 5), c); { ElemCE *cp = out; insertCS(vv, cp); } }
 static __inline__ ResDescCE frameCE2(u8 *base, i32 off, u8 *spr) {
  void *res;u32 *vt;u32 index;u8 **ap;u32 oo;
  res=*(void**)(base+off);vt=*(u32**)res;index=*(u16*)(spr+12);ap=(u8**)(base+off+4);oo=index*4;

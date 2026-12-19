@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -102,7 +103,7 @@ void func_0807A534(u8 *p){
   l.config.mode=2;l.config.enabled=1;
   v=func_08008918(p);source=RefP79(&l.frame.refs[1]);
   tile=func_08007D54(gfx,F79(gfx,4,i32));n=RefN79(&l.frame.refs[1]);
-  func_08008F14(&l.scratch.upload,source,(tile<<5)+0x6010000,n);
+  func_08008F14(&l.scratch.upload,source,(tile<<5)+(MEM_VRAM + 0x10000),n);
   Push79(v,&l.scratch.upload);
   {u8 *out;void *src2;void *pass;u16 n2;out=func_08008928(p);src2=l.frame.refs[0].p;pass=src2;n2=0;if(pass)n2=l.frame.refs[0].n;func_0805E6E0(out,pass,n2,&l.config);}
  }
@@ -118,7 +119,7 @@ void func_0807A534(u8 *p){
   v=func_08008918(p);source=RefP79(&l.frame.refs[1]);
   tile=func_08007D54(gfx,F79(gfx,4,i32));n=RefN79(&l.frame.refs[1]);
   q=v;
-  func_08008F14(&l.scratch.upload,source,(tile<<5)+0x6010080,n);
+  func_08008F14(&l.scratch.upload,source,(tile<<5)+(MEM_VRAM + 0x10080),n);
   Push79(q,&l.scratch.upload);
   {u8 *out;void *src2;void *pass;u16 n2;out=func_08008928(p);src2=l.frame.refs[0].p;pass=src2;n2=0;if(pass)n2=l.frame.refs[0].n;func_0805E6E0(out,pass,n2,&l.config);}
  }

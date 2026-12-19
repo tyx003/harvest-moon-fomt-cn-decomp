@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -78,7 +79,7 @@ i32 func_08076AE0(Scene *s) {
   sprites=&s->sprites;
   {Entry *st=sprites->start; if(*(i16*)((u32)st+(i<<4))>s->scroll+160)continue;}
   n=tile*4+32;pal=tile+2;
-  {Transfers *q=func_08008918(s->root); Entry *e=sprites->start+i; v=q; func_08008F14(&t,e->tiles,(n<<5)+0x06010000,128); append(v,&t);}
+  {Transfers *q=func_08008918(s->root); Entry *e=sprites->start+i; v=q; func_08008F14(&t,e->tiles,(n<<5)+(MEM_VRAM + 0x10000),128); append(v,&t);}
   {Transfers *q=func_08008918(s->root); Entry *e=sprites->start+i; v=q; func_08008F14(&t,e->palette,(pal<<5)+0x05000200,32); append(v,&t);}
   out=func_08008928(s->root);
   {Entry *st=sprites->start; i32 dx=*(i16*)((u32)st+(i<<4))-s->scroll; func_0804E8BC(&sprite,sprites->start[i].image,dx,n,pal,1,1,0);}

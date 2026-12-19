@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -586,7 +587,7 @@ i32 func_080536F0(u8 *self) {
                 cnt = res.obj.ptr != 0 ? obj->count : 0;
                 {
                     Vec *saved; i32 d2; do { do { do { do { saved = queue2; } while (0); } while (0); } while (0); } while (0);
-                    d2 = (dest << 5) + 0x06010000;
+                    d2 = (dest << 5) + (MEM_VRAM + 0x10000);
                     MakeUp(&e, src, d2, cnt); PushBack(saved, ep);
                 }
 

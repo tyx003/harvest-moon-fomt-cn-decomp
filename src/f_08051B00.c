@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -111,7 +112,7 @@ panel.x=232;panel.y=26;q=p+0xa8;
 panel.b=func_08007D54(q,*(i32*)(q+4));
 {u8*r=p+0xb0;panel.a=func_080074C8(r,*(i32*)(r+4));}
 {i16 h[1];panel.c=(h[0]=1,one=1);panel.h=h[0];}
-{Vec*v=func_08008918(p);void*p1=parts.b.p;u32 val=func_08007D54(q,*(i32*)(q+4));PushC(&temp.e,v,p1,val,ResSize(&parts.b),0x06010000);}
+{Vec*v=func_08008918(p);void*p1=parts.b.p;u32 val=func_08007D54(q,*(i32*)(q+4));PushC(&temp.e,v,p1,val,ResSize(&parts.b),(MEM_VRAM + 0x10000));}
 {void*root=func_08008928(p);void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_0805E6E0(root,qq,m,&panel);}
 }
 if(*(i16*)(p+0x8b8)<=31){
@@ -122,7 +123,7 @@ panel.x=232;panel.y=152;q=p+0xa8;
 panel.b=func_08007D54(q,*(i32*)(q+4))+4;
 {u8*r=p+0xb0;panel.a=func_080074C8(r,*(i32*)(r+4));}
 {i16 h[1];panel.c=(h[0]=1,one=1);panel.h=h[0];}
-{Vec*v=func_08008918(p);void*p1=parts.b.p;u32 val=func_08007D54(q,*(i32*)(q+4));PushC(&temp.e,v,p1,val,ResSize(&parts.b),0x06010080);}
+{Vec*v=func_08008918(p);void*p1=parts.b.p;u32 val=func_08007D54(q,*(i32*)(q+4));PushC(&temp.e,v,p1,val,ResSize(&parts.b),(MEM_VRAM + 0x10080));}
 {void*root=func_08008928(p);void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_0805E6E0(root,qq,m,&panel);}
 }
 }

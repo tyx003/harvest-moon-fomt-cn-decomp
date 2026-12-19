@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -56,18 +57,18 @@ void func_08059A24(u8 *o) {
  for(i=0;i<4;i++){
  func_0805E5A4(o+0x358,i);
  GetFrame59((Frame59*)&temp,o+0x358);func_080D314C(&temp,&temp,32);frame=temp.f;
- func_08008E6C((i32)ChunkPtr59(&frame.c[1]),(0x06010000+((func_08007D54((i32)(o+0x600),Handle59(o+0x600))+base)<<5)),ChunkSize59(&frame.c[1]));
+ func_08008E6C((i32)ChunkPtr59(&frame.c[1]),((MEM_VRAM + 0x10000)+((func_08007D54((i32)(o+0x600),Handle59(o+0x600))+base)<<5)),ChunkSize59(&frame.c[1]));
  base+=(ChunkSize59(&frame.c[1]))>>5;
  }
- func_08008EC0(0,0x06007fe0,32);
- func_08008EC0(-1,0x0600e000,0x800);
- func_08008EC0(-1,0x0600e800,0x800);
- func_08008EC0(-1,0x0600f000,0x800);
+ func_08008EC0(0,(MEM_VRAM + 0x7FE0),32);
+ func_08008EC0(-1,(MEM_VRAM + 0xE000),0x800);
+ func_08008EC0(-1,(MEM_VRAM + 0xE800),0x800);
+ func_08008EC0(-1,(MEM_VRAM + 0xF000),0x800);
  {i16 *q=(i16*)func_08008920((i32*)o);*(volatile i16*)&temp=0x1e40;zero=0;q[0]=0x1e40;}REG59(14,0x5c43);REG59(12,0x1d41);REG59(10,0x5e42);
- func_08008E6C((i32)D_080F97CC,0x06000000,D_080F97D0);
- func_08008EC0(0x30003,0x0600e000,0x800);
+ func_08008E6C((i32)D_080F97CC,MEM_VRAM,D_080F97D0);
+ func_08008EC0(0x30003,(MEM_VRAM + 0xE000),0x800);
  REG59(28,zero);REG59(30,zero);
- func_080510AC((void*)0x0600e800,0,0,32,3,0,0);
+ func_080510AC((void*)(MEM_VRAM + 0xE800),0,0,32,3,0,0);
  REG59(24,zero);REG59(26,zero);REG59(20,zero);REG59(22,zero);
  func_08008E6C((i32)D_080F97D4,0x05000000,32);
  *(u16*)0x05000040=0x3e0;*(u16*)0x05000042=0;*(u16*)0x05000044=0x4218;
@@ -79,7 +80,7 @@ void func_08059A24(u8 *o) {
   u32 glyph=D_080FA712[j];
   pp[0]=two; pair[1]=two;
   Draw59b(tiles,*(u32*)pp,glyph,z,one);
-  func_08008E6C((i32)tiles,(0x06010000+((func_08007D54((i32)(o+0x610),Handle59(o+0x610))+j*4)<<5)),128);
+  func_08008E6C((i32)tiles,((MEM_VRAM + 0x10000)+((func_08007D54((i32)(o+0x610),Handle59(o+0x610))+j*4)<<5)),128);
   j++;
  }while(0); if(j<=19) goto top;}
 }

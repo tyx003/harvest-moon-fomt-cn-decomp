@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -23,16 +24,16 @@ Set798(func_08008920(screen)+12,&temp,0);
 Set798(func_08008920(screen)+13,&temp,0);
 Set798(func_08008920(screen)+14,&temp,0);
 Set798(func_08008920(screen)+15,&temp,0);
-func_08008EC0(0,(void*)0x6007fe0,32);
-func_08008EC0(-1,(void*)0x600e000,0x800);
-func_08008EC0(-1,(void*)0x600e800,0x800);
-func_08008EC0(-1,(void*)0x600f000,0x800);
+func_08008EC0(0,(void*)(MEM_VRAM + 0x7FE0),32);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xE000),0x800);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xE800),0x800);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xF000),0x800);
 Set798(func_08008920(screen)+7,&temp,0x1c43);
 Set798(func_08008920(screen)+6,&temp,0x1d41);
 Set798(func_08008920(screen)+5,&temp,0x1e42);
-func_08008E6C(D_080F97CC,(void*)0x6000000,D_080F97D0);
-func_08008EC0(0x30003,(void*)0x600e000,0x800);
-func_080510AC((void*)0x600e800,0,0,32,3,0,0);
+func_08008E6C(D_080F97CC,(void*)MEM_VRAM,D_080F97D0);
+func_08008EC0(0x30003,(void*)(MEM_VRAM + 0xE000),0x800);
+func_080510AC((void*)(MEM_VRAM + 0xE800),0,0,32,3,0,0);
 func_08008E6C(D_080F97D4,(void*)0x5000000,32);
 *(u16*)0x5000040=0x3e0;*(u16*)0x5000042=0;*(u16*)0x5000044=0x4218;
 selector=screen+0x828;
@@ -46,5 +47,5 @@ loop:
 do{*rowA=tileId+col;*rowB=gridValue;gridValue++;rowB++;rowA++;col++;}while(col<=27);
 tileId=nextTile;
 row=nextRow;}if(row<=15)goto loop;
-func_08008E6C(bp,(void*)0x600f000,0x800);}
+func_08008E6C(bp,(void*)(MEM_VRAM + 0xF000),0x800);}
 }

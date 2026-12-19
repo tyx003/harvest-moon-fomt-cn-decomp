@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #include <new>
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -255,15 +256,15 @@ void *func_08071F34(u8 *arg0,i32 arg1,i32 arg2) {
     FIELD(arg0, 0x5B4) = 0x080E6F2C;
     base = (void *)(FIELD(arg0, 0x4));
     row = 4;
-BLOCK(sp98, 0x1A, 0x080FB7B0, 0x427C, 0x06003000, 0x680, temp_r6, )
-BLOCK(spA4, 4, 0x080FB7CC, 0x4900, 0x06003980, 0x100, temp_r6_3, )
-BLOCK(spB0, 8, 0x080FB7D4, 0x4A04, 0x06003A80, 0x200, temp_r6_4, )
-BLOCK(spBC, 6, 0x080FB7E0, 0x4C08, 0x06003C80, 0x180, temp_r6_5, )
-BLOCK(spC8, 0xA, 0x080FB7E8, 0x4D8C, 0x06003E00, 0x280, temp_r6_6, )
-BLOCK(spD4, 2, 0x080FB76C, 0x5010, 0x06000700, 0x80, temp_r6_7, )
-BLOCK(spE0, 2, 0x080FB798, 0x5094, 0x06000780, 0x80, temp_r6_8, )
-BLOCK(spEC, 4, 0x080FB79C, 0x5118, 0x06000800, 0x100, temp_r6_9, )
-BLOCK(spF8, 2, 0x080FB7F4, 0x521C, 0x06000900, 0x80, temp_r6_10, )
+BLOCK(sp98, 0x1A, 0x080FB7B0, 0x427C, (MEM_VRAM + 0x3000), 0x680, temp_r6, )
+BLOCK(spA4, 4, 0x080FB7CC, 0x4900, (MEM_VRAM + 0x3980), 0x100, temp_r6_3, )
+BLOCK(spB0, 8, 0x080FB7D4, 0x4A04, (MEM_VRAM + 0x3A80), 0x200, temp_r6_4, )
+BLOCK(spBC, 6, 0x080FB7E0, 0x4C08, (MEM_VRAM + 0x3C80), 0x180, temp_r6_5, )
+BLOCK(spC8, 0xA, 0x080FB7E8, 0x4D8C, (MEM_VRAM + 0x3E00), 0x280, temp_r6_6, )
+BLOCK(spD4, 2, 0x080FB76C, 0x5010, (MEM_VRAM + 0x700), 0x80, temp_r6_7, )
+BLOCK(spE0, 2, 0x080FB798, 0x5094, (MEM_VRAM + 0x780), 0x80, temp_r6_8, )
+BLOCK(spEC, 4, 0x080FB79C, 0x5118, (MEM_VRAM + 0x800), 0x100, temp_r6_9, )
+BLOCK(spF8, 2, 0x080FB7F4, 0x521C, (MEM_VRAM + 0x900), 0x80, temp_r6_10, )
 {
     Archive archive0; func_0805E410(&archive0,0x08311B84);
 {
@@ -308,11 +309,11 @@ BLOCK(spF8, 2, 0x080FB7F4, 0x521C, 0x06000900, 0x80, temp_r6_10, )
         }
     }
     row += 3;
-BLOCK(sp104, 0x1A, 0x080FB7F8, 0x52A0, 0x06004300, 0x680, temp_r5_3, )
-BLOCK(sp110, 8, 0x080FB814, 0x5924, 0x06004980, 0x200, temp_r5_4, )
-BLOCK(sp11C, 8, 0x080FB820, 0x5B28, 0x06004B80, 0x200, temp_r5_5, )
-BLOCK(sp128, 8, 0x080FB82C, 0x5D2C, 0x06004D80, 0x200, temp_r5_6, )
-BLOCK(sp134, 2, 0x080FB838, 0x5F30, 0x06000980, 0x80, temp_r5_7, )
+BLOCK(sp104, 0x1A, 0x080FB7F8, 0x52A0, (MEM_VRAM + 0x4300), 0x680, temp_r5_3, )
+BLOCK(sp110, 8, 0x080FB814, 0x5924, (MEM_VRAM + 0x4980), 0x200, temp_r5_4, )
+BLOCK(sp11C, 8, 0x080FB820, 0x5B28, (MEM_VRAM + 0x4B80), 0x200, temp_r5_5, )
+BLOCK(sp128, 8, 0x080FB82C, 0x5D2C, (MEM_VRAM + 0x4D80), 0x200, temp_r5_6, )
+BLOCK(sp134, 2, 0x080FB838, 0x5F30, (MEM_VRAM + 0x980), 0x80, temp_r5_7, )
     DRAW(4, 0x218, 0x1A, 2);
     row += 2;
     NUM(1, 6);
@@ -347,23 +348,23 @@ BLOCK(sp134, 2, 0x080FB838, 0x5F30, 0x06000980, 0x80, temp_r5_7, )
     NUM(func_0809AB10((void *)(STATE + 0x1AA8)), 0x32);
     DRAW(0x34, 0x4C, 2, 2);
     row += 3;
-BLOCK(sp140, 0x1A, 0x080FB83C, 0x5FB4, 0x06004F80, 0x680, temp_r6_11, )
-BLOCK(sp14C, 2, 0x080FB858, 0x6638, 0x06000A00, 0x80, temp_r6_12, )
-BLOCK(sp158, 2, 0x080FB85C, 0x66BC, 0x06000A80, 0x80, temp_r6_13, )
-BLOCK(sp164, 2, 0x080FB860, 0x6740, 0x06000B00, 0x80, temp_r6_14, )
-BLOCK(sp170, 2, 0x080FB864, 0x67C4, 0x06000B80, 0x80, temp_r6_15, )
-BLOCK(sp17C, 4, 0x080FB868, 0x6848, 0x06000C00, 0x100, temp_r6_16, )
-BLOCK(sp188, 2, 0x080FB870, 0x694C, 0x06000D00, 0x80, temp_r6_17, )
+BLOCK(sp140, 0x1A, 0x080FB83C, 0x5FB4, (MEM_VRAM + 0x4F80), 0x680, temp_r6_11, )
+BLOCK(sp14C, 2, 0x080FB858, 0x6638, (MEM_VRAM + 0xA00), 0x80, temp_r6_12, )
+BLOCK(sp158, 2, 0x080FB85C, 0x66BC, (MEM_VRAM + 0xA80), 0x80, temp_r6_13, )
+BLOCK(sp164, 2, 0x080FB860, 0x6740, (MEM_VRAM + 0xB00), 0x80, temp_r6_14, )
+BLOCK(sp170, 2, 0x080FB864, 0x67C4, (MEM_VRAM + 0xB80), 0x80, temp_r6_15, )
+BLOCK(sp17C, 4, 0x080FB868, 0x6848, (MEM_VRAM + 0xC00), 0x100, temp_r6_16, )
+BLOCK(sp188, 2, 0x080FB870, 0x694C, (MEM_VRAM + 0xD00), 0x80, temp_r6_17, )
     if ((func_0800C738((void *)(STATE + 0x410)) != 0) || (func_0800D1DC((void *)(STATE + 0x5F0)) != 0) || (func_0800D1E8((void *)(STATE + 0x5F0)) != 0)) {
         DRAW(4, 0x27C, 0x1A, 2);
         row += 2;
     }
-    COND(func_0800C738, 0x410, 0x50, 2, 0x084D8638, 0x084D86B8, sp194, sp198, 0x7864, func_0800C748, 0x06006280, temp_r5_23, 0x10, 0x314, 2, InitSize)
-    COND(func_0800D1DC, 0x5F0, 0x54, 2, 0x084D7AF8, 0x084D7B78, sp1A4, sp1A8, 0x7B68, func_0800D1E4, 0x06006580, temp_r5_24, 0x10, 0x32C, 2, InitSize)
-    COND(func_0800D1E8, 0x5F0, 0x58, 2, 0x084D91B8, 0x084D9238, sp1B4, sp1B8, 0x7E6C, func_0800D1F0, 0x06006880, temp_r5_25, 0x10, 0x344, 3, InitSizeSpecial)
-BLOCK(sp1C4, 0x1A, 0x080FB874, 0x69D0, 0x06005600, 0x680, temp_r6_18, )
-BLOCK(sp1D0, 4, 0x080FB890, 0x7054, 0x06000D80, 0x100, temp_r6_19, )
-BLOCK(sp1DC, 2, 0x080FB898, 0x7158, 0x06000E80, 0x80, temp_r6_20, )
+    COND(func_0800C738, 0x410, 0x50, 2, 0x084D8638, 0x084D86B8, sp194, sp198, 0x7864, func_0800C748, (MEM_VRAM + 0x6280), temp_r5_23, 0x10, 0x314, 2, InitSize)
+    COND(func_0800D1DC, 0x5F0, 0x54, 2, 0x084D7AF8, 0x084D7B78, sp1A4, sp1A8, 0x7B68, func_0800D1E4, (MEM_VRAM + 0x6580), temp_r5_24, 0x10, 0x32C, 2, InitSize)
+    COND(func_0800D1E8, 0x5F0, 0x58, 2, 0x084D91B8, 0x084D9238, sp1B4, sp1B8, 0x7E6C, func_0800D1F0, (MEM_VRAM + 0x6880), temp_r5_25, 0x10, 0x344, 3, InitSizeSpecial)
+BLOCK(sp1C4, 0x1A, 0x080FB874, 0x69D0, (MEM_VRAM + 0x5600), 0x680, temp_r6_18, )
+BLOCK(sp1D0, 4, 0x080FB890, 0x7054, (MEM_VRAM + 0xD80), 0x100, temp_r6_19, )
+BLOCK(sp1DC, 2, 0x080FB898, 0x7158, (MEM_VRAM + 0xE80), 0x80, temp_r6_20, )
     if (func_0800E95C((void *)(STATE + 0x1BD8)) != 0) {
         DRAW(4, 0x2B0, 0x1A, 2);
         row += 2;
@@ -372,8 +373,8 @@ BLOCK(sp1DC, 2, 0x080FB898, 0x7158, 0x06000E80, 0x80, temp_r6_20, )
         DRAW(0x34, 0x74, 2, 2);
         row += 3;
     }
-BLOCK(sp1E8, 0x18, 0x080FB89C, 0x71DC, 0x06005C80, 0x600, temp_r6_21, )
-BLOCK(sp1F4, 2, 0x080FB794, 0x77E0, 0x06000F00, 0x80, temp_r6_22, )
+BLOCK(sp1E8, 0x18, 0x080FB89C, 0x71DC, (MEM_VRAM + 0x5C80), 0x600, temp_r6_21, )
+BLOCK(sp1F4, 2, 0x080FB794, 0x77E0, (MEM_VRAM + 0xF00), 0x80, temp_r6_22, )
     if (func_0800E968((void *)(STATE + 0x1BD8)) != 0) {
         DRAW(8, 0x2E4, 0x18, 2);
 {

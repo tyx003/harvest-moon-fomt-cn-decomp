@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct { i16 a; i32 b, c, d; } Elem;
@@ -74,7 +75,7 @@ void func_080A4244(void *arg0, Vec *v, u32 *arg2, i32 arg3) {
     if (src != 0) { count = *(u16 *)(arg2 + 1); }
     if (count == 0) { return; }
     p = (u8 *)arg0 + 4;
-    dest = (func_08007D54(p, *(i32 *)(p + 4)) << 5) + 0x06010000;
+    dest = (func_08007D54(p, *(i32 *)(p + 4)) << 5) + (MEM_VRAM + 0x10000);
     func_08008F14(&e, src, dest, count);
     PushBack(v, &e);
 }

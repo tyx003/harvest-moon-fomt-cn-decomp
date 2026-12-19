@@ -4,6 +4,7 @@
 //   GetTransferQueue->func_08008918，BuildDmaTransfer->func_08008F14；
 //   scene+0x3C2C 不变；窗口内文字 win+0x9F0->win+0x930（-0xC0）
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 #define EC
 
@@ -99,6 +100,6 @@ extern "C" EC void func_08006250(u8 *scene)
     u8 *win = Window(scene, 0x60, 0x10, 0);
 
     v = (Vec *)func_08008918(scene);
-    Transfer(&e, win, 0x06000000 + tile * 8, tile);
+    Transfer(&e, win, MEM_VRAM + tile * 8, tile);
     PushBack(v, &e);
 }

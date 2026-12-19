@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #include <new>
 #include <vector.h>
 typedef void (*MPlayFunc)();
@@ -54,8 +55,8 @@ static inline void DrawC2(u8 *self, u32 off, u32 text) { func_0804E718(Size(0xC,
 static inline void DrawAt(u8 *self, u32 index, u32 off, u32 text) { u8 *base = (u8 *)(index * 0x304 + (u32)self); func_0804E718(Size(0xC, 2), base += off, 0, 0, text); }
 static inline void FillAt(u8 *self, u32 index, u32 off) { u8 *base = (u8 *)(index * 0x304 + (u32)self); func_0804E5C8(Size(0xC, 2), base += off, 0); }
 static inline void Make(Elem *x, void *buf, i32 addr, u32 bytes) { func_08008F14(x, buf, addr, bytes); }
-#define UPLOADP(buf, t, k, bytes) { Elem xfer; Vec *v; t = k; { Vec *result = func_08008918(FIELD(self, 0x0)); i32 size = bytes; v = result; Make(&xfer, buf, 0x06000000 + t * 0x20, size); } { Elem *p = &xfer; v->push_back(*p); } }
-#define UPLOADT(buf, t, k, bytes) { Elem xfer; Vec *v; void *src; t = k; v = func_08008918(FIELD(self, 0x0)); src = buf; Make(&xfer, src, 0x06000000 + t * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
+#define UPLOADP(buf, t, k, bytes) { Elem xfer; Vec *v; t = k; { Vec *result = func_08008918(FIELD(self, 0x0)); i32 size = bytes; v = result; Make(&xfer, buf, MEM_VRAM + t * 0x20, size); } { Elem *p = &xfer; v->push_back(*p); } }
+#define UPLOADT(buf, t, k, bytes) { Elem xfer; Vec *v; void *src; t = k; v = func_08008918(FIELD(self, 0x0)); src = buf; Make(&xfer, src, MEM_VRAM + t * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
 #define UPLOADL(buf, dst, bytes) { Elem xfer; Vec *v; void *src; v = func_08008918(FIELD(self, 0x0)); src = buf; Make(&xfer, src, dst, bytes); { Elem *p = &xfer; v->push_back(*p); } }
 static inline u32 Map(u8 *w) { return FIELD(w, 0x18); }
 #define TILES(r, c, id, w, h, pal) func_0804E81C(Map(win) + ((r) << 6) + (c), id, w, h, pal, 0x20)
@@ -441,7 +442,7 @@ void *func_08064320(u8 *self, i32 arg1, i32 arg2) {
     UPLOADT((void *)0x084D6F38, tA5, 0x89, 0x120);
     UPLOADT((void *)0x084D6DF8, tAE, 0x92, 0x120);
     UPLOADL((void *)0x084D6F18, 0x05000060, 0x20);
-    UPLOADL((void *)0x084D6BF8, 0x060100A0, 0x20);
+    UPLOADL((void *)0x084D6BF8, (MEM_VRAM + 0x100A0), 0x20);
     UPLOADL((void *)0x084D6C18, 0x05000220, 0x20);
 
     row = 4;
@@ -472,7 +473,7 @@ void *func_08064320(u8 *self, i32 arg1, i32 arg2) {
                 lp->src = (u8 *)(index * 0x304 + (u32)self) + 0xC4C;
                 tile = (index & 3) * 24 + 0x180;
                 TILES(row, 6, tile, 0xC, 2, 0);
-                lp->dst = 0x06000000 + tile * 0x20;
+                lp->dst = MEM_VRAM + tile * 0x20;
                 lp->size = 0x300;
                 ((LabelVec *)(self + 0x5A4))->push_back(label);
             }

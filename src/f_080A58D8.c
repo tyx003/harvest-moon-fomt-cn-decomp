@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 /* machine draft (m2c), tried by autopilot */
@@ -19,5 +20,5 @@ i32 *func_080A40D0(i32);                             /* extern */
 M2C_UNK func_080D07E4(i32, i32);                     /* extern */
 
 void func_080A58D8(void *arg0) {
-    func_080D07E4(*func_080A40D0(M2C_FIELD(arg0, i32 *, 4)), 0x06000000);
+    func_080D07E4(*func_080A40D0(M2C_FIELD(arg0, i32 *, 4)), MEM_VRAM);
 }

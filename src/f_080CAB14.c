@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct { i16 a; i32 b,c,d; } Elem;
@@ -32,13 +33,13 @@ void func_080CAB14(u8 *p,i32 index,i32 tiles,u16 pal,u32 count){
 Elem e;Vec *v;u8 *state;u32 pair;u8 *pairp;i32 dest,src;
 state=(u8*)(index*12+(u32)p);state+=0x218;func_080CA528(state,tiles,pal,count);
 src=*(i32*)(state+4);v=*(Vec**)(p+0x278);
-Build(&e,src,(index<<7)+0x06000680,128);PushBack(v,&e);
+Build(&e,src,(index<<7)+(MEM_VRAM + 0x680),128);PushBack(v,&e);
 src=GetSrc((u8*)(index*12+(u32)p+0x218));v=*(Vec**)(p+0x278);
 Build(&e,src,(index<<5)+0x05000060,32);PushBack(v,&e);
 pair=D_08118A48[index];pairp=(u8*)&pair;
-{i32 row,col;row=pairp[1]*64;col=pairp[0]*2;{i32 b0=0x0600F000;col+=b0;}dest=row+col;}
+{i32 row,col;row=pairp[1]*64;col=pairp[0]*2;{i32 b0=(MEM_VRAM + 0xF000);col+=b0;}dest=row+col;}
 func_080CA670(p,dest,(u16)(index*4+0x34),2,2,(u16)(index+3),32);
-dest=TileDest(pairp,0x0600F080);
+dest=TileDest(pairp,(MEM_VRAM + 0xF080));
 func_080CA670(p,dest,0x54,2,1,0,32);
-if(count>1){dest=TileDest(pairp,0x0600F082);func_080CA6FC(p,count,dest,32,0,32);}
+if(count>1){dest=TileDest(pairp,(MEM_VRAM + 0xF082));func_080CA6FC(p,count,dest,32,0,32);}
 }

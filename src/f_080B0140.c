@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -100,7 +101,7 @@ else{pal=3;func_0804E780(*(u32*)mkSize(&sizeLo,4,2),digitTiles,0,0,text,zero,pal
 }
 uploads=func_08008918(self);
 alloc=self+0x888;vramSlot=func_08007D54(alloc,*(i32*)(alloc+4));
-size=0x100;uploads2=uploads;newReq=MakeUpload(&req,(i32)digitTiles,0x06010000+vramSlot*32,size);
+size=0x100;uploads2=uploads;newReq=MakeUpload(&req,(i32)digitTiles,(MEM_VRAM + 0x10000)+vramSlot*32,size);
 PushBack(uploads2,newReq);
 if(self[0x90B]==0){
 *(i32*)(self+0x838)=4;

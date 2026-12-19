@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 void func_08008918();
 void func_08008918();
 void func_08008918();
@@ -79,7 +80,7 @@ extern "C" void*func_08070A40(u8*self,void*owner,void*state){
  void*view;i32 row;u32 count;i32 id,item;
  N70::func_08070880(self,owner,state,0x1A0,N70::D_080FB764);F(self,u32*,0x5B4)=N70::D_080E6F4C;
  {const void*txt=N70::D_080FB76C;u8*buf;{u32 sz=*(u32*)InitSize(&size,2,2);N70::func_0804E718(sz,self+0x427C,0,0,txt);}buf=self+0x427C;
- {Vec70*q;{Vec70*result=N70::func_08008918(F(self,void*,0));u32 sz=128;q=result;Xfer70(&rec,buf,0x06000700,sz);PushBack(q,&rec);}}}
+ {Vec70*q;{Vec70*result=N70::func_08008918(F(self,void*,0));u32 sz=128;q=result;Xfer70(&rec,buf,(MEM_VRAM + 0x700),sz);PushBack(q,&rec);}}}
  N70::func_0805E410(&archive,N70::D_083ED9FC);view=F(self,void*,4);row=4;count=0;
  for(id=0;id<=102;++id){item=id;if(!N70::func_0800B104((u8*)F(self,void*,0x58C)+84,item))continue;
   {Item70 it;
@@ -92,7 +93,7 @@ extern "C" void*func_08070A40(u8*self,void*owner,void*state){
   {u32 bank=count&7;line.bank=bank;F(self,NameRow70,0x5B8+count*44)=line;
   command.row=row*8;command.a=(u32)((u8*)(bank*0x504+(u32)self)+0x1A5C);
   {u32 tile=bank*40+384;Tiles70(TP70(view,row,4),tile,20);
-  command.b=0x06000000+tile*32;}}command.c=1280;PushBack(&F(self,Vec70,0x5A4),&command);
+  command.b=MEM_VRAM+tile*32;}}command.c=1280;PushBack(&F(self,Vec70,0x5A4),&command);
   {i32 middle=row+2;u32 number=0;if(N70::func_0800B104((u8*)F(self,void*,0x58C)+84,item))number=N70::func_0800B120((u8*)F(self,void*,0x58C)+84,item);
   Number70(view,middle,26,number);Tiles70(TP70(view,middle,26),56,2);}
   row+=4;++count;}

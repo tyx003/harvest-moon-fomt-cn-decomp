@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 void func_0804E5C8(u32 size, void *dest, u32 color);
 typedef void (*MPlayFunc)();
@@ -39,11 +40,11 @@ u16 tile;
 if(mode==0){
 func_0805E4D4(&res,obj+0x170,0);
 {Blob59 *bp=&res.pal; void *pp; do{pp=bp->p;}while(0); func_08008E6C(pp,(void*)(0x05000200+(Pal59((Handle59*)(obj+0x648))<<5)),Len59(bp));}
-func_08008E6C(BlobPtr59(&res.tiles)->p,(void*)(0x06010000+(Tile59((Handle59*)(obj+0x640))<<5)),Len59(&res.tiles));
-func_08008E6C(D_084D8F38,(void*)(0x06010A00+(Tile59((Handle59*)(obj+0x610))<<5)),0x80);
+func_08008E6C(BlobPtr59(&res.tiles)->p,(void*)((MEM_VRAM + 0x10000)+(Tile59((Handle59*)(obj+0x640))<<5)),Len59(&res.tiles));
+func_08008E6C(D_084D8F38,(void*)((MEM_VRAM + 0x10A00)+(Tile59((Handle59*)(obj+0x610))<<5)),0x80);
 func_08008E6C(D_084D8FB8,(void*)(0x05000200+(Pal59((Handle59*)(obj+0x620))<<5)),0x20);
 }else{
-func_08008E6C(D_084D7918,(void*)(0x06010A00+(Tile59((Handle59*)(obj+0x610))<<5)),0x80);
+func_08008E6C(D_084D7918,(void*)((MEM_VRAM + 0x10A00)+(Tile59((Handle59*)(obj+0x610))<<5)),0x80);
 func_08008E6C(D_084D7998,(void*)(0x05000200+(Pal59((Handle59*)(obj+0x620))<<5)),0x20);
 }
 rec=obj+0x110c;
@@ -59,17 +60,17 @@ void *text;
 text=func_0809AC2C(*(i32*)(obj+0x11bc));
 Draw59(*Make59(&c,12,2),small,text,1);
 }
-func_08008E6C(small,(u8*)(0x06002800+k*0x300),0x300);
+func_08008E6C(small,(u8*)((MEM_VRAM + 0x2800)+k*0x300),0x300);
 do{k++;}while(0);
 rec+=44;
 }while(k<4);
 F4T59(Pack59(Make59(&d,32,2)),large);
 {const void *txt=D_080FA73C; i32 one=1; Draw59(*Make59(&e,32,2),large,txt,one);}
-func_08008E6C(Buf59(large),(void*)0x06004000,0x800);
+func_08008E6C(Buf59(large),(void*)(MEM_VRAM + 0x4000),0x800);
 F4T59(Pack59(Make59(&g,32,2)),large);
 if(mode==0){const void *txt=D_080FA758; Draw59(*Make59(&f,32,2),large,txt,1);}
 else{const void *txt=D_080FA764; Draw59(*Make59(&h,32,2),large,txt,1);}
-func_08008E6C(Buf59(large),(void*)0x06004800,0x800);
+func_08008E6C(Buf59(large),(void*)(MEM_VRAM + 0x4800),0x800);
 func_08008EC0(-1,obj+0x8ca,0x800);
 tile=0x2140;
 {
@@ -91,5 +92,5 @@ r=(i%32)*2;
 *(u16*)(m+(r+((q+4)<<6)))=i+0x2200;
 *(u16*)(m+(r+((q+15)<<6)))=i+0x2240;
 }
-do{do{do{do{func_08008E6C(obj+0x8ca,(void*)0x0600f000,0x800);}while(0);}while(0);}while(0);}while(0);
+do{do{do{do{func_08008E6C(obj+0x8ca,(void*)(MEM_VRAM + 0xF000),0x800);}while(0);}while(0);}while(0);}while(0);
 }

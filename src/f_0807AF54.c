@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 u32 func_0800C550(u8 *object);
 typedef void (*MPlayFunc)();
@@ -116,12 +117,12 @@ i32 func_0807AF54(u8 *o) {
   SlotDraw(SLOTP(o,i),func_0809AC2C(item),0,1);
   tile=(i+4)*24+208;
   { BVec *q0=func_08008918(o); u8 *src=SlotBitmap(SLOTP(o,i)); queue=q0;
-  Transfer(&cmd,src,0x06000000+tile*32,0x300);
+  Transfer(&cmd,src,MEM_VRAM+tile*32,0x300);
   PushBack2(queue,Ref(&cmd)); }
   func_0804E81C(TMAP(o)+row*64+12,tile,12,2,0,32);
   icon=0x1F0;
   queue=func_08008918(o);
-  Transfer(&cmd,D_084D84F8,0x06000000+icon*32,128);
+  Transfer(&cmd,D_084D84F8,MEM_VRAM+icon*32,128);
   PushBack(queue,Ref(&cmd));
   queue=func_08008918(o);
   Transfer(&cmd,D_084D8578,0x05000020,32);

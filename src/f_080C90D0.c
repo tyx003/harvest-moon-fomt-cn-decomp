@@ -12,6 +12,7 @@
  */
 
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -111,7 +112,7 @@ static inline Frame GetFrame(u8 *o,u32 off,u8 *a){void *root=P(a,0);void *vt=P(r
  draw=*(Draw*)(p+(CP));draw.a=AV;PRE draw.b=BV;draw.e=MODE;\
  draw.c=PAL(p+(PALO));tl=p+(TILEO);draw.d=TILE(tl);draw.j=1;\
  {void *root=func_08008928(p);void *q0=frame.r0.p;void *qq=q0;u16 m=0;if(qq)m=frame.r0.n;func_0805E6E0(root,qq,m,&draw);}\
- {Vec*v=func_08008918(p);void*p1=ResP(&frame.r1);u32 val=TILE(tl);PushC(&r,v,p1,val,ResSize(&frame.r1),0x06010000);}}
+ {Vec*v=func_08008918(p);void*p1=ResP(&frame.r1);u32 val=TILE(tl);PushC(&r,v,p1,val,ResSize(&frame.r1),(MEM_VRAM + 0x10000));}}
 void func_080C90D0(u8 *p){
  i32 tick;
  tick=1;
@@ -129,7 +130,7 @@ i32 pdi0; i32 pdi1; i32 pdi2; i32 pdi3; i32 pdi4; i32 pdi5; i32 pdi6; i32 pdi7; 
     Rec r;
     if(At(LIST,i)->x>HS(p,12)+104)continue;
      tile=TILE(p+0x3a4+nt*8);pal=PAL(p+0x3ec+nt*8);
-     {Vec*v=func_08008918(p);PushK(&r,v,&At(LIST,i)->tileKey,tile,128,0x06010000);}
+     {Vec*v=func_08008918(p);PushK(&r,v,&At(LIST,i)->tileKey,tile,128,(MEM_VRAM + 0x10000));}
      {Vec*v=func_08008918(p);PushK(&r,v,&At(LIST,i)->palKey,pal,32,0x05000200);}
      {u8 *list=func_08008928(p);PushSprite(list,(RetCC*)({func_0804E8BC(At(LIST,i)->z,At(LIST,i)->x-HS(p,12),tile,pal,2,1,0).w;}));}
      nt++;

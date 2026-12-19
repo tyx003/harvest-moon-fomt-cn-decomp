@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -24,16 +25,16 @@ void func_080D07E4(const void *src, void *dst);
 void func_08054CD0(u8 *scene)
 {
 volatile u16 regValue; u16 zero;
-func_08008EC0(0,(void*)0x06007FE0,0x20);
-func_08008EC0(-1,(void*)0x0600E000,0x800);
-func_08008EC0(-1,(void*)0x0600E800,0x800);
-func_08008EC0(-1,(void*)0x0600F000,0x800);
+func_08008EC0(0,(void*)(MEM_VRAM + 0x7FE0),0x20);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xE000),0x800);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xE800),0x800);
+func_08008EC0(-1,(void*)(MEM_VRAM + 0xF000),0x800);
 func_080D07E4((void*)0x084BEC40,scene+0x1D5A);
-func_08008E6C(scene+0x1D5A,(void*)0x0600E000,0x500);
-func_08008E6C(scene+0x1D5A,(void*)0x0600E800,0xC0);
+func_08008E6C(scene+0x1D5A,(void*)(MEM_VRAM + 0xE000),0x500);
+func_08008E6C(scene+0x1D5A,(void*)(MEM_VRAM + 0xE800),0xC0);
 func_080D07E4((void*)0x084BEE30,scene+0x1D5A);
 func_080D07E4((void*)0x084BEE58,scene+0x1D5A);
-func_080D07E4((void*)0x084BEE84,(void*)0x06000000);
+func_080D07E4((void*)0x084BEE84,(void*)MEM_VRAM);
 func_08008E6C((void*)0x084BFB2C,(void*)0x05000000,0x200);
 func_080D07E4((void*)0x084BFBCC,scene+0x558);
 { u16 *displayRegs; displayRegs=func_08008920(scene); regValue=0x1E40; zero=0; displayRegs[0]=0x1E40; }

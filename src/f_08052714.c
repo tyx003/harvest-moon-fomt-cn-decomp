@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
@@ -537,7 +538,7 @@ do { SortRec *p = &fr.sel; p->a = 0; } while (0);
                 Vec *t = (Vec *)func_08008918(ui);
                 u8 idx = ui->idx1D58;
                 v = t;
-                MakeUpload(&fr.v, idx * 0x600 + (i32)ui + 0x558, 0x06000000, 0x600);
+                MakeUpload(&fr.v, idx * 0x600 + (i32)ui + 0x558, MEM_VRAM, 0x600);
             }
             {
                 Elem *x = pd;

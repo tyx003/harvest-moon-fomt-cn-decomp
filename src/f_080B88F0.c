@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
@@ -186,7 +187,7 @@ void func_080B88F0(Obj *o, u8 idx, i32 tile)
             void *p1 = r1->p;
             u32 sz1 = 0;
             if (p1) { sz1 = r1->n; }
-            PushDma(v0 + HZ(sz1), &e, p1, val, 0x06010000, sz1);
+            PushDma(v0 + HZ(sz1), &e, p1, val, (MEM_VRAM + 0x10000), sz1);
         }
         {
             Vec *v2 = func_08008918(o);

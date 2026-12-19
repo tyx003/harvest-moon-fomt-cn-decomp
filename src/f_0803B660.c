@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -23,7 +24,7 @@ void *func_0803B660(B8Obj *p,i32 x,i32 y,i32 w,i32 h,i32 a,u32 b,i32 c,i32 d){
  n=(B8Node*)((u8*)p+16);n->a=z;n->b=z;n->vt=D_080E5C00;
  m=(B8Node*)((u8*)n+16);n->c=(u32)m;m->b=z;m->vt=D_080E5C24;n->d=(u32)((u8*)p+28);n->e=(u32)m;
  bk=(bank<<23)>>30;do{size<<=13;tile=size>>22;}while(0);idx=(bk<<9)+tile;size=D_080F97D0>>5;flag=0;if(d==1)flag=1;
- {B8Node*n4=(B8Node*)((u8*)p+44); u32 c4=D_080F97CC; u32 d4=0x6000000+(idx<<5); Init44(n4,z,c4,d4,size,flag);*((u8*)n4+22)=zh[0];}
+ {B8Node*n4=(B8Node*)((u8*)p+44); u32 c4=D_080F97CC; u32 d4=MEM_VRAM+(idx<<5); Init44(n4,z,c4,d4,size,flag);*((u8*)n4+22)=zh[0];}
  {i32 xa=p->x/8;i32 ya=p->y/8;ww=p->w>>3;hh=p->h>>3;
  {u8 pp=(pal<<25)>>27;u32 kk=(kind<<25)>>28;Init68((B8Node*)((u8*)p+68),z,xa,ya,ww,hh,pp,tile,kk);}}
  return p;

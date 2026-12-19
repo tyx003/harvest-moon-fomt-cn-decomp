@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -116,7 +117,7 @@ void func_08099120(u8 *ui)
   ReplaceOwnedSlot((void **) (ui + 124), 0);
   ReplaceOwnedSlot((void **) (ui + 124), func_080CB96C(func_080005D4(812), func_08008918(ui), func_08008948(ui), 8, D_08100B84, (UiFlagByte){0}));
   func_080CBB20(*((void **) (ui + 124)));
-  func_08008E6C(D_084D6C38, 0x06010000 + (Res98(ui + 784) << 5), 448);
+  func_08008E6C(D_084D6C38, (MEM_VRAM + 0x10000) + (Res98(ui + 784) << 5), 448);
   InitAssetRef(&assets.p[0]);
   InitAssetRef(&assets.p[1]);
   InitAssetRef(&assets.p[2]);
@@ -138,8 +139,8 @@ void func_08099120(u8 *ui)
   func_0805E4D4(&assetsCopy, ui + 200, 0);
   assets = assetsCopy;
   func_08008E6C(AssetPointer(&assets.p[2]), 0x05000200 + (Hdl98(ui + 760) << 5), AssetSize(&assets.p[2]));
-  func_08008E6C(AssetPointer(&assets.p[1]), 0x06010000 + (Res98(ui + 752) << 5), AssetSize(&assets.p[1]));
-  func_08008EC0(0, 0x06010000 + (Res98(ui + 768) << 5), 0x700);
+  func_08008E6C(AssetPointer(&assets.p[1]), (MEM_VRAM + 0x10000) + (Res98(ui + 752) << 5), AssetSize(&assets.p[1]));
+  func_08008EC0(0, (MEM_VRAM + 0x10000) + (Res98(ui + 768) << 5), 0x700);
   for (j = 0; j <= 10; j++)
   {
     u8 c0 = D_08100B88[j * 2];
@@ -153,7 +154,7 @@ void func_08099120(u8 *ui)
       { u16 *pp = sz0.half; two = 2; one = 1; pp[0] = two; sz0.half[1] = two; Fill98(*(u32 *)pp, tiles); }
       col = (((u32)food.b[0] << 8) | food.b[1]) + (((u32)j & 1) >> 1);
       { u16 *pp = sz1.half; pp[0] = two; sz1.half[1] = two; Draw98(*(u32 *)pp, tiles, col, one); }
-      func_08008E6C(tiles, 0x06010000 + ((Res98(ui + 768) + j * 4) << 5), 0x80);
+      func_08008E6C(tiles, (MEM_VRAM + 0x10000) + ((Res98(ui + 768) + j * 4) << 5), 0x80);
     }
   }
   h = ui + 776;

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -102,6 +103,6 @@ func_0807A2B0(screen,*data,&command);one=1;
 func_0804E780(*(u32*)mkSize(&size2,28,2),tiles,0,0,&command,0,one);
 }}
 queue=func_08008918(screen);
-Transfer(&command,tiles,0x06000C00+slot*0x700);
+Transfer(&command,tiles,(MEM_VRAM + 0xC00)+slot*0x700);
 PushBack(queue,&command);
 }

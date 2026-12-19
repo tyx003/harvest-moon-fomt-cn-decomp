@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 extern u8 D_080E4E68[];
 typedef void (*MPlayFunc)();
@@ -79,7 +80,7 @@ void func_08081EC4(void *obj,i32 item,u32 index,i32 row){
     out = &t; func_080D314C(&v, &v, sizeof(*(Quad *)out));
     t = v;
     {u32 tile;tile=index*2+0x30C;
-    {GXVec *got=func_08008918(obj);u32 source=*(u32*)((u8*)&t+8);vec=got;func_08008F14(&v,source,(tile<<5)+0x06000000,128);}
+    {GXVec *got=func_08008918(obj);u32 source=*(u32*)((u8*)&t+8);vec=got;func_08008F14(&v,source,(tile<<5)+MEM_VRAM,128);}
     GXAppend(vec,(GXCmd*)((u8*)&a+136));
     {GXVec *got=func_08008918(obj);u32 source=*(u32*)((u8*)&t+16);vec=got;func_08008F14(&v,source,((index>>1)<<5)+0x05000020,32);}
     GXAppendB(vec,(GXCmd*)((u8*)&a+136));

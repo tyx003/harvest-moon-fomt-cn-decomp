@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -77,7 +78,7 @@ extern u8 D_080E6FB8[];
 typedef struct {u16 x,y;} WindowSize;
 typedef struct {i32 a,b;} WordPair;
 static inline WindowSize *mkSize(WindowSize *p,u16 x,u16 y){p->x=x;p->y=y;return p;}
-static inline void QueueVramUpload(DmaTransfer *e,void *src,i32 size){func_08008F14(e,(i32)src,0x06008020,size);}
+static inline void QueueVramUpload(DmaTransfer *e,void *src,i32 size){func_08008F14(e,(i32)src,(MEM_VRAM + 0x8020),size);}
 static inline void Transfer(DmaTransfer *e,void *src,i32 dest){func_08008F14(e,(i32)src,dest,0x580);}
 /* Construct a 22x2-tile text window: set up its tile pool and state, render the
  * string centred in the scratch buffer, then queue its upload to VRAM. */
@@ -86,7 +87,7 @@ u8 unusedPad[8];DmaTransfer transfer;WindowSize clearSize,textSizeEven,textSizeO
 i32 textLength,widthTiles,heightTiles;u32 zero;u16 *stateFlag;void *tilePoolMem;i32 sceneResource;u8 *tileBuffer;TransferQueue *queue;WordPair *wordPair;
 *(void**)(p+0x5b4)=D_080E6FB8;*(void**)p=owner;
 tilePoolMem=func_080005D4(76);sceneResource=func_08008948(owner);
-*(void**)(p+4)=func_0807575C(tilePoolMem,tilePoolArg,sceneResource,func_08008920(owner),0x0600f000);
+*(void**)(p+4)=func_0807575C(tilePoolMem,tilePoolArg,sceneResource,func_08008920(owner),(MEM_VRAM + 0xF000));
 *(i32*)(p+0x58c)=windowId;stateFlag=(u16*)(p+0x590);zero=0;*stateFlag=zero;
 wordPair=(WordPair*)(p+0x594);wordPair->a=zero;wordPair->b=zero;
 wordPair=(WordPair*)(p+0x59c);wordPair->b=zero;

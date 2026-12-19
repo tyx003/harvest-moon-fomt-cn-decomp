@@ -96,7 +96,7 @@ void func_080A4988(u8 *p,Vec *v,u8 *io,u8 *cb) {
     {u32 a2=D_08106EF4[i]; tmp=x%8; REG16(io,a2)=tmp;}
     {u32 a3=D_08106F00[i]; tmp=y%8; REG16(io,a3)=tmp;}
     *out=(u32)(tiles+index);
-    *(u32*)(P6C(p)+off)=0x6000000+(bank<<11);
+    *(u32*)(P6C(p)+off)=MEM_VRAM+(bank<<11);
    } else *out=(u32)tiles;
   }
   {u8 z=0; *(u16*)(p+0x80)=width;

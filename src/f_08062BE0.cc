@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #include <new>
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -93,19 +94,19 @@ void *func_08062BE0(u8 *const object,void *owner,void *state,i32 mode,const void
  i32 i=15;do{i--;}while(i!=-1);
  Vec *q=func_08008918(Field(object,void*,0));
  Fill82(object,0x5BC);
- Draw82(object,0x5BC,(void*)0x080FB144); UPLOAD(Acc(object,0x5BC),0x06000700,0x180);
- Draw82(object,0x740,(void*)0x080FB14C); UPLOAD(Acc(object,0x740),0x06000880,0x180);
+ Draw82(object,0x5BC,(void*)0x080FB144); UPLOAD(Acc(object,0x5BC),(MEM_VRAM + 0x700),0x180);
+ Draw82(object,0x740,(void*)0x080FB14C); UPLOAD(Acc(object,0x740),(MEM_VRAM + 0x880),0x180);
  Fill82(object,0x8C4);
- Draw82(object,0x8C4,(void*)0x080FB154); UPLOAD(Acc(object,0x8C4),0x06000A00,0x180);
- Draw62(object,0xA48,(void*)0x080FB15C); UPLOAD(Acc(object,0xA48),0x06000B80,0x80);
- Draw62(object,0xACC,(void*)0x080FB160); UPLOAD(Acc(object,0xACC),0x06000C00,0x80);
- Draw62(object,0xB50,(void*)0x080FB164); UPLOAD(Acc(object,0xB50),0x06000C80,0x80);
- Draw62(object,0xBD4,(void*)0x080FB168); UPLOAD(Acc(object,0xBD4),0x06000D00,0x80);
- Draw22(object,0xC58,(void*)0x080FB16C); UPLOAD(Acc(object,0xC58),0x06000D80,0x80);
- Draw22(object,0xCDC,(void*)0x080FB170); UPLOAD(Acc(object,0xCDC),0x06000E00,0x80);
- UPLOADK((void*)0x084D7918,0x06000E80,0x80);
+ Draw82(object,0x8C4,(void*)0x080FB154); UPLOAD(Acc(object,0x8C4),(MEM_VRAM + 0xA00),0x180);
+ Draw62(object,0xA48,(void*)0x080FB15C); UPLOAD(Acc(object,0xA48),(MEM_VRAM + 0xB80),0x80);
+ Draw62(object,0xACC,(void*)0x080FB160); UPLOAD(Acc(object,0xACC),(MEM_VRAM + 0xC00),0x80);
+ Draw62(object,0xB50,(void*)0x080FB164); UPLOAD(Acc(object,0xB50),(MEM_VRAM + 0xC80),0x80);
+ Draw62(object,0xBD4,(void*)0x080FB168); UPLOAD(Acc(object,0xBD4),(MEM_VRAM + 0xD00),0x80);
+ Draw22(object,0xC58,(void*)0x080FB16C); UPLOAD(Acc(object,0xC58),(MEM_VRAM + 0xD80),0x80);
+ Draw22(object,0xCDC,(void*)0x080FB170); UPLOAD(Acc(object,0xCDC),(MEM_VRAM + 0xE00),0x80);
+ UPLOADK((void*)0x084D7918,(MEM_VRAM + 0xE80),0x80);
  UPLOADK((void*)0x084D7998,0x05000020,0x20);
- UPLOADK((void*)0x084D84F8,0x06000F00,0x20);
+ UPLOADK((void*)0x084D84F8,(MEM_VRAM + 0xF00),0x20);
  UPLOADK((void*)0x084D8578,0x05000040,0x20);
   i=100; i=101; i=102; i=103; i=104; i=105; i=106; i=107; i=108; i=109; i=110; i=111; i=112; i=113; i=114; i=115; i=116; i=117; i=118; i=119; i=120; i=121; i=122; i=123; i=124; i=125; i=126; i=127; i=128; i=129; i=130; i=131; i=132; i=133; i=134; i=135; i=136; i=137; i=138; i=139; i=140; i=141; i=142; i=143; i=144; i=145; i=146; i=147; i=148; i=149; i=150; i=151; i=152; i=153; i=154; i=155; i=156; i=157; i=158; i=159; i=160; i=161; i=162; i=163; i=164; i=165; i=166; i=167; i=168; i=169; i=170; i=171; i=172; i=173; i=174; i=175; i=176; i=177; i=178; i=179; i=180; i=181; i=182; i=183; i=184; i=185; i=186; i=187; i=188; i=189; i=190; i=191; i=192; i=193; i=194; i=195; i=196; i=197; i=198; i=199; i=200; i=201; i=202; i=203; i=204; i=205; i=206; i=207; i=208; i=209; i=210; i=211; i=212; i=213; i=214; i=215;
     return object;

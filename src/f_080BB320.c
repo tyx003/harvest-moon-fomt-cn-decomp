@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct {u32 a,b,c,d;} Transfer;
@@ -73,7 +74,7 @@ void func_080BB320(u8 *o,i32 base) {
  {FrameData *z_;frameOf(ANI(o,0x7B4+i*4));}
  func_080D314C(DATA,DATA,32);
  *(FrameData *)f=*DATA;
- UPTILESI(o,i,0x7E4,((i*15+base+(((u32)(u16)(u32)(i))>>16))<<5)+0x06010000,DATA);
+ UPTILESI(o,i,0x7E4,((i*15+base+(((u32)(u16)(u32)(i))>>16))<<5)+(MEM_VRAM + 0x10000),DATA);
  UPPAL(o,i,0x7EC,o+0x73C+i*8);
  }
  UPQ(o,i,0x7DC,SPR(o,0x7C8+i*4));
@@ -89,7 +90,7 @@ void func_080BB320(u8 *o,i32 base) {
  {FrameData *z_;frameOf(*(Anim **)Fi(o,i,4,0x87C));}
  func_080D314C(DATA,DATA,32);
  *(FrameData *)f=*DATA;
- UPTILESI(o,i,0x894,({u32 dd;dd=i*15+base;dd=(dd<<5)+0x06010960;dd;}),DATA);
+ UPTILESI(o,i,0x894,({u32 dd;dd=i*15+base;dd=(dd<<5)+(MEM_VRAM + 0x10960);dd;}),DATA);
  UPPAL(o,i,0x89C,Fi(o,i,8,0x764));
  }
  UPQ(o,i,0x88C,*(SpriteParams **)Fi(o,i,4,0x884));
@@ -101,7 +102,7 @@ void func_080BB320(u8 *o,i32 base) {
  if(ANIMOK(ANI(o,0x8CC))){
  {u8 *f=o+0x8D4;{FrameData *z_;frameOf(ANI(o,0x8CC));}func_080D314C(DATA,DATA,32);
  *(FrameData *)f=*DATA;}
- {Transfer *pt=(Transfer *)DATA;UPTILES(o,o+0x8D4,0x06010D20+base*32,pt);}
+ {Transfer *pt=(Transfer *)DATA;UPTILES(o,o+0x8D4,(MEM_VRAM + 0x10D20)+base*32,pt);}
  {Transfers *v0=func_08008918(o);u8 *t_=o+0x8E4;void *s_=*(void **)t_;i32 p_=Pal(o+0x774);void *e_=*(void **)t_;u32 n_=0;if(e_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)DATA,s_,0x05000200+p_*32,n_);{Transfer *pv=(Transfer *)DATA;pushTransfer(vv,pv);}}}
  }
  {void *q_=func_08008928(o);u8 *t_=o+0x8D4;void *d0=*(void **)t_;void *d_=d0;u32 n_=0;if(d_)n_=*(u16 *)(t_+4);func_0805E6E0(q_,d_,n_,SPR(o,0x8D0));}

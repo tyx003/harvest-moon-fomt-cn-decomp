@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -21,8 +22,8 @@ i32 func_080D3330(void*);
 static inline u8 IsEmptyString(u8 *s){u8 v=0;if(!*s)v=1;return v;}
 static inline Dma3Request *MakeDmaRequest(Dma3Request *e,void *s,u32 d,u32 n){func_08008F14(e,s,d,n);return e;}
 static inline u8 *PosBytes(TilemapPos *p){return p->bytes;}
-static inline u32 FirstSlotTilemapAddr(TilemapPos *p){u32 y,x,k;y=PosBytes(p)[1]<<6;x=PosBytes(p)[0]*2;do{k=0x0600F800;}while(0);x+=k;return y+x;}
-static inline u32 GridSlotTilemapAddr(TilemapPos *p){u32 y,x;y=PosBytes(p)[1]<<6;x=PosBytes(p)[0]*2+0x0600F800;return y+x;}
+static inline u32 FirstSlotTilemapAddr(TilemapPos *p){u32 y,x,k;y=PosBytes(p)[1]<<6;x=PosBytes(p)[0]*2;do{k=(MEM_VRAM + 0xF800);}while(0);x+=k;return y+x;}
+static inline u32 GridSlotTilemapAddr(TilemapPos *p){u32 y,x;y=PosBytes(p)[1]<<6;x=PosBytes(p)[0]*2+(MEM_VRAM + 0xF800);return y+x;}
 static inline u32 InitTileSize8x2(TileSize*sz){u16 x,y;x=8;y=2;sz->half[0]=x;sz->half[1]=y;return sz->word;}
 static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
 static inline void *Allocate(u32 bytes) { void *p = func_080CFA7C(bytes); if (p == 0) { p = func_080D3378(bytes); } return p; }
@@ -47,7 +48,7 @@ struct {Dma3Request dma;TilemapPos tilePos;TileSize clearSize,labelSize;} locals
 #define clearSize locals.clearSize
 #define labelSize locals.labelSize
 u8 *map0Row,*map1Row,*label,*tiles; i32 row,labelEmpty,labelX,one;u32 slot;Dma3RequestVec*queue;
-map0Row=(u8*)0x0600F01E;map1Row=(u8*)0x0600F822;row=19;
+map0Row=(u8*)(MEM_VRAM + 0xF01E);map1Row=(u8*)(MEM_VRAM + 0xF822);row=19;
 do{func_08008EC0(0x30003,map1Row,28);func_08008EC0(0x03ff03ff,map0Row,32);map0Row+=64;map1Row+=64;row--;}while(row>=0);
 {u32 t;t=D_08118A44;{u32 low;low=(u8)(t+15);t&=0xffffff00;t|=low;tilePos.word=t;}}
 if(obj[0x27c])func_080CA670(obj,FirstSlotTilemapAddr(&tilePos),28,2,2,1,32);
@@ -58,7 +59,7 @@ if(labelEmpty)return;
 labelX=64-func_080D3330(label)*8;
 one=1;
 func_0804E780(InitTileSize8x2(&labelSize),tiles,labelX,0,label,labelEmpty,one);
-{u32 bytes;bytes=512;queue=*(Dma3RequestVec**)(obj+0x278);MakeDmaRequest(&dma,tiles,0x06000D00,bytes);}
+{u32 bytes;bytes=512;queue=*(Dma3RequestVec**)(obj+0x278);MakeDmaRequest(&dma,tiles,(MEM_VRAM + 0xD00),bytes);}
 PushBack(queue,&dma);
-func_080CA670(obj,0x0600F02A,104,8,2,0,32);
+func_080CA670(obj,(MEM_VRAM + 0xF02A),104,8,2,0,32);
 }

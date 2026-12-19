@@ -15,6 +15,7 @@
 // 作用是把 GCSE 表达式哈希桶数 251 推到 257，使 &e/&c/p+kc 三个溢出缓存的
 // regno 次序旋成 ROM 的槽序（0x40/0x44/0x48 = p+kc/&e/&c）。
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 #define EC
 
@@ -93,7 +94,7 @@ static inline void PushBack(Vec *v, const Elem *x) {
     }
 }
 
-static inline void Queue(Vec *v, Elem *e0, u8 *src, u32 off, u32 size) { Elem *e; func_08008F14(e0, (i32)src, 0x06000000 + off, size); size = 0; e = e0; PushBack(v, e); }
+static inline void Queue(Vec *v, Elem *e0, u8 *src, u32 off, u32 size) { Elem *e; func_08008F14(e0, (i32)src, MEM_VRAM + off, size); size = 0; e = e0; PushBack(v, e); }
 typedef struct { u16 x, y; } Size;
 static inline Size *MkSize(Size *s, u16 x, u16 y) { s->x = x; s->y = y; return s; }
 
@@ -110,7 +111,7 @@ EC void func_08005BB0(u8 *p)
     i32 t; u32 tile; u32 off; u32 kc;
 
     kc = 0x43B0;
-    func_08008E6C((const void *)gUnk_080F97CC, 0x06004B00, gUnk_080F97D0);
+    func_08008E6C((const void *)gUnk_080F97CC, (MEM_VRAM + 0x4B00), gUnk_080F97D0);
     func_08008E6C((const void *)gUnk_080F97D4, 0x05000000, 32);
     {
         struct { u16 value; u16 pad; struct { u8 q[3]; } z[0]; } l;
@@ -118,20 +119,20 @@ EC void func_08005BB0(u8 *p)
         SETR(10, 0x1841)
         SETR(12, 0x1F02)
     }
-    func_080510AC(0x0600F800, 0, 0, 30, 20, 600, zero);
+    func_080510AC((MEM_VRAM + 0xF800), 0, 0, 30, 20, 600, zero);
     { zero = 1; zero = 2; zero = 3; zero = 4; zero = 5; zero = 6; zero = 7; zero = 8; zero = 9; zero = 10; zero = 11; zero = 12; }
-    func_08008EC0(-1, 0x0600C000, 0x800);
+    func_08008EC0(-1, (MEM_VRAM + 0xC000), 0x800);
     for (i = 0; i < 20; i++) {
-        for (j = 0, off = i * 64, map = (u16 *)(0x0600C000 + off); j < 30; j++) map[j] = 0x1A2; j += HZ(off);
+        for (j = 0, off = i * 64, map = (u16 *)((MEM_VRAM + 0xC000) + off); j < 30; j++) map[j] = 0x1A2; j += HZ(off);
     }
-    for (j = 10; j < 16; j++) { ((u16 *)0x0600C040)[j] = j; ((u16 *)0x0600C080)[j] = j + 30; }
-    for (j = 3; j < 27; j++) { ((u16 *)0x0600C440)[j] = j + 0x1A4; ((u16 *)0x0600C480)[j] = j + 0x1C2; }
+    for (j = 10; j < 16; j++) { ((u16 *)(MEM_VRAM + 0xC040))[j] = j; ((u16 *)(MEM_VRAM + 0xC080))[j] = j + 30; }
+    for (j = 3; j < 27; j++) { ((u16 *)(MEM_VRAM + 0xC440))[j] = j + 0x1A4; ((u16 *)(MEM_VRAM + 0xC480))[j] = j + 0x1C2; }
     for (i = 4; i < 16; i++) {
-        for (j = 0, off = i * 64, map = (u16 *)(0x0600C000 + off); j < 30; j++) map[j] = (i - 2) * 30 + j;
+        for (j = 0, off = i * 64, map = (u16 *)((MEM_VRAM + 0xC000) + off); j < 30; j++) map[j] = (i - 2) * 30 + j;
     }
-    for (j = 18; j < 30; j++) { ((u16 *)0x0600C040)[j] = j + 0x1E0; ((u16 *)0x0600C080)[j] = j + 0x1FE; }
+    for (j = 18; j < 30; j++) { ((u16 *)(MEM_VRAM + 0xC040))[j] = j + 0x1E0; ((u16 *)(MEM_VRAM + 0xC080))[j] = j + 0x1FE; }
     if (*(i32 *)(p + 0x453C) != 0) {
-        for (j = 4; j < 10; j++) { ((u16 *)0x0600C040)[j] = j + 0x218; ((u16 *)0x0600C080)[j] = j + 0x21E; }
+        for (j = 4; j < 10; j++) { ((u16 *)(MEM_VRAM + 0xC040))[j] = j + 0x218; ((u16 *)(MEM_VRAM + 0xC080))[j] = j + 0x21E; }
     }
     func_08008EC0(0, 0x06FFC000, 32);
     func_0804E5C8(*(u32 *)MkSize(&a, 30, 2), p + 12, 0);

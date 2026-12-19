@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u16 vu16;
 typedef void (*MPlayFunc)();
@@ -43,15 +44,15 @@ void func_0806DFAC(u8 *obj)
     {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[13]=*t;}}
     {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[14]=*t;}}
     {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[15]=*t;}}
-    func_08008EC0(0, (void *)0x06007FE0, 32);
-    {i32 m1; m1=-1;  bg1 = (void *)0x0600E000;
+    func_08008EC0(0, (void *)(MEM_VRAM + 0x7FE0), 32);
+    {i32 m1; m1=-1;  bg1 = (void *)(MEM_VRAM + 0xE000);
     amount = 0x800;
     func_08008EC0(m1, bg1, amount);
-    bg2 = (void *)0x0600E800;
+    bg2 = (void *)(MEM_VRAM + 0xE800);
     func_08008EC0(m1, bg2, amount);}
     {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0x1840;zero=HZ((u32)f.buf);regs[0]=*t;}}
     {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0x1C03;regs[7]=*t;}}
-    func_08008E6C(D_080F97CC, (void *)0x06000000, D_080F97D0);
+    func_08008E6C(D_080F97CC, (void *)MEM_VRAM, D_080F97D0);
     func_08008EC0(0x30003, bg1, amount);
     {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[14]=*t;}}
     {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[15]=*t;}}
@@ -84,7 +85,7 @@ void func_0806DFAC(u8 *obj)
         SetW(&f, two);
         ps->h = two;
         DGT3Z(&f, color, z, one);
-        {u8 *q=obj+24+HZ(i)+HZ(two+i); func_08008E6C(bufp, (void *)(0x06010000 + ((func_08007D54(q, *(u32 *)(q + 4)) + i * 4) << 5)), 128);}
+        {u8 *q=obj+24+HZ(i)+HZ(two+i); func_08008E6C(bufp, (void *)((MEM_VRAM + 0x10000) + ((func_08007D54(q, *(u32 *)(q + 4)) + i * 4) << 5)), 128);}
         i++;
     } while (i <= 20);
     }

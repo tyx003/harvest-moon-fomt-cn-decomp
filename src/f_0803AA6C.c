@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -90,7 +91,7 @@ void func_0803AA6C(u8 *self, Vec *queue) {
         handle = self + i * 44 + 36;
         tileSlot = func_08007D54(handle, *(i32 *)(handle + 4));
         if (*(u32 *)tiles) count = *(u16 *)(tiles + 4); else count = 0;
-        func_08008F14(&request, src, (tileSlot << 5) + 0x06010000, count);
+        func_08008F14(&request, src, (tileSlot << 5) + (MEM_VRAM + 0x10000), count);
         PushBack(queue, &request);
     }
     owner = *(void ***)self;

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();
@@ -177,7 +178,7 @@ static inline ResourceBundle *At(u8*o,i32 off){return (ResourceBundle*)(o+off);}
 #define DrawPart(owner,part,parameters) {SpriteList *list=func_08008928(owner);func_0805E6E0(list,(part).GetData(),(part).GetSize(),parameters);}
 #define EnqueueFade(owner) {func_08008948(owner)->Push(Field(owner,void*,0x7a0));}
 static inline void FlipFirst(u8 *o){Field(o,SpriteParameters*,0x9e8)->flip=1;}
-static inline void UploadT(Vec *queue,const u8 *data,u32 size,i32 tile){Elem value((i32)data,tile,size,0x06010000);Elem *vp=&value;PushBack(queue,vp);}
+static inline void UploadT(Vec *queue,const u8 *data,u32 size,i32 tile){Elem value((i32)data,tile,size,(MEM_VRAM + 0x10000));Elem *vp=&value;PushBack(queue,vp);}
 static inline u8 FlagA(u8 *f,u32 k){return f[k];}
 static inline u8 FlagB(u32 k,u8 *f){return f[k];}
 static inline u8 Busy(void *f){u8 r=*(i32*)f!=0;return r;}
@@ -201,13 +202,13 @@ void func_080B5258(u8 *const owner){
  for(i=0;i<6;++i){SpriteAttributes &s=text[i];s.size=2;s.shape=1;s.palette=0;s.tile=i*8+t0;s.mosaic=1;if(i<=2){{i32 base=56+i*32;s.x=base-(func_080D3330(owner+0x9e)>>1)*8;}s.y=48;}else{{i32 base=88+i*32;s.x=base-(func_080D3330(owner+0xde)>>1)*8;}s.y=136;}}
  Animation *a=MakeAnimation(owner,0x788,0x96c);SpriteParameters *p=NewSprite(owner,0x970);
  func_0805E5A4(Field(owner,Animation*,0x96c),Field(owner,i32,0xb18));SetSpriteF(Field(owner,SpriteParameters*,0x970),96,8,t1,1);
- ResourceBundle &first=Field(owner,ResourceBundle,0x974);first=CurrentBundle(Field(owner,Animation*,0x96c));UploadPart(owner,Field(owner,ResourcePart,0x97c),0x06010000+(t1<<5));UploadPart(owner,Field(owner,ResourcePart,0x984),0x05000220);
+ ResourceBundle &first=Field(owner,ResourceBundle,0x974);first=CurrentBundle(Field(owner,Animation*,0x96c));UploadPart(owner,Field(owner,ResourcePart,0x97c),(MEM_VRAM + 0x10000)+(t1<<5));UploadPart(owner,Field(owner,ResourcePart,0x984),0x05000220);
  a=MakeAnimation(owner,0x78c,0x994);p=NewSprite(owner,0x998);func_0805E5A4(Field(owner,Animation*,0x994),0);SetSpriteF(Field(owner,SpriteParameters*,0x998),16,74,t2,2);
- ResourceBundle &second=Field(owner,ResourceBundle,0x99c);second=CurrentBundle(Field(owner,Animation*,0x994));UploadPart(owner,Field(owner,ResourcePart,0x9a4),0x06010000+(t2<<5));UploadPart(owner,Field(owner,ResourcePart,0x9ac),0x05000240);
+ ResourceBundle &second=Field(owner,ResourceBundle,0x99c);second=CurrentBundle(Field(owner,Animation*,0x994));UploadPart(owner,Field(owner,ResourcePart,0x9a4),(MEM_VRAM + 0x10000)+(t2<<5));UploadPart(owner,Field(owner,ResourcePart,0x9ac),0x05000240);
  SpriteParameters staticParameters;staticParameters.x=144;staticParameters.y=38;staticParameters.tile=(u16)(t2+110);staticParameters.palette=3;staticParameters.mosaic=1;
- ResourceArchive *staticArchive=Field(owner,ResourceArchive*,0x790);ResourceBundle staticBundle=staticArchive->vtable->GetBundle(staticArchive,0);UploadPart(owner,staticBundle.section1,0x06010dc0+(t2<<5));
+ ResourceArchive *staticArchive=Field(owner,ResourceArchive*,0x790);ResourceBundle staticBundle=staticArchive->vtable->GetBundle(staticArchive,0);UploadPart(owner,staticBundle.section1,(MEM_VRAM + 0x10DC0)+(t2<<5));
  a=MakeAnimation(owner,0x790,0x9bc);p=NewSprite(owner,0x9c0);func_0805E5A4(Field(owner,Animation*,0x9bc),FlagA(owner+0xb3d,Field(owner,u32,0xb18)));SetSpriteF(Field(owner,SpriteParameters*,0x9c0),144,38,t2+220,3);
- ResourceBundle &third=Field(owner,ResourceBundle,0x9c4);third=CurrentBundle(Field(owner,Animation*,0x9bc));UploadPart(owner,Field(owner,ResourcePart,0x9cc),0x06011b80+(t2<<5));UploadPart(owner,Field(owner,ResourcePart,0x9d4),0x05000260);
+ ResourceBundle &third=Field(owner,ResourceBundle,0x9c4);third=CurrentBundle(Field(owner,Animation*,0x9bc));UploadPart(owner,Field(owner,ResourcePart,0x9cc),(MEM_VRAM + 0x11B80)+(t2<<5));UploadPart(owner,Field(owner,ResourcePart,0x9d4),0x05000260);
  a=MakeAnimation(owner,0x794,0x9e4);func_0805E5A4(a,0);
  u32 zs=0;for(i=0;i<2;++i){i32 tile=t3+i*4;{SpriteParameters *q_=(SpriteParameters*)func_080005D4(28);{i16 *h=(i16*)q_;u8 *b=(u8*)q_;h[0]=0;h[1]=0;h[2]=0;h[3]=0;h[4]=0;*(u32*)(b+12)=zs;b[16]=0;b[17]=0;*(u32*)(b+20)=zs;b[24]=0;}void **slot=(void**)(owner+(0x9e8+i*4));if(q_!=*slot)func_08000608(*slot);*slot=q_;SetSpriteF(q_,40+i*158,14,tile,4);}if(i==0)FlipFirst(owner);*At(owner,0x9f0+i*32)=CurrentBundle(Field(owner,Animation*,0x9e4));UploadT(func_08008918(owner),At(owner,0x9f0+i*32)->section1.data,At(owner,0x9f0+i*32)->section1.data?At(owner,0x9f0+i*32)->section1.count:0,tile);UploadPart(owner,Field(owner+i*32,ResourceBundle,0x9f0).section2,0x05000280);}
  a=MakeAnimation(owner,0x798,0xa30);func_0805E5A4(a,0);Field(owner,Animation*,0xa30)->step=144;

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #include <new>
 #include <vector.h>
 typedef void (*MPlayFunc)();
@@ -133,7 +134,7 @@ struct Name24 {
 static inline u8 *AccessorFamily_0805FF28(u8 *base, unsigned int offset) { return base + offset; }
 static inline void Upload(u8 *self, Elem *x, void *buf, i32 tile, u32 bytes) {
     Vec *v = func_08008918(FIELD(self, 0x0));
-    func_08008F14(x, buf, 0x06000000 + tile * 0x20, bytes);
+    func_08008F14(x, buf, MEM_VRAM + tile * 0x20, bytes);
     v->push_back(*x);
 }
 static inline void Draw22(u8 *self, u32 off, u32 text) { func_0804E718(Size(2, 2), self + off, 0, 0, text); }
@@ -141,10 +142,10 @@ static inline void MakeA(Elem *x, void *buf, i32 addr, u32 bytes) { func_08008F1
 static inline void Make(Elem *x, void *buf, i32 addr, u32 bytes) { func_08008F14(x, buf, addr, bytes); buf = 0; }
 static inline void DrawC2(u8 *self, u32 off, u32 text) { func_0804E718(Size(0xC, 2), self + off, 0, 0, text); }
 #define UPLOADA(buf, addr, bytes) { Vec *v; v = func_08008918(FIELD(self, 0x0)); Make(&xfer, buf, addr, bytes); { Elem *p = &xfer; v->push_back(*p); } }
-#define UPLOADK(buf, k, bytes) { Vec *v; { Vec *t = func_08008918(FIELD(self, 0x0)); u32 nb = bytes; v = t; Make(&xfer2, buf, 0x06000000 + (k) * 0x20, nb); } { Elem *p = &xfer2; v->push_back(*p); } }
-#define UPLOADP(buf, t, k, bytes) { Vec *v; t = k; { Vec *result = func_08008918(FIELD(self, 0x0)); i32 size = bytes; v = result; Make(&xfer, buf, 0x06000000 + t * 0x20, size); } { Elem *p = &xfer; v->push_back(*p); } }
-#define UPLOADP1(buf, t, k, bytes) { Vec *v; t = k; { Vec *result = func_08008918(FIELD(self, 0x0)); i32 size = bytes; v = result; Make(&xfer, buf, 0x06000000 + t * 0x20, size); } { Elem *p; do { p = &xfer; } while (0); v->push_back(*p); } }
-#define UPLOADT(buf, t, k, bytes) { Vec *v; t = k; v = func_08008918(FIELD(self, 0x0)); Make(&xfer, buf, 0x06000000 + t * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
+#define UPLOADK(buf, k, bytes) { Vec *v; { Vec *t = func_08008918(FIELD(self, 0x0)); u32 nb = bytes; v = t; Make(&xfer2, buf, MEM_VRAM + (k) * 0x20, nb); } { Elem *p = &xfer2; v->push_back(*p); } }
+#define UPLOADP(buf, t, k, bytes) { Vec *v; t = k; { Vec *result = func_08008918(FIELD(self, 0x0)); i32 size = bytes; v = result; Make(&xfer, buf, MEM_VRAM + t * 0x20, size); } { Elem *p = &xfer; v->push_back(*p); } }
+#define UPLOADP1(buf, t, k, bytes) { Vec *v; t = k; { Vec *result = func_08008918(FIELD(self, 0x0)); i32 size = bytes; v = result; Make(&xfer, buf, MEM_VRAM + t * 0x20, size); } { Elem *p; do { p = &xfer; } while (0); v->push_back(*p); } }
+#define UPLOADT(buf, t, k, bytes) { Vec *v; t = k; v = func_08008918(FIELD(self, 0x0)); Make(&xfer, buf, MEM_VRAM + t * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
 /* one counter row of `count` (at most 10) single tiles starting at column `col` */
 static inline i32 Money(u32 h) { return FIELD(h, 0x1AA8); }
 static inline u32 Map(u8 *win) { return FIELD(win, 0x18); }
@@ -2563,7 +2564,7 @@ void *func_0805FC58(u8 *self, i32 arg1, i32 arg2) {
     Draw22(self, 0x640, 0x080FB12C);
     UPLOADP(AccessorFamily_0805FF28(self, 0x640), t3C, 0x3C, 0x80);
     Draw22(self, 0x6C4, 0x080FB130);
-    { Vec *v; { Vec *result = func_08008918(FIELD(self, 0x0)); i32 size = 0x80; v = result; MakeA(&xfer, AccessorFamily_0805FF28(self, 0x6C4), 0x06000000 + 0x40 * 0x20, size); } { Elem *p = &xfer; v->push_back(*p); } }
+    { Vec *v; { Vec *result = func_08008918(FIELD(self, 0x0)); i32 size = 0x80; v = result; MakeA(&xfer, AccessorFamily_0805FF28(self, 0x6C4), MEM_VRAM + 0x40 * 0x20, size); } { Elem *p = &xfer; v->push_back(*p); } }
     Draw22(self, 0x748, 0x080FB134);
     UPLOADP(AccessorFamily_0805FF28(self, 0x748), t44, 0x44, 0x80);
     Draw22(self, 0x7CC, 0x080FB138);

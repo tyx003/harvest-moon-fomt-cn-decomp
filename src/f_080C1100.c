@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef volatile u16 vu16;
 typedef void (*MPlayFunc)();
@@ -56,7 +57,7 @@ static inline void Own(void **slot,void *n){if(n!=*slot)func_08000608(*slot);*sl
 #define TILE(sl) func_08007D54((i32)(sl),CF(sl,i32,4))
 #define VCALL(AN,T,OUTEXPR) {void *root,*vt;u32 idx;u8 *frames;{void*an=AN;root=CF(an,void *,0);vt=CF(root,void *,0);idx=CF(an,u16,12)*4;frames=CF(an,u8*,4);}\
  T=((TmpU (*)(void *,i32))CF(vt,void *,16))(root,CF(frames,u16,idx));func_080D314C(&T,&T,32);OUTEXPR=T.block;}
-#define PUSHES(E,F1,SL,F2,PAL) {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*f1=p+F1;i32 p1=CF(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC((EntryCS*)&E,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}\
+#define PUSHES(E,F1,SL,F2,PAL) {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*f1=p+F1;i32 p1=CF(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC((EntryCS*)&E,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}\
  PushE((EntryCS*)&E,(VecCS *)func_08008918((i32 *)p),p+F2,PAL);
 static inline TmpU *const AsU(void *q){return (TmpU*)q;}
 #define VCALLP(AN,TP,OUTEXPR) {void *root,*vt;u32 idx;u8 *frames;{void*an=AN;root=CF(an,void *,0);vt=CF(root,void *,0);idx=CF(an,u16,12)*4;frames=CF(an,u8*,4);} *AsU(TP)=((TmpU (*)(void *,i32))CF(vt,void *,16))(root,CF(frames,u16,idx));func_080D314C(TP,TP,32);OUTEXPR=((TmpU*)(TP))->block;}
@@ -85,7 +86,7 @@ void func_080C1100(u8 *p) {
  sub_0804E7B4(*(u32*)mkSize(&size1,4,2),p+12,0);tiles=p+12;
  one=1;
  func_0804E780(*(u32*)mkSize(&size2,4,2),tiles,0,0,buf,0,one);
- {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*sl=p+0x83c;u32 val=TILE(sl);u32 n=256;PushC0(&e,v1,(i32)tiles,val,n,0x06010000);}
+ {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*sl=p+0x83c;u32 val=TILE(sl);u32 n=256;PushC0(&e,v1,(i32)tiles,val,n,(MEM_VRAM + 0x10000));}
  }
  {u32 *dst=(u32*)(p+0x548);u8*sl=p+0x83c;RetCC r;r=func_0804E8BC(0xc8,8,TILE(sl),2,0,2,1);dst[0]=r.w[0];dst[1]=r.w[1];}
  /* R1 */

@@ -12,6 +12,7 @@
 //   sub_080035D4->func_080035E0, sub_080024F4->func_080024E0
 
 #include "prelude.h"
+#include "gbaio.h"
 
 inline void *operator new(unsigned long, void *ptr) { return ptr; }
 
@@ -142,7 +143,7 @@ static inline Elem *MakeUp24(Elem *e, const void *p, i32 d, i32 z) { func_08008F
 static inline void PushC24(Elem *r, Vec *v0, const void *p, u32 val, u32 n, i32 base) { Vec *v = v0; PushBack(v, MakeUp24(r, p, (val << 5) + base, n)); }
 static inline void Upload24(u8 *self, Bundle24 &bundle, u8 *q) {
  Elem *r; i32 tr[4]; r = (Elem *)tr;
- Vec *v = R24::func_08008918(self); const void *p1 = bundle.tiles.data; u32 val = TileP24(q); PushC24(r, v, p1, val, bundle.tiles.Count(), 0x06010000);
+ Vec *v = R24::func_08008918(self); const void *p1 = bundle.tiles.data; u32 val = TileP24(q); PushC24(r, v, p1, val, bundle.tiles.Count(), (MEM_VRAM + 0x10000));
 }
 extern "C" void func_080024E0(u8 *self) {
  Draw24 params; Bundle24 bundle; u8 *q;

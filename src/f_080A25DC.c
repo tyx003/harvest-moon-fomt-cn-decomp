@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 typedef struct {void *p; u16 n;} ChunkA2;
@@ -47,15 +48,15 @@ void func_080A25DC(u8 *o) {
     { i16 *q=(i16 *)func_08008920((i32 *)o); scratch=h[0]; *(i16 *)((u8 *)q+0x1A)=h[0]; }
     { i16 *q=(i16 *)func_08008920((i32 *)o); scratch=h[0]; *(i16 *)((u8 *)q+0x1C)=h[0]; }
     { i16 *q=(i16 *)func_08008920((i32 *)o); scratch=h[0]; *(i16 *)((u8 *)q+0x1E)=h[0]; }
-    func_08008EC0(0,(void *)0x06007FE0,0x20);
+    func_08008EC0(0,(void *)(MEM_VRAM + 0x7FE0),0x20);
     { i32 neg1=-1;
-    func_08008EC0(neg1,(void *)0x0600E000,0x800);
-    func_08008EC0(neg1,(void *)0x0600E800,0x800);
-    func_08008EC0(neg1,(void *)0x0600F000,0x800); }
-    func_080D07E4((void *)0x084D5430,(void *)0x0600E000);
-    func_080D07E4((void *)0x084D5458,(void *)0x0600E800);
-    func_080D07E4((void *)0x084D5508,(void *)0x0600F000);
-    func_080D07E4((void *)0x084D556C,(void *)0x06000000);
+    func_08008EC0(neg1,(void *)(MEM_VRAM + 0xE000),0x800);
+    func_08008EC0(neg1,(void *)(MEM_VRAM + 0xE800),0x800);
+    func_08008EC0(neg1,(void *)(MEM_VRAM + 0xF000),0x800); }
+    func_080D07E4((void *)0x084D5430,(void *)(MEM_VRAM + 0xE000));
+    func_080D07E4((void *)0x084D5458,(void *)(MEM_VRAM + 0xE800));
+    func_080D07E4((void *)0x084D5508,(void *)(MEM_VRAM + 0xF000));
+    func_080D07E4((void *)0x084D556C,(void *)MEM_VRAM);
     func_08008E6C((void *)0x084D5808,(void *)0x05000000,0x200);
     { i16 *q=(i16 *)func_08008920((i32 *)o); scratch=0x1E40; fill=0; *(i16 *)q=0x1E40; }
     { i16 *q=(i16 *)func_08008920((i32 *)o); scratch=0x1C43; *(i16 *)((u8 *)q+0xE)=0x1C43; }
@@ -67,7 +68,7 @@ void func_080A25DC(u8 *o) {
     InitChunkA2(&frame.c[3], fill);
     { u8 *src = o + 0x80; func_0805E4D4(&temp, src, 0); } frame=temp;
     PAL(&frame.c[2],0x1AC);
-    TILE(&frame.c[1],0x1A4,0x06010000,0);
+    TILE(&frame.c[1],0x1A4,(MEM_VRAM + 0x10000),0);
     func_0805E5A4(o+0xB0,0);
     FRAME(0xB0)
     PAL(&frame.c[2],0x17C);
@@ -83,7 +84,7 @@ void func_080A25DC(u8 *o) {
             func_0805E5A4(o+0xB0,i);
             FRAME(0xB0)
             do { do { u32 t=i*2; *(u16*)(({u8*b=o+0x140+HZ(i); b;})+t)=offset; } while (0); } while (0);
-            TILEH(&frame.c[1],0x174,0x06010000,offset,i);
+            TILEH(&frame.c[1],0x174,(MEM_VRAM + 0x10000),offset,i);
             offset+=ChunkSizeA2(&frame.c[1])>>5;
         }
     }
@@ -96,7 +97,7 @@ void func_080A25DC(u8 *o) {
             func_0805E5A4(o+0xE0,i);
             FRAME(0xE0)
             do { do { u32 t=i*2; *(u16*)(({u8*b=o+0x16C+HZ(i); b;})+t)=offset; } while (0); } while (0);
-            TILEH(&frame.c[1],0x194,0x06010000,offset,i);
+            TILEH(&frame.c[1],0x194,(MEM_VRAM + 0x10000),offset,i);
             offset+=ChunkSizeA2(&frame.c[1])>>5;
         }
     }

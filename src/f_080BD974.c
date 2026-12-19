@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 #define CF(p,t,o) (*(t *)((u8 *)(p)+(o)))
@@ -35,7 +36,7 @@ static inline void PushE(VecCS*v0,u8*t,i32 d){EntryCS r;VecCS*v;i32 data=CF(t,i3
 #define TILE(sl) func_08007D54((i32)(sl),CF(sl,i32,4))
 #define VCALL(AN,OUTEXPR) {TmpU T;void *root,*vt;u32 idx;u8 *frames;{void*an=AN;root=CF(an,void *,0);vt=CF(root,void *,0);idx=CF(an,u16,12)*4;frames=CF(an,u8*,4);}\
  T=((TmpU (*)(void *,i32))CF(vt,void *,16))(root,CF(frames,u16,idx));func_080D314C(&T,&T,32);OUTEXPR=T.block;}
-#define PUSHC(F1,SL) {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*f1=p+F1;i32 p1=CF(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC(v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}
+#define PUSHC(F1,SL) {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*f1=p+F1;i32 p1=CF(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC(v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
 #define PUSHES(F1,SL,F2,PAL) PUSHC(F1,SL) PushE((VecCS *)func_08008918((i32 *)p),p+F2,PAL);
 #define UP(AN,OUT,F1,SLO,F2,PAL) {BlockCS *out=(BlockCS*)(p+OUT);VCALL(CF(p,void*,AN),*out)} PUSHES(F1,p+SLO,F2,PAL)
 typedef struct {u32 res;u16 idx;} RRef;

@@ -7,6 +7,7 @@
 //   D_080E8C60->gUnk_080E8090（case1）/gUnk_080E80AC（case2，CN 用第三张表）；
 //   p+0x4637->0x4577, p+0x4600->0x4540；kc=0x34A8
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 #define EC
 
@@ -79,7 +80,7 @@ extern u8 gUnk_080E80AC[];
 typedef struct { u16 x, y; } Size64;
 static inline Size64 *size64(Size64 *s, u16 x, u16 y) { s->x = x; s->y = y; return s; }
 #define HZ(x) (((u32)(u16)(u32)(x)) >> 16)
-static inline void Queue(Vec *v, Elem *e0, u8 *src, u32 off, u32 size) { Elem *e; func_08008F14(e0, (i32)src, 0x06000000 + off, size); e = e0; e0 = 0; PushBack(v, e); }
+static inline void Queue(Vec *v, Elem *e0, u8 *src, u32 off, u32 size) { Elem *e; func_08008F14(e0, (i32)src, MEM_VRAM + off, size); e = e0; e0 = 0; PushBack(v, e); }
 
 EC void func_080063BC(u8 *p)
 {

@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 
 /* Inlined C++ vector-of-16-byte-entries machinery (SGI STL _M_insert_aux
@@ -98,17 +99,17 @@ u8 *posp;
 i32 dest,src,row,col;
 held=panel+0x280;func_080CA528(held,unusedArg,mode);
 src=*(i32*)(held+4);queue=*(Vec**)(panel+0x278);
-BuildUpload(&entry,src,0x06000600,0x80);PushBack(queue,&entry);
+BuildUpload(&entry,src,(MEM_VRAM + 0x600),0x80);PushBack(queue,&entry);
 src=getPal(panel+0x280);queue=*(Vec**)(panel+0x278);
 BuildUpload(&entry,src,0x05000040,0x20);PushBack(queue,&entry);
 pos=D_08118A44;posp=(u8*)&pos;
-{ i32 row2,col2; row2=posp[1]*64;col2=posp[0]*2;col2+=0x0600F000;row2+=col2;func_080CA670(panel,row2,0x30,2,2,2,32); }
-{ i32 row2,col2; row2=posp[1]*64;col2=posp[0]*2;col2+=0x0600F080;row2+=col2;func_080CA670(panel,row2,0x54,2,1,0,32); }
+{ i32 row2,col2; row2=posp[1]*64;col2=posp[0]*2;col2+=(MEM_VRAM + 0xF000);row2+=col2;func_080CA670(panel,row2,0x30,2,2,2,32); }
+{ i32 row2,col2; row2=posp[1]*64;col2=posp[0]*2;col2+=(MEM_VRAM + 0xF080);row2+=col2;func_080CA670(panel,row2,0x54,2,1,0,32); }
 held=panel+0x280;
 if((u32)func_080CA524((i32*)held)>1){
 u32 count;
 count=(u32)func_080CA524((i32*)held);
-row=posp[1]*64;col=((u8*)&pos)[0]*2;col+=0x0600F082;dest=row+col;
+row=posp[1]*64;col=((u8*)&pos)[0]*2;col+=(MEM_VRAM + 0xF082);dest=row+col;
 func_080CA6FC(panel,count,dest,32,0,32);
 }
 }

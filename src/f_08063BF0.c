@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -35,7 +36,7 @@ count=func_08063B9C(item);
 second.y=row*8;second.a=func_08063B3C(object,index,func_0809AC2C(item));
 {u32 q=index&3;tile=q<<1;tile+=q;tile<<=3;tile+=384;}
 func_0804E81C(*(u8**)(manager+24)+(row<<6)+6,tile,12,2,0,32);
-second.b=0x06000000+(tile<<5);second.c=768;
+second.b=MEM_VRAM+(tile<<5);second.c=768;
 PushBack((Vec*)(object+0x5A4),&second);
 {u16*map=(u16*)(*(u8**)(manager+24)+(row<<6)+32);tile=func_08063BC4(item);func_0804E81C(map,tile,6,2,0,32);}
 func_0804EB50(func_080D0692(func_0809AC58(item),120),*(u8**)(manager+24)+(row<<6)+52,288,0,32);

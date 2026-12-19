@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -88,7 +89,7 @@ void func_080AE2CC(u8 *p) {
 
 
 
-    { u32 tile; u32 size; PushBack(func_08008918(p), MakeUp(&e, (i32)(p+0xC), (tile=Tile(p+0x888), size=0x100, 0x06010000+tile*32), size)); }
+    { u32 tile; u32 size; PushBack(func_08008918(p), MakeUp(&e, (i32)(p+0xC), (tile=Tile(p+0x888), size=0x100, (MEM_VRAM + 0x10000)+tile*32), size)); }
     { Desc *dp = (Desc*)(p+0x440); *dp = func_0804E8BC(0xC8, 8, Tile(p+0x888), 2, 0, 2, 1); }
 
     {
@@ -99,7 +100,7 @@ void func_080AE2CC(u8 *p) {
       {Spr *s=SP(0x4B4); s->d = Tile(p+0x890);}
       SP(0x4B4)->c = 3;
       LOADREC1(r1, &SL(0x4B0), p+0x4B8);
-      {VecCS*v1=func_08008918(p);u8*f1=p+0x4c0;i32 p1=CF(f1,i32,0);u32 val=Tile(p+0x890);PushC(&e,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}
+      {VecCS*v1=func_08008918(p);u8*f1=p+0x4c0;i32 p1=CF(f1,i32,0);u32 val=Tile(p+0x890);PushC(&e,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
       PushE(&e,func_08008918(p),p+0x4c8,0x05000260);
     }
     {
@@ -110,7 +111,7 @@ void func_080AE2CC(u8 *p) {
       {Spr *s=SP(0x4DC); s->d = Tile(p+0x8A0);}
       SP(0x4DC)->c = 4; SP(0x4DC)->e = 1; SP(0x4DC)->j = 1;
       LOADREC(e, EntryCS, &SL(0x4D8), p+0x4E0, *(BlockCS*)&e);
-      {VecCS*v1=func_08008918(p);u8*f1=p+0x4e8;i32 p1=CF(f1,i32,0);u32 val=Tile(p+0x8A0);PushC(&e,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}
+      {VecCS*v1=func_08008918(p);u8*f1=p+0x4e8;i32 p1=CF(f1,i32,0);u32 val=Tile(p+0x8A0);PushC(&e,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
       PushE(&e,func_08008918(p),p+0x4f0,0x05000280);
     }
     {
@@ -125,7 +126,7 @@ void func_080AE2CC(u8 *p) {
       Reset(&SL(0x528), a);
       func_0805E5A4(a, 0x91A);
       LOADREC(e, EntryCS, &SL(0x528), p+0x530, *(BlockCS*)&e);
-      {VecCS*v1=func_08008918(p);u8*f1=p+0x538;i32 p1=CF(f1,i32,0);u32 val=Tile(p+0x8A8);PushCJ(&e,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,0x06010000);}
+      {VecCS*v1=func_08008918(p);u8*f1=p+0x538;i32 p1=CF(f1,i32,0);u32 val=Tile(p+0x8A8);PushCJ(&e,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
       PushE(&e,func_08008918(p),p+0x540,0x050003A0);
     }
     { Spr *s = NewSpr();

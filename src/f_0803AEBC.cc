@@ -27,6 +27,7 @@
 #include <new>
 #include <vector>
 #include "prelude.h"
+#include "gbaio.h"
 
 /* sub_0803B13C: variable-length sprite frame uploader (C++ twin of
  * sub_0803ACEC). The frame list header at self+4 holds the entry count;
@@ -72,7 +73,7 @@ static inline void QueueFrameEntry(u8 *entry, Vec *queue) {
     if (src) count = *(u16*)(q + 4);
     if (!count) return;
     q = entry + 32;
-    dest = (func_08007D54(q, *(i32*)(q + 4)) << 5) + 0x06010000;
+    dest = (func_08007D54(q, *(i32*)(q + 4)) << 5) + (MEM_VRAM + 0x10000);
     BuildDmaTransfer(&request, src, dest, count);
     PushBack(queue, &request);
 }

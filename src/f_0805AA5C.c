@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gbaio.h"
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -33,17 +34,17 @@ void func_0805AA5C(u8 *o){
 {u16 *q=(u16*)(o+0x10d4);h=*(u16*)(o+0x10ce)&0xFFF0;if(*q!=h){i32 t,xx,y;
 *q=h;--*(i16*)(o+0x10da);if(*(i16*)(o+0x10da)<0)*(i16*)(o+0x10da)=2;
 t=(*q-16)&0x1F0;x=t>>3;{CmdAD*lp;i=0;y=(t>>8)<<11;lp=(CmdAD*)(L+1);xx=(x&31)*2;
-for(;i<=19;i++){{VecAD *tv=func_08008918(o); i32 k=*(i16*)(o+0x10da); i32 m=i*3+k; u8 *s; v=tv; s=(u8*)(m*4+(u32)o); s+=0x8ca; F20((CmdAD*)(L+1),s,xx+(y+(i<<6))+0x0600C800);PushBack(v,lp);}}}
+for(;i<=19;i++){{VecAD *tv=func_08008918(o); i32 k=*(i16*)(o+0x10da); i32 m=i*3+k; u8 *s; v=tv; s=(u8*)(m*4+(u32)o); s+=0x8ca; F20((CmdAD*)(L+1),s,xx+(y+(i<<6))+(MEM_VRAM + 0xC800));PushBack(v,lp);}}}
 }}
 {u16 *q=(u16*)(o+0x10d2);h=*(u16*)(o+0x10cc)&0xFFF0;if(*q!=h){i32 t,y;
 *q=h;--*(i16*)(o+0x10d8);if(*(i16*)(o+0x10d8)<0)*(i16*)(o+0x10d8)=2;
 t=(*q-16)&0x1F0;x=t>>3;
 if((u16)(*(u16*)(o+0x10d2)-0x90)<=0x2F){
-{i32 xx;i32 m;i32 T;i=3;for(;i<=17;i++){VecAD *tv=(m=31,T=x&m,xx=T*2,func_08008918(o)); i32 k=*(i16*)(o+0x10d8); i32 m=i*3+k+HZ(k); u8 *s; v=tv; s=(u8*)(m*4+(u32)o); s+=0xbca; F20((CmdAD*)L,s,xx+(((t>>8)<<11)+(i<<6))+0x0600D800);{CmdAD *lp=(CmdAD*)((u32)L+HZ(T));if (v->end != v->cap) { if (v->end != 0) { *v->end = *(CmdAD*)L; } v->end++; } else { FillInsert(v, v->end, 1, lp); }}}}
-}else{{i32 xx;i32 m;i32 T;i=3;for(;i<=17;i++){VecAD *tv=(m=31,T=x&m,xx=T*2,func_08008918(o)); i32 k=*(i16*)(o+0x10d8); i32 m=i*3+k+HZ(k); u8 *s; v=tv; s=(u8*)(m*4+(u32)o); s+=0x9ca; F20((CmdAD*)L,s,xx+(((t>>8)<<11)+(i<<6))+0x0600D800);{CmdAD *lp=(CmdAD*)((u32)L+HZ(T));if (v->end != v->cap) { if (v->end != 0) { *v->end = *(CmdAD*)L; } v->end++; } else { FillInsert(v, v->end, 1, lp); }}}}}}}
+{i32 xx;i32 m;i32 T;i=3;for(;i<=17;i++){VecAD *tv=(m=31,T=x&m,xx=T*2,func_08008918(o)); i32 k=*(i16*)(o+0x10d8); i32 m=i*3+k+HZ(k); u8 *s; v=tv; s=(u8*)(m*4+(u32)o); s+=0xbca; F20((CmdAD*)L,s,xx+(((t>>8)<<11)+(i<<6))+(MEM_VRAM + 0xD800));{CmdAD *lp=(CmdAD*)((u32)L+HZ(T));if (v->end != v->cap) { if (v->end != 0) { *v->end = *(CmdAD*)L; } v->end++; } else { FillInsert(v, v->end, 1, lp); }}}}
+}else{{i32 xx;i32 m;i32 T;i=3;for(;i<=17;i++){VecAD *tv=(m=31,T=x&m,xx=T*2,func_08008918(o)); i32 k=*(i16*)(o+0x10d8); i32 m=i*3+k+HZ(k); u8 *s; v=tv; s=(u8*)(m*4+(u32)o); s+=0x9ca; F20((CmdAD*)L,s,xx+(((t>>8)<<11)+(i<<6))+(MEM_VRAM + 0xD800));{CmdAD *lp=(CmdAD*)((u32)L+HZ(T));if (v->end != v->cap) { if (v->end != 0) { *v->end = *(CmdAD*)L; } v->end++; } else { FillInsert(v, v->end, 1, lp); }}}}}}}
 {u16 *q=(u16*)(o+0x10d0);h=*(u16*)(o+0x10ca)&0xFFF0;if(*q!=h){i32 t,x,y;
 *q=h;--*(i16*)(o+0x10d6);if(*(i16*)(o+0x10d6)<0)*(i16*)(o+0x10d6)=2;
-t=(*q-16)&0x1F0;x=t>>3;{CmdAD*lp;i=17;y=(t>>8)<<11;lp=(CmdAD*)L;x&=31;x<<=1;for(;i<=19;i++){VecAD *tv=func_08008918(o); i32 k=*(i16*)(o+0x10d6); i32 m=i*3+k; u8 *s; v=tv; s=(u8*)(m*4+(u32)o); s+=0xaca; F20((CmdAD*)L,s,x+(y+(i<<6))+0x0600E800);if (v->end != v->cap) { if (v->end != 0) { *v->end = *(CmdAD*)L; } v->end++; } else { FillInsert(v, v->end, 1, lp); }}}
+t=(*q-16)&0x1F0;x=t>>3;{CmdAD*lp;i=17;y=(t>>8)<<11;lp=(CmdAD*)L;x&=31;x<<=1;for(;i<=19;i++){VecAD *tv=func_08008918(o); i32 k=*(i16*)(o+0x10d6); i32 m=i*3+k; u8 *s; v=tv; s=(u8*)(m*4+(u32)o); s+=0xaca; F20((CmdAD*)L,s,x+(y+(i<<6))+(MEM_VRAM + 0xE800));if (v->end != v->cap) { if (v->end != 0) { *v->end = *(CmdAD*)L; } v->end++; } else { FillInsert(v, v->end, 1, lp); }}}
 }
 }
 }
