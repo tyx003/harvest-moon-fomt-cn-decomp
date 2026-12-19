@@ -14448,3 +14448,7 @@
 	.set sub_080DC88C, 0x080DBFF4
 	.global sub_080DCBC8
 	.set sub_080DCBC8, 0x080DC330
+
+@ f_08006AC0 数据表地址
+	.global D_080E7E2E
+	.set D_080E7E2E, 0x080E7E2E
