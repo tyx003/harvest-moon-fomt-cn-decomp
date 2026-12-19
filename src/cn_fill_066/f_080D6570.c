@@ -1,0 +1,41 @@
+#include "prelude.h"
+#undef EC
+typedef void (*MPlayFunc)();
+typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
+typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
+typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
+
+typedef struct {u32 a,b;} Entry;
+typedef struct {Entry *begin,*end;u32 unused;Entry *cap;} Vec;
+i32 func_08007130(void *);
+i32 func_0800718C(void *,i32);
+i32 func_080073E8(void *,i32);
+i32 func_08007464(void *,i32);
+void *func_080CFA7C(i32);
+void *func_080D3378(i32);
+void func_080CFAE4(void *);
+static inline void *allocEntries(u32 n,u32 *bytes) {
+ void *p;
+ if(n) {u32 size=n*8;p=func_080CFA7C(size);*bytes=size;if(!p)p=func_080D3378(size);}
+ else {p=0;*bytes=0;} return p;
+}
+void func_080D6570(Vec *v,u32 n) {
+ if((u32)(v->cap-v->begin)<n) {
+ i32 count=v->end-v->begin;
+ u32 bytes; Entry *result;
+ if(v->begin) {
+ Entry *src=v->begin,*end=v->end;
+ Entry *p,*start;
+ start=allocEntries(n,&bytes);p=start;
+ for(;src!=end;src++,p++) {
+ if(p) {func_08007130(p);p->b=func_08007464(p,src->b);}
+ }
+ result=start;
+ {Entry *last=v->end;Entry *cur=v->begin;
+ for(;cur!=last;cur++) {func_080073E8(cur,cur->b);func_0800718C(cur,2);}
+ }
+ if(v->begin)func_080CFAE4(v->begin);
+ }else {result=allocEntries(n,&bytes);}
+ {Entry *end=(Entry *)(count*8+(u32)result); Entry *cap=(Entry *)(bytes+(u32)result); v->begin=result;v->end=end;v->cap=cap;}
+ }
+}
