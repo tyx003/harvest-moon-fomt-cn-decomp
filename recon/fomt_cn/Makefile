@@ -1219,7 +1219,7 @@ EXTRA_OBJS := $(BUILD)/asm/code_lib_sram.o \
               $(BUILD)/src/window_a.o \
               $(BUILD)/src/window_b.o
 
-# cn_fill_043b：DSH 成品 MATCH 源码（1 个未完成函数仍走 incbin 占位）
+# cn_fill_043b：DSH 成品 MATCH 源码（全部完成）
 FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_08050C24.o \
               $(BUILD)/src/cn_fill_043b/f_08050C48.o \
@@ -1451,6 +1451,7 @@ FILL043B_OBJS := \
               $(BUILD)/src/cn_fill_043b/f_080793E8.o \
               $(BUILD)/src/cn_fill_043b/f_080795EC.o \
               $(BUILD)/src/cn_fill_043b/f_0807995C.o \
+              $(BUILD)/src/cn_fill_043b/f_08079B28.o \
               $(BUILD)/src/cn_fill_043b/f_08079E54.o \
               $(BUILD)/src/cn_fill_043b/f_0807A0FC.o \
               $(BUILD)/src/cn_fill_043b/f_0807A2B0.o \

@@ -917,7 +917,7 @@ SECTIONS
   .cn_043b_080793E8 0x080793E8 : { */src/cn_fill_043b/f_080793E8.o(.text) }
   .cn_043b_080795EC 0x080795EC : { */src/cn_fill_043b/f_080795EC.o(.text) }
   .cn_043b_0807995C 0x0807995C : { */src/cn_fill_043b/f_0807995C.o(.text) }
-  .cn_043b_08079B28 0x08079B28 : { *(.cn_043b_08079B28) }
+  .cn_043b_08079B28 0x08079B28 : { */src/cn_fill_043b/f_08079B28.o(.text) }
   .cn_043b_08079E54 0x08079E54 : { */src/cn_fill_043b/f_08079E54.o(.text) }
   .cn_043b_0807A0FC 0x0807A0FC : { */src/cn_fill_043b/f_0807A0FC.o(.text) }
   .cn_043b_0807A2B0 0x0807A2B0 : { */src/cn_fill_043b/f_0807A2B0.o(.text) }
