@@ -39,6 +39,7 @@ cd recon/fomt_cn
 python build.py check      # 校验 Python、工具链输入与 ROM
 python build.py compare    # 全量构建并比对；期望输出: hmcn.gba: OK
 python build.py clean      # 清理构建产物
+python build.py warnings   # 只读扫描编译 warning，输出 build/warnings.json
 ```
 
 入口是 `recon/fomt_cn/build.py`，直接以参数数组调用工具，不经过 shell；
