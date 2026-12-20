@@ -7,6 +7,7 @@ Usage:
     python build.py build           # build only
     python build.py clean           # remove build artifacts
     python build.py check           # verify interpreter, toolchains and ROM
+    python build.py warnings        # scan compiler warnings into build/warnings.json
 
 Every compiler, header tree and support file that affects bytes is pinned under
 the repository's ``toolchain/`` directory and checked against SHA256SUMS before
@@ -24,6 +25,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -595,6 +598,234 @@ def build_objects(targets: list[Target], jobs: int, force: bool) -> None:
         raise errors[0]
 
 
+DIAGNOSTIC_RE = re.compile(
+    r"^(?P<file>.+?):(?P<line>\d+):(?:(?P<column>\d+):)?\s*"
+    r"(?P<level>warning|error):\s*(?P<message>.*)$"
+)
+FUNCTION_CONTEXT_RE = re.compile(
+    r"^(?P<file>.+?):\s+In (?:static )?(?:member )?function\s+"
+    r"[`'\x22](?P<function>[^`'\x22]+)[`'\x22]:$"
+)
+
+
+def _diagnostic_path(raw: str) -> str:
+    path = Path(raw)
+    try:
+        if not path.is_absolute():
+            path = (ROOT / path).resolve()
+        return path.relative_to(REPO).as_posix()
+    except (OSError, ValueError):
+        return raw.replace("\\", "/")
+
+
+def _extract_callee(message: str) -> tuple[str | None, int | None]:
+    patterns: tuple[tuple[str, str | None], ...] = (
+        (r"implicit declaration of function\s+[`'\x22]([^`'\x22]+)[`'\x22]", "callee"),
+        (r"conflicting types for built-in function\s+[`'\x22]([^`'\x22]+)[`'\x22]", "callee"),
+        (r"passing arg (\d+) of\s+[`'\x22]([^`'\x22]+)[`'\x22]", "argument"),
+        (r"incompatible type for argument (\d+) of\s+[`'\x22]([^`'\x22]+)[`'\x22]", "argument"),
+        (r"too (?:few|many) arguments to function\s+[`'\x22]([^`'\x22]+)[`'\x22]", "callee"),
+        (r"call to function\s+[`'\x22]([^`'\x22]+)[`'\x22]", "callee"),
+    )
+    for pattern, kind in patterns:
+        match = re.search(pattern, message)
+        if not match:
+            continue
+        if kind == "argument":
+            return match.group(2), int(match.group(1))
+        return match.group(1), None
+    return None, None
+
+
+def _classify_warning(message: str, target_kind: str) -> str:
+    if "implicit declaration of function" in message:
+        return "implicit_declaration"
+    if "conflicting types for built-in function" in message:
+        return "builtin_conflict"
+    if "always_inline attribute ignored" in message:
+        return "not_prototype"
+    if "right shift count >= width" in message:
+        return "not_prototype"
+    if "type defaults to" in message or "defaults to 'int'" in message:
+        return "not_prototype"
+    if "makes integer from pointer" in message or "makes pointer from integer" in message:
+        return "pointer_integer"
+    if "discards qualifiers" in message:
+        return "cpp_permissive" if target_kind == "cpp" else "qualifier"
+    if "invalid conversion" in message and "void" in message:
+        return "cpp_permissive"
+    if "conversion from" in message and "void" in message:
+        return "cpp_permissive"
+    if (
+        "passing arg" in message
+        or "too few arguments" in message
+        or "too many arguments" in message
+        or "incompatible type for argument" in message
+    ):
+        return "prototype"
+    return "other"
+
+
+def _warning_type(message: str, callee: str | None) -> str:
+    if callee:
+        quoted = r"[`'\x22]" + re.escape(callee) + r"[`'\x22]"
+        return re.sub(quoted, "<callee>", message)
+    return message
+
+
+def _parse_compiler_diagnostics(
+    text: str, target: Target
+) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+    warnings: list[dict[str, object]] = []
+    errors: list[dict[str, object]] = []
+    function: str | None = None
+    for raw_line in text.splitlines():
+        line = raw_line.rstrip("\r")
+        if line.endswith(": At global scope:") or line.endswith(": At top level:"):
+            function = None
+            continue
+        context = FUNCTION_CONTEXT_RE.match(line)
+        if context:
+            function = context.group("function")
+            continue
+        match = DIAGNOSTIC_RE.match(line)
+        if not match:
+            continue
+        level = match.group("level")
+        message = match.group("message").strip()
+        callee, argument = _extract_callee(message)
+        entry: dict[str, object] = {
+            "file": _diagnostic_path(match.group("file")),
+            "line": int(match.group("line")),
+            "column": int(match.group("column")) if match.group("column") else None,
+            "warning_type": _warning_type(message, callee),
+            "message": message,
+            "category": _classify_warning(message, target.kind),
+            "callee": callee,
+            "function": function,
+            "argument": argument,
+            "target": target.repo_source,
+        }
+        if level == "warning":
+            warnings.append(entry)
+        elif level == "error":
+            errors.append(entry)
+    return warnings, errors
+
+
+def _scan_warning_target(
+    index: int, target: Target, tmpdir: str
+) -> tuple[int, list[dict[str, object]], list[dict[str, object]], int]:
+    output = Path(tmpdir) / f"{index:04d}_{Path(target.obj).stem}.s"
+    assert target.compiler is not None
+    cpp = run_capture([ARM["cpp"], *target.cppflags, target.source])
+    compile_proc = subprocess.run(
+        [target.compiler, *target.cflags, "-o", str(output)],
+        cwd=ROOT,
+        input=cpp.stdout,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    diagnostics = (
+        cpp.stderr + compile_proc.stderr + compile_proc.stdout
+    ).decode("utf-8", "replace")
+    warnings, errors = _parse_compiler_diagnostics(diagnostics, target)
+    return index, warnings, errors, compile_proc.returncode
+
+
+def scan_warnings(targets: list[Target], jobs: int) -> int:
+    source_targets = [t for t in targets if t.kind in ("c", "cpp")]
+    print(f"Scanning {len(source_targets)} C/C++ targets for warnings...")
+    warnings: list[dict[str, object]] = []
+    errors: list[dict[str, object]] = []
+    failed_targets: list[dict[str, object]] = []
+    failures: list[int] = []
+
+    with tempfile.TemporaryDirectory(prefix="fomt_cn_warnings_") as tmpdir:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as executor:
+            futures = {
+                executor.submit(_scan_warning_target, index, target, tmpdir): index
+                for index, target in enumerate(source_targets)
+            }
+            for future in concurrent.futures.as_completed(futures):
+                index = futures[future]
+                try:
+                    _, target_warnings, target_errors, returncode = future.result()
+                except Exception as exc:
+                    raise BuildError(
+                        f"warning scan failed for {source_targets[index].repo_source}: {exc}"
+                    ) from exc
+                warnings.extend(target_warnings)
+                errors.extend(target_errors)
+                if returncode != 0:
+                    failed_targets.append(
+                        {
+                            "target": source_targets[index].repo_source,
+                            "allow_failure": source_targets[index].allow_failure,
+                            "returncode": returncode,
+                        }
+                    )
+                    if not source_targets[index].allow_failure:
+                        failures.append(index)
+
+    warnings.sort(key=lambda w: (str(w["file"]), int(w["line"]), str(w["callee"] or ""), str(w["message"])))
+    errors.sort(key=lambda w: (str(w["file"]), int(w["line"]), str(w["message"])))
+    failed_targets.sort(key=lambda w: str(w["target"]))
+    failures.sort()
+
+    by_callee: dict[str, list[dict[str, object]]] = {}
+    by_function: dict[str, list[dict[str, object]]] = {}
+    for warning in warnings:
+        callee_key = str(warning["callee"] or "(no callee)")
+        function_key = str(warning["function"] or "(no function)")
+        by_callee.setdefault(callee_key, []).append(warning)
+        by_function.setdefault(function_key, []).append(warning)
+
+    category_counts = Counter(str(w["category"]) for w in warnings)
+    warning_type_counts = Counter(str(w["warning_type"]) for w in warnings)
+    callee_counts = Counter(str(w["callee"] or "(no callee)") for w in warnings)
+    function_counts = Counter(str(w["function"] or "(no function)") for w in warnings)
+    file_counts = Counter(str(w["file"]) for w in warnings)
+
+    BUILD.mkdir(parents=True, exist_ok=True)
+    output_path = BUILD / "warnings.json"
+    data = {
+        "summary": {
+            "targets_scanned": len(source_targets),
+            "warnings": len(warnings),
+            "files": len(file_counts),
+            "by_category": dict(sorted(category_counts.items())),
+            "by_warning_type": dict(sorted(warning_type_counts.items())),
+            "by_callee": dict(sorted(callee_counts.items())),
+            "by_function": dict(sorted(function_counts.items())),
+            "by_file": dict(sorted(file_counts.items())),
+        },
+        "warnings": warnings,
+        "groups": {
+            "by_callee": {key: by_callee[key] for key in sorted(by_callee)},
+            "by_function": {key: by_function[key] for key in sorted(by_function)},
+        },
+        "compile_errors": errors,
+        "failed_targets": failed_targets,
+    }
+    with output_path.open("w", encoding="utf-8", newline="\n") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+    print(f"Warnings: {len(warnings)} in {len(file_counts)} files")
+    print("By category: " + ", ".join(f"{key}={value}" for key, value in sorted(category_counts.items())))
+    print("Top callees:")
+    for key, value in callee_counts.most_common(10):
+        print(f"  {key}: {value}")
+    print(f"Wrote {output_path.relative_to(ROOT)}")
+
+    if failures:
+        names = ", ".join(source_targets[index].repo_source for index in failures)
+        print(f"error: warning scan compile failed for: {names}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def link(targets: list[Target]) -> None:
     rsp = ROOT / "hmcn_objs.rsp"
     rsp.write_text("\n".join(t.obj for t in targets) + "\n", encoding="utf-8", newline="\n")
@@ -666,7 +897,7 @@ def main() -> int:
     parser.add_argument(
         "command",
         nargs="?",
-        choices=("build", "compare", "clean", "check"),
+        choices=("build", "compare", "clean", "check", "warnings"),
         default="compare",
     )
     parser.add_argument("-j", "--jobs", type=int, default=None)
@@ -686,6 +917,8 @@ def main() -> int:
         if jobs < 1:
             raise BuildError("--jobs must be at least 1")
         targets = make_targets()
+        if args.command == "warnings":
+            return scan_warnings(targets, jobs)
         build_objects(targets, jobs, args.force)
         link(targets)
         if args.command == "compare":
