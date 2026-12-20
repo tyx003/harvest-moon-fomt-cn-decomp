@@ -642,7 +642,7 @@ def _classify_warning(message: str, target_kind: str) -> str:
         return "implicit_declaration"
     if "conflicting types for built-in function" in message:
         return "builtin_conflict"
-    if "always_inline attribute ignored" in message:
+    if "always_inline attribute ignored" in message or "attribute directive ignored" in message:
         return "not_prototype"
     if "right shift count >= width" in message:
         return "not_prototype"
