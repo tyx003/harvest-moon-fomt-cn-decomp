@@ -105,20 +105,20 @@ void *func_080C797C(void *arg0, i32 arg1) {
     sp0 = 0;
     sp4 = &spC;
     sp8 = &sp10;
-    func_08050A4C(arg0 + 0x348, 0, 0x1C, 0, 0, &spC, &sp10);
+    func_08050A4C(arg0 + 0x348, 0, 0x1C, 0, 0, (i32)&spC, (i32)&sp10);
     func_0800771C(&sp10, 2);
     func_0800836C(&spC, 2);
     temp_r4 = arg0 + 0x354;
     func_0800787C(temp_r4);
     M2C_FIELD(temp_r4, i32 *, 4) = func_08007B5C(temp_r4, 2);
     temp_r4_2 = arg0 + 0x35C;
-    func_08007130(temp_r4_2);
+    func_08007130((i32)temp_r4_2);
     M2C_FIELD(temp_r4_2, i32 *, 4) = func_08007374(temp_r4_2);
     temp_r4_3 = arg0 + 0x364;
     func_0800787C(temp_r4_3);
     M2C_FIELD(temp_r4_3, i32 *, 4) = func_08007B5C(temp_r4_3, 2);
     temp_r4_4 = arg0 + 0x36C;
-    func_08007130(temp_r4_4);
+    func_08007130((i32)temp_r4_4);
     M2C_FIELD(temp_r4_4, i32 *, 4) = func_08007374(temp_r4_4);
     temp_r4_5 = arg0 + 0x374;
     func_0800787C(temp_r4_5);
@@ -127,7 +127,7 @@ void *func_080C797C(void *arg0, i32 arg1) {
     func_0800787C(temp_r4_6);
     M2C_FIELD(temp_r4_6, i32 *, 4) = func_08007B5C(temp_r4_6, 1);
     temp_r4_7 = arg0 + 0x384;
-    func_08007130(temp_r4_7);
+    func_08007130((i32)temp_r4_7);
     M2C_FIELD(temp_r4_7, i32 *, 4) = func_08007374(temp_r4_7);
     temp_r4_8 = arg0 + 0x38C;
     func_0800787C(temp_r4_8);
@@ -136,7 +136,7 @@ void *func_080C797C(void *arg0, i32 arg1) {
     func_0800787C(temp_r4_9);
     M2C_FIELD(temp_r4_9, i32 *, 4) = func_08007B5C(temp_r4_9, 1);
     temp_r4_10 = arg0 + 0x39C;
-    func_08007130(temp_r4_10);
+    func_08007130((i32)temp_r4_10);
     M2C_FIELD(temp_r4_10, i32 *, 4) = func_08007374(temp_r4_10);
     var_r4 = arg0 + 0x3A4;
     var_r5 = 8;
@@ -166,7 +166,7 @@ void *func_080C797C(void *arg0, i32 arg1) {
     sp2C = arg0 + 0x660;
     sp30 = arg0 + 0x67C;
     do {
-        func_08007130(var_r4_2);
+        func_08007130((i32)var_r4_2);
         M2C_FIELD(var_r4_2, i32 *, 4) = 0;
         var_r4_2 += 8;
         var_r5 -= 1;
@@ -205,7 +205,7 @@ void *func_080C797C(void *arg0, i32 arg1) {
     ResetFieldsInit(sp2C);
     *sp30 = 1;
     M2C_FIELD(footer, i32 *, 0x3C) = 0;
-    func_080C9F60(arg0 + 0x684, arg0);
+    func_080C9F60(arg0 + 0x684, (i32)arg0);
     M2C_FIELD(arg0, i8 *, 0x6A0) = 0;
     M2C_FIELD(arg0, i8 *, 0x6A1) = 0;
     M2C_FIELD(arg0, i8 *, 0x6A2) = 0;
@@ -215,10 +215,10 @@ void *func_080C797C(void *arg0, i32 arg1) {
 top: do {
     temp_r5 = var_r8 * 8;
     temp_r4_11 = (void*)(temp_r5 + (u32)arg0); temp_r4_11 += 0x3A4;
-    func_08007C30(temp_r4_11, M2C_FIELD(var_r6, i32 *, 0));
+    func_08007C30((i32)temp_r4_11, M2C_FIELD(var_r6, i32 *, 0));
     M2C_FIELD(var_r6, i32 *, 0) = func_08007B5C(temp_r4_11, 2);
     temp_r5_2 = (void*)(temp_r5 + (u32)arg0); temp_r5_2 += 0x3EC;
-    func_080073E8(temp_r5_2, M2C_FIELD(var_r6, i32 *, 0x48));
+    func_080073E8((i32)temp_r5_2, M2C_FIELD(var_r6, i32 *, 0x48));
     M2C_FIELD(var_r6, i32 *, 0x48) = func_08007374(temp_r5_2);
     var_r6 += 8;
     var_r8 += 1;

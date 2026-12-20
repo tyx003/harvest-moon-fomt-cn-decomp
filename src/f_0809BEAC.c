@@ -19,9 +19,9 @@ u8 func_0809BEAC(void *arg0, i32 arg1)
     if (((u8 *)arg0)[idx] != 0)
     {
         if (idx == 1 || idx == 4)
-            result = func_0809BE18(arg0, idx);
+            result = func_0809BE18((i32)arg0, idx);
         if (idx == 0 || idx == 3)
-            func_0809BE58(arg0, idx);
+            func_0809BE58((i32)arg0, idx);
     }
     return result;
 }

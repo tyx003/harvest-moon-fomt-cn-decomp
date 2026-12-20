@@ -135,7 +135,7 @@ void func_080C7D84(void *obj, M2C_UNK flags) {
     subObj = M2C_FIELD(obj, void **, 0x1C);
     if (subObj != NULL) {
         owned=subObj;
-        func_08075A48(owned + 0x28, 2);
+        func_08075A48((i32)owned + 0x28, 2);
         rows=owned+0x18;
         rowsEnd = M2C_FIELD(rows, i32 *, 4);
         rowsWalk = M2C_FIELD(rows, i32 *, 0);

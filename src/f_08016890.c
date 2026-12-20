@@ -28,10 +28,10 @@ zero:
         break;
     case 1:
     case 2:
-        res = D_0800D038(*(u32 *)((u8 *)base + 0x8C) + 0x5F0);
+        res = D_0800D038((void *)*(u32 *)((u8 *)base + 0x8C) + 0x5F0);
         break;
     case 3:
-        res = D_0800C6B8(*(u32 *)((u8 *)base + 0x8C) + 0x410);
+        res = D_0800C6B8((void *)*(u32 *)((u8 *)base + 0x8C) + 0x410);
         break;
     }
     return res;

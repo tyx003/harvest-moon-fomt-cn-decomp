@@ -37,5 +37,5 @@ void func_08094308(void *self) {
 	func_08094458(self, (u8 *)(a + 8), (u8 *)e);
 	func_08094458(self, (u8 *)(a + 0x10), (u8 *)f);
 	a += 0x18;
-	func_08094438(self, a, g, 4);
+	func_08094438(self, (void *)a, g, 4);
 }

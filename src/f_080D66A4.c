@@ -11,8 +11,8 @@ void func_080D66C4(void *p);
 
 void func_080D66A4(void *arg0) {
     u8 *p = arg0;
-    func_080D6684(p + 4);
-    func_080D6684(p + 0x40);
+    func_080D6684((i32)p + 4);
+    func_080D6684((i32)p + 0x40);
     {
         u8 v = 0;
         p[0] = 1;

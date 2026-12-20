@@ -84,7 +84,7 @@ static inline void InitPart51(Part51*p){p->p=0;p->n=0;}
 static inline Temp51 GetFrame(u8 *o,u8 *a,u32 t){void *res=*(void**)a;void *vt=*(void**)res;u32 idx=*(u16*)(a+0xc)*4;return ((Temp51 (*)(void*,u32))(*(void**)((u8*)vt+0x10)))(res,*(u16*)(*(u8**)(o+t)+idx));}
 static inline void Xfer51(Elem *e,void*src,i32 dst,u32 n){func_08008F14(e,(i32)src,dst,n);}
 static inline u32 ResSize(Part51 *r){return r->p?r->n:0;}
-static inline Elem *MakeUpload(Elem *e,void *s,i32 d,i32 z){func_08008F14(e,s,d,z);return e;}
+static inline Elem *MakeUpload(Elem *e,void *s,i32 d,i32 z){func_08008F14(e,(i32)s,d,z);return e;}
 static inline void PushC(Elem *r,Vec *v0,void *p,u32 val,u32 n,i32 base){Vec*v=v0;PushBack(v,MakeUpload(r,p,(val<<5)+base,n));}
 static inline void Draw51(void*root,Part51*r,Panel51*d){void*qq=r->p;u32 m=0;if(qq)m=r->n;func_0805E6E0(root,qq,m,d);}
 static inline void SetCH(Panel51*d,u8 h,u32 c){d->c=c;d->h=h;}

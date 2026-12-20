@@ -32,7 +32,7 @@ void func_080E4788(void *self, i32 flags) {
     void *firstBufferStart;
     void *secondBufferStart;
 
-    func_080E4ABC(self + 0x83C, 2);
+    func_080E4ABC((i32)self + 0x83C, 2);
     func_080098B4(self + 0x830, 2);
     func_080098B4(self + 0x824, 2);
     func_08000608(FIELD_AT(self, i32 *, 0x7EC));

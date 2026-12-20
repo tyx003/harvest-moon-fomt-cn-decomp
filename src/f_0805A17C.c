@@ -51,6 +51,6 @@ void func_0805A17C(void)
     width = 0x20;
     height = 2;
     bufptr = buffer + 4;
- do { dst = (u8 *) (MEM_VRAM + 0x8000); sz2ptr = sz2; do { sz1ptr[0] = width; sz1ptr[1] = height; func_0804E5C8(*((u32 *) sz1ptr), bufptr, 0); entry = *(p++); new_var = 0; sz2ptr[new_var] = width; sz2ptr[1] = height; func_0804E780(*((u32 *) sz2ptr), bufptr, new_var, new_var, (u8 *) entry, 0, 1); copyTiles(bufptr, dst, 0x800); dst += 0x800; } while ((*p) != 0); } while (0);
+ do { dst = (u8 *) (MEM_VRAM + 0x8000); sz2ptr = sz2; do { sz1ptr[0] = width; sz1ptr[1] = height; func_0804E5C8(*((u32 *) sz1ptr), bufptr, 0); entry = *(p++); new_var = 0; sz2ptr[new_var] = width; sz2ptr[1] = height; func_0804E780(*((u32 *) sz2ptr), bufptr, new_var, (void *)new_var, (u8 *) entry, 0, 1); copyTiles(bufptr, dst, 0x800); dst += 0x800; } while ((*p) != 0); } while (0);
   }
 }

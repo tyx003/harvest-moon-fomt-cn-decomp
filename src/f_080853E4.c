@@ -46,7 +46,7 @@ static inline UploadRec *MakeUpload(UploadRec *e, i32 src, i32 dst, i32 size) { 
 static inline void push16(u32 *q,UploadRec *e){UploadRec *d;if(*q<=39){d=(UploadRec*)((u8*)q+(*q*16+4));if(d)*d=*e;(*q)++;}}
 static inline void clear16(RecList *m) { UploadRec *b=m->data; UploadRec *e=(UploadRec*)((u8*)m+(m->count*16+4)); Destroy(b,e); m->count-=e-b; }
 static inline void ClearRow(u8 *o,u32 i,u32 ro){ Size s; u8 *b=(u8*)(i*0x304+(u32)o); b+=ro; func_0804E5C8(*(u32*)mkSize(&s,12,2),b+4,0); }
-static inline void PrintRow(u8 *o,u32 i,void *name,u32 ro){ Size s; u32 one=1; u8 *b=(u8*)(i*0x304+(u32)o); b+=ro; func_0804E780(*(u32*)mkSize(&s,12,2),b+4,0,0,name,0,one); }
+static inline void PrintRow(u8 *o,u32 i,void *name,u32 ro){ Size s; u32 one=1; u8 *b=(u8*)(i*0x304+(u32)o); b+=ro; func_0804E780((void *)*(u32*)mkSize(&s,12,2),b+4,0,0,name,0,one); }
 i32 func_080853E4(u8 *o,i32 mode) {
  UploadRec r,rec; u32 row; i32 pdi0; i32 pdi1; i32 pdi2; i32 pdi3; i32 pdi4; i32 pdi5; i32 pdi6; i32 pdi7; i32 pdi8; i32 pdi9; i32 pdi10; i32 pdi11; i32 pdi12; i32 pdi13; i32 pdi14; i32 pdi15; i32 pdi16; i32 pdi17; i32 pdi18; i32 pdi19; i32 pdi20; i32 pdi21; i32 pdi22; i32 pdi23; i32 pdi24; i32 pdi25; i32 pdi26; i32 pdi27; i32 pdi28; i32 pdi29; i32 pdi30; i32 pdi31; i32 pdi32; i32 pdi33; i32 pdi34; i32 pdi35; i32 pdi36; i32 pdi37; i32 pdi38; i32 pdi39; i32 pdi40; i32 pdi41; i32 pdi42; i32 pdi43; i32 pdi44; i32 pdi45; i32 pdi46; u32 i,j,k,t2; i32 item1,item2; Vec *v;u8 *bb;
  row=4;

@@ -53,7 +53,7 @@ void func_080ACED4(u8 *self, i32 idx)
 		q->f2 = 0;
 		q->f3 = 0;
 		q->f4 = 0;
-		result = func_08037A58(x, self, q);
+		result = func_08037A58((void *)x, self, q);
 		break;
 	}
 	if (result) {

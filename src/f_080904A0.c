@@ -151,13 +151,13 @@ void func_080904A0(void *arg0) {
     temp_r6 = func_080005D4(0x29C);
     temp_r5 = func_08008918(arg0);
     temp_r2 = func_08008948(arg0);
-    replace909((void **)(arg0+0x78),func_080CA7D4(temp_r6, temp_r5, temp_r2, temp_r8, 0x080FFAC4, (Flag909){1}));
+    replace909((void **)(arg0+0x78),func_080CA7D4(temp_r6, temp_r5, (i32)temp_r2, temp_r8, 0x080FFAC4, (Flag909){1}));
     func_080CA8A0(P(arg0,0x78));
     func_0808E90C(arg0, temp_r8);
     temp_r5_2 = func_080005D4(0x32C);
     temp_r4 = func_08008918(arg0);
     temp_r2_2 = func_08008948(arg0);
-    replace909((void **)(arg0+0x7C),func_080CB96C(temp_r5_2, temp_r4, temp_r2_2, 8, 0x080FFACC, (Flag909){0}));
+    replace909((void **)(arg0+0x7C),func_080CB96C(temp_r5_2, temp_r4, (i32)temp_r2_2, 8, 0x080FFACC, (Flag909){0}));
     func_080CBB20(P(arg0,0x7C));
     repl94((void **)(arg0+0x94),func_080CDB0C(func_080005D4(0xC8), arg0));
     func_0808E9DC(arg0, W(P(arg0,0x94),0xBC));
@@ -178,7 +178,7 @@ void func_080904A0(void *arg0) {
     hold.p = temp_r4_6;
     func_08009354(temp_r5_6, 0x889, 1, 1);
     temp_r0_7 = func_08008948(arg0);
-    call909(temp_r0_7, hold.p, P(P(temp_r0_7,0x8),0x10));
+    call909(temp_r0_7, (i32)hold.p, P(P(temp_r0_7,0x8),0x10));
     var_r8 = 0;
     for(;;){
     func_080087D0(arg0);
@@ -272,7 +272,7 @@ block_56:
                         var_r8 = 1;
                         func_08009380(hold.p + 0xC, 0x889, 1, 1);
                         temp_r0_10 = func_08008948(arg0);
-                        call909(temp_r0_10, hold.p, P(P(temp_r0_10,0x8),0x10));
+                        call909(temp_r0_10, (i32)hold.p, P(P(temp_r0_10,0x8),0x10));
                     }
                 }
             } else if ((u16)(func_080088D4(arg0) & 8)) {

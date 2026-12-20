@@ -10,7 +10,7 @@ i32 func_0801C608(void *arg0,i32 arg1,i32 arg2,i32 arg3) {
  temp_r4=base+((arg1+0x2B*arg2)*4);
  x=arg1;y=arg2;
  if((u8)method_0800A78C__C9FieldPlot(temp_r4)!=0) {
- i32 k=func_080171A0(temp_r4);
+ i32 k=func_080171A0((void *)temp_r4);
  if(k==1) goto c1;
  if(k>1) {if(k==2) goto c2; if(k==3) goto c3;}
  goto done;

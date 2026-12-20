@@ -29,7 +29,7 @@ i32 func_080E2E54(void *arg0) {
         t0 = (u8 *)arg0 + v;
         if (func_08050AC0(t0) == 3) {
             *sp = 1;
-            func_08050BBC(t0, D_080FFF24, D_080FFF2C, D_080FFF34, 0, 0, 0);
+            func_08050BBC(t0, (i32)D_080FFF24, (i32)D_080FFF2C, (i32)D_080FFF34, 0, 0, 0);
         }
         break;
     case 1:

@@ -283,11 +283,11 @@ RetB func_0808F2C4(void *arg0, i32 arg1, i32 arg2) {
             recordD = &WORD(0x10);
             o_1 = MEM(arg0,0x7C);
             *(Triple *)recordD = *(Triple *)func_080CBF1C(o_1, func_080CD994(arg0, arg2, 0));
-            { u32 *d = &WORD(0x1C); TSCopy(d, MEM(arg0,0xFC)); }
+            { u32 *d = &WORD(0x1C); TSCopy(d, (void *)MEM(arg0,0xFC)); }
             pageSlot = arg0 + 0x94;
             idx = func_080CD994(arg0, arg2, MEM(*pageSlot,0xBC));
             { u32 *d = &WORD(0x20); TSCopy(d, func_0800B580(MEM(arg0,0x104), idx)); }
-            if ((func_0800DC14(MEM(arg0,0xFC)) << 0x18) != 0) {
+            if ((func_0800DC14((void *)MEM(arg0,0xFC)) << 0x18) != 0) {
                 func_0808EBC0(arg0, arg2, MEM(*pageSlot,0xBC));
             } else if ((func_080CD9D4(arg0, func_0800DBF0(&WORD(0x1C))) << 0x18) != 0) {
                 func_08050B54(arg0 + 0x80, D_08118CF0, 0, 0);
@@ -317,7 +317,7 @@ RetB func_0808F2C4(void *arg0, i32 arg1, i32 arg2) {
                             func_080CB8C4(MEM(arg0,0x78));
                         } else {
                             func_0800DC3C(func_0800B580(MEM(arg0,0x104), idx), n_1);
-                            func_0800DC6C(MEM(arg0,0xFC), n_1);
+                            func_0800DC6C((void *)MEM(arg0,0xFC), n_1);
                             o_3 = MEM(arg0,0x78);
                             func_080CB1EC(o_3, func_0800DC28(MEM(arg0,0xFC)));
                             o_4 = MEM(arg0,0x7C);
@@ -325,7 +325,7 @@ RetB func_0808F2C4(void *arg0, i32 arg1, i32 arg2) {
                             func_080CC558(o_4, k_2, func_0800DC28(func_0800B580(MEM(arg0,0x104), idx)));
                         }
                     } else {
-                        TSCopy(MEM(arg0,0xFC), &WORD(0x20));
+                        TSCopy((void *)MEM(arg0,0xFC), &WORD(0x20));
                         TSCopy(func_0800B580(MEM(arg0,0x104), idx), &WORD(0x1C));
                         o_5 = MEM(arg0,0x78);
                         func_080CB5E4(o_5, WORD(0x14), WORD(0x18), func_080CA524(&WORD(0x10)));

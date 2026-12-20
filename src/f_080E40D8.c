@@ -251,7 +251,7 @@ void func_080E40D8(void *arg0, i32 arg1) {
     func_0800718C(var_r4_15, 2);
     temp_r0_14 = M2C_FIELD(arg0, i32 *, 0x718);
     if (temp_r0_14 != 0) {
-        func_08050A98(temp_r0_14, 3);
+        func_08050A98((i32)temp_r0_14, 3);
     }
     func_080086C4(arg0, arg1);
 }

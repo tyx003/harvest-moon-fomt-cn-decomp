@@ -39,9 +39,9 @@ void func_0802C5F4(void *arg0) {
     }
     sel = *(end - 1);
 found:
-    func_08008B74(sel, 0xBC);
+    func_08008B74((i32)sel, 0xBC);
     p = *(u8 **)((u8 *)arg0 + 0x38);
-    v = func_0800E530(p, func_0800DBF0(p + 0x5C));
+    v = func_0800E530(p, func_0800DBF0((i32)p + 0x5C));
     if (func_0800DB10(&v) == 0x4D) {
         u32 *t = *(u32 *)((u8 *)arg0 + 0x14);
         func_080D30D0(arg0, -2, func_080258A4(arg0), *(u32 *)((u8 *)t + 0x64));

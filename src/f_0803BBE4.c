@@ -31,7 +31,7 @@ void func_0803BBE4(void *arg0, i32 arg1) {
     if (temp_r4 != NULL) {
         func_080098B4(temp_r4 + 0x44, 2);
         func_080098B4(temp_r4 + 0x2C, 2);
-        func_080098E4(temp_r4 + 0x10, 2);
+        func_080098E4((i32)temp_r4 + 0x10, 2);
         func_08000608(temp_r4);
     }
     if (1 & arg1) {

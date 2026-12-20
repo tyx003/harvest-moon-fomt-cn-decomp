@@ -39,7 +39,7 @@ void func_08092220(u8 *inventory, u32 slotCount) {
             }
             if ((u8)func_0800F0FC(&scratch.record))
                 slotIconId = 352;
-            func_080CBF38(*(void **)(inventory + 124), i, D_083ED9FC, slotIconId, 1);
+            func_080CBF38(*(void **)(inventory + 124), i, (i32)D_083ED9FC, slotIconId, 1);
         }
     }
     if (!(u8)func_0800F170(*(void **)(inventory + 256))) {
@@ -50,20 +50,20 @@ void func_08092220(u8 *inventory, u32 slotCount) {
             func_0800F274(&scratch.record, *(void **)(inventory + 256));
             if ((u8)func_0800F0FC(&scratch.record))
                 iconId = 352;
-            func_080CC668(*(void **)(inventory + 124), D_083ED9FC, iconId, 1);
+            func_080CC668(*(void **)(inventory + 124), (i32)D_083ED9FC, iconId, 1);
             break;
         case 1:
             iconId = icon(&scratch.heldArticle, func_0800F238(*(void **)(inventory + 256)));
             func_0800F274(&scratch.record, *(void **)(inventory + 256));
             if ((u8)func_0800F0FC(&scratch.record))
                 iconId = 352;
-            func_080CC668(*(void **)(inventory + 124), D_083ED9FC, iconId, 1);
+            func_080CC668(*(void **)(inventory + 124), (i32)D_083ED9FC, iconId, 1);
             break;
         case 2:
             if (func_0809B56C(*(u8 **)(inventory + 8) + 7280) == 0)
-                func_080CC668(*(void **)(inventory + 124), (u8*)0x08311B84, 986, 1);
+                func_080CC668(*(void **)(inventory + 124), (i32)(u8*)0x08311B84, 986, 1);
             else
-                func_080CC668(*(void **)(inventory + 124), (u8*)0x08311B84, 884, 1);
+                func_080CC668(*(void **)(inventory + 124), (i32)(u8*)0x08311B84, 884, 1);
             break;
         case 3: {
             void *chicken;
@@ -72,14 +72,14 @@ void func_08092220(u8 *inventory, u32 slotCount) {
             chicken = func_0800C874(*(u8 **)(inventory + 8) + 1040, chickenIndex);
             if (chicken) {
                 if (func_0809B6E4(chicken) == 0)
-                    func_080CC668(*(void **)(inventory + 124), (u8*)0x08311B84, 1853, 1);
+                    func_080CC668(*(void **)(inventory + 124), (i32)(u8*)0x08311B84, 1853, 1);
                 else
-                    func_080CC668(*(void **)(inventory + 124), (u8*)0x08311B84, 1844, 1);
+                    func_080CC668(*(void **)(inventory + 124), (i32)(u8*)0x08311B84, 1844, 1);
             }
             break;
         }
         case 4:
-            func_080CC668(*(void **)(inventory + 124), D_083ED9FC, 53, 1);
+            func_080CC668(*(void **)(inventory + 124), (i32)D_083ED9FC, 53, 1);
             break;
         case 5:
             break;

@@ -387,7 +387,7 @@ i32 func_08086580(u8 *o) {
  if(a) {
  Text1(o);
  { u8 *q;
- func_08050BBC(q,o+0x3AB4,(q=o+0x348,D_080FF820),D_080FF828,0,0,0);
+ func_08050BBC(q,(i32)o+0x3AB4,(i32)(q=o+0x348,D_080FF820),(i32)D_080FF828,0,0,0);
  func_08050BDC(q,0xB4); }
  STATE=10;
  } else if(o[0x6A3]) {

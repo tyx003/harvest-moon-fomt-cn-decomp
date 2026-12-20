@@ -77,7 +77,7 @@ u8 *func_08011630(u8 *arg0, i32 arg1, i32 arg2, i32 *arg3) {
     D_0809A5C4(arg0 + 0x1AA8);
 
     D_0800E334(arg0 + 0x1BD8, D_080F05D8, (loc_b.a=0,loc_b.b=0,(u8*)&loc_b));
-    D_0809B40C(arg0 + 0x1C70, D_080F05D8);
+    D_0809B40C(arg0 + 0x1C70, (i32)D_080F05D8);
     D_0800FF6C(arg0 + 0x1CA0);
     temp_r1_2 = arg0 + 0x1CCC;
     {u32 id=0x234;i16 zero;((AnimDesc0809*)temp_r1_2)->f0=id;zero=0;((AnimDesc0809*)temp_r1_2)->f1=zero;((AnimDesc0809*)temp_r1_2)->f2=zero;((AnimDesc0809*)temp_r1_2)->f3=zero;((AnimDesc0809*)temp_r1_2)->f4=zero;}

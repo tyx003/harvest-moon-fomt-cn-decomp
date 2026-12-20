@@ -19,7 +19,7 @@ u8 func_0809BEEC(void *arg0, i32 arg1)
     u8 result = 0;
 
     if (((u8 *)arg0)[idx] != 0 && (idx == 5 || idx == 2))
-        result = func_0809BE18(arg0, idx);
+        result = func_0809BE18((i32)arg0, idx);
     return result;
 }
 

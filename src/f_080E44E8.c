@@ -25,7 +25,7 @@ void func_080E44E8(void *self, i32 flags) {
     void **owned2;
     void **owned1;
 
-    func_080E46CC(self + 0x5B0, 2);
+    func_080E46CC((i32)self + 0x5B0, 2);
     func_080098B4(self + 0x594, 2);
     func_080098B4(self + 0x588, 2);
     func_08000608(*(i32 *)((u8 *)self + 0x554));

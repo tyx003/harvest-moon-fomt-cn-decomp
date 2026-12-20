@@ -10,7 +10,7 @@ static inline i32 finish(u8*p,u8 v){*p=v;return D_0800DF34(p);}
 i32 func_0801DB18(void *arg) {
 u8 *p=arg;
 u8 data[5];
-i32 n=sub_0800C090(*(i32 *)(p+0x1038)+0x1f4);
+i32 n=sub_0800C090((void *)*(i32 *)(p+0x1038)+0x1f4);
 sub_080A6330(*(void**)(p+4));
 sub_0800BBB8((i32*)data,n);
 func_0801D8EC(p);

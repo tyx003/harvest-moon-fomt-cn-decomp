@@ -27,6 +27,6 @@ void func_080E2ED4(i32 arg0) {
     i32 temp_r4;
 
     temp_r4 = arg0 + 0x1C8;
-    func_08050B54(temp_r4, D_080FFF3C, 0, 0);
+    func_08050B54(temp_r4, (i32)D_080FFF3C, 0, 0);
     func_08050BDC(temp_r4, 0x38);
 }

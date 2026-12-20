@@ -60,7 +60,7 @@ seSlot=(u8**)(scene+1084);
 {i32 busyBits; {i32 v=*(i32*)*seSlot; busyBits=-v; busyBits|=v;} if(busyBits<0){u8 *sound;windowSlot=(void**)(scene+1048);sound=scene+1404;do{
 func_080087D0(scene);
 window=*windowSlot;input=func_080088E4(scene);sprites=func_08008928(scene);display=func_08008920(scene);taskQueue=func_08008948(scene);events=func_08008954(scene);
-func_08050AC8(window,input,sprites,display,taskQueue,events,sound);func_080BD974(scene);
+func_08050AC8(window,(i32)input,(i32)sprites,(i32)display,(i32)taskQueue,(i32)events,(i32)sound);func_080BD974(scene);
 {i32 v=**(i32**)(scene+1084); busyBits=-v; busyBits|=v;}}while(busyBits<0);}}
 frame.owner[0]=0;frame.owner[1]=owner;owner2[1]=0;*owner=0;*out=0;
 if(frame.owner[0]){u8 *q;q=frame.owner[0];((void(*)(void*,int))(*(void***)q)[2])(q,3);}

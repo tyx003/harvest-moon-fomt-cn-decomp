@@ -11,7 +11,7 @@ struct S94 { u8 pad[0x84]; i8 a; u8 b; i8 c; i8 d; u8 e; u8 g; u8 f:2; };
 void *func_08033814(void *arg0) {
     i32 seq;
     struct S94 *p;
-    p = (struct S94 *)func_080347A8(func_080005D4(0xD4), arg0);
+    p = (struct S94 *)func_080347A8((void *)func_080005D4(0xD4), arg0);
     seq = -1;
     switch (*((u8 *)arg0 + 0x40)) {
     case 2:

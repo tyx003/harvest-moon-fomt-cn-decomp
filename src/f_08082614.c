@@ -36,9 +36,9 @@ void func_08082614(void *self, i32 itemId, u32 price) {
     i32 haveMaterial;
 
     haveMaterial = 0;
-    if (func_0800F6F4(*(void **)((i8 *)self + 8) + 0x1C38, itemId) == -1) {
-        if (((func_0800F170(*(void **)((i8 *)self + 8) + 0x1C2C) << 0x18) == 0) && (func_0800F1E4(*(void **)((i8 *)self + 8) + 0x1C2C) == 1)) {
-            article = func_0800F238(*(void **)((i8 *)self + 8) + 0x1C2C);
+    if (func_0800F6F4((i32)*(void **)((i8 *)self + 8) + 0x1C38, itemId) == -1) {
+        if (((func_0800F170(*(void **)((i8 *)self + 8) + 0x1C2C) << 0x18) == 0) && (func_0800F1E4((i32)*(void **)((i8 *)self + 8) + 0x1C2C) == 1)) {
+            article = func_0800F238((i32)*(void **)((i8 *)self + 8) + 0x1C2C);
             result = func_0800DF34(&article);
             flag = 0;
             if (result == itemId) {

@@ -40,7 +40,7 @@ void func_08087E58(u8 *inventory, u32 slotCount) {
             }
             if ((u8)func_0800F0FC(&scratch.record))
                 slotIconId = 352;
-            func_080CAB14(*(void **)(inventory + 120), i, D_083ED9FC, slotIconId, 1);
+            func_080CAB14(*(void **)(inventory + 120), i, (i32)D_083ED9FC, slotIconId, 1);
         }
     }
     if (!(u8)func_0800F170(*(void **)(inventory + 252))) {

@@ -40,7 +40,7 @@ case 0xFF24:
 source=func_08009AFC(*(u8 **)(context+4)+20);
 copy31(name,source);*out=1;func_080D32E0(out+4,name);break;
 case 0xFF25:case 0xFF26:case 0xFF27:case 0xFF28:
-{u8 found;found=1;func_080D32E0(name,(textId*24+(u32)context)-0x17EB70);*out=found;}func_080D32E0(out+4,name);break;
+{u8 found;found=1;func_080D32E0(name,(void *)(textId*24+(u32)context)-0x17EB70);*out=found;}func_080D32E0(out+4,(void *)name);break;
 case 0xFF2B:source=(char *)(*(u8 **)(context+4)+0x21E0);copy31(name,source);*out=1;func_080D32E0(out+4,name);break;
 case 0xFF2C:source=(char *)(*(u8 **)(context+4)+0x21F0);copy31(name,source);*out=1;func_080D32E0(out+4,name);break;
 case 0xFF2D:source=(char *)(*(u8 **)(context+4)+0x2200);copy31(name,source);*out=1;func_080D32E0(out+4,name);break;

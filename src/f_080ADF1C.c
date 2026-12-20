@@ -58,7 +58,7 @@ seSlot=(u8**)(scene+1084);
 word = *(i32*)*seSlot; sign = -word; sign |= word; if(sign<0){u8 *sound;windowSlot=(void**)(scene+1048);sound=scene+2064;do{
 func_080087D0(scene);
 window=*windowSlot;input=func_080088E4(scene);sprites=func_08008928(scene);display=func_08008920(scene);taskQueue=func_08008948(scene);events=func_08008954(scene);
-func_08050AC8(window,input,sprites,display,taskQueue,events,sound);func_080AF24C(scene);
+func_08050AC8(window,(i32)input,(i32)sprites,(i32)display,(i32)taskQueue,(i32)events,(i32)sound);func_080AF24C(scene);
 word = *(i32*)*(u8**)(scene+1084); sign = -word; sign |= word;}while(sign<0);}
 frame.owner[0]=0;frame.owner[1]=owner;owner2[1]=0;*owner=0;*out=0;
 if(frame.owner[0]){u8 *q;q=frame.owner[0];((void(*)(void*,int))(*(void***)q)[2])(q,3);}

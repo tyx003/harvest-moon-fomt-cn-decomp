@@ -12,7 +12,7 @@ i32 func_0801DBE8(void *arg, i32 arg1) {
  u8 *p = arg;
  u8 data[6];
  u8 *val;
- i32 n = sub_0800C090(*(i32 *)(p + 0x1038) + 0x1F4);
+ i32 n = sub_0800C090((void *)*(i32 *)(p + 0x1038) + 0x1F4);
  sub_080A638C(*(void **)(p + 4));
  val = data + 4;
  __7ArticleUi(val, arg1);

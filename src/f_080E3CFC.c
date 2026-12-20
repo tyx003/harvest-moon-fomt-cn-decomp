@@ -54,7 +54,7 @@ void func_080E3CFC(void *obj, i32 flags) {
     void *temp_r0_6;
     void *temp_r0_7;
 
-    func_080E3FF8(obj + 0x888, 2);
+    func_080E3FF8((i32)obj + 0x888, 2);
     func_080098B4(obj + 0x82C, 2);
     func_080098B4(obj + 0x820, 2);
     func_08000608(M2C_FIELD(obj, i32 *, 0x7E8));

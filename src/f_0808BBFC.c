@@ -125,15 +125,15 @@ void func_0808BBFC(void *arg0) {
     temp_r5 = func_08008918(arg0);
     temp_r2 = func_08008948(arg0);
     
-    replaceC((void **)((u8 *)arg0 + 0x78), func_080CA7D4(temp_r6, temp_r5, temp_r2, temp_r8, 0x080FFA34, (FlagC){1}));
-    func_080CA8A0(FW(arg0,0x78));
+    replaceC((void **)((u8 *)arg0 + 0x78), func_080CA7D4(temp_r6, temp_r5, (i32)temp_r2, temp_r8, 0x080FFA34, (FlagC){1}));
+    func_080CA8A0((void *)FW(arg0,0x78));
     func_0808B810(arg0, temp_r8);
     temp_r5_2 = func_080005D4(0x32C);
     temp_r4 = func_08008918(arg0);
     temp_r2_2 = func_08008948(arg0);
     
-    replaceC((void **)((u8 *)arg0 + 0x7C), func_080CB96C(temp_r5_2, temp_r4, temp_r2_2, temp_r8, 0x080FFA3C, (FlagC){1}));
-    func_080CBB20(FW(arg0,0x7C));
+    replaceC((void **)((u8 *)arg0 + 0x7C), func_080CB96C(temp_r5_2, temp_r4, (i32)temp_r2_2, temp_r8, 0x080FFA3C, (FlagC){1}));
+    func_080CBB20((void *)FW(arg0,0x7C));
     func_0808B8E0(arg0, temp_r8);
     replacePanelC((void**)((u8*)arg0+0x8C),func_080CD1C0(func_080005D4(0x8C), arg0, 1),0x1C,0x24);
     replacePanelC((void**)((u8*)arg0+0x90),func_080CE410(func_080005D4(0x88), arg0),0x74,0x4);

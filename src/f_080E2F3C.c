@@ -29,6 +29,6 @@ void func_080E2F3C(void *arg0) {
     M2C_FIELD(arg0, i32 *, 0x3D8) = 0;
     M2C_FIELD(arg0, i32 *, 0x3DC) = 0;
     temp_r4 = arg0 + 0x1C8;
-    func_08050B18(temp_r4, D_080FFF8C);
+    func_08050B18(temp_r4, (i32)D_080FFF8C);
     func_08050BDC(temp_r4, 0x3A);
 }

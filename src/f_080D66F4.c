@@ -22,8 +22,8 @@ typedef i32 M2C_UNK32;
 M2C_UNK func_080D66D4(i32);                          /* extern */
 
 void func_080D66F4(void *arg0) {
-    func_080D66D4(arg0 + 0x20);
-    func_080D66D4(arg0 + 4);
+    func_080D66D4((i32)arg0 + 0x20);
+    func_080D66D4((i32)arg0 + 4);
     M2C_FIELD(arg0, i8 *, 0) = 0;
     M2C_FIELD(arg0, i8 *, 1) = 1;
 }

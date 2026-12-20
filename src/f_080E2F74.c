@@ -35,7 +35,7 @@ i32 func_080E2F74(void *arg0) {
     case 0:                                         /* switch 1 */
         if (M2C_FIELD(arg0, i32 *, 0x1D4) == 3) {
             M2C_FIELD(arg0, i32 *, 0x3DC) = 1;
-            func_08050B98(arg0 + 0x1C8, D_080FFF2C, D_080FFF34, 0, 0, 0, 0, 0);
+            func_08050B98(arg0 + 0x1C8, (i32)D_080FFF2C, (i32)D_080FFF34, 0, 0, 0, 0, 0);
         }
         break;
     case 1:                                         /* switch 1 */

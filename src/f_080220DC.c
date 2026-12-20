@@ -11,7 +11,7 @@ i32 func_0809B648(void *);
 struct S235 {u8 pad[0x84]; i8 a;u8 b;i8 c,d;u8 e,g;u8 f:2;};
 void *func_080220DC(u8 *a) {
 struct S235 *p; void *result;
-p=func_0802203C(func_080005D4(0x8C),a,func_0809B648(*(void **)(a+0x34)));
+p=func_0802203C((void *)func_080005D4(0x8C),a,func_0809B648(*(void **)(a+0x34)));
 result=p;
 if(a[0x3c]==4) {
 i32 two=2;

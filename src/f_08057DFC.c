@@ -290,8 +290,8 @@ do {
     W(temp_r0_21,0x10) = 0;
     W(temp_r0_21,0x14) = 0;
     W(temp_r0_21,0x18) = 0;
-    if ((func_08057CDC(P(arg0,0x8) + 0x2C1C) << 0x18) != 0) {
-        func_08057C20(P(arg0,0x8) + 0x2C1C, 0, 1);
+    if ((func_08057CDC((i32)P(arg0,0x8) + 0x2C1C) << 0x18) != 0) {
+        func_08057C20((i32)P(arg0,0x8) + 0x2C1C, 0, 1);
     }
     B(arg0,0x1108) = (u8) sp18;
     temp_r1_2 = P(arg0,0x8);

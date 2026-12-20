@@ -20,7 +20,7 @@ M2C_UNK func_080B0378(void *);                       /* extern */
 M2C_UNK func_080B03B4(void *);                       /* extern */
 
 void func_080B35DC(void *arg0) {
-    func_08008B74(arg0 + 0x818, 0xB8);
+    func_08008B74((i32)arg0 + 0x818, 0xB8);
     if (M2C_FIELD(arg0, i32 *, 0x83C) == 0) {
         M2C_FIELD(arg0, i32 *, 0x83C) = 1;
         func_080B0378(arg0);

@@ -48,10 +48,10 @@ func_0806E884(obj,24,ic->x,ic->y,ic->w,ic->h,ic->images[season]);}
 func_0806E884(obj,24,ic->x,ic->y,ic->w,ic->h,ic->images[season]);}
 index=func_0800BF5C(*(u8**)(obj+8)+500);
 {const u8 *pa=(void*)(season?0x082B2D9C:0x082AFAF0);const u8 *d=pa+4;func_08008E6C(d+((*(u16*)pa*index)<<5),(void*)(MEM_VRAM + 0x2C0),*(u16*)pa<<5);}
-func_0806FD14(obj,20,24,3,2,2,D_080FB74C[index]);
+func_0806FD14((i32)obj,20,24,3,2,2,D_080FB74C[index]);
 index=func_0800BF54(*(u8**)(obj+8)+500);
 {const u8 *pb=(void*)(season?0x082B2FB0:0x082AFD04);const u8 *d=pb+4;func_08008E6C(d+((*(u16*)pb*index)<<5),(void*)(MEM_VRAM + 0x340),*(u16*)pb<<5);}
-func_0806FD14(obj,20,17,3,1,2,({const u8 *tb=D_080FB74E+1; u32 ix=index+(season*2+season); tb[ix];}));
+func_0806FD14((i32)obj,20,17,3,1,2,({const u8 *tb=D_080FB74E+1; u32 ix=index+(season*2+season); tb[ix];}));
 p=(void*)(season?0x082B31AC:0x082AFF00);
 {i32 ix3=func_0800BF4C(*(u8**)(obj+8)+500);
 {const u8 *d=p+4;func_08008E6C(d+((ix3* *(u16*)p)<<5),(void*)MEM_VRAM,*(u16*)p<<5);}}

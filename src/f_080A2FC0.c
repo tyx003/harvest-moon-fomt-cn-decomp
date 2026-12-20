@@ -26,7 +26,7 @@ void func_080A2FC0(i32 obj, i32 x, i32 style, i32 value, i32 places, i32 suffix)
         }
         digit = func_080D0680(value, power);
         if (digit != 0 || started != 0) {
-            func_080A3050(obj, x, style, digit, suffix);
+            func_080A3050((void *)obj, x, style, digit, suffix);
             started = 1;
         }
         x += 16;

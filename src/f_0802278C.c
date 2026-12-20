@@ -35,9 +35,9 @@ void func_0802278C(void *arg0)
     func_0809AD14(*(i32 *)((u8 *)arg0 + 0x34), 0xA);
     func_0809B070(*(void **)((u8 *)arg0 + 0x34));
     func_08032118(arg0, 2, 0);
-    res = func_0809B6E4(*(void **)((u8 *)arg0 + 0x34));
+    res = func_0809B6E4((i32)*(void **)((u8 *)arg0 + 0x34));
     var = 0xA5;
     if (res == 1)
         var = 0xA6;
-    func_0801FE58(arg0, var);
+    func_0801FE58((i32)arg0, var);
 }

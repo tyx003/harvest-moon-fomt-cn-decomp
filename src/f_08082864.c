@@ -59,7 +59,7 @@ static inline void remove82(MenuList *m0,u32 index) {
 #define STATE82 W82(o,0x6A4)
 #define ID82 W82(o,0x10)
 #define ITEM82 W82(o,0x2A8+4*ID82)
-#define MSG82(a) func_080CA3B0(o,MSG82_##a)
+#define MSG82(a) func_080CA3B0((i32)o,(i32)MSG82_##a)
 #define MSG82_11C D_080FE9E4
 #define MSG82_158 D_080FEA18
 #define MSG82_184 D_080FEA34
@@ -171,7 +171,7 @@ i32 func_08082864(u8 *o) {
  case 5:
  if(W82(o,0x350)==3) {
  u8 *p2=o+0x348;
- func_08050B98(p2,D_080FEB48,D_080FEB58,0,0,0,0,0);
+ func_08050B98(p2,(i32)D_080FEB48,(i32)D_080FEB58,0,0,0,0,0);
  func_08050BE8(p2);STATE82=6;
  }break;
  case 6: {
