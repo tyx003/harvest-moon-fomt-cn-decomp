@@ -1,4 +1,7 @@
 #include "prelude.h"
+/* ABI: func_080088D4's C definition returns u16, but the original callers used
+   implicit int ABI without truncating r0; keep i32 to preserve codegen. */
+i32 func_080088D4(void *);
 void func_08009380(void *, i16, i32, i32);
 void * func_08050B7C(void *);
 void func_08009354(void *, i16, i32, i32);

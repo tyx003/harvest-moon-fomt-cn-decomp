@@ -1,4 +1,7 @@
 #include "prelude.h"
+/* ABI: func_080CB300's C definition declares (u8 *, i32, u16), but these ROM
+   callers pass a data pointer in r1 and an extra ignored int in r3. */
+void func_080CB300(void *, void *, u16, i32);
 void func_080CAB14(void *, i32, i32, u16, u32);
 #undef EC
 i32 func_0800F170();

@@ -1,4 +1,7 @@
 #include "prelude.h"
+/* ABI: the C definition takes (void), but this ROM caller passes an ignored
+   scene pointer in r0. */
+void func_080BC8F0(void *);
 void func_08009380(void *, i16, i32, i32);
 void func_08009354(void *, i16, i32, i32);
 void func_08008B74(void *, u16);
