@@ -9,7 +9,7 @@ typedef struct { u32 f0 : 10; u32 f1 : 6; u32 f2 : 10; u32 f3 : 6; u32 f4 : 10; 
 void func_0801E6A0(void*);
 void *sub_080D3960(void*,i32,void*);
 void sub_080D3964(void*,void*,i32,void*);
-void memcpy(void*,void*,i32);
+void memcpy_(void*,void*,i32) asm("memcpy");
 void *GetMapHeader(i32);
 u8 sub_080AC0A0(void*,void*);
 void func_080A5114(void*,void*,i32,i32,i32);
@@ -33,7 +33,7 @@ static inline void InitTile(SlotTile *out,u8 *object) {
  p->value=value; p->zero=zero; p->x=x; p->y=y;
 }
 static inline void SetTile(SlotTile *p,i32 value,u16 x,u16 y) { p->value=value; p->zero=0; p->x=x; p->y=y; }
-static inline void Ser(SlotSerialized *out,AnimDesc0809 *rec,u8 flag) { memcpy(out,rec,6); out->flag=flag; }
+static inline void Ser(SlotSerialized *out,AnimDesc0809 *rec,u8 flag) { memcpy_(out,rec,6); out->flag=flag; }
 static inline void MakeRecord(AnimDesc0809 *rec,u32 id,i16 x,i16 y) {
  u32 v;
  v=id; rec->f0=v; v=(u16)x; v&=63; rec->f1=v; v=(u16)x>>6; rec->f2=v; v=(u16)y; v&=63; rec->f3=v; v=(u16)y>>6; rec->f4=v;
@@ -44,7 +44,7 @@ static inline void MakeRecordD(AnimDesc0809 *rec,u32 id,i16 x,i16 y) {
 }
 static inline void MakeRecordP(AnimDesc0809 *rec,u32 id,SlotPoint *pt) { MakeRecord(rec,id,pt->x,pt->y); }
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
-static inline void Ser0(SlotSerialized *out,AnimDesc0809 *rec) { u8 f; f=HZ(rec); memcpy(out,rec,6); out->flag=f; }
+static inline void Ser0(SlotSerialized *out,AnimDesc0809 *rec) { u8 f; f=HZ(rec); memcpy_(out,rec,6); out->flag=f; }
 void func_0801DE18(u8 *object) {
  union { SlotTile tile; AnimDesc0809 desc; SlotSerialized serial; u32 words[3]; u8 pad[20]; struct { u8 o[8]; AnimDesc0809 rec; } s; struct { u8 o[12]; AnimDesc0809 rec; } s0; } tmp;
  SlotRect pos1,pos2,pos3;

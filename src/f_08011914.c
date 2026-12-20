@@ -8,7 +8,7 @@ i32 D_0800D3B0(void *object, u32 index);
 i32 D_0800D3D8(void *object, u32 index);
 i32 D_0809AF4C(void *object);
 u8 *D_0809AC2C(void *object);
-void memcpy(void *dst, const void *src, u32 n);
+void memcpy_(void *dst, const void *src, u32 n) asm("memcpy");
 
 static inline u8 *append(u8 *dst, const u8 *src)
 {
@@ -19,7 +19,7 @@ static inline u8 *append(u8 *dst, const u8 *src)
     if (remaining != 0) {
         n = func_080D3330(src);
         if (n > remaining) n = remaining;
-        memcpy(end, src, n);
+        memcpy_(end, src, n);
         end[n] = 0;
     }
     return dst;
@@ -33,12 +33,12 @@ static inline u8 *appendC(const u8 *sc, u8 *dst, i32 z)
     if (remaining != 0) {
         do{n = func_080D3330(sc);}while(0);
         if (n > remaining) n = remaining;
-        do{memcpy(end, sc, n);}while(0);
+        do{memcpy_(end, sc, n);}while(0);
         end[n] = z;
     }
     return dst;
 }
-static inline u8 *append2(u8 *dst, const u8 *s1, const u8 *s2){u32 len,n,rem; u8 *end; len=func_080D3330(dst); end=dst+len; rem=899-len; if(rem!=0){n=func_080D3330(s1); if(n>rem)n=rem; memcpy(end,s2,n); end[n]=0;} return dst;}
+static inline u8 *append2(u8 *dst, const u8 *s1, const u8 *s2){u32 len,n,rem; u8 *end; len=func_080D3330(dst); end=dst+len; rem=899-len; if(rem!=0){n=func_080D3330(s1); if(n>rem)n=rem; memcpy_(end,s2,n); end[n]=0;} return dst;}
 void func_08011914(u8 *arg0, i32 arg1, u8 *dst)
 {
     u8 a[4], b[4];
@@ -46,8 +46,8 @@ void func_08011914(u8 *arg0, i32 arg1, u8 *dst)
     u32 count, cap, i, cap2, i2, i3;
     u8 **slot;
 
-    memcpy(a, D_080F06A0, 3);
-    memcpy(b, D_080F06A4, 2);
+    memcpy_(a, D_080F06A0, 3);
+    memcpy_(b, D_080F06A4, 2);
     first = 1;
     count = 0;
     cap = GetCapacity__C4Coop(*(u8 **)(arg0 + 0x8C) + 0x410);

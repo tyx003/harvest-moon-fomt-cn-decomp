@@ -2,7 +2,7 @@
 #undef EC
 
 u32 func_080D3330(void*);
-void memcpy(void*,void*,u32);
+void memcpy_(void*,void*,u32) asm("memcpy");
 void func_0809DD0C(void*);
 typedef struct {u8 pad[20];u8 kind:4;u8 mode:3;u8 flag:1;u8 extra:1;u8 rest:7;} LocalStatus;
 u32 func_0809E5A8(void *p);

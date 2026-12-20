@@ -3,7 +3,7 @@
 extern u8 D_080F06A0[], D_080F06A4[], D_080F06AC[], D_080EFEB0[], D_080F06D0[],
     D_080EFF28[], D_080F06E8[], D_080F0700[], D_080EFF0C[];
 extern u32 func_080D3330(const void *);
-extern void *memcpy(void *, const void *, u32);
+extern void *memcpy_(void *, const void *, u32) asm("memcpy");
 extern void func_080D32E0(void *, void *);
 extern void func_08000608(void *);
 extern u8 *func_08009AFC(void *);
@@ -24,7 +24,7 @@ static inline TextBuffer14 *append14(TextBuffer14 *buf, const u8 *src) {
     if (remaining) {
         n = func_080D3330(src);
         if (n > remaining) n = remaining;
-        memcpy(end, src, n);
+        memcpy_(end, src, n);
         end[n] = 0;
     }
     return buf;
@@ -41,7 +41,7 @@ static inline TextBuffer14 *appendDynamic(TextBuffer14 *buf, const u8 *src) {
     if (remaining) {
         n = func_080D3330(s);
         if (n > remaining) n = remaining;
-        memcpy(end, src, n);
+        memcpy_(end, src, n);
         s = end;
         s[n] = 0;
     }
@@ -53,7 +53,7 @@ static inline void show14(i32 flags, void *display, void *text) {
 }
 
 static inline void copy14(const void *src, void *dst, u32 n) {
-    memcpy(dst, src, n);
+    memcpy_(dst, src, n);
 }
 
 void func_08015150(u8 *arg) {
