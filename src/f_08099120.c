@@ -129,7 +129,7 @@ void func_08099120(u8 *ui)
   vtable = *((void ***) (ui + 248));
   lookup = ((UiAssetLookup (*)(void *, u32)) vtable[3])(ui + 248, 1);
   {
-    /* UB: the 32-bit shift by 32 is intentional ROM-matching UB. */
+    /* ABI: ROM parity keeps this 32-bit shift by 32; the resulting UB is intentional. */
     u32 loff = ((u32)vtable >> 32) + 204;
     u16 entry = ((UiAssetLookup *)((u8 *)&food + loff))->p[0];
     assetsCopy = ((UiAssetRow (*)(void *, u32)) vtable[4])(ui + 248, entry);

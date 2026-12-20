@@ -40,7 +40,13 @@ python build.py check      # 校验 Python、工具链输入与 ROM
 python build.py compare    # 全量构建并比对；期望输出: hmcn.gba: OK
 python build.py clean      # 清理构建产物
 python build.py warnings   # 只读扫描编译 warning，输出 build/warnings.json
+python build.py warnings --check  # CI 用：对未登记的 warning 返回非零
 ```
+
+`warnings` 的完整报告写入 `recon/fomt_cn/build/warnings.json`；`--check` 读取
+`recon/fomt_cn/warnings_allowlist.json`，只允许其中登记的 warning，新增问题会让
+命令返回非零。allowlist 项记录 target/file/line/warning_type/callee、原因，以及
+对应源码中的 `/* ABI: ... */` 注释。
 
 入口是 `recon/fomt_cn/build.py`，直接以参数数组调用工具，不经过 shell；
 agbcc/ARM 工具链二进制和 Python 脚本都不依赖 MSYS。当前固定的 agbcc

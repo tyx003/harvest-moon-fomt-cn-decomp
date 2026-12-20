@@ -15,7 +15,7 @@ template<class T> inline void _Construct(T* p, const T& x) { construct(p, x); }
 template<class T> inline void _Destroy(T* p) { destroy(p); }
 template<class It> inline void _Destroy(It f, It l) { destroy(f, l); }
 
-/* agbcc ignores always_inline; the diagnostic is benign. */
+/* ABI: agbcc ignores always_inline; this toolchain diagnostic is benign. */
 static inline __attribute__((always_inline)) unsigned int* fill_n(
     unsigned int* first, unsigned long n, const unsigned int& value)
 {

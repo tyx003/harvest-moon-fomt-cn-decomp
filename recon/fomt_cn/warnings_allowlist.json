@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "target": "src/f_0805FC58.cc",
+      "file": "include/vector.h",
+      "line": 21,
+      "warning_type": "`always_inline' attribute directive ignored",
+      "category": "not_prototype",
+      "callee": null,
+      "count": 1,
+      "reason": "agbcc ignores always_inline on this static inline helper; it is a toolchain limitation, not a prototype/ABI mismatch.",
+      "source_comment": "/* ABI: agbcc ignores always_inline; this toolchain diagnostic is benign. */"
+    },
+    {
+      "target": "src/f_08064320.cc",
+      "file": "include/vector.h",
+      "line": 21,
+      "warning_type": "`always_inline' attribute directive ignored",
+      "category": "not_prototype",
+      "callee": null,
+      "count": 1,
+      "reason": "agbcc ignores always_inline on this static inline helper; it is a toolchain limitation, not a prototype/ABI mismatch.",
+      "source_comment": "/* ABI: agbcc ignores always_inline; this toolchain diagnostic is benign. */"
+    },
+    {
+      "target": "src/f_0806617C.cc",
+      "file": "include/vector.h",
+      "line": 21,
+      "warning_type": "`always_inline' attribute directive ignored",
+      "category": "not_prototype",
+      "callee": null,
+      "count": 1,
+      "reason": "agbcc ignores always_inline on this static inline helper; it is a toolchain limitation, not a prototype/ABI mismatch.",
+      "source_comment": "/* ABI: agbcc ignores always_inline; this toolchain diagnostic is benign. */"
+    },
+    {
+      "target": "src/f_080681D4.cc",
+      "file": "include/vector.h",
+      "line": 21,
+      "warning_type": "`always_inline' attribute directive ignored",
+      "category": "not_prototype",
+      "callee": null,
+      "count": 1,
+      "reason": "agbcc ignores always_inline on this static inline helper; it is a toolchain limitation, not a prototype/ABI mismatch.",
+      "source_comment": "/* ABI: agbcc ignores always_inline; this toolchain diagnostic is benign. */"
+    },
+    {
+      "target": "src/f_0806EDC4.cc",
+      "file": "include/vector.h",
+      "line": 21,
+      "warning_type": "`always_inline' attribute directive ignored",
+      "category": "not_prototype",
+      "callee": null,
+      "count": 1,
+      "reason": "agbcc ignores always_inline on this static inline helper; it is a toolchain limitation, not a prototype/ABI mismatch.",
+      "source_comment": "/* ABI: agbcc ignores always_inline; this toolchain diagnostic is benign. */"
+    },
+    {
+      "target": "src/f_08071014.cc",
+      "file": "include/vector.h",
+      "line": 21,
+      "warning_type": "`always_inline' attribute directive ignored",
+      "category": "not_prototype",
+      "callee": null,
+      "count": 1,
+      "reason": "agbcc ignores always_inline on this static inline helper; it is a toolchain limitation, not a prototype/ABI mismatch.",
+      "source_comment": "/* ABI: agbcc ignores always_inline; this toolchain diagnostic is benign. */"
+    },
+    {
+      "target": "src/f_08075AD8.c",
+      "file": "src/f_08075AD8.c",
+      "line": 124,
+      "warning_type": "right shift count >= width of type",
+      "category": "not_prototype",
+      "callee": null,
+      "count": 2,
+      "reason": "Two 32-bit right shifts by >=32 are intentionally preserved for ROM codegen parity.",
+      "source_comment": "/* ABI: ROM parity keeps these 32-bit shifts by >=32; the resulting UB is intentional. */"
+    },
+    {
+      "target": "src/f_08099120.c",
+      "file": "src/f_08099120.c",
+      "line": 133,
+      "warning_type": "right shift count >= width of type",
+      "category": "not_prototype",
+      "callee": null,
+      "count": 1,
+      "reason": "A 32-bit right shift by 32 is intentionally preserved for ROM codegen parity.",
+      "source_comment": "/* ABI: ROM parity keeps this 32-bit shift by 32; the resulting UB is intentional. */"
+    }
+  ]
+}

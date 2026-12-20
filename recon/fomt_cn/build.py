@@ -8,6 +8,7 @@ Usage:
     python build.py clean           # remove build artifacts
     python build.py check           # verify interpreter, toolchains and ROM
     python build.py warnings        # scan compiler warnings into build/warnings.json
+    python build.py warnings --check  # fail on warnings not in warnings_allowlist.json
 
 Every compiler, header tree and support file that affects bytes is pinned under
 the repository's ``toolchain/`` directory and checked against SHA256SUMS before
@@ -35,6 +36,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 TOOLCHAIN = REPO / "toolchain"
 BUILD = ROOT / "build"
+WARNING_ALLOWLIST = ROOT / "warnings_allowlist.json"
 ROM = ROOT / "rom" / "HMCN_original.gba"
 ROM_SHA1 = "12671948b0aafa155237973fc709fc21348c07c7"
 ARM_LOCK = TOOLCHAIN / "arm-gnu.lock.json"
@@ -733,7 +735,103 @@ def _scan_warning_target(
     return index, warnings, errors, compile_proc.returncode
 
 
-def scan_warnings(targets: list[Target], jobs: int) -> int:
+def _warning_allowlist_key(entry: dict[str, object]) -> tuple[str, str, int, str, str]:
+    return (
+        str(entry["target"]),
+        str(entry["file"]),
+        int(entry["line"]),
+        str(entry["warning_type"]),
+        str(entry["callee"] or ""),
+    )
+
+
+def _display_path(path: Path) -> str:
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def _load_warning_allowlist() -> list[dict[str, object]]:
+    path = WARNING_ALLOWLIST
+    if not path.exists():
+        raise BuildError(f"missing warning allowlist: {_display_path(path)}")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise BuildError(f"cannot read {_display_path(path)}: {exc}") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
+        raise BuildError(f"{_display_path(path)} must contain an entries list")
+    entries: list[dict[str, object]] = []
+    required = (
+        "target",
+        "file",
+        "line",
+        "warning_type",
+        "callee",
+        "reason",
+        "source_comment",
+    )
+    for index, entry in enumerate(data["entries"]):
+        if not isinstance(entry, dict):
+            raise BuildError(f"{_display_path(path)} entry {index} is not an object")
+        missing = [key for key in required if key not in entry]
+        if missing:
+            raise BuildError(
+                f"{_display_path(path)} entry {index} missing: {', '.join(missing)}"
+            )
+        if not str(entry["reason"]).strip():
+            raise BuildError(f"{_display_path(path)} entry {index} has an empty reason")
+        if not str(entry["source_comment"]).startswith("/* ABI:"):
+            raise BuildError(
+                f"{_display_path(path)} entry {index} source_comment must start with /* ABI:"
+            )
+        entries.append(entry)
+    return entries
+
+
+def _check_warning_allowlist(warnings: list[dict[str, object]]) -> int:
+    entries = _load_warning_allowlist()
+    allowed: Counter[tuple[str, str, int, str, str]] = Counter()
+    for entry in entries:
+        count = int(entry.get("count", 1))
+        if count < 1:
+            raise BuildError("warning allowlist count must be positive")
+        allowed[_warning_allowlist_key(entry)] += count
+    current = Counter(_warning_allowlist_key(warning) for warning in warnings)
+    extra_counts = current - allowed
+    stale_counts = allowed - current
+    extra_rows: list[dict[str, object]] = []
+    if extra_counts:
+        for warning in warnings:
+            key = _warning_allowlist_key(warning)
+            if extra_counts.get(key, 0) > 0:
+                extra_rows.append(warning)
+                extra_counts[key] -= 1
+    if extra_rows:
+        print(
+            f"error: {len(extra_rows)} warning(s) not covered by "
+            f"{_display_path(WARNING_ALLOWLIST)}:",
+            file=sys.stderr,
+        )
+        for warning in extra_rows:
+            target = str(warning.get("target") or "")
+            callee = warning.get("callee")
+            suffix = f" in {callee}" if callee else ""
+            print(
+                f"  {target}:{warning['file']}:{warning['line']}: "
+                f"{warning['warning_type']}{suffix}",
+                file=sys.stderr,
+            )
+    if stale_counts:
+        print(f"note: {sum(stale_counts.values())} allowlisted warning(s) no longer occur")
+    if extra_rows:
+        return 1
+    print(f"Warning allowlist check: OK ({len(warnings)} current warnings allowed)")
+    return 0
+
+
+def scan_warnings(targets: list[Target], jobs: int, check: bool = False) -> int:
     source_targets = [t for t in targets if t.kind in ("c", "cpp")]
     print(f"Scanning {len(source_targets)} C/C++ targets for warnings...")
     warnings: list[dict[str, object]] = []
@@ -819,11 +917,13 @@ def scan_warnings(targets: list[Target], jobs: int) -> int:
         print(f"  {key}: {value}")
     print(f"Wrote {output_path.relative_to(ROOT)}")
 
+    failed = bool(failures)
     if failures:
         names = ", ".join(source_targets[index].repo_source for index in failures)
         print(f"error: warning scan compile failed for: {names}", file=sys.stderr)
-        return 1
-    return 0
+    if check and _check_warning_allowlist(warnings) != 0:
+        failed = True
+    return 1 if failed else 0
 
 
 def link(targets: list[Target]) -> None:
@@ -902,7 +1002,14 @@ def main() -> int:
     )
     parser.add_argument("-j", "--jobs", type=int, default=None)
     parser.add_argument("--force", action="store_true")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="with warnings: fail if a warning is not covered by warnings_allowlist.json",
+    )
     args = parser.parse_args()
+    if args.check and args.command != "warnings":
+        parser.error("--check is only supported with the warnings command")
 
     if args.command == "clean":
         clean()
@@ -918,7 +1025,7 @@ def main() -> int:
             raise BuildError("--jobs must be at least 1")
         targets = make_targets()
         if args.command == "warnings":
-            return scan_warnings(targets, jobs)
+            return scan_warnings(targets, jobs, check=args.check)
         build_objects(targets, jobs, args.force)
         link(targets)
         if args.command == "compare":
