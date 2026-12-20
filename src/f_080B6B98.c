@@ -1,5 +1,6 @@
 #include "prelude.h"
 #include "gbaio.h"
+void func_0804E5C8(u32 size, void *dest, u32 color);
 #undef EC
 
 typedef struct { i16 a; i32 b, c, d; } Elem;

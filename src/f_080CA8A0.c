@@ -1,5 +1,6 @@
 #include "prelude.h"
 #include "gbaio.h"
+void func_0804E5C8(u32 size, void *dest, u32 color);
 #undef EC
 
 void *func_08008F14(void *,i32,i32,i32);
