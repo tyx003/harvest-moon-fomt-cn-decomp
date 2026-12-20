@@ -46,7 +46,7 @@ void func_080E098C(void *self, i32 flags) {
     void *unusedCursor;
     void *slotCursor;
 
-    FIELD_AT(self, i32 *, 0x23A0) = D_080E6B38;
+    FIELD_AT(self, i32 *, 0x23A0) = (i32)(D_080E6B38);
     lastSlot = self + 0x540;
     DestroyRange(self+0x548);
     func_08007C30(lastSlot, FIELD_AT(lastSlot, i32 *, 4));
@@ -122,16 +122,16 @@ void func_080E098C(void *self, i32 flags) {
     record468 = self + 0x468;
     func_08007C30(record468, FIELD_AT(record468, i32 *, 4));
     func_080079F0(record468, 2);
-    FIELD_AT(self, i32 *, 0x1D0) = D_080E4E68;
-    FIELD_AT(self, i32 *, 0x1A0) = D_080E4E68;
-    FIELD_AT(self, i32 *, 0x170) = D_080E4E68;
-    FIELD_AT(self, i32 *, 0x140) = D_080E4E68;
-    FIELD_AT(self, i32 *, 0x110) = D_080E4E68;
-    FIELD_AT(self, i32 *, 0xE0) = D_080E4E68;
-    FIELD_AT(self, i32 *, 0xB0) = D_080E4E68;
-    FIELD_AT(self, i32 *, 0x80) = D_080E4E68;
-    FIELD_AT(self, i32 *, 0x50) = D_080E4E68;
-    FIELD_AT(self, i32 *, 0x20) = D_080E4E68;
+    FIELD_AT(self, i32 *, 0x1D0) = (i32)(D_080E4E68);
+    FIELD_AT(self, i32 *, 0x1A0) = (i32)(D_080E4E68);
+    FIELD_AT(self, i32 *, 0x170) = (i32)(D_080E4E68);
+    FIELD_AT(self, i32 *, 0x140) = (i32)(D_080E4E68);
+    FIELD_AT(self, i32 *, 0x110) = (i32)(D_080E4E68);
+    FIELD_AT(self, i32 *, 0xE0) = (i32)(D_080E4E68);
+    FIELD_AT(self, i32 *, 0xB0) = (i32)(D_080E4E68);
+    FIELD_AT(self, i32 *, 0x80) = (i32)(D_080E4E68);
+    FIELD_AT(self, i32 *, 0x50) = (i32)(D_080E4E68);
+    FIELD_AT(self, i32 *, 0x20) = (i32)(D_080E4E68);
     dialog = FIELD_AT(self, i32 *, 0x10);
     if (dialog != 0) {
         func_08050A98(dialog, 3);

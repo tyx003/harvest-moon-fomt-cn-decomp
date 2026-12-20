@@ -24,7 +24,7 @@ u32 func_080327F8(i32 arg0) {
     u32 var_r2;
     void *temp_r1;
 
-    temp_r1 = arg0 + 0x30;
+    temp_r1 = (void *)(arg0 + 0x30);
     var_r2 = 0;
     if (M2C_FIELD(temp_r1, u16 *, 0xE) != 0) {
         temp_r1_2 = M2C_FIELD(temp_r1, i16 *, 0x10);

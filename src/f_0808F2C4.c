@@ -308,7 +308,7 @@ RetB func_0808F2C4(void *arg0, i32 arg1, i32 arg2) {
                         if (n_1 >= func_0800DC28(&WORD(0x1C))) {
                             p_1 = func_0800B580(MEM(arg0,0x104), idx);
                             func_0800DC3C(p_1, func_0800DC28(&WORD(0x1C)));
-                            p_2 = MEM(arg0,0xFC);
+                            p_2 = (void *)(MEM(arg0,0xFC));
                             func_0800DBA8(&WORD(0x24));
                             TSCopy(p_2, &WORD(0x24));
                             o_2 = MEM(arg0,0x7C);
@@ -337,7 +337,7 @@ RetB func_0808F2C4(void *arg0, i32 arg1, i32 arg2) {
                         func_080CC250(o_6, k_3, a_3, b_1, fifth_1);
                     }
                 } else {
-                    p_3 = MEM(arg0,0xFC);
+                    p_3 = (void *)(MEM(arg0,0xFC));
                     func_0800DBA8(&WORD(0x24));
                     TSCopy(p_3, &WORD(0x24));
                     TSCopy(func_0800B580(MEM(arg0,0x104), idx), &WORD(0x1C));

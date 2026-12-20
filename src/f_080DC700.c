@@ -19,7 +19,7 @@ void func_080DC700(void *p, i32 flags) {
     void *item;
     void **ip;
 
-    *(i32 *)((u8 *)p + 20) = D_080E69A8;
+    *(i32 *)((u8 *)p + 20) = (i32)(D_080E69A8);
     owned = *(void **)((u8 *)p + 16);
     if (owned) {
         entries = *(void **)((u8 *)p + 24);
@@ -38,7 +38,7 @@ void func_080DC700(void *p, i32 flags) {
             } while (i < n);
         }
     }
-    *(i32 *)((u8 *)p + 20) = D_080E5690;
+    *(i32 *)((u8 *)p + 20) = (i32)(D_080E5690);
     owned2 = *(void **)((u8 *)p + 16);
     if (owned2)
         func_080D30CC(owned2, 3, *(void **)((u8 *)*(void **)((u8 *)owned2 + 4) + 8));

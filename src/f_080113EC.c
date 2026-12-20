@@ -23,9 +23,9 @@ u32 func_080113EC(void *arg0) {
     i32 temp_r6;
     i32 temp_r7;
 
-    temp_r7 = arg0 + 0x54;
+    temp_r7 = (i32)(arg0 + 0x54);
     temp_r0 = D_0800B100(temp_r7);
-    temp_r6 = arg0 + 0x1AA8;
+    temp_r6 = (i32)(arg0 + 0x1AA8);
     D_0809A610(temp_r6, temp_r0);
     if (M2C_FIELD(arg0, u8 *, 0x34C5) != 0) {
         D_0809A610(temp_r6, temp_r0);

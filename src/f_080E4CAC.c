@@ -32,7 +32,7 @@ void func_080E4CAC(void *arg0) {
     if (var_r4 != temp_r0) {
         do {
             temp_r0_2 = var_r4;
-            var_r4 = *var_r4;
+            var_r4 = (void *)(*var_r4);
             if (temp_r0_2 != NULL) {
                 func_080CFAE4();
             }

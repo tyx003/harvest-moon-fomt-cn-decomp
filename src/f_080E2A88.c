@@ -41,8 +41,8 @@ void func_080E2A88(u8 *arg0, i32 arg1) {
         if (vec[0] != NULL) {
             func_080CFAE4(vec[0]);
         }
-        *(i32 *)(arg0 + 0x19C) = D_080E4E68;
-        *(i32 *)(arg0 + 0x28) = D_080E4E68;
+        *(i32 *)(arg0 + 0x19C) = (i32)(D_080E4E68);
+        *(i32 *)(arg0 + 0x28) = (i32)(D_080E4E68);
         func_0807532C(p20, 2);
         func_0803C564(p1C, 2);
         func_08050A98(p18, 2);

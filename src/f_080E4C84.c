@@ -13,7 +13,7 @@ i32 func_0800050C(i32);
 i32 func_080D07C4(i32, void *);
 void func_080E4BB0(void);
 void func_080E4C84(void *p, i32 flags) {
- ((u32 *)p)[1]=D_080E79C4;
+ ((u32 *)p)[1]=(i32)(D_080E79C4);
  *(u32 *)(MEM_IWRAM + 0x414)=*(u32 *)p;
  if(flags & 1) func_08000608(p);
 }

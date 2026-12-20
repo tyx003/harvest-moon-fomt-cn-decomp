@@ -83,7 +83,7 @@ if((u8)func_0800E920(farm)) {
 entry=farm+0x54;
 if(!(u8)func_0800F170(entry)&&func_0800F1E4(entry)==1){f.id=func_0800F238(entry);if(func_0800DF34(&f.id)==53)goto done;}
 if(func_0800F6F4(farm+0x60,53)<0){
-node=func_0800BF14(*(u8**)(p+8)+500);
+node=(void *)(func_0800BF14(*(u8**)(p+8)+500));
 if(!node||func_0800BA24(node,53)<0)func_08077E74(p,*(u8**)(p+8)+0x1ccc,2);
 else{
 {u32*rr=RECX(HZ(p));rec86((u16*)rr);

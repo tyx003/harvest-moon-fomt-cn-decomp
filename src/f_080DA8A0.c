@@ -39,7 +39,7 @@ void func_080DA8A0(void *arg0, i32 arg1) {
     void **temp_r1_4;
     void **temp_r1_5;
 
-    M2C_FIELD(arg0, i32 *, 0xF4) = D_080E5048;
+    M2C_FIELD(arg0, i32 *, 0xF4) = (i32)(D_080E5048);
     func_08000608(M2C_FIELD(arg0, void **, 0xF0));
     if (M2C_FIELD(arg0, i32 *, 0xD0) != 0) {
         func_080CFAE4();

@@ -37,6 +37,6 @@ void func_080E4DAC(void *arg0, i32 arg1) {
     if (temp_r1_2 != NULL) {
         func_080D30CC(temp_r1_2, 3, M2C_FIELD(M2C_FIELD(temp_r1_2, void **, 0x210), i32 *, 8));
     }
-    M2C_FIELD(arg0, i32 *, 0x10) = D_080E4E68;
+    M2C_FIELD(arg0, i32 *, 0x10) = (i32)(D_080E4E68);
     func_080086C4(arg0, arg1);
 }

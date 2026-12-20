@@ -23,7 +23,7 @@ typedef i32 M2C_UNK32;
 M2C_UNK func_08000608(i32 *);                        /* extern */
 
 void func_080D368C(i32 *arg0, i32 arg1) {
-    *arg0 = D_080E4E68;
+    *arg0 = (i32)(D_080E4E68);
     if (1 & arg1) {
         func_08000608(arg0);
     }

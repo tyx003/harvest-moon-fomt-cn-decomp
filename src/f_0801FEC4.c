@@ -31,7 +31,7 @@ i32 func_0801FEC4(void *arg0) {
     temp_r0 = M2C_FIELD(arg0, i32 *, 0x10);
     if (temp_r0 != 0) {
         var_r4 = 0;
-        temp_r2 = temp_r0 + 0x30;
+        temp_r2 = (void *)(temp_r0 + 0x30);
         var_r1 = 0;
         if (M2C_FIELD(temp_r2, u16 *, 0xE) != 0) {
             temp_r1 = M2C_FIELD(temp_r2, i16 *, 0x10);

@@ -22,7 +22,7 @@ typedef i32 M2C_UNK32;
 void func_08052078(i32 arg0, void *arg1, i32 arg2) {
     void *temp_r0;
 
-    temp_r0 = arg0 + (arg2 * 4);
+    temp_r0 = (void *)(arg0 + (arg2 * 4));
     M2C_FIELD(temp_r0, u8 *, 0) = (u8) M2C_FIELD(arg1, u8 *, 0);
     M2C_FIELD(temp_r0, u16 *, 2) = (u16) M2C_FIELD(arg1, u16 *, 2);
 }

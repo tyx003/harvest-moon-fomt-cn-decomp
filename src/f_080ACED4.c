@@ -46,7 +46,7 @@ void func_080ACED4(u8 *self, i32 idx)
 		*(void **)((u8 *)r + 0x14) = D_080E7834; result = r;}
 		break;
 	case 4: case 5:
-		x = func_080005D4(0x18);
+		x = (i32)(func_080005D4(0x18));
 		q = (D *)buf;
 		{u16 t = 0x234; q->f0 = t;}
 		q->f1 = 0;

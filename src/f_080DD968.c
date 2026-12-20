@@ -16,7 +16,7 @@ void func_080DD968(void *arg0, i32 arg1) {
     void *temp_r1;
     i32 var_r1;
 
-    *(i32 *)((u8 *)arg0 + 4) = D_080E6B14;
+    *(i32 *)((u8 *)arg0 + 4) = (i32)(D_080E6B14);
     sp[1] = (void *)( (((*(i32 *)((u8 *)arg0 + 8)) << 2)) + (int)arg0 + 0xC);
     sp[3] = (void *)((int)arg0 + 0xC);
     for (;;) {
@@ -30,7 +30,7 @@ void func_080DD968(void *arg0, i32 arg1) {
         }
         sp[1] = (void *)((u8 *)sp[1] - 4);
     }
-    *(i32 *)((u8 *)arg0 + 4) = D_080E5A20;
+    *(i32 *)((u8 *)arg0 + 4) = (i32)(D_080E5A20);
     if (1 & arg1) {
         func_08000608(arg0);
     }

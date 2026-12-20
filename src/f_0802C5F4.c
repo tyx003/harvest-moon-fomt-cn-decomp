@@ -28,25 +28,25 @@ void func_0802C5F4(void *arg0) {
     ((u8 *)arg0)[0x3D] = 0x14;
     func_0802A2A4(arg0);
     q = func_080D30C8(*(void **)arg0, *(u32 *)((u8 *)*(u32 *)*(void **)arg0 + 0x14C));
-    cur = q[0];
-    end = q[1];
+    cur = (void *)(q[0]);
+    end = (void *)(q[1]);
     while (cur != end) {
         if ((u8)func_08008CD8(*cur) == 0) {
-            sel = *cur;
+            sel = (void *)(*cur);
             goto found;
         }
         cur++;
     }
-    sel = *(end - 1);
+    sel = (void *)(*(end - 1));
 found:
     func_08008B74((i32)sel, 0xBC);
     p = *(u8 **)((u8 *)arg0 + 0x38);
     v = func_0800E530(p, func_0800DBF0((i32)p + 0x5C));
     if (func_0800DB10(&v) == 0x4D) {
-        u32 *t = *(u32 *)((u8 *)arg0 + 0x14);
+        u32 *t = (void *)(*(u32 *)((u8 *)arg0 + 0x14));
         func_080D30D0(arg0, -2, func_080258A4(arg0), *(u32 *)((u8 *)t + 0x64));
     } else {
-        u32 *t = *(u32 *)((u8 *)arg0 + 0x14);
+        u32 *t = (void *)(*(u32 *)((u8 *)arg0 + 0x14));
         func_080D30D0(arg0, 0, func_080258A4(arg0), *(u32 *)((u8 *)t + 0x64));
     }
 }

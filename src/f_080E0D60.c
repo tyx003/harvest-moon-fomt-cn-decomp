@@ -45,7 +45,7 @@ void func_080E0D60(void *self, i32 flags) {
     void *entry;
     void *rangeEnd;
 
-    M2C_FIELD(self, i32 *, 0x11C0) = D_080E6B38;
+    M2C_FIELD(self, i32 *, 0x11C0) = (i32)(D_080E6B38);
     rangeBegin = self + 0x658;
     if (rangeBegin != NULL) {
         rangeEnd = self + 0x6B8;
@@ -115,16 +115,16 @@ void func_080E0D60(void *self, i32 flags) {
     resourceSlot19 = self + 0x5C0;
     func_08007C30(resourceSlot19, M2C_FIELD(resourceSlot19, i32 *, 4));
     func_080079F0(resourceSlot19, 2);
-    M2C_FIELD(self, i32 *, 0x1A0) = D_080E4E68;
-    M2C_FIELD(self, i32 *, 0x170) = D_080E4E68;
-    M2C_FIELD(self, i32 *, 0x140) = D_080E4E68;
-    M2C_FIELD(self, i32 *, 0x110) = D_080E4E68;
-    M2C_FIELD(self, i32 *, 0xE0) = D_080E4E68;
+    M2C_FIELD(self, i32 *, 0x1A0) = (i32)(D_080E4E68);
+    M2C_FIELD(self, i32 *, 0x170) = (i32)(D_080E4E68);
+    M2C_FIELD(self, i32 *, 0x140) = (i32)(D_080E4E68);
+    M2C_FIELD(self, i32 *, 0x110) = (i32)(D_080E4E68);
+    M2C_FIELD(self, i32 *, 0xE0) = (i32)(D_080E4E68);
     slotPointer = (self + 0xE0) - 0x30;
-    *slotPointer = D_080E4E68;
-    *(slotPointer - 0xC) = D_080E4E68;
-    M2C_FIELD(self, i32 *, 0x50) = D_080E4E68;
-    M2C_FIELD(self, i32 *, 0x20) = D_080E4E68;
+    *slotPointer = (i32)(D_080E4E68);
+    *(slotPointer - 0xC) = (i32)(D_080E4E68);
+    M2C_FIELD(self, i32 *, 0x50) = (i32)(D_080E4E68);
+    M2C_FIELD(self, i32 *, 0x20) = (i32)(D_080E4E68);
     ownedController = M2C_FIELD(self, i32 *, 0x10);
     if (ownedController != 0) {
         func_08050A98(ownedController, 3);

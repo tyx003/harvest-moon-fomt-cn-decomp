@@ -25,7 +25,7 @@ M2C_UNK func_08009574(void *);                       /* extern */
 M2C_UNK func_080098E4(void *, i32);                  /* extern */
 
 void func_080D7074(void *arg0, i32 arg1) {
-    M2C_FIELD(arg0, i32 *, 8) = D_080E4FD0;
+    M2C_FIELD(arg0, i32 *, 8) = (i32)(D_080E4FD0);
     func_08009574(arg0);
     func_080098E4(arg0, arg1);
 }

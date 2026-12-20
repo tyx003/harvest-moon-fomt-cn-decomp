@@ -172,7 +172,7 @@ void func_080904A0(void *arg0) {
     temp_r1_3 = func_08008920(arg0);
     W(temp_r4_6,0x0) = 0;
     W(temp_r4_6,0x4) = 0;
-    P(temp_r4_6,0x8) = 0x080E4FC0;
+    P(temp_r4_6,0x8) = (void *)(0x080E4FC0);
     temp_r5_6 = temp_r4_6 + 0xC;
     func_08009308(temp_r5_6, temp_r1_3);
     hold.p = temp_r4_6;

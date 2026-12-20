@@ -26,7 +26,7 @@ M2C_UNK func_080D30CC(void *, i32, i32);             /* extern */
 void func_080DBDDC(void *arg0, i32 arg1) {
     void *temp_r1;
 
-    M2C_FIELD(arg0, i32 *, 0x14) = D_080E5690;
+    M2C_FIELD(arg0, i32 *, 0x14) = (i32)(D_080E5690);
     temp_r1 = M2C_FIELD(arg0, void **, 0x10);
     if (temp_r1 != NULL) {
         func_080D30CC(temp_r1, 3, M2C_FIELD(M2C_FIELD(temp_r1, void **, 4), i32 *, 8));

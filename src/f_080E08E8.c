@@ -36,6 +36,6 @@ void func_080E08E8(void *arg0, i32 arg1) {
     temp_r4_2 = temp_r4 - 8;
     func_08007C30(temp_r4_2, M2C_FIELD(temp_r4_2, i32 *, 4));
     func_080079F0(temp_r4_2, 2);
-    M2C_FIELD(arg0, i32 *, 0x10) = D_080E4E68;
+    M2C_FIELD(arg0, i32 *, 0x10) = (i32)(D_080E4E68);
     func_080086C4(arg0, arg1);
 }

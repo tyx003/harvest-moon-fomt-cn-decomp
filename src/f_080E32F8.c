@@ -24,7 +24,7 @@ M2C_UNK func_08093D2C(i32 *, i32);                   /* extern */
 M2C_UNK func_080CFB70();                             /* extern */
 
 void func_080E32F8(i32 *arg0, i32 arg1) {
-    *arg0 = D_080E733C;
+    *arg0 = (i32)(D_080E733C);
     func_080CFB70();
     func_08093D2C(arg0, arg1);
 }

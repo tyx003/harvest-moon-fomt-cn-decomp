@@ -15,7 +15,7 @@ i32 func_080D30C8(void **, i32);
 void func_0803B03C(void *arg0) {
     u32 sp0; i32 sp4; i32 sp8; u32 temp_r0_3; u32 var_r6; u32 var_r7; u32 var_r8; u8 temp_r2; void **temp_r0; void **temp_r0_2; void *temp_r1; void *var_r4; void *var_r5;
     temp_r2 = M2C_FIELD(arg0, u8 *, 0xE4);
-    temp_r1 = (temp_r2 * 0x10) + (u32)D_080F11A8;
+    temp_r1 = (void *)((temp_r2 * 0x10) + (u32)D_080F11A8);
     var_r7 = 0; var_r8 = 0;
     if (temp_r2 == 0) goto two; if (temp_r2 == 1) goto three; two: sp0 = 2; goto after; three: sp0 = 3; after:
     temp_r0 = M2C_FIELD(arg0, void ***, 0);

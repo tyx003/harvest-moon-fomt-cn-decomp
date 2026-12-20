@@ -23,7 +23,7 @@ void func_080165C8(void *arg0, i32 arg1, i32 arg2) {
             break;
         }
         case 4: {
-            register obj = *(u8 **)(r4 + 0xA8);
+            register obj = (i32)(*(u8 **)(r4 + 0xA8));
             vt = *(void ***)obj;
             ((void (*)(u8 *, i32))vt[15])(obj, 0x2B);
             break;

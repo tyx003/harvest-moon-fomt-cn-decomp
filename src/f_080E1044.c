@@ -37,7 +37,7 @@ void func_080E1044(void *arg0, i32 arg1) {
     void *temp_r4_5;
     void *temp_r4_6;
 
-    M2C_FIELD(arg0, i32 *, 0xAEC) = D_080E6B38;
+    M2C_FIELD(arg0, i32 *, 0xAEC) = (i32)(D_080E6B38);
     temp_r4 = arg0 + 0x144;
     func_080073E8(temp_r4, M2C_FIELD(temp_r4, i32 *, 4));
     func_0800718C(temp_r4, 2);
@@ -56,8 +56,8 @@ void func_080E1044(void *arg0, i32 arg1) {
     temp_r4_6 = arg0 + 0x11C;
     func_08007C30(temp_r4_6, M2C_FIELD(temp_r4_6, i32 *, 4));
     func_080079F0(temp_r4_6, 2);
-    M2C_FIELD(arg0, i32 *, 0x50) = D_080E4E68;
-    M2C_FIELD(arg0, i32 *, 0x20) = D_080E4E68;
+    M2C_FIELD(arg0, i32 *, 0x50) = (i32)(D_080E4E68);
+    M2C_FIELD(arg0, i32 *, 0x20) = (i32)(D_080E4E68);
     temp_r0 = M2C_FIELD(arg0, i32 *, 0x10);
     if (temp_r0 != 0) {
         func_08050A98(temp_r0, 3);

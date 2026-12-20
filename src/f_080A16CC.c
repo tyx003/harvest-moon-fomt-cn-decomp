@@ -25,7 +25,7 @@ void func_080A16CC(i32 arg0) {
     temp_r0 = func_080A18E0();
     temp_r0_2 = temp_r0 >> 3;
     if (temp_r0_2 <= 6U) {
-        temp_r2 = arg0 + temp_r0_2;
+        temp_r2 = (void *)(arg0 + temp_r0_2);
         *temp_r2 &= ~(1 << (7 & temp_r0));
     }
 }

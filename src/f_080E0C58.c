@@ -45,7 +45,7 @@ u8 *func_080E0C58(u8 *obj, u8 *src, u32 mode)
     checkId:
         if (id == 0x80) goto copy;
         dst = text;
-        p = id * 13;
+        p = (void *)(id * 13);
         p += (u32)D_080F9FD6;
         len = func_080D3330(p);
         if (len > 0x1F) len = 0x1F;

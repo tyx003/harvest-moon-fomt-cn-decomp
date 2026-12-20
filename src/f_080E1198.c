@@ -26,7 +26,7 @@ M2C_UNK func_08050A98(i32, i32);                     /* extern */
 void func_080E1198(void *arg0, i32 arg1) {
     i32 temp_r0;
 
-    M2C_FIELD(arg0, i32 *, 0x6428) = D_080E6B38;
+    M2C_FIELD(arg0, i32 *, 0x6428) = (i32)(D_080E6B38);
     temp_r0 = M2C_FIELD(arg0, i32 *, 0x10);
     if (temp_r0 != 0) {
         func_08050A98(temp_r0, 3);

@@ -38,7 +38,7 @@ void *func_08092D08(void *arg0, i32 arg1) {
     i32 temp_r4;
 
     func_0800844C();
-    temp_r4 = arg0 + 8;
+    temp_r4 = (i32)(arg0 + 8);
     func_08093D10(temp_r4);
     M2C_FIELD(arg0, i32 *, 8) = 0x080E733C;
     func_080CFB50(arg0 + 0x38);

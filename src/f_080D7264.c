@@ -24,7 +24,7 @@ typedef i32 M2C_UNK32;
 M2C_UNK func_08000608(void *);                       /* extern */
 
 void func_080D7264(void *arg0, i32 arg1) {
-    M2C_FIELD(arg0, i32 *, 4) = D_080E4F94;
+    M2C_FIELD(arg0, i32 *, 4) = (i32)(D_080E4F94);
     *(i32 *)(MEM_IWRAM + 0x410) = M2C_FIELD(arg0, i32 *, 0);
     if (1 & arg1) {
         func_08000608(arg0);
