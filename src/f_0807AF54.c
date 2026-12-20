@@ -1,5 +1,6 @@
 #include "prelude.h"
 #include "gbaio.h"
+u32 func_0807B498(i32, i32);
 #undef EC
 u32 func_0800C550(u8 *object);
 typedef void (*MPlayFunc)();

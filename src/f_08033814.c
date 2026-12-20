@@ -1,4 +1,5 @@
 #include "prelude.h"
+void * func_080347A8(void *, void *);
 void func_0805E5A4(void *, i32);
 #undef EC
 typedef void (*MPlayFunc)();

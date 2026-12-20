@@ -1,5 +1,8 @@
 #include "prelude.h"
 #include "gbaio.h"
+void func_08009380(void *, i16, i32, i32);
+void func_08009354(void *, i16, i32, i32);
+void * func_08009308(void *, void *);
 void func_0809A610(void *, u32);
 void func_080CA19C(void *);
 void func_080CA304(void *);

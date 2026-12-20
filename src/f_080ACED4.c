@@ -1,4 +1,5 @@
 #include "prelude.h"
+void * func_080D314C(void *, const void *, u32);
 i32 func_0802BFA4(i32);
 #undef EC
 

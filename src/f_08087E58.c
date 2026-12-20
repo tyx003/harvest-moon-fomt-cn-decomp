@@ -1,4 +1,5 @@
 #include "prelude.h"
+void func_080CAB14(void *, i32, i32, u16, u32);
 #undef EC
 i32 func_0800F170();
 typedef void (*MPlayFunc)();

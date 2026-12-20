@@ -1,4 +1,5 @@
 #include "prelude.h"
+void func_08008B74(void *, u16);
 
 #define F(p,t,o) (*(t *)((u8 *)(p)+(o)))
 void *_call_via_r2(void **,i32,i32);

@@ -1,4 +1,7 @@
 #include "prelude.h"
+void func_08009380(void *, i16, i32, i32);
+void func_08009354(void *, i16, i32, i32);
+void func_08008B74(void *, u16);
 void func_080BD974(void *);
 void func_080BF190(void *);
 void func_080BED74(void *);
