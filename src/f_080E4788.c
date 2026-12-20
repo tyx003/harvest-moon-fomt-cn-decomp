@@ -10,7 +10,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 i32 func_08000608(i32);                          /* extern */
 i32 func_080086C4(void *, i32);                  /* extern */
-i32 func_080098B4(i32, i32);                     /* extern */
+void func_080098B4(void *, i32);                     /* extern */
 i32 func_08050A98(i32, i32);                     /* extern */
 i32 func_080D30CC(void **, i32, i32);            /* extern */
 i32 func_080E4ABC(i32, i32);                     /* extern */

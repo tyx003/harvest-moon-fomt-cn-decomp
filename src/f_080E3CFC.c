@@ -20,9 +20,10 @@ typedef i32 M2C_UNK32;
 
 M2C_UNK func_08000608(i32);
 M2C_UNK func_080086C4(void *, i32);
-M2C_UNK func_080098B4(i32, i32);
+void func_080098B4(void *, i32);
 M2C_UNK func_08050A98(i32, i32);
 M2C_UNK func_080D30CC(void **, i32, i32);
+/* ABI: func_080D30CC is the _call_via_r2 veneer; arguments pass through in r0-r2. Casts below keep this TU target signature. */
 M2C_UNK func_080E3FF8(i32, i32);
 
 // Tears down the object: releases the arrays and sub-objects it owns (each array
@@ -148,35 +149,35 @@ void func_080E3CFC(void *obj, i32 flags) {
     }
     temp_r1_2 = M2C_FIELD(obj, void ***, 0x438);
     if (temp_r1_2 != NULL) {
-        func_080D30CC(temp_r1_2, 3, M2C_FIELD(*temp_r1_2, void **, 8));
+        func_080D30CC(temp_r1_2, 3, (i32)M2C_FIELD(*temp_r1_2, void **, 8));
     }
     temp_r1_3 = M2C_FIELD(obj, void ***, 0x434);
     if (temp_r1_3 != NULL) {
-        func_080D30CC(temp_r1_3, 3, M2C_FIELD(*temp_r1_3, void **, 8));
+        func_080D30CC(temp_r1_3, 3, (i32)M2C_FIELD(*temp_r1_3, void **, 8));
     }
     temp_r1_4 = M2C_FIELD(obj, void ***, 0x430);
     if (temp_r1_4 != NULL) {
-        func_080D30CC(temp_r1_4, 3, M2C_FIELD(*temp_r1_4, void **, 8));
+        func_080D30CC(temp_r1_4, 3, (i32)M2C_FIELD(*temp_r1_4, void **, 8));
     }
     temp_r1_5 = M2C_FIELD(obj, void ***, 0x42C);
     if (temp_r1_5 != NULL) {
-        func_080D30CC(temp_r1_5, 3, M2C_FIELD(*temp_r1_5, void **, 8));
+        func_080D30CC(temp_r1_5, 3, (i32)M2C_FIELD(*temp_r1_5, void **, 8));
     }
     temp_r1_6 = M2C_FIELD(obj, void ***, 0x428);
     if (temp_r1_6 != NULL) {
-        func_080D30CC(temp_r1_6, 3, M2C_FIELD(*temp_r1_6, void **, 8));
+        func_080D30CC(temp_r1_6, 3, (i32)M2C_FIELD(*temp_r1_6, void **, 8));
     }
     temp_r1_7 = M2C_FIELD(obj, void ***, 0x424);
     if (temp_r1_7 != NULL) {
-        func_080D30CC(temp_r1_7, 3, M2C_FIELD(*temp_r1_7, void **, 8));
+        func_080D30CC(temp_r1_7, 3, (i32)M2C_FIELD(*temp_r1_7, void **, 8));
     }
     temp_r1_8 = M2C_FIELD(obj, void ***, 0x420);
     if (temp_r1_8 != NULL) {
-        func_080D30CC(temp_r1_8, 3, M2C_FIELD(*temp_r1_8, void **, 8));
+        func_080D30CC(temp_r1_8, 3, (i32)M2C_FIELD(*temp_r1_8, void **, 8));
     }
     temp_r1_9 = M2C_FIELD(obj, void ***, 0x41C);
     if (temp_r1_9 != NULL) {
-        func_080D30CC(temp_r1_9, 3, M2C_FIELD(*temp_r1_9, void **, 8));
+        func_080D30CC(temp_r1_9, 3, (i32)M2C_FIELD(*temp_r1_9, void **, 8));
     }
     temp_r0_8 = M2C_FIELD(obj, i32 *, 0x418);
     if (temp_r0_8 != 0) {

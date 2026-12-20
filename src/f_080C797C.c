@@ -26,7 +26,7 @@ u32 func_08007374();
 void func_080073E8(i32, u32);
 void func_08007714(i32 *);
 void func_0800771C(void *, i32);
-i32 func_0800787C(i32);
+void *func_0800787C(void *);
 u32 func_08007B5C();
 void func_08007C30(i32, u32);
 void func_08008364(i32 *);

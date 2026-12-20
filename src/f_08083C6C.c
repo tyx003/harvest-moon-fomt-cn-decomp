@@ -49,14 +49,14 @@ void func_08083C6C(u8 *obj, u32 idx)
       new_var = &a;
       func_0800DF30(new_var, 0x59);
       s = (u8 *) func_0800DFB4(&a);
-      func_080CA3FC(obj, s);
+      func_080CA3FC((i32)obj, (i32)s);
       break;
 
     new_var2 = rec.e;
     case 1:
       func_0800DF30(&b, 0x5A);
       s = (u8 *) func_0800DFB4(&b);
-      func_080CA3FC(obj, s);
+      func_080CA3FC((i32)obj, (i32)s);
       break;
 
     case 2:
@@ -75,7 +75,7 @@ void func_08083C6C(u8 *obj, u32 idx)
 
     case 9:
     case 10:
-      func_080CA3FC(obj, s);
+      func_080CA3FC((i32)obj, (i32)s);
       break;
 
     case 11:
@@ -115,7 +115,7 @@ void func_08083C6C(u8 *obj, u32 idx)
         nm = end;
         nm[n] = 0;
       }
-      func_080CA3FC(obj, obj + 0x6170);
+      func_080CA3FC((i32)obj, (i32)(obj + 0x6170));
     }
       break;
 

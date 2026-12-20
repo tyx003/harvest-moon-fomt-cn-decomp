@@ -11,6 +11,7 @@ void func_080CFAE4(void *ptr);
 void func_0800932C(void *ptr, i32 flags);
 void func_08050A98(void *ptr, i32 flags);
 void func_080D30CC(void *ptr, i32 flags, void *val);
+/* ABI: func_080D30CC is the _call_via_r2 veneer; arguments pass through in r0-r2. Casts below keep this TU target signature. */
 void func_0803EB3C(void *ptr, i32 flags);
 void func_080086C4(void *ptr, i32 flags);
 void func_080007EC(void *obj, i32 arg1);
@@ -37,11 +38,11 @@ void func_080E00A8(i32 *obj, i32 arg1) {
 
     q = *(void **)(obj + 0xDA);
     if (q != NULL)
-        func_080D30CC(q, 3, *(i32 *)((u8 *)*q + 8));
+        func_080D30CC(q, 3, (void *)(*(i32 *)((u8 *)*q + 8)));
 
     q = *(void **)(obj + 0xD7);
     if (q != NULL)
-        func_080D30CC(q, 3, *(i32 *)((u8 *)*q + 8));
+        func_080D30CC(q, 3, (void *)(*(i32 *)((u8 *)*q + 8)));
 
     func_0803EB3C((u8 *)obj + 0xC, 0);
     func_080086C4((u8 *)obj + 4, 0);

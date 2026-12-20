@@ -25,7 +25,7 @@ M2C_UNK func_0800718C(void *, i32);                  /* extern */
 M2C_UNK func_080073E8(void *, i32);                  /* extern */
 M2C_UNK func_080079F0(void *, i32);                  /* extern */
 M2C_UNK func_08007C30(void *, i32);                  /* extern */
-M2C_UNK func_080098B4(i32, i32);                     /* extern */
+void func_080098B4(void *, i32);                     /* extern */
 
 void func_080E0510(void *arg0, i32 arg1) {
     void *temp_r4;

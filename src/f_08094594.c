@@ -28,7 +28,7 @@ typedef i32 M2C_UNK32;
 
 void func_08007130(void *);                       /* extern */
 i32 func_08007374(void *);                           /* extern */
-i32 func_0800787C(i32);                       /* extern */
+void *func_0800787C(void *);                       /* extern */
 i32 func_08007B5C(void *, i32);                      /* extern */
 void func_08008B5C(void *, i32);                  /* extern */
 i32 func_0800BFB4(void *);                           /* extern */
