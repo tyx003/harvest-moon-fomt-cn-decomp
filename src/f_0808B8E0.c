@@ -1,4 +1,12 @@
 #include "prelude.h"
+/* ABI: func_0800DF64 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800DF64();
+/* ABI: func_0800F084 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800F084();
+/* ABI: func_0800F1EC full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_0800F1EC();
+/* ABI: func_0800F274 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_0800F274();
 void func_080CC668(void *, i32, u16, u32);
 void func_080CBF38(void *, i32, i32, u16, u32);
 #undef EC

@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: func_08021DDC full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_08021DDC();
 i32 func_08021E68(void *);
 #undef EC
 typedef void (*MPlayFunc)();
@@ -14,7 +16,7 @@ void func_0809ADF4(void *);
 typedef struct {u32 id:10;i32 x:16;i32 y:16;} __attribute__((packed,aligned(2))) Rec222;
 void func_08021F84(void *obj, Rec222 *in) {
     u8 *o = obj;
-    u8 *p = in;
+    u8 *p = (void *)in;
     i32 sp0[2];
     i32 range, ex, ey, dx, dy, dist;
 

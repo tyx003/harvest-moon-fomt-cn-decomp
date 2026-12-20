@@ -1,4 +1,8 @@
 #include "prelude.h"
+/* ABI: D_0800CE54 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 D_0800CE54();
+/* ABI: GetCapacity__C4Coop full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 GetCapacity__C4Coop();
 
 void *D_0800C874(u8 *object, u32 index);
 void D_0800C8FC(u8 *object, u32 index);

@@ -1,4 +1,8 @@
 #include "prelude.h"
+/* ABI: D_0800CE54 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 D_0800CE54();
+/* ABI: D_0800CEF0 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 D_0800CEF0();
 
 u32 D_0809AC60(void *object);
 void *D_08009B08(u8 *object);

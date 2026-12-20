@@ -18,7 +18,7 @@ void func_08008FEC(u8 *arg0, u8 *arg1) {
             i32 *var_r3 = *(i32 **)(var_r4 + 4);
             if (*(i32 *)var_r4 == 1) {
                 sp0 = var_r3;
-                var_r3 = &sp0;
+                var_r3 = (void *)&sp0;
             }
             func_080D0674(var_r3, *(i32 *)(var_r4 + 8), *(i32 *)(var_r4 + 0xC), dma);
             var_r4 += 0x10;

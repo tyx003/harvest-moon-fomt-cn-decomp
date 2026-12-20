@@ -1,5 +1,7 @@
 #include "prelude.h"
 #include "gbaio.h"
+/* ABI: func_0800C550 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800C550();
 extern void *D_080F97CC;
 extern u32 D_080F97D0;
 #undef EC

@@ -102,7 +102,7 @@ i16 func_080970B0(void *screen)
   }
   while (ingredientsLeft >= 0);
   statePtr = (i16 *) (((u8 *) screen) + 0x348);
-  unused = &dish;
+  unused = (void *)&dish;
   if (*(u16 *) statePtr <= 0xABU)
   {
     func_0800DC88(&dish.item, *(u16 *) statePtr - 1);

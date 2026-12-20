@@ -81,7 +81,7 @@ struct PalSet { u8 used[32]; PalArr pals; PalEntry entries[13]; u8 count; u8 pre
    if(!entry->flag&&!((u8)entry->index>>7))entry->flag=1;
   }
  }
- void End(){ for(u32 i=count;i<prev;++i){PalEntry&e=entries[i];if(!(((u8)e.index>>7)+(((u32)(u16)(u32)i)>>16)))e.index=(u8)e.index|0xff;} }
+ void End(){ for(u32 i=count;i<prev;++i){PalEntry&e=entries[i];if(!(((u8)e.index>>7)+(((u32)(u16)(u32)i)>>16)))e.index=(i8)((u8)e.index|0xff);} }
 };
 static inline u32&U32At(u8*o,i32 off){return *(u32*)(o+off);}
 #define SCENE ((Scene*)owner)

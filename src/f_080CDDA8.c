@@ -127,7 +127,7 @@ void func_080CDDA8(u8 *p)
   { u8 *vt = *((u8 **) resource); u8 *arr; keyIndex = *(u16 *)(resourceDesc + 12); keyIndex *= 4; arr = *(u8 **)(p + 0x54);
   frame = (*(struct FrameResult (**)(void *, u16))(vt + 16))(resource, *(u16 *)(arr + keyIndex)); }
   queue = func_08008918(*((i32 *) p));
-  info = &frame.info;
+  info = (void *)&frame.info;
   dmaSrc = info->src;
   paletteQuery = p + 0x14;
   paletteSlot = func_080074C8((i32) paletteQuery, *((i32 *) (paletteQuery + 4)));

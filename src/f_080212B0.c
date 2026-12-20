@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: func_08020F78 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_08020F78();
 i32 func_08020FF8(void *);
 #undef EC
 typedef void (*MPlayFunc)();

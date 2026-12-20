@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: sub_0800A1A4 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 sub_0800A1A4();
 
 typedef struct {i32 value; u16 a,b,x,y;} TileResult;
 i32 DecodePlotChange(void *,u16 *,i32 *);

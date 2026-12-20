@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: _call_via_r1 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 _call_via_r1();
 
 /* identical to sub_0801D4F4 (matched), with its names changed by decomp.wtf */
 typedef struct {i32 value; u16 a,b,x,y;} TileResult;

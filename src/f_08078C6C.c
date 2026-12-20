@@ -19,7 +19,7 @@ extern i32 func_0807AB98(void*);
 #define S(p,n) (*(i16*)((u8*)(p)+(n)))
 static inline void set790(u8 *q,u16 *tmp,u16 v,int off){*(volatile u16*)tmp=v;*(u16*)(q+off)=v;}
 static inline void attach790(void *o,void **p){void *a=func_08008948(o);((void(*)(void*,void*))P(P(a,8),16))(a,*p);}
-static inline u32 busy790(void*p){u32 v=W(p,0);return (0-v|v)>>31;}
+static inline u32 busy790(void*p){u32 v=W(p,0);return ((0-v)|v)>>31;}
 #define SND790(fn) {void*o_=t.obj;i32 id_=0x889;fn((u8*)o_+12,id_,1,1);}
 struct T790 {u16 value;void *obj;void *tmp;u32 keys1,keys2;void **ptr;void *aux;};
 struct RefPtr790 {void **ptr;void *aux;};

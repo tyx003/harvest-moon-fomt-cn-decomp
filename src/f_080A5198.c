@@ -38,7 +38,7 @@ void func_080A5198(u8 *renderer, i32 screenMode, i32 scrollX, i32 scrollY)
   u32 y;
   u32 *vt2;
   const u32 *tmpPtr;
-  tmpPtr = renderer + 144;
+  tmpPtr = (void *)(renderer + 144);
   y = (u32) tmpPtr;
   *((i32 *) (renderer + 4)) = ((i32 (*)(void *)) ((u32 *) (*((u32 *) y)))[6])(renderer);
   data = func_080A40D0(*((i32 *) (renderer + 4)));

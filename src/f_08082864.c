@@ -1,4 +1,56 @@
 #include "prelude.h"
+/* ABI: func_0800B3F0 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800B3F0();
+/* ABI: func_0800B588 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800B588();
+/* ABI: func_0800C540 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800C540();
+/* ABI: func_0800C5A4 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800C5A4();
+/* ABI: func_0800CE44 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800CE44();
+/* ABI: func_0800CEE0 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800CEE0();
+/* ABI: func_0800CEE8 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800CEE8();
+/* ABI: func_0800DB0C is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800DB0C();
+/* ABI: func_0800DB10 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800DB10();
+/* ABI: func_0800DBC0 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800DBC0();
+/* ABI: func_0800DBF0 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800DBF0();
+/* ABI: func_0800DC14 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800DC14();
+/* ABI: func_0800DF34 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800DF34();
+/* ABI: func_0800EB14 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_0800EB14();
+/* ABI: func_0800EF94 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_0800EF94();
+/* ABI: func_0800EFCC is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800EFCC();
+/* ABI: func_0800F0C8 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800F0C8();
+/* ABI: func_0800F1E4 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_0800F1E4();
+/* ABI: func_0800F238 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_0800F238();
+/* ABI: func_0800F370 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_0800F370();
+/* ABI: func_0800F6F4 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800F6F4();
+/* ABI: func_0800F970 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800F970();
+/* ABI: func_0800FEA8 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800FEA8();
+/* ABI: func_08050BDC is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_08050BDC();
+/* ABI: func_08050BE8 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_08050BE8();
+/* ABI: func_080C7FC4 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_080C7FC4();
 /* ABI: func_080088D4's C definition returns u16, but the original callers used
    implicit int ABI without truncating r0; keep i32 to preserve codegen. */
 i32 func_080088D4(void *);

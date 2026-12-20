@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: _call_via_r1 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 _call_via_r1();
 
 typedef struct {i32 value; u16 a,b,x,y;} TileResult;
 i32 DecodePlotChange(void *,u16 *,i32 *);

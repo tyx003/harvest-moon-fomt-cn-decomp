@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: sub_0809C6C4 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 sub_0809C6C4();
 
 static inline i32 alloc3(u8*p,u32 start,u32 count){u32 i;u8*q;q=p+412;for(i=start;i<count;i++){if(!q[i*132+161]){q[i*132+161]=1;return i;}}return 21;}
 typedef struct {u8 pad[54];u16 flags;} Flag3;

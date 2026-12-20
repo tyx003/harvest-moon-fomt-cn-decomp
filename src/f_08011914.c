@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: GetCapacity__C4Coop full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 GetCapacity__C4Coop();
 
 extern u8 D_080F06A0[], D_080F06A4[];
 u32 func_080D3330(const void *object);

@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: D_0800DF34 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 D_0800DF34();
 
 static inline i32 finish(u8*p,u8 v){*p=v;return D_0800DF34(p);}
 i32 sub_0800C090(void *);

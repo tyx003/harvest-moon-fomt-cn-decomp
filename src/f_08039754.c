@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: func_08031F04 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_08031F04();
 
 void func_08000608(void *);
 void func_0809AB5C(void *, void *);

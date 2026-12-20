@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: func_08031F04 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_08031F04();
 #undef EC
 void func_08023688(void *object, i32 flags);
 typedef void (*MPlayFunc)();

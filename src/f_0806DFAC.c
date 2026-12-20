@@ -75,7 +75,7 @@ void func_0806DFAC(u8 *obj)
     *(vu16 *)((MEM_PALETTE + 0x202) + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = zero;
     *(vu16 *)((MEM_PALETTE + 0x204) + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = 0x4218;
     i=0;
-    ps = &f.size;
+    ps = (void *)&f.size;
     bufp = (void *)((u8 *)f.buf + HZ((u32)dummy));
     {i32 z; z=0;
     do {

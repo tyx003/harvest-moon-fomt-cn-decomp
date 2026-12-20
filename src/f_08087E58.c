@@ -1,4 +1,10 @@
 #include "prelude.h"
+/* ABI: func_0800F084 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 func_0800F084();
+/* ABI: func_0800F1EC full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_0800F1EC();
+/* ABI: func_0800F274 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_0800F274();
 /* ABI: func_080CB300's C definition declares (u8 *, i32, u16), but these ROM
    callers pass a data pointer in r1 and an extra ignored int in r3. */
 void func_080CB300(void *, void *, u16, i32);

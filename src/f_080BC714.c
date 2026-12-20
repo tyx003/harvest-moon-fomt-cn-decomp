@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: func_080BCA98 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 func_080BCA98();
 /* ABI: the C definition takes (void), but this ROM caller passes an ignored
    scene pointer in r0. */
 void func_080BC8F0(void *);

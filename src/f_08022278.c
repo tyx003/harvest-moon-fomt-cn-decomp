@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: sub_08022964 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 sub_08022964();
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;

@@ -41,7 +41,7 @@ void func_080AC528(u8 *arg0, i32 *arg1)
                     if ((func_0805E634(obj + 0x28) << 30) < 0)
                         *(u8 *)(obj + 0x3C) = 1;
                 } else {
-                    *(u8 *)(obj + 0x3F) = (u8)zero;
+                    *(u8 *)(obj + 0x3F) = (u8)(u32)zero;
                 }
             }
             *(u8 *)(slot + 0xA) = (*(u8 *)(slot + 0xA) + 1) & 7;

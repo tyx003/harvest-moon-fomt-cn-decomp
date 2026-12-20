@@ -70,5 +70,5 @@ struct TilePool {
 };
 TilePool::TilePool(i32 count,i32 a,i32 b,u32 address):kind(a),mode(b),blocks(count),command(){
  memset(blocks.begin(),255,count*sizeof(Block64));
- stride=count*8;first=0xFFFF;last=0;limit=-1;current=0;screenHeight=160;vram=address;
+ stride=count*8;first=0xFFFF;last=0;limit=0xFFFF;current=0;screenHeight=160;vram=address;
 }

@@ -43,5 +43,5 @@ u32 func_080349F8(void *arg0, u16 *arg1)
     st = *(Stat34 **)(e->data + k * 8 + 4);
     if (st == NULL)
         return 0;
-    {u32 value;value=st->v;value^=29;return (0-value|value)>>31;}
+    {u32 value;value=st->v;value^=29;return ((0-value)|value)>>31;}
 }

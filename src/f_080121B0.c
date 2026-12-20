@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: D_080D76C0 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 D_080D76C0();
 
 typedef struct __attribute__((packed, aligned(2))) {
     u16 a : 10;

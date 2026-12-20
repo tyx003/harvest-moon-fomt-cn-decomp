@@ -60,7 +60,7 @@ FoodRecord *func_08099FC4(FoodRecord *out, RecipeInput *input)
   i16 found;
   u32 key;
   u16 optional;
-  rule = (u8*)0x08100C48;
+  rule = (void *)0x08100C48;
   food.id = 0;
   food.flags = input->flags;
   if (rule->id)

@@ -12,7 +12,7 @@ extern void *func_08093594(void *);
 extern void func_08093554(void *, i32);
 void **func_080DBB54(void **out, u8 *self) {
     Cont c;
-    void **ps = &c.slot;
+    void **ps = (void *)&c.slot;
     c.slot = NULL;
     func_08093524(&c, ps, *(void **)(self + 8));
     func_080935A0(ps, &c);

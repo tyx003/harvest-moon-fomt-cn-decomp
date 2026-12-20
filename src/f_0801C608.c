@@ -1,4 +1,10 @@
 #include "prelude.h"
+/* ABI: D_080AB0C4 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 D_080AB0C4();
+/* ABI: _call_via_r1 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 _call_via_r1();
+/* ABI: method_0800A78C__C9FieldPlot full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
+extern i32 method_0800A78C__C9FieldPlot();
 i32 func_0801C480(void *, i32, i32, i32);
 i32 func_080171A0(void *);
 

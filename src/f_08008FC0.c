@@ -29,7 +29,7 @@ void func_08008FC0(void *arg0) {
     var_r4 = M2C_FIELD(arg0, M2C_UNK **, 4);
     if (M2C_FIELD(arg0, i32 *, 0) == 1) {
         sp0 = var_r4;
-        var_r4 = &sp0;
+        var_r4 = (void *)&sp0;
     }
     func_080D0674(var_r4, M2C_FIELD(arg0, i32 *, 8), M2C_FIELD(arg0, i32 *, 0xC), (i32)&REG_DMA3SAD);
 }

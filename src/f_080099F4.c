@@ -23,7 +23,7 @@ i32 func_080099F4(void *arg0) {
     i32 var_r2;
 
     var_r2 = 0;
-    if (M2C_FIELD(arg0, i32 *, 0xC) == (arg0 + 0x10)) {
+    if (M2C_FIELD(arg0, i32 *, 0xC) == (i32)(arg0 + 0x10)) {
         var_r2 = 1;
     }
     return var_r2;

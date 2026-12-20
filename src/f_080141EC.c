@@ -1,4 +1,6 @@
 #include "prelude.h"
+/* ABI: D_080D76C0 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
+extern i32 D_080D76C0();
 
 #define F(p,t,o) (*(t *)((u8 *)(p)+(o)))
 void _call_via_r2(void*,i32,void*);
