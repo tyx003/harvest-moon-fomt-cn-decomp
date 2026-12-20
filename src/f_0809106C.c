@@ -800,11 +800,11 @@ block_139:
         *buf = z;
         StrAppend(buf, D_080FFCCC);
     }
-    func_0804E98C(sp44, (u8 *)&sp20, 0);
+    func_0804E98C(sp44, (void *)&sp20, 0);
     StrAppend(StrAppend((u8 *)arg1 + 0x118, (const u8 *)&sp20), D_080FFCDC);
     temp_r0_18 = func_08090FE0(arg1, sp4C, sp50);
     sp48 = temp_r0_18;
-    func_0804E98C(temp_r0_18, (u8 *)&sp20, 0);
+    func_0804E98C(temp_r0_18, (void *)&sp20, 0);
     StrAppend(StrAppend((u8 *)arg1 + 0x118, (const u8 *)&sp20), D_080FFCE4);
     if (Less(*(u32 *)((u8 *)M2C_FIELD(arg1, void **, 8) + 0x1AA8), sp44)) {
         StrAppendX(StrAppend((u8 *)arg1 + 0x118, D_080FFD04), HZ(D_080FFD08), D_080FFD08);

@@ -107,7 +107,7 @@ void *func_080C797C(void *arg0, i32 arg1) {
     sp8 = &sp10;
     func_08050A4C(arg0 + 0x348, 0, 0x1C, 0, 0, (i32)&spC, (i32)&sp10);
     func_0800771C(&sp10, 2);
-    func_0800836C(&spC, 2);
+    func_0800836C((void *)&spC, 2);
     temp_r4 = arg0 + 0x354;
     func_0800787C(temp_r4);
     M2C_FIELD(temp_r4, i32 *, 4) = func_08007B5C(temp_r4, 2);

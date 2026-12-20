@@ -28,7 +28,7 @@ void func_08092170(u8 *arg0, u32 arg1) {
         func_080D314C(entry, (void *)func_0800FDF8(*(i32 *)(arg0 + 0x104), i), 2);
         if ((u8)func_0800DC14(entry) == 0) {
             id1 = (u8)func_0800DBF0((ItemStack *)entry);
-            func_080CAB14(*(i32 *)(arg0 + 0x78), i, (i32)D_083ED9FC, (u16)func_0800DB40(&id1), func_0800DC28(entry));
+            func_080CAB14(*(i32 *)(arg0 + 0x78), i, (i32)D_083ED9FC, (u16)func_0800DB40(&id1), func_0800DC28((void *)entry));
         }
     }
     p = (u32 *)(arg0 + 0xFC);

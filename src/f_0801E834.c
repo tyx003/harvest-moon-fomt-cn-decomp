@@ -40,7 +40,7 @@ static inline u8 EATick(EAClock *c) {
  MD(dd)->day=dy;}
  temp2.season=0;temp2.day=0;
  {EADate *d=c->date;
- if(EAFirst(d,&temp2)) {
+ if(EAFirst(d,(void *)&temp2)) {
   EADate *e=d;u32 w=WY(e)->weekday+1;
   if(w>6){w=0;if((*(u8*)e>>3)<=28)WY(e)->year++;}
   WY(e)->weekday=w;

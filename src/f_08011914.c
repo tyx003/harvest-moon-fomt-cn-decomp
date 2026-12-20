@@ -1,7 +1,7 @@
 #include "prelude.h"
 
 extern u8 D_080F06A0[], D_080F06A4[];
-u32 func_080D3330(u8 *object);
+u32 func_080D3330(const void *object);
 u32 D_0800CE54(void *object);
 u8 *D_0800C874(u8 *object, u32 index);
 i32 D_0800D3B0(void *object, u32 index);

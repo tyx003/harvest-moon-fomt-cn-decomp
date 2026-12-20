@@ -2,7 +2,7 @@
 #undef EC
 
 u32 func_080AB1C0(i32);
-i32 func_080D314C(i32, i32*, i32);
+void *func_080D314C(void *, const void *, u32);
 
 typedef struct {
     i32 a, b, c, d;
@@ -44,7 +44,7 @@ i32 func_080AB474(i32 self) {
     s.e[1] = 1;
     s.e[2] = 1;
     s.e[3] = 1;
-    func_080D314C(self, &s, 0x34);
+    func_080D314C((void *)self, &s, 0x34);
     return self;
 }
 

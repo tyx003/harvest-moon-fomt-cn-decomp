@@ -36,7 +36,7 @@ ListEntry entry; ResourceData icons; i16 iconPos[2]; IconAnim iconAnim; AnimFram
 entry.mode=16;rowY=4;func_0805E410(&icons,D_083ED9FC);iconPos[0]=0;iconPos[1]=0;InitAnim(&iconAnim,&icons);
 InitPair(&iconFrame.a);InitPair(&iconFrame.b);InitPair(&iconFrame.c);InitPair(&iconFrame.d);func_08075A30(menu->window);
 vecAddr=(u32)menu;vecAddr+=32;ClearEntryVec(menu,(EntryVector*)vecAddr);
-idx=0;if(idx<menu->count)do{u32 *idPtr=(u32*)(((u8*)menu+idx*4)+680);entry.y=rowY*8;CopyRecord(&rec,&D_080FE184[*idPtr]);countPtr=(u32*)((u8*)menu+676);
+idx=0;if(idx<menu->count)do{u32 *idPtr=(u32*)(((u8*)menu+idx*4)+680);entry.y=rowY*8;CopyRecord(&rec,(void *)&D_080FE184[*idPtr]);countPtr=(u32*)((u8*)menu+676);
 if(rec.id!=10){func_0800DF30(&article,rec.id);{u16 imageSeq;imageSeq=func_0800DF64(&article);func_0805E5A4(&iconAnim,imageSeq);}
 {AnimFrame *frameOut=&frameTmp;GET_FRAME(&iconAnim);func_080D314C(frameOut,frameOut,32);iconFrame=*frameOut;}entry.x=*(volatile u32*)&iconFrame.b.a;entry.z=*(volatile u32*)&iconFrame.c.a;AppendEntry(menu,&entry);
 }else{func_0805E410(&specialRes,D_084D95B4);specialPos[0]=0;specialPos[1]=0;InitAnim(&specialAnim,&specialRes);

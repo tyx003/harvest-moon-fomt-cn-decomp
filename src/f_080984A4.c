@@ -154,7 +154,7 @@ void func_080984A4(u8 *ui, u16 *itemIds)
           ((void (*)(void *, u32)) func_0800EFE4)(&packedTmp, (((u8 *) (&foodRecord))[2] << 16) | mid);
         }
         packedItem.v = packedTmp.v;
-        SetFoodUi(&packedTmp, id[slotIndex] - 1);
+        SetFoodUi((void *)&packedTmp, id[slotIndex] - 1);
         iconImage = func_0800DCC0(&packedTmp);
       }
       else

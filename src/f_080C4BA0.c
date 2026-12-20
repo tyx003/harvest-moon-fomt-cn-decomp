@@ -59,7 +59,7 @@ func_080087D0(p);
 prevState=func_08050AC0(*(void**)(p+0x51c));
 {void *m,*a,*b,*c,*d,*e;u32 v;m=*(void**)(p+0x51c);a=func_080088E4(p);b=func_08008928(p);c=func_08008920(p);d=func_08008948(p);e=func_08008954(p);updatePayload=p+0x814;v=func_08050AC8(m,a,b,c,d,e,updatePayload);switch(v){
 case 0:if(textPending==0)*(i32*)(p+0x89c)=2;else func_08050AE8(*(void**)(p+0x51c));break;
-case 3:if(prevState==1){DA0(*(void**)(p+0x51c),text);func_08050B64(*(void**)(p+0x51c));textPending=0;}
+case 3:if(prevState==1){DA0(*(void**)(p+0x51c),(void *)text);func_08050B64(*(void**)(p+0x51c));textPending=0;}
 case 1:case 2:case 4:case 5:case 6:
 frames++;
 if(frames>120){func_08050B70(*(void**)(p+0x51c));func_08050B00(*(void**)(p+0x51c));}
