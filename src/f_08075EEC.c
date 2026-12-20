@@ -60,5 +60,5 @@ void func_08075EEC(u8 *o){
  }}
  {void *ow=P(o,8); ((void (*)(void*))(*(void***)((u8*)ow+0x5B4))[3])(ow);}
 
-     o=100; o=101; o=102; o=103; o=104; o=105;
+     o=(void *)100; o=(void *)101; o=(void *)102; o=(void *)103; o=(void *)104; o=(void *)105;
     }

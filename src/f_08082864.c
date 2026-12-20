@@ -177,7 +177,7 @@ i32 func_08082864(u8 *o) {
  case 6: {
  u8 *q;u32 r;
  if(W82(o,0x350)!=3) break;
- q=o+0x348;r=func_08050B7C(q);
+ q=o+0x348;r=(u32)func_08050B7C(q);
  switch(r) {
  case 1:
  MSG82(294);func_08050BDC(q,0xA8);

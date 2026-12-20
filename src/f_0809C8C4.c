@@ -8,7 +8,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 typedef struct { u16 a:4,b:6,c:6; } Slot;
 typedef struct { u32 h; u16 g[28][28]; } Grid;
 static inline u8 *Row(u8 *p,u32 off){u8 *t=p+4;return t+off;}
-static inline u8 *Row2(u8 *p,u32 off){return off+(u32)(p+4);}
+static inline u8 *Row2(u8 *p,u32 off){return (u8 *)(off+(u32)(p+4));}
 static inline u8 *Row3(u8 *p0,u32 off){u8 *p=p0;u8 *t=p+4;return t+off;}
 void *func_0809C8C4(void *arg0) {
  u8 *p=(u8*)arg0; Slot *e; u32 i,j,a,b,c,d,f; u32 g; u8 *q; u32 next,off;

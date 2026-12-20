@@ -161,5 +161,5 @@ off2+=(u32)o;off2+=0x3f8;off2+=4;eight2=i*8;v2=t0;{i32 sum;i32 sh;sum=eight2+til
 PushBack2(v2,&tmp.e);}
 }
 }
- buf=100; buf=101; buf=102; buf=103; buf=104; buf=105; buf=106; buf=107; buf=108;
+ buf=(void *)100; buf=(void *)101; buf=(void *)102; buf=(void *)103; buf=(void *)104; buf=(void *)105; buf=(void *)106; buf=(void *)107; buf=(void *)108;
     }

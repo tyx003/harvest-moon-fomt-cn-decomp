@@ -22,7 +22,7 @@ case 0xFF21:
 if((u8)func_08009B28(*(u8 **)(context+4)+20) && ((i32)((u32)*(u8 *)(*(u8 **)(context+4)+0x21C8)<<29)<0)) {source=(char *)D_080F11D4;copy31(name,source);}
 else {source=func_0800E4C0(*(u8 **)(context+4)+0x1BD8);copy31(name,source);} *out=1; func_080D32E0(out+4,name); break;
 case 0xFF22:
-{ char *dst; void *animal; animal=func_08009B08(*(u8 **)(context+4)+20); dst=name;
+{ char *dst; void *animal; animal=(void *)func_08009B08(*(u8 **)(context+4)+20); dst=name;
 if(animal)source=func_0809AC2C(animal);else source=(char *)D_080F11E0_STR;
 copy31(dst,source); }*out=1;func_080D32E0(out+4,name);break;
 case 0xFF23:

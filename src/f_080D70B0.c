@@ -16,10 +16,10 @@ i32 func_080D6FD4(void*p);
 static inline u32 maskInterrupts(u16 mask){return mask & func_08000528(mask);}
 void *func_080D70B0(void*p,i32*a){
  void *prev;
- ((u32*)p)[5]=D_080E4F7C;*(i32*)p=*a;
+ ((u32*)p)[5]=(u32)D_080E4F7C;*(i32*)p=*a;
  *(u16*)((u8*)p+4)=maskInterrupts(1);
  prev=*(void**)(MEM_IWRAM + 0x410);*(void**)(MEM_IWRAM + 0x410)=p;((void**)p)[2]=prev;
- ((u32*)p)[3]=D_080E4F88;((i32*)p)[4]=func_080D07C4(0,(void*)0x080D7099);
+ ((u32*)p)[3]=(u32)D_080E4F88;((i32*)p)[4]=func_080D07C4(0,(void*)0x080D7099);
  func_0800050C(1);return p;
 }
 void *func_080D6EC4(void*p,i32 n,void*tail);

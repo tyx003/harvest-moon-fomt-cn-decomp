@@ -61,7 +61,7 @@ void func_08038804(u8*owner,u8*input){
 i32 x=*(i16*)(input+12),y=*(i16*)(input+14);
 Pair ctx;DrawFn38 fn=(DrawFn38)(MEM_IWRAM + 0x4DC);u32 gh;u32 gv;
 rdpair(&ctx,input);
-{u32 z=HZ(gh);if(z){owner=(gh+1)*((gh+2)*((gh+3)*(gh+4)));}}gv=HZ(x);if(*(u8**)(owner+20)){u8*g=*(u8**)(owner+20);Pair c2=ctx;u32 i;for(i=0;i<*(u32*)g;i++){u8*q=g+4+i*0x50;u8*o=(g+i*0x50)+4;item(fn,q,o,c2,x,y);gv=HZ(i);}}
+{u32 z=HZ(gh);if(z){owner=(u8 *)((gh+1)*((gh+2)*((gh+3)*(gh+4))));}}gv=HZ(x);if(*(u8**)(owner+20)){u8*g=*(u8**)(owner+20);Pair c2=ctx;u32 i;for(i=0;i<*(u32*)g;i++){u8*q=g+4+i*0x50;u8*o=(g+i*0x50)+4;item(fn,q,o,c2,x,y);gv=HZ(i);}}
 if(*(u8**)(owner+8))fixed(fn,*(u8**)(owner+8),ctx,x,y,gv);
 if(*(u8**)(owner+12))tiled(fn,*(u8**)(owner+12),ctx,x,y);
 if(*(u8**)(owner+16)){u8*g=*(u8**)(owner+16);Pair c4=ctx;u32 i;Pos*tab=D_080F16AA;u32 gw;gw=HZ(g);for(i=0;i<5;i++){if(!hidden(g,i)){{u32 zw=HZ(gw);if(zw){*(u32*)g=(gw+1)*((gw+2)*((gw+3)*((gw+4)*((gw+5)*(gw+6)))));}}anim(fn,g+4+i*0x40,tab[i].x-x,({i32 ay;do{ay=tab[i].y-y;}while(0);ay;}),0x8000,&c4);}gw=HZ(i);}}

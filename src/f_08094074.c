@@ -16,7 +16,7 @@ void func_08094074(Menu945E0 *p,i32 event){
  if((u8)_call_via_r1(p,p->vtable[16])){
  if((u8)_call_via_r1(p,p->vtable[18])) state=(void *)(0x08100388);
  else if((u8)_call_via_r1(p,p->vtable[17])){p->result=1;state=D_08100360;}
- else if(p->flag==0){p->result=1;state=0x08100360;}
+ else if(p->flag==0){p->result=1;state=(void *)(0x08100360);}
  else if(!(u8)_call_via_r1(p,p->vtable[23])){p->result=2;state=D_08100338+40;}
  else state=(void *)(0x08100338);
  p->state=(i32)(state);

@@ -201,5 +201,5 @@ void func_080984A4(u8 *ui, u16 *itemIds)
   paletteHandle = ui + 800;
   paletteIndex = func_080074C8(paletteHandle, *((u32 *) (paletteHandle + 4)));
   func_08008E6C(*palettePtr, (void *) ((MEM_PALETTE + 0x200) + (paletteIndex * 32)), AssetSize(&assets.p[2]));
- itemOut=100; itemOut=101; itemOut=102; itemOut=103; itemOut=104; itemOut=105; itemOut=106; itemOut=107; itemOut=108;
+ itemOut=(void *)100; itemOut=(void *)101; itemOut=(void *)102; itemOut=(void *)103; itemOut=(void *)104; itemOut=(void *)105; itemOut=(void *)106; itemOut=(void *)107; itemOut=(void *)108;
     }
