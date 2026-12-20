@@ -1,4 +1,18 @@
 #include "prelude.h"
+void func_0809E858(void *, i32, i32);
+void func_08050B98(void *, i32, i32, i32, i32, i32, i32, i32);
+void func_080C7F74(void *);
+i32 func_0809A6F8(void *, u32);
+void func_080C8A2C(void *, u32);
+void func_08082614(void *, i32, u32);
+void func_080CA3B0(i32, i32);
+void func_080088C0(void *);
+void func_080087D0(void *);
+void func_0808278C(i32, i32);
+void func_08082204(void *);
+i32 func_080827EC(void *, i32);
+void func_0800872C(void *);
+void func_080C90D0(void *);
 #undef EC
 typedef struct { u32 f0 : 10; u32 f1 : 6; u32 f2 : 10; u32 f3 : 6; u32 f4 : 10; u32 f5 : 6; } AnimDesc0809;
 i32 func_0800F170();

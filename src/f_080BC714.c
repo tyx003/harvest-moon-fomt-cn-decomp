@@ -1,4 +1,15 @@
 #include "prelude.h"
+void func_080BD974(void *);
+void func_080BF190(void *);
+void func_080BED74(void *);
+void func_080BED18(void *);
+void func_080BEB28(void *);
+void func_080BE510(void *);
+void func_080BE470(void *);
+void func_080BE390(void *);
+void func_080BC9E0(void *);
+i32 func_08050AC8(void *, i32, i32, i32, i32, i32, i32);
+void func_080087D0(void *);
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;

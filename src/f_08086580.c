@@ -1,5 +1,17 @@
 #include "prelude.h"
 #include "gbaio.h"
+void func_0809A610(void *, u32);
+void func_080CA19C(void *);
+void func_080CA304(void *);
+void func_08050BBC(void *, i32, i32, i32, i32, i32, i32);
+void func_080CA0A4(void *, i32, u32, i32);
+void func_080C7F74(void *);
+i32 func_0809A6F8(void *, u32);
+void func_080C8A2C(void *, u32);
+void func_080088C0(void *);
+void func_080087D0(void *);
+void func_0800872C(void *);
+void func_080C90D0(void *);
 void func_080CA3FC(i32 a, i32 b);
 #undef EC
 typedef struct { u32 f0 : 10; u32 f1 : 6; u32 f2 : 10; u32 f3 : 6; u32 f4 : 10; u32 f5 : 6; } AnimDesc0809;

@@ -1,4 +1,14 @@
 #include "prelude.h"
+void func_080AF24C(void *);
+i32 func_08050AC8(void *, i32, i32, i32, i32, i32, i32);
+void func_080B17C8(void *);
+void func_080B1768(void *);
+void func_080B1584(void *);
+void func_080B04E4(void *);
+void func_080B03F4(void *);
+void func_080AE2CC(void *);
+void func_080AE208(void *);
+void func_080087D0(void *);
 #undef EC
 
 void func_08009354(void*,i16,i32,i32);void func_08009380(void*,i16,i32,i32);

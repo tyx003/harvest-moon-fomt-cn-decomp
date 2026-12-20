@@ -1,4 +1,6 @@
 #include "prelude.h"
+i32 func_0801C480(void *, i32, i32, i32);
+i32 func_080171A0(void *);
 
 // Calculates field plot boundaries and dispatches to rendering function based on plot type.
 // arg0: field object, arg1: x offset, arg2: layer, arg3: flags

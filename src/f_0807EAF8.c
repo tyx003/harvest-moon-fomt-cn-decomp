@@ -1,4 +1,5 @@
 #include "prelude.h"
+void func_0807EA7C(void *, i32);
 #undef EC
 extern u8 D_080E4E68[];
 extern i32 D_080FDA54[];

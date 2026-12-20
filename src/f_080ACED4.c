@@ -1,4 +1,5 @@
 #include "prelude.h"
+i32 func_0802BFA4(i32);
 #undef EC
 
 extern u8 D_080E7834[];
