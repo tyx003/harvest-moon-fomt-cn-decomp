@@ -9,7 +9,7 @@ SHA1：`12671948b0aafa155237973fc709fc21348c07c7`
 参考 [StanHash/fomt](https://github.com/StanHash/fomt) 与美版完整反编译工程
 **[harvest-moon-fomt-decomp](https://github.com/Cyphco/harvest-moon-fomt-decomp)**（3,839/3,839 函数匹配）。
 
-## **DeepSeek 迁移/应用修正代码，或有缺陷。**
+DeepSeek 迁移/应用修正代码，或有缺陷。
 
 ## 构建与验证
 
@@ -31,8 +31,9 @@ python build.py warnings   # 只读扫描编译 warning，输出 build/warnings.
 python build.py warnings --check  # CI 用：对未登记的 warning 返回非零
 ```
 
-ROM 是**构建输入**而不只是比对样本——assets 里 2,296 条 `.incbin`（约 7.45 MB，
-占整颗 ROM 88.8%）都从它取材；SHA1 不符会在开始编译前直接失败。
+ROM 是**构建输入**——assets 里 2,296 条 `.incbin`（约 7.45 MB，
+占整颗 ROM 88.8%）都从它取材；
+SHA1 不符会在开始编译前直接失败。
 
 > 备注：如果比对对象是不同于本项目的构建版本，只有在其同样基于日版（JP）时，
 > 才建议对代码区做归一化比对；代码区域可能较接近，但不保证通过微调源码/填充区
@@ -41,6 +42,7 @@ ROM 是**构建输入**而不只是比对样本——assets 里 2,296 条 `.incb
 ## 待办
 
 1. 仍有 8 个源码使用 asm 内嵌调用特定寄存器
+2.对其余中文版适配
 
 ---
 
@@ -83,39 +85,45 @@ ROM 是**构建输入**而不只是比对样本——assets 里 2,296 条 `.incb
 
 | 地址 | 内容 | 核对方式 |
 |---|---|---|
-| `0x080E7A50` | 第一段 ≥8 字符 ASCII | 实测为 `"bad_alloc"`（C++ 运行库串） |
-| `0x080E8AE0` | 英文串区 | 实测含 `"Broken Article"` 等 |
-| `0x080EA2B8` | **物品名区**（kind 0 表第 0 项指向此处） | 解出 `羌普 / 马铃薯 / 黄瓜 / …` |
-| `0x080ED3D8` | 物品表 kind 0：171 项 × 16 B | 由本项目逆向确定 |
-| `0x080EF738` | 物品表 kind 1：95 项 × 12 B | 同上 |
-| `0x080F8230` | 脚本指针表，1329 项 | 由本项目逆向确定 |
-| `0x08105A24` | 地图表，66 项 × 0x28 | 由本项目逆向确定 |
-| `0x0813AEA4` | 音色表（128 条），条目指向采样区 | 首项第 2 个字 = `0x0813C3D0` |
-| `0x0813C3D0` | 采样 / 波形数据，≈1.38 MB | 到 `0x0829E678` 的差值 |
-| `0x0829E678` | 歌曲表（144 首），条目引用音色表 | 首项第 2 个字 = `0x0813AEA4` |
-| `0x08300000+` | 压缩图形 / 其余数据 | 未核实 |
+| `0x080E7A50` | C++ 运行库字符串 `"bad_alloc"` | 所在段 `0x080E7A40–0x080E8A6C` 为 C++ 运行库 vtable + 字符串混排 |
+| `0x080E8AC0` | 运行库英文报错串：Broken Tool `0x080E8AC0`、No Explanation `0x080E8ACC`、Broken Food `0x080E8ADC`、Broken Article `0x080E8AE8`、Broken Shipment `0x080E8AF8` | 精确起点；紧接 `0x080E8B08` 为 `sToolName00` |
+| `0x080E8B08–0x080E9EEC` | `sToolName00…` 工具名/描述串（162 条） | 结束于 `0x080E9EEC` |
+| `0x080E9EEC` | `gToolInfo`，81 × 12 B |  |
+| `0x080EA2B8–0x080ED3D8` | `sFoodName000` 食物名/描述串（含描述） | 结束于 `0x080ED3D8` |
+| `0x080ED3D8` | `gFoodInfo`，171 × 16 B | 确认无误 |
+| `0x080EDE88–0x080EF738` | `sArticleName000` 文章串 | 结束于 `0x080EF738` |
+| `0x080EF738` | `gArticleInfo`，95 × 12 B | 确认无误 |
+| `0x080EFBAC` | `gProductInfo`，103 × 4 B（`{u16, u8 id, u8}`） |  |
+| `0x080F8230` | 脚本指针表，1329 项 | `gUnk_080F89D4`；`script_engine.cc` 的 `Load(gUnk_080F89D4[id])`；结束于 `0x080F96F4` |
+| `0x08105A24` | 地图表，66 × 0x28 | 结束于 `0x08106474`；随后为 `gPieceTable` |
+| `0x08106474` | `gPieceTable`，82 × 0x18 |  |
+| `0x0813ABCC` | `gMPlayJumpTableTemplate`，36 × ptr |  |
+| `0x0813AC5C` | `gScaleTable`，180 B | 到 `0x0813AD10`；地址差为 180 B |
+| `0x0813AD10` | `gFreqTable`，12 × u32 |  |
+| `0x0813AD40` | `gPcmSamplesPerVBlankTable`，12 × u16：`96, 132, 176, 224, 264, 304, 352, 448, 528, 608, 672, 704` |  |
+| `0x0813AD58` | `gCgbScaleTable`，0x84 B |  |
+| `0x0813ADDC` | `gCgbFreqTable`，12 × u16 |  |
+| `0x0813ADF4` | `gNoiseTable`，60 B |  |
+| `0x0813AE30` | `gCgb3Vol`，16 B |  |
+| `0x0813AE40` | `gClockTable`，52 B（前 49 项有效） |  |
+| `0x0813AE74` | `gXcmdTable`，12 × ptr |  |
+| `0x0813AEA4` | 音色表 A（Voice table A），128 × 12 B | 144 首歌中 37 首使用 |
+| `0x0813B4A4` | 音色表 B（Voice table B），128 × 12 B | 144 首歌中 107 首使用；尾部与鼓组表重叠 |
+| `0x0813B8F4` | voice 10 鼓组 ToneData 表（kind 0x80），43 × 12 B | 键 0–42 被使用；占 B 尾部 36 条，之后还有 7 条 |
+| `0x0813BAF8` | CGB 波形表，32 × 16 B | A 表引用的 8 个都在这里 |
+| `0x0813BCF8` | `gMusicPlayerTable`，5 × 12 B | 每项 `num_tracks=8` |
+| `0x0813BD34` | `gSongTable`，211 × 8 B | 结束于 `0x0813C3CC`；144 项有轨道，67 项指向 dummy Song |
+| `0x0813C3CC` | dummy Song | `track_count=0` |
+| `0x0813C3D0` | WaveData 头（16 B）+ 8-bit PCM 混合区（非纯 PCM；CGB 波形表在 `0x0813BAF8`） | voice A #0：freq=8929 Hz，loop_start=14222，size=35886，循环；到 `0x0829E678` 共 `0x1622A8` B |
+| `0x0829E678–0x082AD1F0` | Song 数据区（Song 头 + 轨道字节码，约 60 KB） | `0x0829E678` 是 Song 1 的 Song 头，不是歌曲索引表 |
 
-> 注：可执行代码到 `0x080E4E0C` 为止；`0x080E4E0C–0x080E7A40` 是 vtable/只读数据。
-> `0x080E4E80` 是主体代码/数据的统计分界，不是 vtable 或 section 边界。
-> `0x080E7A40–0x080E7A4F` 是下一段 `gUnk_080E7A40` 的开头 16 字节零填充，
-> `0x080E7A50` 才是 `"bad_alloc"` 字符串。
+> 音乐区补充：`SongEnt` 为 `{u32 song; u16 ms; u16 me;}`；`ms` 表示 MusicPlayer
+> （0–4；BGM 全为 0，音效全为 3），`me` 未被引擎代码读取。`gSongTable` 中有轨道的是
+> 索引 1–37、101–193、197–210；指向 dummy Song 的是 0、38–100、194–196（67 项）。
+> 音色表 A/B 各 128×12 B，144 首歌中 A 37 首、B 107 首；B 的尾部从 `0x0813B8F4`
+> 起被 voice 10 鼓组表占用 36 条，之后还有 7 条。
 
-<details>
-<summary><b>ROM 布局分析</b></summary>
+> `0x08300000` 落在无符号大块 `.cn_fill_079b`（`0x080F9708–0x084E0CE0`，约 3.9 MB）内，不是
+> 独立表；该处字节像 4bpp 图块（`0xCC…` nibble 填充），反编译里没有符号，无法确认是“压缩”数据。
 
-## ROM 布局
-
-按 4KB 窗口统计的主体代码/数据分界在 **`0x080E4E80`**（不是实际 section/vtable 边界）。
-
-```
-0x08000000 ────────────────────────────► 0x080E4E80   主体代码（统计）  937,600 B
-0x080E4E80 ────────────────────────────► 0x08800000   主体数据（统计）  7,451,008 B
-```
-
-**代码/只读数据拆分现状**：`0x080D3378..0x080E4E0C` 的 482 个函数已由
-`src/` 的 C/C++ 源码生成；`0x080E4E0C..0x080E6F8C` 的 8,576 B 与
-`0x080E6F98..0x080E7A40` 的 2,728 B 仍为 raw 数据/vtable（合计 11,304 B），
-`0x080E6F8C` 的 `__vt_13ResourceCache` 仍由 `src/` 提供。
-
-</details>
 </details>
