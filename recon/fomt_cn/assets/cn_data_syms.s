@@ -7861,6 +7861,8 @@
 	.set d_080F7A18, 0x080F7A18
 	.global d_080F7ED4
 	.set d_080F7ED4, 0x080F7ED4
+	.global gUnk_080F0D74
+	.set gUnk_080F0D74, 0x080F0D74
 	.global gUnk_080F0F0E
 	.set gUnk_080F0F0E, 0x080F0F0E
 	.global gUnk_080F0F22

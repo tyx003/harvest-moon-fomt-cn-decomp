@@ -8,7 +8,7 @@
 // E9C  18 B  setter：四个 halfword = (x-7, y-4, x+7, y+5)
 // EB0  22 B  问一次 func_0800FFB0(+0x18) 是否 == 30
 //
-// 函数之间的 2 字节对齐填充在 ROM 里是 0x0000（agbcc 的 .align 2, 0 正好也是）。
+// 函数间及切片末尾均按 4 字节边界补零；末尾对齐由 build.py 的 align_sections 统一处理。
 
 struct Unk08038E70
 {
@@ -63,7 +63,3 @@ EC u32 func_08038EB0(void * self)
 {
     return func_0800FFB0(*(u32 *)((char *)self + 24)) == 30;
 }
-
-// 切片末尾的 4 字节对齐填充在 ROM 里是 0x0000；agbcc 收尾补的是 0x46C0(nop)，
-// 所以这里显式补两个 0 字节。
-asm(".byte 0x00, 0x00");

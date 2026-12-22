@@ -291,360 +291,229 @@ void Rucksack::Upgrade()
 
 #else
 
-void NAKED Rucksack::Upgrade()
+typedef struct
 {
-    /* NONMATCHING
-     * https://decomp.me/scratch/05Wq0
-     * https://decomp.me/scratch/LzhAW */
+  u32 count;
+  RucksackItem data[8];
+} V32;
+inline static RucksackItem *begin32(V32 *v)
+{
+  return v->data;
+}
 
-    // The actual nonmatching part is the inlined FixedVec::resize, which may come up again
+typedef ToolStack Item2;
+typedef struct
+{
+  u32 count;
+  Item2 data[8];
+} V16;
+inline static Item2 *begin16(V16 *v)
+{
+  return v->data;
+}
 
-    asm_unified("\
-        push {r4, r5, r6, r7, lr}\n\
-        mov r7, sl\n\
-        mov r6, sb\n\
-        mov r5, r8\n\
-        push {r5, r6, r7}\n\
-        sub sp, #8\n\
-        adds r5, r0, #0\n\
-        bl GetUpgradeLevel__C8Rucksack\n\
-        cmp r0, #1\n\
-        bls .L0800FA78\n\
-        b .L0800FCCA\n\
-    .L0800FA78:\n\
-        adds r0, #1\n\
-        movs r1, #2\n\
-        mov sl, r1\n\
-        mov r2, sl\n\
-        lsls r2, r0\n\
-        mov sl, r2\n\
-        mov r0, sp\n\
-        bl __12RucksackItem\n\
-        mov r8, sp\n\
-        ldr r2, [r5]\n\
-        cmp sl, r2\n\
-        bhs .L0800FAC0\n\
-        adds r1, r5, #4\n\
-        mov r3, sl\n\
-        lsls r0, r3, #2\n\
-        adds r1, r1, r0\n\
-        lsls r0, r2, #2\n\
-        adds r0, #4\n\
-        adds r0, r5, r0\n\
-        adds r3, r0, #0\n\
-        adds r2, r1, #0\n\
-        movs r4, #0x24\n\
-        adds r4, r4, r5\n\
-        mov sb, r4\n\
-        ldr r4, [r5]\n\
-        cmp r2, r3\n\
-        beq .L0800FAB6\n\
-    .L0800FAB0:\n\
-        adds r2, #4\n\
-        cmp r2, r3\n\
-        bne .L0800FAB0\n\
-    .L0800FAB6:\n\
-        subs r0, r0, r1\n\
-        asrs r0, r0, #2\n\
-        subs r0, r4, r0\n\
-        str r0, [r5]\n\
-        b .L0800FB90\n\
-    .L0800FAC0:\n\
-        mov r6, sl\n\
-        subs r4, r6, r2\n\
-        lsls r0, r2, #2\n\
-        adds r0, #4\n\
-        adds r7, r5, r0\n\
-        movs r0, #0x24\n\
-        adds r0, r0, r5\n\
-        mov sb, r0\n\
-        cmp r4, #0\n\
-        beq .L0800FB90\n\
-        movs r0, #8\n\
-        subs r0, r0, r2\n\
-        cmp r0, r4\n\
-        blo .L0800FB90\n\
-        adds r0, r5, #4\n\
-        subs r0, r7, r0\n\
-        asrs r0, r0, #2\n\
-        subs r2, r2, r0\n\
-        mov ip, r2\n\
-        adds r3, r7, #0\n\
-        cmp ip, r4\n\
-        bls .L0800FB3C\n\
-        lsls r0, r4, #2\n\
-        subs r6, r3, r0\n\
-        adds r2, r6, #0\n\
-        adds r1, r3, #0\n\
-        cmp r6, r3\n\
-        beq .L0800FB08\n\
-    .L0800FAF8:\n\
-        cmp r1, #0\n\
-        beq .L0800FB00\n\
-        ldr r0, [r2]\n\
-        str r0, [r1]\n\
-    .L0800FB00:\n\
-        adds r2, #4\n\
-        adds r1, #4\n\
-        cmp r2, r3\n\
-        bne .L0800FAF8\n\
-    .L0800FB08:\n\
-        ldr r0, [r5]\n\
-        adds r0, r0, r4\n\
-        str r0, [r5]\n\
-        adds r2, r6, #0\n\
-        subs r0, r2, r7\n\
-        asrs r1, r0, #2\n\
-        cmp r1, #0\n\
-        ble .L0800FB26\n\
-    .L0800FB18:\n\
-        subs r3, #4\n\
-        subs r2, #4\n\
-        ldr r0, [r2]\n\
-        str r0, [r3]\n\
-        subs r1, #1\n\
-        cmp r1, #0\n\
-        bgt .L0800FB18\n\
-    .L0800FB26:\n\
-        adds r2, r7, #0\n\
-        adds r0, r4, #0\n\
-        cmp r0, #0\n\
-        beq .L0800FB90\n\
-        mov r3, r8\n\
-        ldr r1, [r3]\n\
-    .L0800FB32:\n\
-        stm r2!, {r1}\n\
-        subs r0, #1\n\
-        cmp r0, #0\n\
-        bne .L0800FB32\n\
-        b .L0800FB90\n\
-    .L0800FB3C:\n\
-        mov r6, ip\n\
-        subs r4, r4, r6\n\
-        adds r2, r4, #0\n\
-        adds r1, r3, #0\n\
-        cmp r4, #0\n\
-        beq .L0800FB5A\n\
-    .L0800FB48:\n\
-        cmp r1, #0\n\
-        beq .L0800FB52\n\
-        mov r6, r8\n\
-        ldr r0, [r6]\n\
-        str r0, [r1]\n\
-    .L0800FB52:\n\
-        subs r2, #1\n\
-        adds r1, #4\n\
-        cmp r2, #0\n\
-        bne .L0800FB48\n\
-    .L0800FB5A:\n\
-        ldr r0, [r5]\n\
-        adds r0, r0, r4\n\
-        str r0, [r5]\n\
-        lsls r0, r4, #2\n\
-        adds r2, r7, #0\n\
-        adds r1, r0, r3\n\
-        cmp r7, r3\n\
-        beq .L0800FB7A\n\
-    .L0800FB6A:\n\
-        cmp r1, #0\n\
-        beq .L0800FB72\n\
-        ldr r0, [r2]\n\
-        str r0, [r1]\n\
-    .L0800FB72:\n\
-        adds r2, #4\n\
-        adds r1, #4\n\
-        cmp r2, r3\n\
-        bne .L0800FB6A\n\
-    .L0800FB7A:\n\
-        ldr r0, [r5]\n\
-        add r0, ip\n\
-        str r0, [r5]\n\
-        adds r0, r7, #0\n\
-        cmp r0, r3\n\
-        beq .L0800FB90\n\
-        mov r2, r8\n\
-        ldr r1, [r2]\n\
-    .L0800FB8A:\n\
-        stm r0!, {r1}\n\
-        cmp r0, r3\n\
-        bne .L0800FB8A\n\
-    .L0800FB90:\n\
-        mov r0, sp\n\
-        bl __9ToolStack\n\
-        mov r3, sp\n\
-        str r3, [sp, #4]\n\
-        ldr r2, [r5, #0x24]\n\
-        cmp sl, r2\n\
-        bhs .L0800FBCE\n\
-        adds r1, r5, #0\n\
-        adds r1, #0x28\n\
-        mov r4, sl\n\
-        lsls r0, r4, #1\n\
-        adds r1, r1, r0\n\
-        lsls r0, r2, #1\n\
-        adds r0, #4\n\
-        add r0, sb\n\
-        adds r3, r0, #0\n\
-        adds r2, r1, #0\n\
-        mov r5, sb\n\
-        ldr r4, [r5]\n\
-        cmp r2, r3\n\
-        beq .L0800FBC2\n\
-    .L0800FBBC:\n\
-        adds r2, #2\n\
-        cmp r2, r3\n\
-        bne .L0800FBBC\n\
-    .L0800FBC2:\n\
-        subs r0, r0, r1\n\
-        asrs r0, r0, #1\n\
-        subs r0, r4, r0\n\
-        mov r6, sb\n\
-        str r0, [r6]\n\
-        b .L0800FCCA\n\
-    .L0800FBCE:\n\
-        mov r0, sl\n\
-        subs r7, r0, r2\n\
-        lsls r0, r2, #1\n\
-        adds r0, #4\n\
-        add r0, sb\n\
-        mov sl, r0\n\
-        cmp r7, #0\n\
-        beq .L0800FCCA\n\
-        movs r0, #8\n\
-        subs r0, r0, r2\n\
-        cmp r0, r7\n\
-        blo .L0800FCCA\n\
-        adds r0, r5, #0\n\
-        adds r0, #0x28\n\
-        mov r1, sl\n\
-        subs r0, r1, r0\n\
-        asrs r0, r0, #1\n\
-        subs r2, r2, r0\n\
-        mov r8, r2\n\
-        mov r6, sl\n\
-        cmp r8, r7\n\
-        bls .L0800FC62\n\
-        lsls r0, r7, #1\n\
-        subs r0, r6, r0\n\
-        mov r8, r0\n\
-        mov r5, r8\n\
-        adds r4, r6, #0\n\
-        cmp r8, r6\n\
-        beq .L0800FC1E\n\
-    .L0800FC08:\n\
-        cmp r4, #0\n\
-        beq .L0800FC16\n\
-        adds r0, r4, #0\n\
-        adds r1, r5, #0\n\
-        movs r2, #2\n\
-        bl memcpy\n\
-    .L0800FC16:\n\
-        adds r5, #2\n\
-        adds r4, #2\n\
-        cmp r5, r6\n\
-        bne .L0800FC08\n\
-    .L0800FC1E:\n\
-        mov r2, sb\n\
-        ldr r0, [r2]\n\
-        adds r0, r0, r7\n\
-        str r0, [r2]\n\
-        mov r5, r8\n\
-        mov r3, sl\n\
-        subs r0, r5, r3\n\
-        asrs r4, r0, #1\n\
-        cmp r4, #0\n\
-        ble .L0800FC46\n\
-    .L0800FC32:\n\
-        subs r6, #2\n\
-        subs r5, #2\n\
-        adds r0, r6, #0\n\
-        adds r1, r5, #0\n\
-        movs r2, #2\n\
-        bl memcpy\n\
-        subs r4, #1\n\
-        cmp r4, #0\n\
-        bgt .L0800FC32\n\
-    .L0800FC46:\n\
-        mov r5, sl\n\
-        adds r4, r7, #0\n\
-        cmp r4, #0\n\
-        beq .L0800FCCA\n\
-    .L0800FC4E:\n\
-        adds r0, r5, #0\n\
-        ldr r1, [sp, #4]\n\
-        movs r2, #2\n\
-        bl memcpy\n\
-        subs r4, #1\n\
-        adds r5, #2\n\
-        cmp r4, #0\n\
-        bne .L0800FC4E\n\
-        b .L0800FCCA\n\
-    .L0800FC62:\n\
-        mov r4, r8\n\
-        subs r7, r7, r4\n\
-        adds r5, r7, #0\n\
-        adds r4, r6, #0\n\
-        cmp r7, #0\n\
-        beq .L0800FC84\n\
-    .L0800FC6E:\n\
-        cmp r4, #0\n\
-        beq .L0800FC7C\n\
-        adds r0, r4, #0\n\
-        ldr r1, [sp, #4]\n\
-        movs r2, #2\n\
-        bl memcpy\n\
-    .L0800FC7C:\n\
-        subs r5, #1\n\
-        adds r4, #2\n\
-        cmp r5, #0\n\
-        bne .L0800FC6E\n\
-    .L0800FC84:\n\
-        mov r5, sb\n\
-        ldr r0, [r5]\n\
-        adds r0, r0, r7\n\
-        str r0, [r5]\n\
-        lsls r0, r7, #1\n\
-        mov r5, sl\n\
-        adds r4, r0, r6\n\
-        cmp sl, r6\n\
-        beq .L0800FCAC\n\
-    .L0800FC96:\n\
-        cmp r4, #0\n\
-        beq .L0800FCA4\n\
-        adds r0, r4, #0\n\
-        adds r1, r5, #0\n\
-        movs r2, #2\n\
-        bl memcpy\n\
-    .L0800FCA4:\n\
-        adds r5, #2\n\
-        adds r4, #2\n\
-        cmp r5, r6\n\
-        bne .L0800FC96\n\
-    .L0800FCAC:\n\
-        mov r1, sb\n\
-        ldr r0, [r1]\n\
-        add r0, r8\n\
-        str r0, [r1]\n\
-        mov r4, sl\n\
-        cmp r4, r6\n\
-        beq .L0800FCCA\n\
-    .L0800FCBA:\n\
-        adds r0, r4, #0\n\
-        ldr r1, [sp, #4]\n\
-        movs r2, #2\n\
-        bl memcpy\n\
-        adds r4, #2\n\
-        cmp r4, r6\n\
-        bne .L0800FCBA\n\
-    .L0800FCCA:\n\
-        add sp, #8\n\
-        pop {r3, r4, r5}\n\
-        mov r8, r3\n\
-        mov sb, r4\n\
-        mov sl, r5\n\
-        pop {r4, r5, r6, r7}\n\
-        pop {r0}\n\
-        bx r0");
+inline static RucksackItem *ucopy32(RucksackItem *first, RucksackItem *last, RucksackItem *result)
+{
+  while (first != last)
+  {
+    if (result)
+    {
+      *result = *first;
+    }
+    first++;
+    result++;
+  }
+  return result;
+}
+
+inline static void ufill32(RucksackItem *first, u32 n, RucksackItem *x)
+{
+  while (n)
+  {
+    *first = *x;
+    n--;
+    first++;
+  }
+}
+
+inline static void ffill32(RucksackItem *first, RucksackItem *last, RucksackItem *x)
+{
+  while (first != last)
+  {
+    *first = *x;
+    first++;
+  }
+}
+
+inline static void resize32(V32 *v, u32 desired, RucksackItem *value)
+{
+  RucksackItem *last; RucksackItem *pos; RucksackItem *src; RucksackItem *dst; RucksackItem *tail; u32 n; u32 after;  i32 diff;
+  if (desired < v->count)
+  {
+    {RucksackItem *end,*it,*first,*last;u32 chk;first=begin32(v)+desired;last=v->data+v->count;chk=0;end=last;it=first;if(*(u8*)&chk){do{*it++=*first++;}while(it!=end);}
+if(it!=end)do it++;while(it!=end);
+it=first;end=last;do{do{v->count -= end - it;}while(0);}while(0);}
+  }
+  else
+  {
+    n = desired - v->count;
+    pos = v->data + v->count;
+    if ((n != 0) && ((8 - v->count) >= n))
+    {
+      after = v->count - (pos - begin32(v));
+      last = v->data + v->count;
+      if (after > n)
+      {
+        tail = last - n;
+        ucopy32(tail, last, last);
+        do{do{do{do{v->count += n;}while(0);}while(0);}while(0);}while(0);
+        src = tail;
+        diff = src - pos;
+        while (diff > 0) { last--; src--; dst = last; *dst = *src; diff--; }
+        ufill32(pos, n, value);
+      }
+      else
+      {
+        n -= after;
+        {u32 kk = n; RucksackItem *d = last; while (kk) { if (d) { *d = *value; } kk--; d++; }}
+        v->count += n;
+        ucopy32(pos, last, last + n);
+        v->count += after;
+        ffill32(pos, last, value);
+      }
+    }
+  }
+}
+
+inline static Item2 *ucopy16(Item2 *first, Item2 *last, Item2 *result)
+{
+  while (first != last)
+  {
+    if (result)
+    {
+      memcpy(result, first, 2);
+    }
+    first++;
+    result++;
+  }
+  return result;
+}
+
+inline static void ufill16(Item2 *first, u32 n, Item2 *x)
+{
+  while (n)
+  {
+    memcpy(first, x, 2);
+    n--;
+    first++;
+  }
+}
+
+inline static void resize16(V16 *v, u32 desired, Item2 *value)
+{
+
+  Item2 *last;
+  Item2 *pos;
+  Item2 *src;
+  Item2 *dst;
+  Item2 *tail;
+  u32 n;
+  u32 after;
+  u32 k;
+
+  i32 diff;
+  if (desired < v->count)
+  {
+    {Item2 *end,*it,*first,*last;u32 chk;first=begin16(v)+desired;last=v->data+v->count;chk=0;end=last;it=first;if(*(u8*)&chk){do{*it++=*first++;}while(it!=end);}
+if(it!=end)do it++;while(it!=end);
+it=first;end=last;v->count -= end - it;}
+  }
+  else
+  {
+    n = desired - v->count;
+    pos = v->data + v->count;
+    if ((n != 0) && ((8 - v->count) >= n))
+    {
+      after = v->count - (pos - begin16(v));
+      last = v->data + v->count;
+      if (after > n)
+      {
+        tail = last - n;
+        ucopy16(tail, last, last);
+
+        v->count += n;
+        src = tail;
+        diff = src - pos;
+        while (diff > 0)
+        {
+          last--;
+          src--;
+          dst = last;
+          memcpy(dst, src, 2);
+          diff--;
+        }
+
+        ufill16(pos, n, value);
+
+      }
+      else
+      {
+        n -= after;
+        k = n;
+        dst = last;
+        while (k)
+        {
+          if (dst)
+          {
+            memcpy(dst, value, 2);
+          }
+          k--;
+          dst++;
+        }
+
+        v->count += n;
+        ucopy16(pos, last, last + n);
+
+        v->count += after;
+        dst = pos;
+        while (dst != last)
+        {
+          memcpy(dst, value, 2);
+          dst++;
+        }
+
+      }
+    }
+  }
+}
+
+void Rucksack::Upgrade()
+{
+  u8 *p=(u8 *)this;
+  u32 temp;
+  Item2 *new_var;
+  Item2 *ptr;
+  u32 level;
+  u32 count;
+  level = GetUpgradeLevel();
+  if (level > 1)
+  {
+    return;
+  }
+  count = 2 << (level + 1);
+
+  new_var = (Item2 *) (((u8 *) (&temp)) + ((u32)(u16)level >> 16));
+  new_var = (Item2 *) (&temp);
+  new (&temp) RucksackItem();
+
+  do
+  {
+    resize32((V32 *) p, count, (RucksackItem *)&temp);
+  }
+  while (0);
+  new (&temp) ToolStack();
+  ptr = new_var;
+  resize16((V16 *) (p + sizeof(items)), count, ptr);
 }
 
 #endif // NONMATCHING

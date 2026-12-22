@@ -954,6 +954,7 @@ SECTIONS
     .cn_m_080349E0 0x080349E0 : { */src/f_080349E0.o(.text) }
     .cn_m_080349F8 0x080349F8 : { */src/f_080349F8.o(.text) }
     .cn_obj_039 0x08034A80 : { */src/npc_entity.o(.text) }
+    .cn_m_08034C94 0x08034C94 : { */src/f_08034C94.o(.text) }
     .cn_obj_34CEC_08035114 0x08035114 : { */src/f_08035114.o(.text) }
     .cn_obj_34CEC_0803569C 0x0803569C : { */src/f_0803569C.o(.text) }
     .cn_obj_34CEC_080356D4 0x080356D4 : { */src/f_080356D4.o(.text) }

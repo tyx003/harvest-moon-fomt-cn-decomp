@@ -11,18 +11,13 @@
 //                     func_080349F8(base, ...) -> a = 0x7CA, b = 0x7CE
 //   func_0803569C(self, a); func_080356D4(self, b);
 //
-// Byte-exact note: the two byte offsets 0x216B / 0x216C must be reached through
-// two DIFFERENT symbols.  Written as plain literals agbcc folds the second one
-// into `adds r2, #1` (0x216C = 0x216B + 1); the ROM loads both offsets from the
-// literal pool.  `asm(".set ...")` gives each symbol its absolute value, so the
-// pool words are already correct in the unlinked object (no relocation).
-
-extern u8 gOff216B_08036694[];
-extern u8 gOff216C_08036694[];
-extern u8 gOff1CD4_08036694[];
-asm(".set gOff216B_08036694, 0x216B");
-asm(".set gOff216C_08036694, 0x216C");
-asm(".set gOff1CD4_08036694, 0x1CD4");
+// The two-bit field straddles bytes 0x216B and 0x216C.
+struct __attribute__((packed)) AnimationFlags
+{
+    u8 bytes[0x216B];
+    u32 pad : 7;
+    u32 value : 2;
+};
 
 struct Unk_08036694
 {
@@ -46,8 +41,7 @@ EC void func_08036694(Unk_08036694 * self)
     u32 a = 0x7BE;
     u32 b = 0x7C2;
     u32 base = self->unk_34;
-    register u32 off asm("r1") = (u32)gOff1CD4_08036694;
-    u32 key = base + off;
+    u32 key = base + 0x1CD4;
 
     if (func_0809FEC8(key) == 25 && self->unk_04 == 29)
     {
@@ -57,24 +51,7 @@ EC void func_08036694(Unk_08036694 * self)
         }
         else
         {
-            u32 hi;
-            u32 lo;
-
-            {
-                register u32 offb asm("r2") = (u32)gOff216B_08036694;
-                register u8 * pa asm("r0") = (u8 *)(base + offb);
-                hi = *pa >> 7;
-            }
-            {
-                register u32 offc asm("r1") = (u32)gOff216C_08036694;
-                register u8 * pb asm("r0") = (u8 *)(base + offc);
-                u8 byte = *pb;
-                lo = byte & 1;
-            }
-
-            u32 v = (lo << 1) | hi;
-
-            if (v == 1)
+            if (((AnimationFlags *)base)->value == 1)
             {
                 a = 0x7D2;
             }

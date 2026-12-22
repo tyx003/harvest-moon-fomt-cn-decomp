@@ -21,7 +21,6 @@ struct Unk_08036CFC_Tab4
 };
 
 extern u8 gUnk_080F0D74[];
-asm(".set gUnk_080F0D74, 0x080F0D74");
 
 struct Unk_08036CFC
 {

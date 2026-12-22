@@ -6,7 +6,18 @@ HMcn is a matching decompilation of the **2013 Perfect Chinese fan translation**
 
 The build compiles C and C++ with the agbcc toolchain, assembles the remaining code and data, and links the pieces at their original addresses. **A build passes only if every byte matches the input ROM.**
 
-[Build](#build) · [Verification](#verification) · [Repository layout](#layout) · [Extraction tools](#tools) · [ROM reference](#reference)
+[Status](#status) · [Build](#build) · [Verification](#verification) · [Repository layout](#layout) · [Extraction tools](#tools) · [ROM reference](#reference)
+
+<a id="status"></a>
+
+## Matching status
+
+**`make compare` passes for the target ROM.** The current build includes 3,083 C/C++ translation units. None uses fixed-register variables, empty `asm` constraints or a naked assembly function body.
+
+- [Rucksack upgrades](src/rucksack.cc) and [NPC schedule updates](src/f_08034C94.c) now compile from C++ and C, respectively.
+- The [intro scene constructor](src/intro_scene_08000914.cc) now produces the original literal pool layout without a post-processing step.
+
+The only inline instruction in the C/C++ sources is the GBA BIOS call `swi 0x2A` in [m4a.c](src/m4a.c). GCC symbol labels do not emit instructions. The build still uses standalone assembly, selected post-processing steps and data from the original ROM.
 
 ## Target ROM
 
@@ -68,7 +79,7 @@ Run these commands from `recon/fomt_cn/`. GNU Make is optional: `make compare` c
 
 ### Roadmap
 
-- Reduce reliance on inline assembly for register allocation while preserving byte-for-byte matches.
+- Replace remaining assembly post-processing steps with matching source where possible.
 - Investigate other Chinese translations based on the Japanese release. Each requires its own reference ROM and verification.
 
 <a id="layout"></a>

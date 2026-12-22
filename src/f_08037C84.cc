@@ -17,6 +17,7 @@ struct UnkSub_08037C84
 
 struct UnkOther_08037C84
 {
+    static void *operator new(unsigned long, void *p) { return p; }
     STRUCT_PAD(0x00, 0x20);
 };
 
@@ -32,7 +33,7 @@ struct Unk_08037C84
 };
 
 typedef UnkPair_08037C84 (*FnGetPair_08037C84)(void *, u32);
-typedef void (*FnSet_08037C84)(void *, void *, u16);
+typedef UnkOther_08037C84 (*FnSet_08037C84)(void *, u16);
 
 EC void * func_08037C84(Unk_08037C84 * self, void * arg)
 {
@@ -51,11 +52,8 @@ EC void * func_08037C84(Unk_08037C84 * self, void * arg)
     void ** vtable = *(void ***)sprite;
     UnkPair_08037C84 pair = ((FnGetPair_08037C84)vtable[12 / 4])((void *)sprite, 0x35);
 
-    // see f_08037A9C.cc: the first argument is pinned to r0 so that its move
-    // into place is emitted before the call address load.
-    u16 w = *(u16 *)pair.ptr;
-    register void * obj_arg asm("r0") = (void *)other;
-    ((FnSet_08037C84)vtable[16 / 4])(obj_arg, (void *)sprite, w);
+    // The virtual call constructs its return value directly in the destination.
+    new (other) UnkOther_08037C84(((FnSet_08037C84)vtable[16 / 4])((void *)sprite, *(u16 *)pair.ptr));
 
     self->unk_50 = 1;
     self->unk_54 = 0;

@@ -280,7 +280,6 @@ SPECIAL_SOURCES = (
         "src/state_all.cc",
         "src/field.cc",
         "src/barn.cc",
-        "src/intro_scene_08000914.cc",
         "src/intro_scene_080035E0.cc",
     }
 )
@@ -436,13 +435,6 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
             "../../analysis/barn_cn_blobs.bin",
             "../../analysis/splice_cn_blobs.py",
         ]
-    elif repo_source == "src/intro_scene_08000914.cc":
-        target.cflags = list(CXXFLAGS)
-        target.generated_s = "build/src/intro_scene_08000914_raw.s"
-        target.assemble_s = "build/src/intro_scene_08000914.s"
-        target.post_script = "fix_end_pool.py"
-        target.post_args = [target.generated_s, target.assemble_s]
-        target.extra_deps.append("../../analysis/fix_end_pool.py")
     elif repo_source == "src/intro_scene_080035E0.cc":
         target.cflags = list(CXXFLAGS)
         target.generated_s = "build/src/intro_scene_080035E0_raw.s"

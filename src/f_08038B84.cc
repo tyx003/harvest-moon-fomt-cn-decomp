@@ -23,6 +23,7 @@ struct UnkRes_08038B84
 // 8 字节的返回值（只读第 1 个字段，但 sret 临时量按 8 字节开栈）
 struct UnkAddr_08038B84
 {
+    static void *operator new(unsigned long, void *p) { return p; }
     /* +00 */ UnkRes_08038B84 * unk_00;
     /* +04 */ u32 unk_04;
 };
@@ -49,7 +50,7 @@ struct UnkSelf_08038B84
 
 typedef void *(*Meth1_08038B84)(void *);
 typedef UnkAddr_08038B84 (*Meth2_08038B84)(void *, u32);
-typedef void (*Meth3_08038B84)(UnkAddr_08038B84 *, void *, u32);
+typedef UnkAddr_08038B84 (*Meth3_08038B84)(void *, u16);
 
 EC void * __builtin_new(u32 size);                        // 0x080005D4
 EC void func_080A4178(void * obj, void * owner, u32 a, u32 b); // 0x080A4178
@@ -71,12 +72,9 @@ EC void func_08038B84(UnkSelf_08038B84 * self)
     void ** vt = *(void ***)sub;
 
     UnkAddr_08038B84 tmp = ((Meth2_08038B84)vt[3])(sub, 0);
-    u16 w = tmp.unk_00->unk_00;
 
-    // 让第 2 个 sret 的目标地址固定在 r0（否则 agbcc 会把 ldr r3 排到它前面）
-    register void * arg0 asm("r0") = (void *)dst;
-
-    ((Meth3_08038B84)vt[4])((UnkAddr_08038B84 *)arg0, sub, w);
+    // The virtual call constructs its return value directly in the destination.
+    new (dst) UnkAddr_08038B84(((Meth3_08038B84)vt[4])(sub, tmp.unk_00->unk_00));
 
     obj->unk_48 = 1;
     obj->unk_4C = 0x1200000;

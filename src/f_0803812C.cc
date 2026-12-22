@@ -11,9 +11,8 @@ struct Unk_0803812C
     /* +28 */ u16 unk_28;
 };
 
-EC void func_0803812C(Unk_0803812C * self_, u32 anim, u32 facing)
+EC void func_0803812C(Unk_0803812C * self, u32 anim, u32 facing)
 {
-    register Unk_0803812C * self asm("r5") = self_;
     u32 v = 21;
 
     switch (anim)

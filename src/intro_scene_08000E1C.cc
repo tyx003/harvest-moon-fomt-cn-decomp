@@ -9,35 +9,6 @@
 //   -> do { 引擎 tick ×2 ; state 0/1/2 } while (!done)
 //   -> 析构子节点
 //
-// 寄存器分配（与 ROM 逐位一致）：
-//   r7 = ctx      r6 = done / 常数 0      r5 = &obj->child -> &ctx->state
-//   r4 = 新节点（0xE42..0xE60）-> &ctx->unk_6D2C（case 1）
-//
-// ★ 四个"反编译手法"，缺一条就压不回 320 字节 / 就对不上寄存器：
-//
-// 1) register ... asm("r4"/"r5"/"r6") 钉住 新节点指针 / &obj->child / done。
-//    agbcc 的 find_reg() 按硬寄存器号升序找空位、跨调用值按 pri 降序拿
-//    r4->r5->r6->r7，而 pri(done) < pri(ctx) 恒成立（done 活区间更长），
-//    所以 ROM 的 ctx=r7/done=r6 置换从源码优先级路径到不了，只能钉桩。
-//    注意 r5 被 &child 占住的区间(0xE56..0xE64)与 &state(0xE90..0xF22)不相交，
-//    因此两者可以先后共用 r5 —— 这是 ctx 掉到 r7 的前提。
-//
-// 2) *(u16 *)&ctx->state = (u16)done;
-//    写成字面 `= 0` 时，钉死 r6 之后 cse 不再把 done 的寄存器当作"已知常数 0"，
-//    会另物化一份 0 占住 r5（+4 字节，且 &child 无法跨调用复用）。写成从 done
-//    派生的 (u16) 右值，ROM 的 `strh r6,[r0]` 才会出现。
-//
-// 3) pv = &v; w = 0x3F; *pv = w; sub->unk_50 = w;
-//    先取地址、再装常数，才是 ROM 的 `mov r1,sp` / `movs r2,#63` 顺序；
-//    而值必须走 *变量* 伪寄存器 —— 若直接 `*pv = 0x3F;`，0x3F 这种便宜常数会被
-//    重物化，多出一条 `movs`。src/intro_scene_08000F5C.cc（已 MATCH）同一手法。
-//
-// 4) ((u16)c_080088D4(ctx)) & 8
-//    regmove 把三操作数 insn 的输出 tie 到 replacement_quality() 更高的操作数：
-//    调用结果伪寄存器是"从硬寄存器 r0 拷来"（quality 1），常数伪寄存器
-//    quality 3 ⇒ 会 tie 到常数，得到 `ands r1,r0`。加 (u16) 后掩码保持为立即数
-//    （quality 0），tie 才翻到调用结果，得到 ROM 的 `ands r0,r1`。
-// ===========================================================================
 #include "prelude.h"
 
 // --- 被调函数 ---------------------------------------------------------------
@@ -97,14 +68,14 @@ struct IntroCtx
 EC void func_08000E1C(IntroCtx * ctx)
 {
     GfxSub * sub;
-    Unk10 * obj;
-    register Unk10 * p asm("r4");       // 新节点常驻 r4
-    register void ** ch asm("r5");      // &obj->child 跨两次调用复用
+    Unk10 * p;                           // agbcp 自然分配到 r4
+    void ** ch;                          // agbcp 自然分配到 r5
     void * owner;
-    u16 v;                              // 只作中转，必须落栈（sp+0 的 strh）
-    u16 * pv;
+    volatile u16 v;                     // 只作中转，必须落栈（sp+0 的 strh）
+    Unk10 * volatile obj;
+    volatile u16 * pv;
     u16 w;
-    register u32 done asm("r6");        // 循环标志；同时是 ctx->state=0 的零
+    u32 done;
 
     func_0800872C(ctx);
     func_08000F5C(ctx);
@@ -113,25 +84,26 @@ EC void func_08000E1C(IntroCtx * ctx)
     pv = &v;
     w = 0x3F;
     *pv = w;
-    sub->unk_50 = w;
+    // Keep the display write ordered before node initialization.
+    *(volatile u16 *)&sub->unk_50 = w;
 
     p = new Unk10;
     owner = func_08008920(ctx);
-    done = 0;
-    p->unk_00 = done;
-    p->unk_04 = done;
+
+    p->unk_00 = 0;
+    p->unk_04 = 0;
     p->vt = vtable_unk_080E5B80;
     ch = &p->child;
     func_08009308(ch, owner);
     obj = p;
-    asm("" : "+m"(obj));                // obj 从此常驻 frame（[sp,#4]）
     func_08009354(ch, 0x889, 1, 0);
 
     ((Node *)func_08008948(ctx))->v1(obj);
 
-    *(u16 *)&ctx->state = (u16)done;
+    ctx->state = 0;
     func_08008B74(&ctx->songA, 0);
 
+    done = 0;
     do
     {
         func_080087D0(ctx);
