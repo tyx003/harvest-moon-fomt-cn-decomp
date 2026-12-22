@@ -526,61 +526,46 @@ void Barn::MoveToPregnancyStall(u32 pregnancy_stall_idx, u32 ent_idx)
     }
 }
 
+extern "C" u32 GetAffection__C6Animal(void const *);
+
 int Barn::AttemptBirth(u32 pregnancy_stall_idx)
 {
     Vec2 vec;
 
-    if (!IsReadyToGiveBirth(pregnancy_stall_idx))
-        return -1;
-
-    int ent_idx = pregnancy_stall_ent_idx[pregnancy_stall_idx];
-    pregnancy_stall_ent_idx[pregnancy_stall_idx] = -1;
-
-    vec = method_0800D1D8(pregnancy_stall_idx);
-    ActorLocation actor_location = ActorLocation(Location(0x25, vec.x, vec.y), 2);
-
-    Cow * parent_cow = ent[ent_idx].AsCow();
-
-    if (parent_cow != nullptr)
+    if (IsReadyToGiveBirth(pregnancy_stall_idx))
     {
-        parent_cow->ResetPregnancy();
+        int ent_idx = pregnancy_stall_ent_idx[pregnancy_stall_idx];
+        pregnancy_stall_ent_idx[pregnancy_stall_idx] = -1;
 
-        Cow new_cow(actor_location, 0, 0);
+        vec = method_0800D1D8(pregnancy_stall_idx);
+        ActorLocation actor_location = ActorLocation(Location(0x25, vec.x, vec.y), 2);
 
-        // NOTE(CN): the Chinese build differs from the US decomp here.
-        // US (this code) computes the affection cap first and skips the call
-        // when the cap is <= 1:
-        //     u32 max_new_affection = parent_cow->GetAffection() / 2;
-        //     if (max_new_affection > 1)
-        //         new_cow.AddAffection(rand() % max_new_affection);
-        // CN evaluates rand() FIRST, applies no `> 1` guard, and does the
-        // modulo against (GetAffection() / 2) directly:
-        //     new_cow.AddAffection(rand() % (parent_cow->GetAffection() / 2));
-        // The CN form compiles 4 bytes longer than the 0xD70 slot, so this
-        // file keeps the US form and the 68 differing bytes inside
-        // Barn::AttemptBirth are patched from the CN ROM
-        // (see recon/fomt_cn/cn_obj/barn_cn.o and docs/PROVENANCE.md).
-        u32 max_new_affection = parent_cow->GetAffection() / 2;
-        if (max_new_affection > 1)
-            new_cow.AddAffection(rand() % max_new_affection);
+        Cow * parent_cow = ent[ent_idx].AsCow();
 
-        return InsertCow(new_cow);
-    }
+        if (parent_cow != nullptr)
+        {
+            parent_cow->ResetPregnancy();
 
-    Sheep * parent_sheep = ent[ent_idx].AsSheep();
+            Cow new_cow(actor_location, 0, 0);
 
-    if (parent_sheep != nullptr)
-    {
-        parent_sheep->ResetPregnancy();
+            new_cow.AddAffection(rand() % (parent_cow->GetAffection() / 2));
 
-        Sheep new_sheep(actor_location, 0, 0);
+            return InsertCow(new_cow);
+        }
 
-        // Same CN/US difference as the cow branch above.
-        u32 max_new_affection = parent_sheep->GetAffection() / 2;
-        if (max_new_affection > 1)
-            new_sheep.AddAffection(rand() % max_new_affection);
+        Sheep * parent_sheep = ent[ent_idx].AsSheep();
 
-        return InsertSheep(new_sheep);
+        if (parent_sheep != nullptr)
+        {
+            parent_sheep->ResetPregnancy();
+
+            Sheep new_sheep(actor_location, 0, 0);
+
+            // CN passes zero in r0 here (0800D9A4), not parent_sheep.
+            new_sheep.AddAffection(rand() % (GetAffection__C6Animal(0) / 2));
+
+            return InsertSheep(new_sheep);
+        }
     }
 
     return -1;

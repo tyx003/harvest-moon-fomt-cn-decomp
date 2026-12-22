@@ -41,7 +41,7 @@ class BuildTests(unittest.TestCase):
                 build._scan_warning_target(0, target, directory)
             compiler.assert_not_called()
 
-    def test_special_target_cannot_reuse_stale_assembly(self):
+    def test_failed_compile_cannot_reuse_stale_assembly(self):
         target = build.make_source_target("build/src/barn.o", "src/barn.cc", "../../src/barn.cc")
         with tempfile.TemporaryDirectory() as directory, patch.object(build, "ROOT", Path(directory)):
             old = Path(directory) / target.generated_s
@@ -50,11 +50,21 @@ class BuildTests(unittest.TestCase):
             cpp = subprocess.CompletedProcess([], 0, b"source", b"")
             failure = subprocess.CompletedProcess([], 1, b"", b"compile error")
             with patch.object(build, "preprocess", return_value=cpp), \
-                    patch.object(subprocess, "run", return_value=failure), patch.object(build, "run_script") as post:
+                    patch.object(subprocess, "run", return_value=failure), patch.object(build, "assemble") as assembler:
                 with self.assertRaisesRegex(build.BuildError, "compile error"):
                     build.compile_target(target)
-                post.assert_not_called()
+                assembler.assert_not_called()
                 self.assertFalse((Path(directory) / target.obj).with_suffix(".d").exists())
+
+    def test_no_base_rom_slices_in_main_code(self):
+        # The first raw input is the vtable region, not a code fallback.
+        for target in build.make_targets():
+            if target.kind not in ("asset", "asm"):
+                continue
+            for number, line in enumerate((build.ROOT / target.source).read_text(encoding="utf-8").splitlines(), 1):
+                if line.lstrip().startswith(".incbin") and build.ROM.name in line:
+                    offset = int(line.split(",")[1], 0)
+                    self.assertGreaterEqual(offset, 0xE4E0C, f"{target.source}:{number}")
 
 
 class ContainerTests(unittest.TestCase):

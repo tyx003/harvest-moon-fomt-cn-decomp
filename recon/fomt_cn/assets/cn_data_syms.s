@@ -963,8 +963,6 @@
 	.set Unk_080F1A80_Schedule_4_Entries, 0x080F10B8
 	.global Unk_080F1A80_Schedules
 	.set Unk_080F1A80_Schedules, 0x080F0F2C
-	.global Unpack
-	.set Unpack, 0x080D07E4
 	.global UnusedDummyFunc
 	.set UnusedDummyFunc, 0x080D19CC
 	.global UpgradeHouseLevel__9FarmHouse
@@ -1135,24 +1133,16 @@
 	.set __builtin_vec_delete, 0x08000614
 	.global __builtin_vec_new
 	.set __builtin_vec_new, 0x080005E4
-	.global __divsi3
-	.set __divsi3, 0x080D0680
 	.global __dl__FPvRC9nothrow_t
 	.set __dl__FPvRC9nothrow_t, 0x08000620
 	.global __ewram_bss_end
 	.set __ewram_bss_end, 0x02001F10
 	.global __lower_bound__H4ZPC12JumpTableEntZiZ28ScriptJumpTableSearchCompareZl_X01T0RCX11X21PX31_X01
 	.set __lower_bound__H4ZPC12JumpTableEntZiZ28ScriptJumpTableSearchCompareZl_X01T0RCX11X21PX31_X01, 0x080E0654
-	.global __modsi3
-	.set __modsi3, 0x080D0688
 	.global __new_handler
 	.set __new_handler, 0x030004C0
 	.global __nw__FUlRC9nothrow_t
 	.set __nw__FUlRC9nothrow_t, 0x080005F0
-	.global __udivsi3
-	.set __udivsi3, 0x080D0692
-	.global __umodsi3
-	.set __umodsi3, 0x080D0706
 	.global __vd__FPvRC9nothrow_t
 	.set __vd__FPvRC9nothrow_t, 0x0800062C
 	.global __vn__FUlRC9nothrow_t
@@ -2741,8 +2731,6 @@
 	.set func_080ABB5C, 0x080ABB5C
 	.global func_080AC008
 	.set func_080AC008, 0x080AC008
-	.global func_080D0674
-	.set func_080D0674, 0x080D0674
 	.global func_080D07C4
 	.set func_080D07C4, 0x080D07C4
 	.global func_080D07D4
@@ -2952,7 +2940,7 @@
 	.global gUnk_080E8D0C
 	.set gUnk_080E8D0C, 0x080E81AC
 	.global gUnk_080E8D14
-	.set gUnk_080E8D14, 0x080E81A4
+	.set gUnk_080E8D14, 0x080E81B4
 	.global gUnk_080E93F8
 	.set gUnk_080E93F8, 0x080E8898
 	.global gUnk_080F04E4
@@ -4956,17 +4944,17 @@
 	.global gUnk_086D6368
 	.set gUnk_086D6368, 0x086D5808
 	.global gUnk_086D6458
-	.set gUnk_086D6458, 0x0800AF98
+	.set gUnk_086D6458, 0x0845C5B4
 	.global gUnk_086D6518
-	.set gUnk_086D6518, 0x086D59B8
+	.set gUnk_086D6518, 0x0845C674
 	.global gUnk_086D6520
-	.set gUnk_086D6520, 0x086D59C0
+	.set gUnk_086D6520, 0x0845C67C
 	.global gUnk_086D6528
-	.set gUnk_086D6528, 0x086D59C8
+	.set gUnk_086D6528, 0x0845C684
 	.global gUnk_086D6548
 	.set gUnk_086D6548, 0x086D59E8
 	.global gUnk_086D6608
-	.set gUnk_086D6608, 0x0800AFD8
+	.set gUnk_086D6608, 0x0845C764
 	.global gUnk_086D6698
 	.set gUnk_086D6698, 0x086D5B38
 	.global gUnk_086D74F8
@@ -5765,8 +5753,6 @@
 	.set push_front__t8FixedVec2Z12RucksackItemUl8G12RucksackItem, 0x080D74F8
 	.global push_front__t8FixedVec2Z9ToolStackUl8G9ToolStack
 	.set push_front__t8FixedVec2Z9ToolStackUl8G9ToolStack, 0x080D75AC
-	.global rand
-	.set rand, 0x080D099C
 	.global sArticleDesc000
 	.set sArticleDesc000, 0x080EDE9C
 	.global sArticleDesc001
@@ -15100,3 +15086,8 @@
 	.set func_0809B950, 0x0809B950
 	.global func_0809B9BC
 	.set func_0809B9BC, 0x0809B9BC
+
+	@ Thumb hook in the Chinese translation, outside the main code region.
+	.global CnUnpackHook
+	.thumb_set CnUnpackHook, 0x0827A730
+	.type CnUnpackHook, %function

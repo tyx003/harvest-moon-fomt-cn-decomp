@@ -682,7 +682,8 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
                 break;
 
             case 0x14:
-                if (date.season != 3 && GetUnk8() != 5)
+                // CN also advances this plot type in winter.
+                if (GetUnk8() != 5)
                 {
                     unk_00_0C = unk_00_0C + 1;
 
@@ -1002,24 +1003,6 @@ void FieldPlot::method_0800AB08(Season season)
             {
                 switch (unk_00_02)
                 {
-                    case 0x14:
-                        unk_00_08 = 7;
-                        unk_00_0C = 0;
-                        break;
-
-                        if (GetUnk8() != 1)
-                        {
-                            unk_00_08 = 6;
-                            unk_00_00 = 1;
-                        }
-                        else
-                        {
-                            unk_00_08 = 0;
-                            unk_00_00 = 1;
-                        }
-
-                        break;
-
                     case 0x00:
                     case 0x01:
                     case 0x02:
@@ -1044,6 +1027,7 @@ void FieldPlot::method_0800AB08(Season season)
                         unk_00_08 = 0;
                         break;
 
+                    case 0x14:
                     case 0x16:
                     case 0x17:
                     case 0x18:

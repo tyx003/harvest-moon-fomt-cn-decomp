@@ -12,12 +12,16 @@ The build compiles C and C++ with the agbcc toolchain, assembles the remaining c
 
 ## Matching status
 
-**`make compare` passes for the target ROM.** The current build includes 3,083 C/C++ translation units. None uses fixed-register variables, empty `asm` constraints or a naked assembly function body.
+**`make compare` passes for the target ROM.** The current build includes 3,086 C/C++ translation units. None uses fixed-register variables, empty `asm` constraints or a naked assembly function body.
 
 - [Rucksack upgrades](src/rucksack.cc) and [NPC schedule updates](src/f_08034C94.c) now compile from C++ and C, respectively.
 - The [intro scene constructor](src/intro_scene_08000914.cc) now produces the original literal pool layout without a post-processing step.
 
-The only inline instruction in the C/C++ sources is the GBA BIOS call `swi 0x2A` in [m4a.c](src/m4a.c). GCC symbol labels do not emit instructions. The build still uses standalone assembly, selected post-processing steps and data from the original ROM.
+The only inline instruction in the C/C++ sources is the GBA BIOS call `swi 0x2A` in [m4a.c](src/m4a.c). GCC symbol labels do not emit instructions. The build still uses standalone assembly and data from the original ROM.
+
+The main code region `[0x08000000, 0x080E4E0C)` no longer uses ROM slices or binary replacements for function bodies. The [field](src/field.cc) and [livestock birth](src/barn.cc) routines compile from C++. [Division and remainder](asm/runtime_div.s), [decompression and random number generation](asm/runtime_unpack.s) use Thumb assembly source.
+
+Two qualifications matter: [apply_pins.py](analysis/apply_pins.py) writes two Thumb NOPs (4 bytes) at `0x080A2F0A` to reproduce a call removed by the translation. The unpacker also branches outside the main code region to `0x0827A730`, where the input ROM still supplies the translation-specific code.
 
 ## Target ROM
 
@@ -31,7 +35,7 @@ The only inline instruction in the C/C++ sources is the GBA BIOS call `swi 0x2A`
 
 > **You must supply the target ROM.** It is not included in this repository. The build checks its SHA-1 before compiling. The Japanese and US releases and other Chinese translations are not interchangeable with this image.
 
-The ROM supplies data as well as the reference for comparison. The 2,296 `.incbin` directives in [assets](recon/fomt_cn/assets/) read 7,449,360 bytes (88.8% of the image). This figure measures bytes read from the ROM, not the percentage of functions left to decompile.
+The ROM supplies data as well as the reference for comparison. The 2,261 `.incbin` directives in [assets](recon/fomt_cn/assets/) read 7,445,676 bytes (88.8% of the image). This figure measures bytes read from the ROM, not the percentage of functions left to decompile.
 
 <a id="build"></a>
 
@@ -75,11 +79,11 @@ Run these commands from `recon/fomt_cn/`. GNU Make is optional: `make compare` c
 
 **If comparison fails**, note the first differing file offset. Add `0x08000000` to get the GBA ROM address, then locate the corresponding section in `hmcn.map` or the [linker script](recon/fomt_cn/fomt_cn.lds).
 
-**When editing matching code**, preserve register assignments, stack layout and instruction order until a replacement passes `compare`. Some source expressions and assembly post-processing steps exist specifically to reproduce the original machine code. Keep intentional gameplay changes separate from matching changes.
+**When editing matching code**, preserve register assignments, stack layout and instruction order until a replacement passes `compare`. Some source expressions exist specifically to reproduce the original machine code. Keep intentional gameplay changes separate from matching changes.
 
 ### Roadmap
 
-- Replace remaining assembly post-processing steps with matching source where possible.
+- Identify additional translation-specific routines and data tables outside the main code region.
 - Investigate other Chinese translations based on the Japanese release. Each requires its own reference ROM and verification.
 
 <a id="layout"></a>
@@ -91,7 +95,7 @@ Run these commands from `recon/fomt_cn/`. GNU Make is optional: `make compare` c
 | [src/](src/) | C and C++ implementations, including address-named functions |
 | [include/](include/) | Shared types, class declarations and hardware definitions |
 | [asm/](asm/) | Assembly routines and runtime helpers |
-| [analysis/](analysis/) | Assembly post-processing, binary fragments and register constraints |
+| [analysis/](analysis/) | Object patching tool for the Chinese release |
 | [recon/fomt_cn/](recon/fomt_cn/) | Build driver, linker script and ROM-backed data sections |
 | [toolchain/](toolchain/) | Pinned compiler front ends, headers and verification manifests |
 

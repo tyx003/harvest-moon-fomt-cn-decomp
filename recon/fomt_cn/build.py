@@ -228,8 +228,6 @@ class Target:
     generated_s: str | None = None
     assemble_s: str | None = None
     extra_deps: list[str] = field(default_factory=list)
-    post_script: str | None = None
-    post_args: list[str] = field(default_factory=list)
     pins: bool = False
 
 
@@ -278,9 +276,6 @@ SPECIAL_SOURCES = (
     | FILL041_SOURCES
     | {
         "src/state_all.cc",
-        "src/field.cc",
-        "src/barn.cc",
-        "src/intro_scene_080035E0.cc",
     }
 )
 
@@ -400,48 +395,6 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
 
     if repo_source == "src/state_all.cc":
         target.cflags = list(CXXFLAGS_LENIENT)
-        target.generated_s = "build/src/state_all_raw.s"
-        target.assemble_s = "build/src/state_all.s"
-        target.post_script = "fix_state_bb_tail.py"
-        target.post_args = [target.generated_s, target.assemble_s]
-        target.extra_deps.append("../../analysis/fix_state_bb_tail.py")
-    elif repo_source == "src/field.cc":
-        target.cflags = list(CXXFLAGS)
-        target.generated_s = "build/src/field_raw.s"
-        target.assemble_s = "build/src/field.s"
-        target.post_script = "splice_cn_blobs.py"
-        target.post_args = [
-            "field",
-            target.generated_s,
-            target.assemble_s,
-            "../../analysis/field_cn_blobs.bin",
-        ]
-        target.extra_deps += [
-            "../../analysis/field_cn_blobs.bin",
-            "../../analysis/splice_cn_blobs.py",
-        ]
-    elif repo_source == "src/barn.cc":
-        target.cflags = list(CXXFLAGS)
-        target.generated_s = "build/src/barn_raw.s"
-        target.assemble_s = "build/src/barn.s"
-        target.post_script = "splice_cn_blobs.py"
-        target.post_args = [
-            "barn",
-            target.generated_s,
-            target.assemble_s,
-            "../../analysis/barn_cn_blobs.bin",
-        ]
-        target.extra_deps += [
-            "../../analysis/barn_cn_blobs.bin",
-            "../../analysis/splice_cn_blobs.py",
-        ]
-    elif repo_source == "src/intro_scene_080035E0.cc":
-        target.cflags = list(CXXFLAGS)
-        target.generated_s = "build/src/intro_scene_080035E0_raw.s"
-        target.assemble_s = "build/src/intro_scene_080035E0.s"
-        target.post_script = "fix_drawpart_sched.py"
-        target.post_args = [target.generated_s, target.assemble_s]
-        target.extra_deps.append("../../analysis/fix_drawpart_sched.py")
 
     if repo_source == "src/f_080A2CDC.c":
         target.pins = True
@@ -588,8 +541,6 @@ def _compile_target(target: Target, depfile: Path) -> str:
         )
 
     align_sections(ROOT / target.generated_s)
-    if target.post_script:
-        run_script(target.post_script, target.post_args)
 
     assemble(target, target.assemble_s)
     if target.pins:

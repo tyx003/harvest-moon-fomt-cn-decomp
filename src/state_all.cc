@@ -190,18 +190,8 @@ EC u32 StateFn_Lillia(void * self)
 // 角色状态判定 BB（0x0803D928，308 B）——32 个角色状态函数中最后匹配的一个。
 // 返回值 = 状态编号；描述符表（0x080Fxxxx）+0 指向本函数。
 //
-// 形状约束（勿"简化"，会破坏逐字节匹配）：
-//  * 各 case 的 return 2 / return 1 用 goto ret2 / goto ret1 显式共享，
-//    ret2 标签必须留在 case 12 内部（ROM 的共享 ret2 块紧跟 case12，
-//    case12 落入它），ret1 标签放在 switch 之后（ROM 布局位于 case25
-//    与 return 4 之间）；
-//  * case 21 必须写成 if (c != 3) goto ret1; 的 bne 形式；
-//  * case 3 必须写成 if (c == 0) goto ret2; goto ret1;——若写成 c != 0
-//    形式，agbcc 会把与 case19 相同的尾序列 crossjump 合并（省 4 字节），
-//    而 ROM 编译器保留两份；c == 0 形状避开合并，但第二个测试的分支
-//    极性与 ROM 相反，由 analysis/fix_state_bb_tail.py 机械翻转（Makefile
-//    单列规则，同 fix_end_pool.py 机制，不改编译器）。
-// 0x0803D928 —— BB 的状态判定函数（308 B，最后完成的一个）
+// case 12 falls through to the return after the switch. Keep the other
+// returns local so agbcp preserves the distinct tests in cases 3 and 19.
 EC u32 StateFn_BB(void * self) asm("func_0803D928");
 EC u32 StateFn_BB(void * self)
 {
@@ -246,42 +236,40 @@ EC u32 StateFn_BB(void * self)
             switch (n)
             {
             case 12:
-                if (c != 1)
-                    goto ret1;
-            ret2:
-                return 2;
+                if (c == 1)
+                    return 2;
+                break;
 
             case 3:
                 if (r2 == 0)
-                    goto ret2;
-                if (c == 0)
-                    goto ret2;
-                goto ret1;
+                    return 2;
+                if (c != 0)
+                    return 1;
+                return 2;
 
             case 19:
                 if (r2 == 0)
-                    goto ret2;
+                    return 2;
                 if (c == 2)
-                    goto ret2;
+                    return 2;
                 if (c != 0)
-                    goto ret1;
-                goto ret2;
+                    return 1;
+                return 2;
 
             case 21:
                 if (c != 3)
-                    goto ret1;
-                goto ret2;
+                    return 1;
+                return 2;
 
             case 25:
                 if (r2 == 0)
-                    goto ret2;
-                goto ret1;
+                    return 2;
+                return 1;
 
             case 31:
             default:
-                goto ret1;
+                return 1;
             }
-        ret1:
             return 1;
         }
 
