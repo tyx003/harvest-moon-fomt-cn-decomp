@@ -7,14 +7,14 @@
   事件 id = 索引 × 2
 
   每个 Script 是一个 RIFF 容器：
-      "RIFF" + u32 size
+      "RIFF" + u32 size（包含开头 8 字节的容器总长）
       "SCR "
-      "CODE" + u32 len + u32 保留 + 指令流
+      "CODE" + u32 len + u32 指令流字节数 + 指令流
       "JUMP" + u32 len + 跳转/选择肢数据
       "STR " + u32 len + 文本块
-    （块长度按偶数对齐，r 长度奇数时补 1 字节）
+    块按声明长度紧接，不附加 RIFF 偶数对齐字节。
 
-  指令（CODE，去掉前 4 字节保留字之后）：
+  指令（CODE，去掉前 4 字节长度字段之后）：
       字节 raw：opcode = raw & 0x7F，bit7 = 相对（条件取反）标记
       操作数长度（与 src/script.cpp opSize 一致）：
           0x13 pushm / 0x14 popm / 0x17 push            → u32
@@ -213,29 +213,42 @@ def read_script_container(rom, address):
     if rom[off:off + 4] != b"RIFF" or rom[off + 8:off + 12] != b"SCR ":
         return None
     size = struct.unpack_from("<I", rom, off + 4)[0]
-    end = min(len(rom), off + 8 + size)
+    end = off + size
+    if size < 12 or end > len(rom):
+        return None
     chunks = {"code": b"", "jump": b"", "str": b"", "size": size}
     pos = off + 12
-    while pos + 8 <= end:
+    while pos < end:
+        if end - pos < 8:
+            return None
         tag = rom[pos:pos + 4]
         length = struct.unpack_from("<I", rom, pos + 4)[0]
         data = pos + 8
-        if data + length > len(rom):
-            break
+        if data + length > end:
+            return None
         if tag == b"CODE":
+            if pos != off + 12 or length < 4 or struct.unpack_from("<I", rom, data)[0] != length - 4:
+                return None
             chunks["code"] = rom[data:data + length]
         elif tag == b"JUMP":
             chunks["jump"] = rom[data:data + length]
         elif tag == b"STR ":
+            if length < 4:
+                return None
+            count = struct.unpack_from("<I", rom, data)[0]
+            pool_size = length - 4 - count * 4
+            if pool_size < 0:
+                return None
+            offsets = struct.iter_unpack("<I", rom[data + 4:data + 4 + count * 4])
+            if any(offset >= pool_size for (offset,) in offsets):
+                return None
             chunks["str"] = rom[data:data + length]
-        else:
-            break                                   # 未知块：停止（可能越过容器）
-        pos = data + length + (length & 1)
-    return chunks
+        pos = data + length
+    return chunks if chunks["code"] else None
 
 
 def disassemble(code, func_names=None):
-    """CODE 指令流（已去掉 4 字节保留字）→ 指令列表。"""
+    """CODE 指令流（已去掉 4 字节长度字段）→ 指令列表。"""
     insns = []
     pos = 0
     while pos < len(code):
@@ -316,10 +329,10 @@ def export_script(rom, index, decoder, func_names):
     chunks = read_script_container(rom, ptr)
     if chunks is None:
         return {"index": index, "eventId": index * 2,
-                "address": "0x%08X" % ptr, "error": "not RIFF/SCR"}, "", []
+                "address": "0x%08X" % ptr, "error": "invalid RIFF/SCR container"}, "", []
     code = chunks["code"]
     code_body = code[4:] if len(code) >= 4 else b""
-    code_start_addr = ptr + 12 + 8 + 4               # 容器起点 + SCR + CODE 头
+    code_start_addr = ptr + 12 + 8 + 4               # HMCN 的首块是 CODE
     strings = parse_strings(chunks["str"], decoder)
     insns = disassemble(code_body, func_names)
     meta = {
@@ -402,16 +415,11 @@ def main(argv=None):
                                  "address": meta["address"],
                                  "instructions": insns,
                                  "strings": meta.get("strings", [])})
-        if args.raw:
-            ptr = struct.unpack_from("<I", rom, SCRIPT_TABLE - 0x08000000
-                                     + index * 4)[0]
-            if ptr:
-                off = ptr - 0x08000000
-                size = struct.unpack_from("<I", rom, off + 4)[0]
-                end = min(len(rom), off + 8 + size)
-                with open(os.path.join(raw_dir, "gScript%04d.bin" % index),
-                          "wb") as f:
-                    f.write(rom[off:end])
+        if args.raw and "error" not in meta:
+            off = int(meta["address"], 16) - 0x08000000
+            with open(os.path.join(raw_dir, "gScript%04d.bin" % index),
+                      "wb") as f:
+                f.write(rom[off:off + meta["riff_size"]])
 
     with open(os.path.join(outdir, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)

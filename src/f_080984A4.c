@@ -192,8 +192,8 @@ void func_080984A4(u8 *ui, u16 *itemIds)
   lookup = ((UiAssetLookup (*)(void *, u32)) vtable[3])(ui + 248, 1);
   {
     u16 entry = lookup.p[0];
-    u32 offset = (entry >> 16) + 44;
-    *AsAssetRow((UiAssetRow *) (((u8 *) (&packedItem)) + offset)) = ((UiAssetRow (*)(void *, u32)) vtable[4])(ui + 248, entry);
+    /* The zero index preserves agbcc register allocation without assuming stack offsets. */
+    *AsAssetRow(&assetsCopy + (entry >> 16)) = ((UiAssetRow (*)(void *, u32)) vtable[4])(ui + 248, entry);
   }
   func_080D314C(&assetsCopy, &assetsCopy, 32);
   assets = assetsCopy;

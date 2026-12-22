@@ -1,97 +1,146 @@
-# HMcn — Harvest Moon: Friends of Mineral Town (Chinese Version) Matching Rebuild
+# HMcn · Harvest Moon: Friends of Mineral Town
 
-**English** | [简体中文](README.zh-cn.md)
+**English** · [简体中文](README.zh-cn.md)
 
-Compile C/C++ source code with agbcc and combine it with raw byte segments to produce a ROM image whose **SHA1 matches the retail ROM exactly**.
+HMcn is a matching decompilation of the **2013 Perfect Chinese fan translation** of *Harvest Moon: Friends of Mineral Town* for Game Boy Advance. The translation by 矿石镇有爱小组 is based on the Japanese release.
 
-Target version: Tieba 2013 Perfect Chinese Fan Translation (by 矿石镇有爱小组)
-SHA1: `12671948b0aafa155237973fc709fc21348c07c7`
-This release is based on the Japanese (JP) version; its code region is highly similar to the Japanese version.
+The build compiles C and C++ with the agbcc toolchain, assembles the remaining code and data, and links the pieces at their original addresses. **A build passes only if every byte matches the input ROM.**
 
-Reference: [StanHash/fomt](https://github.com/StanHash/fomt) and the full US decompilation project
-**[harvest-moon-fomt-decomp](https://github.com/Cyphco/harvest-moon-fomt-decomp)** (3,839/3,839 functions matched).
+[Build](#build) · [Verification](#verification) · [Repository layout](#layout) · [Extraction tools](#tools) · [ROM reference](#reference)
 
-DeepSeek migrated and applied code fixes; defects may remain.
+## Target ROM
 
-## Building and Verification
+| Property | Value |
+| --- | --- |
+| Release | 贴吧 2013 完美汉化版 · 矿石镇有爱小组 |
+| Size | 8 MiB (8,388,608 bytes) |
+| SHA-1 | `12671948b0aafa155237973fc709fc21348c07c7` |
+| Input | `recon/fomt_cn/rom/HMCN_original.gba` |
+| Output | `recon/fomt_cn/hmcn.gba` |
 
-The repository contains source code, pinned toolchain inputs, and a Python build driver; the original ROM must be provided separately.
+> **You must supply the target ROM.** It is not included in this repository. The build checks its SHA-1 before compiling. The Japanese and US releases and other Chinese translations are not interchangeable with this image.
 
-| Requirement | Location |
-|---|---|
-| Python 3.12+ | `PATH` |
-| Arm GNU Toolchain 15.2.Rel1 (`arm-none-eabi-as/ld/objcopy/cpp` and `cc1`) | `PATH` or `ARM_GNU_BIN` |
-| agbcc / old_agbcc / agbcp and headers/support tree | `toolchain/` (verified against `SHA256SUMS` at build startup) |
-| **Original Chinese ROM** | `recon/fomt_cn/rom/HMCN_original.gba` (must be supplied separately; not included in the repository) |
+The ROM supplies data as well as the reference for comparison. The 2,296 `.incbin` directives in [assets](recon/fomt_cn/assets/) read 7,449,360 bytes (88.8% of the image). This figure measures bytes read from the ROM, not the percentage of functions left to decompile.
 
-```bash
+<a id="build"></a>
+
+## Build on Windows
+
+| Requirement | Setup |
+| --- | --- |
+| Python 3.12 or newer | Make `python` available on `PATH`. The build uses only the standard library. |
+| Arm GNU Toolchain 15.2.Rel1 (`arm-none-eabi`) | Install separately. Add its `bin` directory to `PATH` or set `ARM_GNU_BIN` to that directory. The exact binaries must match the [lock file](toolchain/arm-gnu.lock.json). |
+| `agbcc`, `old_agbcc`, `agbcp` and support files | Included in [toolchain](toolchain/README.md). The build verifies them against [SHA256SUMS](toolchain/SHA256SUMS). |
+
+Place your ROM at the input path above. From the **repository root**, run:
+
+```powershell
 cd recon/fomt_cn
-python build.py check      # verify Python, toolchain inputs, and ROM
-python build.py compare    # full build and compare; expected output: hmcn.gba: OK
-python build.py clean      # remove build artifacts
-python build.py warnings   # read-only compiler warning scan; writes build/warnings.json
-python build.py warnings --check  # CI: non-zero exit for unlisted warnings
+python build.py check
+python build.py compare
 ```
 
-The ROM is a **build input**, not just a comparison sample: the 2,296 `.incbin` directives under `assets/` (about 7.45 MB, 88.8% of the whole ROM) take their bytes from it; a SHA1 mismatch aborts before compilation starts.
+`check` verifies the environment and input without compiling. `compare` builds the image and compares it byte for byte. The last line of a successful run is:
 
-> Note: If you compare against a build different from this project, only do normalized code-region comparison when that build is also based on the Japanese (JP) version; the code region may be close, but there is no guarantee that a match can be achieved with minor source/fill tweaks.
+```text
+hmcn.gba: OK
+```
 
-## TODO
+<a id="verification"></a>
 
-1. 8 source files still use inline asm to bind specific registers
-2. Port the project to the remaining Chinese versions
+## Verification and troubleshooting
 
-## Extraction Tools
+Run these commands from `recon/fomt_cn/`. GNU Make is optional: `make compare` calls `python build.py compare`.
 
-Two extraction tool collections live under [`tools/ExtractTools/`](tools/ExtractTools/) and [`tools/ExtractVoice/`](tools/ExtractVoice/). They read the original Chinese ROM, do not modify the ROM, and are not used by `build.py`.
+| Command | Purpose |
+| --- | --- |
+| `python build.py compare` | Rebuild changed targets, relink and compare. Dependency files track included headers and assembly inputs. |
+| `python build.py compare --force` | Recompile every target before comparison. Use this to rule out stale objects. |
+| `python build.py build` | Build without the final byte comparison. This alone does not establish a match. |
+| `python build.py warnings` | Scan C/C++ diagnostics and write `build/warnings.json`. |
+| `python build.py warnings --check` | Also fail on warnings outside the [allowlist](recon/fomt_cn/warnings_allowlist.json). |
+| `python -B -m unittest -v test_matching` | Check build failures, dependency tracking and script boundaries. ROM-specific tests are skipped if the input is absent. |
+| `python build.py clean` | Remove generated build artifacts, leaving the input ROM in place. |
 
-- Run commands from the repository root and pass the ROM explicitly:
-  `--rom recon/fomt_cn/rom/HMCN_original.gba` (or set `HMCN_ROM`).
-- Use `--out <dir>` to choose the output directory; defaults are relative to the current directory.
-- Most tools need only Python 3.8+. `numpy` is required by `extract_maps.py`,
-  `extract_sprites.py`, `hmcn_music.py`, and `m4a_emu.py`; `m4a_emu.py` also
-  requires `unicorn`. Install missing packages with
-  `python -m pip install numpy unicorn`.
-- Some optional glyph/name mapping tables are not included in this repository.
-  Without them, structural data still exports, but Chinese text and names may
-  fall back to `?` or numeric IDs.
+**If comparison fails**, note the first differing file offset. Add `0x08000000` to get the GBA ROM address, then locate the corresponding section in `hmcn.map` or the [linker script](recon/fomt_cn/fomt_cn.lds).
 
-| Tool | Purpose / output |
-|---|---|
-| `ExtractTools/extract_items.py` | Tool, food, article, and product tables with names/descriptions → `items.json`, `items.txt` |
-| `ExtractTools/extract_scripts.py` | Event-script RIFF containers, disassembly, and text → `manifest.json`, `all.txt`; `--json` adds `scripts.json`, `--raw` adds raw containers |
-| `ExtractTools/extract_actors.py` | Actor names and script usage statistics → `actors.json`, `actors.txt`, `actors.csv` (requires `extract_scripts.py`) |
-| `ExtractTools/extract_maps.py` | Map table, decompressed tiles/palettes/layers, and PNG previews → `maps.json`, `mapNN*.png`; options `--maps`, `--layers`, `--raw` |
-| `ExtractTools/extract_pieces.py` | Map piece table `gPieceTable` → `pieces.json`, `pieces.txt` |
-| `ExtractTools/extract_schedules.py` | Actor schedules → `schedules.json`, `schedules.txt` |
-| `ExtractTools/extract_sprites.py` | Portraits, items, characters, and widgets → `manifest.json`, `viewer.html`, frame PNGs, and animation JSON; options `--banks`, `--no-viewer` |
-| `ExtractVoice/extract_samples.py` | DirectSound samples, CGB waveforms, previews, and manifest → `samples/*.wav`, `waves/*.bin`, `waves/*.wav`, `samples_manifest.csv` |
-| `ExtractVoice/hmcn_music.py` | Standalone M4A song renderer → `songNNN.wav`; options `--list`, `--extract`, `--seconds`, `--out` |
-| `ExtractVoice/m4a_emu.py` | Unicorn-based emulation of the original M4A engine → 13379 Hz, 16-bit stereo WAV; options `--list`, `--song N --out FILE`, `--extract RANGE`, `--resume`, `--trim`, `--manifest`, `--jobs N` |
+**When editing matching code**, preserve register assignments, stack layout and instruction order until a replacement passes `compare`. Some source expressions and assembly post-processing steps exist specifically to reproduce the original machine code. Keep intentional gameplay changes separate from matching changes.
 
-```bash
-# Install missing dependencies if needed:
+### Roadmap
+
+- Reduce reliance on inline assembly for register allocation while preserving byte-for-byte matches.
+- Investigate other Chinese translations based on the Japanese release. Each requires its own reference ROM and verification.
+
+<a id="layout"></a>
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| [src/](src/) | C and C++ implementations, including address-named functions |
+| [include/](include/) | Shared types, class declarations and hardware definitions |
+| [asm/](asm/) | Assembly routines and runtime helpers |
+| [analysis/](analysis/) | Assembly post-processing, binary fragments and register constraints |
+| [recon/fomt_cn/](recon/fomt_cn/) | Build driver, linker script and ROM-backed data sections |
+| [toolchain/](toolchain/) | Pinned compiler front ends, headers and verification manifests |
+
+<a id="tools"></a>
+
+## Extraction tools
+
+[ExtractTools](tools/ExtractTools/) reads game data and [ExtractVoice](tools/ExtractVoice/) handles audio. Both are optional, read the ROM without modifying it and run independently of the build.
+
+Run the examples from the **repository root**, not the build directory. Use `--out` to choose the destination and `--help` for tool-specific options. Missing optional glyph or name tables may cause text to appear as `?` or numeric IDs.
+
+Most tools also accept the `HMCN_ROM` environment variable. The examples pass `--rom` explicitly so you can see which image each command reads.
+
+### Examples
+
+The script exporter needs only Python. To export the first ten scripts with their raw containers:
+
+```powershell
+$rom = "recon/fomt_cn/rom/HMCN_original.gba"
+python tools/ExtractTools/extract_scripts.py --rom $rom --out out/scripts --ids 1-10 --raw
+```
+
+Map and sprite export and both music renderers require `numpy`. The Unicorn-based renderer also requires `unicorn`. In the same PowerShell session:
+
+```powershell
 python -m pip install numpy unicorn
-
-# Data extraction
-python tools/ExtractTools/extract_items.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/items
-python tools/ExtractTools/extract_scripts.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/scripts --ids 1-10 --raw
-python tools/ExtractTools/extract_maps.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/maps --maps 0-65 --layers --raw
-python tools/ExtractTools/extract_sprites.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/sprites --banks 0-2
-
-# Audio extraction
-python tools/ExtractVoice/extract_samples.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/voice
-python tools/ExtractVoice/hmcn_music.py --rom recon/fomt_cn/rom/HMCN_original.gba --extract 1-210 --out out/music
-python tools/ExtractVoice/m4a_emu.py --rom recon/fomt_cn/rom/HMCN_original.gba --extract 1-210 --out out/songs --jobs 4
+python tools/ExtractTools/extract_maps.py --rom $rom --out out/maps --maps 0-65 --layers
+python tools/ExtractVoice/m4a_emu.py --rom $rom --extract 1-210 --out out/songs --jobs 4
 ```
 
----
+### Tool index
 
-## Appendix
+| Tool | Purpose and output |
+| --- | --- |
+| [extract_items.py](tools/ExtractTools/extract_items.py) | Tool, food, article, and product tables with names/descriptions → `items.json`, `items.txt` |
+| [extract_scripts.py](tools/ExtractTools/extract_scripts.py) | Event-script RIFF containers, disassembly, and text → `manifest.json`, `all.txt`; `--json` adds `scripts.json`, `--raw` adds raw containers |
+| [extract_actors.py](tools/ExtractTools/extract_actors.py) | Actor names and script usage statistics → `actors.json`, `actors.txt`, `actors.csv` (requires `extract_scripts.py`) |
+| [extract_maps.py](tools/ExtractTools/extract_maps.py) | Map table, decompressed tiles/palettes/layers, and PNG previews → `maps.json`, `mapNN*.png`; options `--maps`, `--layers`, `--raw` |
+| [extract_pieces.py](tools/ExtractTools/extract_pieces.py) | Map piece table `gPieceTable` → `pieces.json`, `pieces.txt` |
+| [extract_schedules.py](tools/ExtractTools/extract_schedules.py) | Actor schedules → `schedules.json`, `schedules.txt` |
+| [extract_sprites.py](tools/ExtractTools/extract_sprites.py) | Portraits, items, characters, and widgets → `manifest.json`, `viewer.html`, frame PNGs, and animation JSON; options `--banks`, `--no-viewer` |
+| [extract_samples.py](tools/ExtractVoice/extract_samples.py) | DirectSound samples, CGB waveforms, previews, and manifest → `samples/*.wav`, `waves/*.bin`, `waves/*.wav`, `samples_manifest.csv` |
+| [hmcn_music.py](tools/ExtractVoice/hmcn_music.py) | Standalone M4A song renderer → `songNNN.wav`; options `--list`, `--extract`, `--seconds`, `--out` |
+| [m4a_emu.py](tools/ExtractVoice/m4a_emu.py) | Unicorn-based emulation of the original M4A engine → 13,379 Hz, 16-bit stereo WAV; options `--list`, `--song N --out FILE`, `--extract RANGE`, `--resume`, `--trim`, `--manifest`, `--jobs N` |
+
+## Related projects
+
+- [StanHash/fomt](https://github.com/StanHash/fomt) — a reference for the original game’s code and structure.
+- [Cyphco/harvest-moon-fomt-decomp](https://github.com/Cyphco/harvest-moon-fomt-decomp) — matching decompilation of the US release, used for function-level comparisons.
+
+Some source adaptations were assisted by DeepSeek. Matching bytes do not establish that every inferred name, type or comment is correct.
+
+<a id="reference"></a>
+
+## ROM reference
+
+Addresses below refer to the target Chinese ROM in GBA address space. Ranges include the start and exclude the end. Some symbol names retain addresses from other releases; use the address column for this build.
 
 <details>
-<summary><b>Code Region Function Table</b></summary>
+<summary><b>Code regions and function counts</b></summary>
 
 | Address range (half-open) | Category | Representative functions/modules | Function count |
 |---|---|---|---:|
@@ -123,7 +172,7 @@ python tools/ExtractVoice/m4a_emu.py --rom recon/fomt_cn/rom/HMCN_original.gba -
 </details>
 
 <details>
-<summary><b>Main Data Region Tables</b></summary>
+<summary><b>Data tables and audio layout</b></summary>
 
 | Address | Content | Verification |
 |---|---|---|
@@ -132,9 +181,9 @@ python tools/ExtractVoice/m4a_emu.py --rom recon/fomt_cn/rom/HMCN_original.gba -
 | `0x080E8B08–0x080E9EEC` | `sToolName00…` tool name/description strings (162 entries) | Ends at `0x080E9EEC` |
 | `0x080E9EEC` | `gToolInfo`, 81 × 12 B |  |
 | `0x080EA2B8–0x080ED3D8` | `sFoodName000` food name/description strings (including descriptions) | Ends at `0x080ED3D8` |
-| `0x080ED3D8` | `gFoodInfo`, 171 × 16 B | Confirmed |
+| `0x080ED3D8` | `gFoodInfo`, 171 × 16 B | Verified |
 | `0x080EDE88–0x080EF738` | `sArticleName000` article strings | Ends at `0x080EF738` |
-| `0x080EF738` | `gArticleInfo`, 95 × 12 B | Confirmed |
+| `0x080EF738` | `gArticleInfo`, 95 × 12 B | Verified |
 | `0x080EFBAC` | `gProductInfo`, 103 × 4 B (`{u16, u8 id, u8}`) |  |
 | `0x080F8230` | Script pointer table, 1329 entries | `gUnk_080F89D4`; `Load(gUnk_080F89D4[id])` in `script_engine.cc`; ends at `0x080F96F4` |
 | `0x08105A24` | Map table, 66 × 0x28 | Ends at `0x08106474`; followed by `gPieceTable` |

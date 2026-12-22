@@ -227,7 +227,6 @@ class Target:
     asflags: list[str] = field(default_factory=list)
     generated_s: str | None = None
     assemble_s: str | None = None
-    allow_failure: bool = False
     extra_deps: list[str] = field(default_factory=list)
     post_script: str | None = None
     post_args: list[str] = field(default_factory=list)
@@ -402,7 +401,6 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
 
     if repo_source == "src/state_all.cc":
         target.cflags = list(CXXFLAGS_LENIENT)
-        target.allow_failure = True
         target.generated_s = "build/src/state_all_raw.s"
         target.assemble_s = "build/src/state_all.s"
         target.post_script = "fix_state_bb_tail.py"
@@ -410,7 +408,6 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
         target.extra_deps.append("../../analysis/fix_state_bb_tail.py")
     elif repo_source == "src/field.cc":
         target.cflags = list(CXXFLAGS)
-        target.allow_failure = True
         target.generated_s = "build/src/field_raw.s"
         target.assemble_s = "build/src/field.s"
         target.post_script = "splice_cn_blobs.py"
@@ -426,7 +423,6 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
         ]
     elif repo_source == "src/barn.cc":
         target.cflags = list(CXXFLAGS)
-        target.allow_failure = True
         target.generated_s = "build/src/barn_raw.s"
         target.assemble_s = "build/src/barn.s"
         target.post_script = "splice_cn_blobs.py"
@@ -442,7 +438,6 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
         ]
     elif repo_source == "src/intro_scene_08000914.cc":
         target.cflags = list(CXXFLAGS)
-        target.allow_failure = True
         target.generated_s = "build/src/intro_scene_08000914_raw.s"
         target.assemble_s = "build/src/intro_scene_08000914.s"
         target.post_script = "fix_end_pool.py"
@@ -450,7 +445,6 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
         target.extra_deps.append("../../analysis/fix_end_pool.py")
     elif repo_source == "src/intro_scene_080035E0.cc":
         target.cflags = list(CXXFLAGS)
-        target.allow_failure = True
         target.generated_s = "build/src/intro_scene_080035E0_raw.s"
         target.assemble_s = "build/src/intro_scene_080035E0.s"
         target.post_script = "fix_drawpart_sched.py"
@@ -500,12 +494,24 @@ def object_is_current(target: Target, force: bool) -> bool:
     obj = ROOT / target.obj
     if not obj.is_file():
         return False
-    deps = [ROOT / target.source] + [ROOT / dep for dep in target.extra_deps]
-    obj_mtime = obj.stat().st_mtime
+    # GCC and GAS emit one make rule, with relative paths and no -MP stubs.
+    # Missing metadata (including an interrupted build) is always a cache miss.
+    try:
+        rule = obj.with_suffix('.d').read_text(encoding='utf-8').replace('\\\n', ' ')
+    except (OSError, UnicodeError):
+        return False
+    name, _, body = rule.partition(':')
+    if name != target.obj or not body.strip() or '\\' in body or '\n' in body.strip():
+        return False
+    deps = [Path(__file__), ARM_LOCK, TOOLCHAIN / 'SHA256SUMS', ROOT / target.source]
+    deps.extend(ROOT / dep for dep in target.extra_deps)
+    deps.extend(ROOT / dep for dep in body.split())
+    obj_mtime = obj.stat().st_mtime_ns
     for dep in deps:
-        if not dep.is_file():
-            raise BuildError(f"missing dependency for {target.obj}: {dep}")
-        if dep.stat().st_mtime > obj_mtime:
+        try:
+            if dep.stat().st_mtime_ns > obj_mtime:
+                return False
+        except OSError:
             return False
     return True
 
@@ -531,18 +537,39 @@ def run_script(name: str, args: list[str]) -> None:
         raise BuildError(f"{name} failed for {args}:\n{output[-4000:]}")
 
 
-def assemble(target: Target, source_s: str) -> None:
+def assemble(target: Target, source_s: str, depfile: Path | None = None) -> None:
     obj_path = ROOT / target.obj
     obj_path.parent.mkdir(parents=True, exist_ok=True)
-    proc = run_capture([ARM["as"], *target.asflags, source_s, "-o", target.obj])
+    flags = ["--MD", str(depfile)] if depfile else []
+    proc = run_capture([ARM["as"], *target.asflags, *flags, source_s, "-o", target.obj])
     if proc.returncode != 0:
         output = (proc.stdout + proc.stderr).decode("utf-8", "replace")
         raise BuildError(f"assembler failed for {target.obj}:\n{output[-4000:]}")
 
 
+def preprocess(target: Target, depfile: Path | None = None) -> subprocess.CompletedProcess[bytes]:
+    flags = ["-MD", "-MF", str(depfile), "-MT", target.obj] if depfile else []
+    cpp = run_capture([ARM["cpp"], *target.cppflags, *flags, target.source])
+    if cpp.returncode:
+        detail = cpp.stderr.decode('utf-8', 'replace')[-4000:]
+        raise BuildError(f"preprocessor failed for {target.source} (exit {cpp.returncode}):\n{detail}")
+    return cpp
+
+
 def compile_target(target: Target) -> str:
+    # Publish the dependency rule only after assembly and any object patches succeed.
+    dep = (ROOT / target.obj).with_suffix('.d')
+    dep.unlink(missing_ok=True)
+    tmp = dep.with_suffix('.d.tmp')
+    tmp.unlink(missing_ok=True)
+    message = _compile_target(target, tmp)
+    tmp.replace(dep)
+    return message
+
+
+def _compile_target(target: Target, depfile: Path) -> str:
     if target.kind in ("asset", "asm"):
-        assemble(target, target.source)
+        assemble(target, target.source, depfile)
         return f"AS {target.source}"
 
     assert target.generated_s is not None
@@ -550,7 +577,7 @@ def compile_target(target: Target) -> str:
     assert target.compiler is not None
     (ROOT / target.generated_s).parent.mkdir(parents=True, exist_ok=True)
 
-    cpp = run_capture([ARM["cpp"], *target.cppflags, target.source])
+    cpp = preprocess(target, depfile)
     compile_proc = subprocess.run(
         [target.compiler, *target.cflags, "-o", target.generated_s],
         cwd=ROOT,
@@ -558,7 +585,7 @@ def compile_target(target: Target) -> str:
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )
-    if compile_proc.returncode != 0 and not target.allow_failure:
+    if compile_proc.returncode != 0:
         output = (
             cpp.stderr
             + compile_proc.stdout
@@ -720,7 +747,7 @@ def _scan_warning_target(
 ) -> tuple[int, list[dict[str, object]], list[dict[str, object]], int]:
     output = Path(tmpdir) / f"{index:04d}_{Path(target.obj).stem}.s"
     assert target.compiler is not None
-    cpp = run_capture([ARM["cpp"], *target.cppflags, target.source])
+    cpp = preprocess(target)
     compile_proc = subprocess.run(
         [target.compiler, *target.cflags, "-o", str(output)],
         cwd=ROOT,
@@ -859,12 +886,10 @@ def scan_warnings(targets: list[Target], jobs: int, check: bool = False) -> int:
                     failed_targets.append(
                         {
                             "target": source_targets[index].repo_source,
-                            "allow_failure": source_targets[index].allow_failure,
                             "returncode": returncode,
                         }
                     )
-                    if not source_targets[index].allow_failure:
-                        failures.append(index)
+                    failures.append(index)
 
     warnings.sort(key=lambda w: (str(w["file"]), int(w["line"]), str(w["callee"] or ""), str(w["message"])))
     errors.sort(key=lambda w: (str(w["file"]), int(w["line"]), str(w["message"])))
