@@ -46,6 +46,48 @@ SHA1 不符会在开始编译前直接失败。
 1. 仍有 8 个源码使用 asm 内嵌调用特定寄存器
 2. 对其余中文版适配
 
+## 提取工具
+
+两套提取工具位于 [`tools/ExtractTools/`](tools/ExtractTools/) 和 [`tools/ExtractVoice/`](tools/ExtractVoice/)。它们读取原版中文 ROM，不修改 ROM，也不被 `build.py` 使用。
+
+- 在仓库根目录运行，并显式传入 ROM：
+  `--rom recon/fomt_cn/rom/HMCN_original.gba`（或设置 `HMCN_ROM`）。
+- 用 `--out <dir>` 指定输出目录；默认目录相对于当前工作目录。
+- 大多数工具只需要 Python 3.8+。`extract_maps.py`、`extract_sprites.py`、
+  `hmcn_music.py` 和 `m4a_emu.py` 需要 `numpy`；`m4a_emu.py` 还需要
+  `unicorn`。缺少依赖时可用 `python -m pip install numpy unicorn` 安装。
+- 部分可选的字形/名称映射表不在本仓库中；缺少这些表时，结构数据仍可导出，
+  但中文文本和名字可能退化为 `?` 或数字 ID。
+
+| 工具 | 用途 / 输出 |
+|---|---|
+| `ExtractTools/extract_items.py` | 工具、食物、文章和产品表及名称/描述 → `items.json`、`items.txt` |
+| `ExtractTools/extract_scripts.py` | 事件脚本 RIFF 容器、反汇编和文本 → `manifest.json`、`all.txt`；`--json` 额外写 `scripts.json`，`--raw` 额外写原始容器 |
+| `ExtractTools/extract_actors.py` | 角色名和脚本使用统计 → `actors.json`、`actors.txt`、`actors.csv`（依赖 `extract_scripts.py`） |
+| `ExtractTools/extract_maps.py` | 地图表、解压后的图块/调色板/图层和 PNG 预览 → `maps.json`、`mapNN*.png`；选项 `--maps`、`--layers`、`--raw` |
+| `ExtractTools/extract_pieces.py` | 地图零件表 `gPieceTable` → `pieces.json`、`pieces.txt` |
+| `ExtractTools/extract_schedules.py` | 角色日程 → `schedules.json`、`schedules.txt` |
+| `ExtractTools/extract_sprites.py` | 立绘、物品、角色和小组件 → `manifest.json`、`viewer.html`、帧 PNG 和动画 JSON；选项 `--banks`、`--no-viewer` |
+| `ExtractVoice/extract_samples.py` | DirectSound 采样、CGB 波形表、试听和清单 → `samples/*.wav`、`waves/*.bin`、`waves/*.wav`、`samples_manifest.csv` |
+| `ExtractVoice/hmcn_music.py` | 独立的 M4A 歌曲渲染器 → `songNNN.wav`；选项 `--list`、`--extract`、`--seconds`、`--out` |
+| `ExtractVoice/m4a_emu.py` | 用 Unicorn 模拟运行原版 M4A 引擎 → 13379 Hz、16-bit 立体声 WAV；选项 `--list`、`--song N --out FILE`、`--extract RANGE`、`--resume`、`--trim`、`--manifest`、`--jobs N` |
+
+```bash
+# 按需安装依赖：
+python -m pip install numpy unicorn
+
+# 数据提取
+python tools/ExtractTools/extract_items.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/items
+python tools/ExtractTools/extract_scripts.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/scripts --ids 1-10 --raw
+python tools/ExtractTools/extract_maps.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/maps --maps 0-65 --layers --raw
+python tools/ExtractTools/extract_sprites.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/sprites --banks 0-2
+
+# 音频提取
+python tools/ExtractVoice/extract_samples.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/voice
+python tools/ExtractVoice/hmcn_music.py --rom recon/fomt_cn/rom/HMCN_original.gba --extract 1-210 --out out/music
+python tools/ExtractVoice/m4a_emu.py --rom recon/fomt_cn/rom/HMCN_original.gba --extract 1-210 --out out/songs --jobs 4
+```
+
 ---
 
 ## 附录

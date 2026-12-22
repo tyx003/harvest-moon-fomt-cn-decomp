@@ -42,6 +42,50 @@ The ROM is a **build input**, not just a comparison sample: the 2,296 `.incbin` 
 1. 8 source files still use inline asm to bind specific registers
 2. Port the project to the remaining Chinese versions
 
+## Extraction Tools
+
+Two extraction tool collections live under [`tools/ExtractTools/`](tools/ExtractTools/) and [`tools/ExtractVoice/`](tools/ExtractVoice/). They read the original Chinese ROM, do not modify the ROM, and are not used by `build.py`.
+
+- Run commands from the repository root and pass the ROM explicitly:
+  `--rom recon/fomt_cn/rom/HMCN_original.gba` (or set `HMCN_ROM`).
+- Use `--out <dir>` to choose the output directory; defaults are relative to the current directory.
+- Most tools need only Python 3.8+. `numpy` is required by `extract_maps.py`,
+  `extract_sprites.py`, `hmcn_music.py`, and `m4a_emu.py`; `m4a_emu.py` also
+  requires `unicorn`. Install missing packages with
+  `python -m pip install numpy unicorn`.
+- Some optional glyph/name mapping tables are not included in this repository.
+  Without them, structural data still exports, but Chinese text and names may
+  fall back to `?` or numeric IDs.
+
+| Tool | Purpose / output |
+|---|---|
+| `ExtractTools/extract_items.py` | Tool, food, article, and product tables with names/descriptions → `items.json`, `items.txt` |
+| `ExtractTools/extract_scripts.py` | Event-script RIFF containers, disassembly, and text → `manifest.json`, `all.txt`; `--json` adds `scripts.json`, `--raw` adds raw containers |
+| `ExtractTools/extract_actors.py` | Actor names and script usage statistics → `actors.json`, `actors.txt`, `actors.csv` (requires `extract_scripts.py`) |
+| `ExtractTools/extract_maps.py` | Map table, decompressed tiles/palettes/layers, and PNG previews → `maps.json`, `mapNN*.png`; options `--maps`, `--layers`, `--raw` |
+| `ExtractTools/extract_pieces.py` | Map piece table `gPieceTable` → `pieces.json`, `pieces.txt` |
+| `ExtractTools/extract_schedules.py` | Actor schedules → `schedules.json`, `schedules.txt` |
+| `ExtractTools/extract_sprites.py` | Portraits, items, characters, and widgets → `manifest.json`, `viewer.html`, frame PNGs, and animation JSON; options `--banks`, `--no-viewer` |
+| `ExtractVoice/extract_samples.py` | DirectSound samples, CGB waveforms, previews, and manifest → `samples/*.wav`, `waves/*.bin`, `waves/*.wav`, `samples_manifest.csv` |
+| `ExtractVoice/hmcn_music.py` | Standalone M4A song renderer → `songNNN.wav`; options `--list`, `--extract`, `--seconds`, `--out` |
+| `ExtractVoice/m4a_emu.py` | Unicorn-based emulation of the original M4A engine → 13379 Hz, 16-bit stereo WAV; options `--list`, `--song N --out FILE`, `--extract RANGE`, `--resume`, `--trim`, `--manifest`, `--jobs N` |
+
+```bash
+# Install missing dependencies if needed:
+python -m pip install numpy unicorn
+
+# Data extraction
+python tools/ExtractTools/extract_items.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/items
+python tools/ExtractTools/extract_scripts.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/scripts --ids 1-10 --raw
+python tools/ExtractTools/extract_maps.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/maps --maps 0-65 --layers --raw
+python tools/ExtractTools/extract_sprites.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/sprites --banks 0-2
+
+# Audio extraction
+python tools/ExtractVoice/extract_samples.py --rom recon/fomt_cn/rom/HMCN_original.gba --out out/voice
+python tools/ExtractVoice/hmcn_music.py --rom recon/fomt_cn/rom/HMCN_original.gba --extract 1-210 --out out/music
+python tools/ExtractVoice/m4a_emu.py --rom recon/fomt_cn/rom/HMCN_original.gba --extract 1-210 --out out/songs --jobs 4
+```
+
 ---
 
 ## Appendix
