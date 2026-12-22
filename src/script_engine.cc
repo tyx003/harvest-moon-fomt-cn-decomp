@@ -627,11 +627,11 @@ ScriptEngine::ScriptEngine(void * arg_r1, void * arg_r2)
 }
 
 // TODO: move and dump
-extern void const * const gUnk_080F89D4[]; // event scripts
+extern void const * const gScriptTable[]; // event scripts
 
 void ScriptEngine::LoadById(int id, int arg_r2)
 {
-    Load(gUnk_080F89D4[id]);
+    Load(gScriptTable[id]);
     unk_358 = arg_r2;
 }
 

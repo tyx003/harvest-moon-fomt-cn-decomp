@@ -8,19 +8,12 @@
 // re-rolled: a weighted pick over 4 thresholds chooses the animation, and the
 // delay itself becomes rand(120) + 120.
 
-struct Unk_08036CFC_Tab
-{
-    /* +0 */ u8 unk_00;
-    /* +1 */ u8 unk_01;
-    /* +2 */ u16 unk_02;
-};
+#include "cn_tables.h"
 
-struct Unk_08036CFC_Tab4
+struct IdleAnimationTable
 {
-    /* +0 */ struct Unk_08036CFC_Tab unk_00[4];
+    /* +0 */ IdleAnimationEntry entries[4];
 };
-
-extern u8 gUnk_080F0D74[];
 
 struct Unk_08036CFC
 {
@@ -56,20 +49,20 @@ EC void func_08036CFC(Unk_08036CFC * self, void * a1)
         }
         else
         {
-            struct Unk_08036CFC_Tab4 tab;
+            IdleAnimationTable tab;
             u32 i;
 
-            tab = *(struct Unk_08036CFC_Tab4 *)gUnk_080F0D74;
+            tab = *(IdleAnimationTable const *)gIdleAnimations;
 
             v = func_080D0688(func_080D099C(), 100);
             for (i = 0; i < 4; i++)
             {
-                if (v < tab.unk_00[i].unk_00)
+                if (v < tab.entries[i].weight)
                 {
-                    func_0803569C(self, tab.unk_00[i].unk_02);
+                    func_0803569C(self, tab.entries[i].animation_id);
                     break;
                 }
-                v -= tab.unk_00[i].unk_00;
+                v -= tab.entries[i].weight;
             }
             v = func_080D0688(func_080D099C(), 120) + 120;
         }

@@ -3353,11 +3353,67 @@ SECTIONS
     .cn_obj_077 0x080EFBAC : { */src/item_info_product.o(.rodata) }
     .cn_fill_078 0x080EFD48 : { *(.cn_fill_078) }
     .cn_fill_079 0x080F0000 : { *(.cn_fill_079) }
+    .cn_idle 0x080F0D74 : { */src/cn_animation.o(.cn_idle) }
+    ASSERT(SIZEOF(.cn_idle) == 0x10, "idle size")
+    .cn_after_idle 0x080F0D84 : { *(.cn_after_idle) }
+    .cn_coords 0x080F0F22 : SUBALIGN(2) { */src/cn_animation.o(.cn_coords) }
+    gUnk_080F0F22 = gCoordinateTable;
+    ASSERT(SIZEOF(.cn_coords) == 0x10, "coords size")
+    .cn_after_coords 0x080F0F32 : { *(.cn_after_coords) }
+    ASSERT(SIZEOF(.cn_after_coords) == 0x3AA, "after_coords size")
+    .cn_sched_0 0x080F12DC : { */src/cn_schedules.o(.cn_sched_0) }
+    ASSERT(SIZEOF(.cn_sched_0) == 0x540, "sched_0 size")
+    .cn_sched_1 0x080F181C : { */src/cn_schedules.o(.cn_sched_1) }
+    ASSERT(SIZEOF(.cn_sched_1) == 0x84C, "sched_1 size")
+    .cn_sched_2 0x080F2068 : { */src/cn_schedules.o(.cn_sched_2) }
+    ASSERT(SIZEOF(.cn_sched_2) == 0x1B4, "sched_2 size")
+    .cn_sched_3 0x080F221C : { */src/cn_schedules.o(.cn_sched_3) }
+    ASSERT(SIZEOF(.cn_sched_3) == 0x138, "sched_3 size")
+    .cn_sched_4 0x080F2354 : { */src/cn_schedules.o(.cn_sched_4) }
+    ASSERT(SIZEOF(.cn_sched_4) == 0x2C8, "sched_4 size")
+    .cn_sched_5 0x080F261C : { */src/cn_schedules.o(.cn_sched_5) }
+    ASSERT(SIZEOF(.cn_sched_5) == 0x250, "sched_5 size")
+    .cn_sched_6 0x080F286C : { */src/cn_schedules.o(.cn_sched_6) }
+    ASSERT(SIZEOF(.cn_sched_6) == 0x3A8, "sched_6 size")
+    .cn_sched_7 0x080F2C14 : { */src/cn_schedules.o(.cn_sched_7) }
+    ASSERT(SIZEOF(.cn_sched_7) == 0x50, "sched_7 size")
+    .cn_sched_8 0x080F2C64 : { */src/cn_schedules.o(.cn_sched_8) }
+    ASSERT(SIZEOF(.cn_sched_8) == 0x1DC, "sched_8 size")
+    .cn_sched_9 0x080F2E40 : { */src/cn_schedules.o(.cn_sched_9) }
+    ASSERT(SIZEOF(.cn_sched_9) == 0x9F4, "sched_9 size")
+    .cn_after_schedules 0x080F3834 : { *(.cn_after_schedules) }
+    ASSERT(SIZEOF(.cn_after_schedules) == 0x49FC, "after_schedules size")
+    .cn_scripts 0x080F8230 : { */src/cn_scripts.o(.cn_scripts) }
+    ASSERT(SIZEOF(.cn_scripts) == 0x14C4, "scripts size")
     .cn_obj_079a 0x080F96F4 : { */src/script_engine.o(.rodata) }
     .cn_fill_079b 0x080F9708 : { *(.cn_fill_079b) }
+    .cn_maps 0x08105A24 : { */src/cn_maps.o(.cn_maps) }
+    ASSERT(SIZEOF(.cn_maps) == 0xA50, "maps size")
+    .cn_pieces 0x08106474 : { */src/cn_maps.o(.cn_pieces) }
+    ASSERT(SIZEOF(.cn_pieces) == 0x7B0, "pieces size")
+    .cn_after_pieces 0x08106C24 : { *(.cn_after_pieces) }
+    .cn_voice_a 0x0813AEA4 : { */src/cn_audio.o(.cn_voice_a) }
+    ASSERT(SIZEOF(.cn_voice_a) == 0x600, "voice_a size")
+    .cn_voice_b 0x0813B4A4 : { */src/cn_audio.o(.cn_voice_b) }
+    ASSERT(SIZEOF(.cn_voice_b) == 0x450, "voice_b size")
+    .cn_drums 0x0813B8F4 : { */src/cn_audio.o(.cn_drums) }
+    ASSERT(SIZEOF(.cn_drums) == 0x204, "drums size")
+    .cn_waves 0x0813BAF8 : { *(.cn_waves) }
+    ASSERT(SIZEOF(.cn_waves) == 0x200, "waves size")
+    .cn_players 0x0813BCF8 : { */src/cn_audio.o(.cn_players) }
+    ASSERT(SIZEOF(.cn_players) == 0x3C, "players size")
+    .cn_songs 0x0813BD34 : { */src/cn_audio.o(.cn_songs) }
+    ASSERT(SIZEOF(.cn_songs) == 0x698, "songs size")
+    .cn_after_songs 0x0813C3CC : { *(.cn_after_songs) }
     .cn_fill_080 0x084E0CE0 : { *(.cn_fill_080) }
     .cn_fill_081 0x087515A8 : { *(.cn_fill_081) }
+    .cn_half_index 0x08752C7C : { */src/cn_glyphs.o(.cn_half_index) }
+    ASSERT(SIZEOF(.cn_half_index) == 0x200, "half_index size")
+    .cn_after_half_index 0x08752E7C : { *(.cn_after_half_index) }
     .cn_fill_082 0x0875B900 : { *(.cn_fill_082) }
+    .cn_full_index 0x0877B76C : { */src/cn_glyphs.o(.cn_full_index) }
+    ASSERT(SIZEOF(.cn_full_index) == 0x3D54, "full_index size")
+    .cn_after_full_index 0x0877F4C0 : { *(.cn_after_full_index) }
     .cn_fill_083 0x0877F610 : { *(.cn_fill_083) }
     .cn_fill_084 0x0877FE58 : { *(.cn_fill_084) }
     .cn_fill_085 0x08780000 : { *(.cn_fill_085) }

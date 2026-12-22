@@ -12,7 +12,7 @@ HMcn 是 GBA《牧场物语：矿石镇的伙伴们》**贴吧 2013 完美汉化
 
 ## 匹配进度
 
-**目标版本已通过 `make compare` 逐字节比对。** 当前参与构建的 3,086 个 C/C++ 编译单元均已移除显式寄存器绑定、空 `asm` 约束和整段裸汇编函数体。
+**目标版本已通过 `make compare` 逐字节比对。** 当前参与构建的 3,092 个 C/C++ 编译单元均已移除显式寄存器绑定、空 `asm` 约束和整段裸汇编函数体。
 
 - [背包升级](src/rucksack.cc)和 [NPC 日程更新](src/f_08034C94.c)已分别改用 C++ 和 C 实现。
 - [开场场景构造函数](src/intro_scene_08000914.cc)现在由编译器直接生成与原版一致的字面池布局，无需再用脚本调整。
@@ -35,7 +35,7 @@ C/C++ 源码中唯一保留的内联汇编指令是 [m4a.c](src/m4a.c) 中的 GB
 
 > **请自备目标版本的 ROM，仓库不包含该镜像。** 构建前会校验输入文件的 SHA-1。日版、美版和其他汉化版不能直接替代此版本。
 
-原 ROM 既是比对基准，也是构建所需的数据来源。[assets](recon/fomt_cn/assets/) 中的 2,261 条 `.incbin` 指令共读取 7,445,676 字节，占整个镜像的 88.8%。这个比例描述的是直接引用的字节量，不能用来推算还有多少函数尚未反编译。
+原 ROM 既是比对基准，也是构建所需的数据来源。[assets](recon/fomt_cn/assets/) 中的 2,135 条 `.incbin` 指令共读取 7,393,740 字节，占整个镜像的 88.1%。这个比例描述的是直接引用的字节量，不能用来推算还有多少函数尚未反编译。
 
 <a id="build"></a>
 
@@ -182,7 +182,7 @@ python tools/ExtractVoice/m4a_emu.py --rom $rom --extract 1-210 --out out/songs 
 | `0x080D0D2C–0x080D30C4` | M4A 音频引擎与数学、工具 | SoundMain、MPlay\*、m4a\*、ply_\*、ArcTan2 | 114 |
 | `0x080D30C4–0x080D3378` | 寄存器间接调用跳板 | call_via_r0..r15 | 22 |
 | `0x080D3378–0x080E4E0C` | C++ 运行时、通用库、容器、资源、AI 辅助 | memcpy、StringLength、RB-tree、堆分配、ConstructSpriteResourceSet、UploadSortedSpriteRecords、FollowNearTargetAI | 482 |
-| `0x080E4E0C–0x080E7A40` | vtable / 只读数据区（非代码） | __vt_\*、vtable_unk_\*、ResourceCache 等 | 0 |
+| `0x080E4E0C–0x080E7A40` | vtable / 只读数据区（非代码） | __vt_\*、vtable_unk_\*、ResourceCache（C++）；槽位使用真实 Thumb 符号 | 0 |
 
 </details>
 
@@ -200,7 +200,10 @@ python tools/ExtractVoice/m4a_emu.py --rom $rom --extract 1-210 --out out/songs 
 | `0x080EDE88–0x080EF738` | `sArticleName000` 物品名称与说明文本 | 结束于 `0x080EF738` |
 | `0x080EF738` | `gArticleInfo`，95 × 12 B | 确认无误 |
 | `0x080EFBAC` | `gProductInfo`，103 × 4 B（`{u16, u8 id, u8}`） |  |
-| `0x080F8230` | 脚本指针表，1329 项 | `gUnk_080F89D4`；`script_engine.cc` 的 `Load(gUnk_080F89D4[id])`；结束于 `0x080F96F4` |
+| `0x080F0D74` | 待机动画权重，4 × 4 B | [cn_animation.c](src/cn_animation.c) 中的 `gIdleAnimations`，段 `.cn_idle` |
+| `0x080F0F22` | 坐标对，4 × 4 B | [cn_animation.c](src/cn_animation.c) 中的 `gCoordinateTable`，段 `.cn_coords`；别名 `gUnk_080F0F22` |
+| `0x080F12DC–0x080F3834` | 10 个 NPC 日程块：75 个日程、374 个事件、141 条路径（119 条 `TimedKey`、22 条 `RouteStep`） | [cn_schedules.c](src/cn_schedules.c) 中的类型化数据，段 `.cn_sched_0`–`.cn_sched_9`；每块末尾保留 `bad_alloc`；选择函数通过重定位引用 |
+| `0x080F8230` | 脚本指针表，1329 项 | `gScriptTable`；[script_engine.cc](src/script_engine.cc) 的 `Load(gScriptTable[id])`；结束于 `0x080F96F4` |
 | `0x08105A24` | 地图表，66 × 0x28 | 结束于 `0x08106474`；随后为 `gPieceTable` |
 | `0x08106474` | `gPieceTable`，82 × 0x18 |  |
 | `0x0813ABCC` | `gMPlayJumpTableTemplate`，36 × ptr |  |

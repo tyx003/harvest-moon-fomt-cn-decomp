@@ -76,7 +76,11 @@ actors_todo.csv
 vba.ini
 *.mapeditor.json
 *.mapnames.json
-data/
+# 数据区源码定义：只放行 data/cn/ 下的正式定义文件，其他 data/ 内容继续忽略
+data/*
+!data/cn/
+data/cn/*
+!data/cn/events.inc
 recon/fomt_cn/scripts/
 recon/fomt_cn/src/
 recon/fomt_cn/asm/

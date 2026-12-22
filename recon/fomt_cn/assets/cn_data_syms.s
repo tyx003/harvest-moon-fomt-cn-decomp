@@ -2807,8 +2807,6 @@
 	.set gMPlayJumpTableTemplate, 0x0813ABCC
 	.global gMPlayMemAccArea
 	.set gMPlayMemAccArea, 0x02001EC0
-	.global gMusicPlayerTable
-	.set gMusicPlayerTable, 0x0813BCF8
 	.global gNoiseTable
 	.set gNoiseTable, 0x0813ADF4
 	.global gPcmSamplesPerVBlankTable
@@ -2817,8 +2815,6 @@
 	.set gProductInfo, 0x080EFBAC
 	.global gScaleTable
 	.set gScaleTable, 0x0813AC5C
-	.global gSongTable
-	.set gSongTable, 0x0813BD34
 	.global gSoundInfo
 	.set gSoundInfo, 0x02000C80
 	.global gToolInfo
@@ -7851,8 +7847,6 @@
 	.set gUnk_080F0D74, 0x080F0D74
 	.global gUnk_080F0F0E
 	.set gUnk_080F0F0E, 0x080F0F0E
-	.global gUnk_080F0F22
-	.set gUnk_080F0F22, 0x080F0F22
 	.global gUnk_080F0F32
 	.set gUnk_080F0F32, 0x080F0F32
 	.global vtable_080E62D8
@@ -14144,8 +14138,6 @@
 	.set D_080F191E, 0x080F1132
 	.global D_080F1950
 	.set D_080F1950, 0x080F1164
-	.global D_080F221C
-	.set D_080F221C, 0x080F221C
 	.global D_08103604
 	.set D_08103604, 0x08103604
 	.global D_0810362C
@@ -14488,24 +14480,6 @@
 	.set D_080F1290, 0x080F1290
 	.global D_080F12C2
 	.set D_080F12C2, 0x080F12C2
-	.global D_080F12DC
-	.set D_080F12DC, 0x080F12DC
-	.global D_080F181C
-	.set D_080F181C, 0x080F181C
-	.global D_080F2068
-	.set D_080F2068, 0x080F2068
-	.global D_080F2354
-	.set D_080F2354, 0x080F2354
-	.global D_080F261C
-	.set D_080F261C, 0x080F261C
-	.global D_080F286C
-	.set D_080F286C, 0x080F286C
-	.global D_080F2C14
-	.set D_080F2C14, 0x080F2C14
-	.global D_080F2C64
-	.set D_080F2C64, 0x080F2C64
-	.global D_080F2E40
-	.set D_080F2E40, 0x080F2E40
 	.global D_080F3834
 	.set D_080F3834, 0x080F3834
 	.global D_080F3B4C

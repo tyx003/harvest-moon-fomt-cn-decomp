@@ -8,5 +8,7 @@
 	.thumb_func
 gFont_CN:
 
-	.incbin "rom/HMCN_original.gba", 0x75B900, 0x23D10
+	.incbin "rom/HMCN_original.gba", 0x75B900, 0x1FE6C
+	.section .cn_after_full_index,"a",%progbits
+	.incbin "rom/HMCN_original.gba", 0x77F4C0, 0x150
 

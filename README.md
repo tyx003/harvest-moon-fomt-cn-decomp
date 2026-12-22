@@ -12,7 +12,7 @@ The build compiles C and C++ with the agbcc toolchain, assembles the remaining c
 
 ## Matching status
 
-**`make compare` passes for the target ROM.** The current build includes 3,086 C/C++ translation units. None uses fixed-register variables, empty `asm` constraints or a naked assembly function body.
+**`make compare` passes for the target ROM.** The current build includes 3,092 C/C++ translation units. None uses fixed-register variables, empty `asm` constraints or a naked assembly function body.
 
 - [Rucksack upgrades](src/rucksack.cc) and [NPC schedule updates](src/f_08034C94.c) now compile from C++ and C, respectively.
 - The [intro scene constructor](src/intro_scene_08000914.cc) now produces the original literal pool layout without a post-processing step.
@@ -35,7 +35,7 @@ Two qualifications matter: [apply_pins.py](analysis/apply_pins.py) writes two Th
 
 > **You must supply the target ROM.** It is not included in this repository. The build checks its SHA-1 before compiling. The Japanese and US releases and other Chinese translations are not interchangeable with this image.
 
-The ROM supplies data as well as the reference for comparison. The 2,261 `.incbin` directives in [assets](recon/fomt_cn/assets/) read 7,445,676 bytes (88.8% of the image). This figure measures bytes read from the ROM, not the percentage of functions left to decompile.
+The ROM supplies data as well as the reference for comparison. The 2,135 `.incbin` directives in [assets](recon/fomt_cn/assets/) read 7,393,740 bytes (88.1% of the image). This figure measures bytes read from the ROM, not the percentage of functions left to decompile.
 
 <a id="build"></a>
 
@@ -182,7 +182,7 @@ Addresses below refer to the target Chinese ROM in GBA address space. Ranges inc
 | `0x080D0D2C–0x080D30C4` | M4A audio engine, math, and utilities | SoundMain, MPlay\*, m4a\*, ply_\*, ArcTan2 | 114 |
 | `0x080D30C4–0x080D3378` | Register-indirect call thunks | call_via_r0..r15 | 22 |
 | `0x080D3378–0x080E4E0C` | C++ runtime, general libraries, containers, resources, AI helpers | memcpy, StringLength, RB-tree, heap allocation, ConstructSpriteResourceSet, UploadSortedSpriteRecords, FollowNearTargetAI | 482 |
-| `0x080E4E0C–0x080E7A40` | vtable / read-only data (non-code) | __vt_\*, vtable_unk_\*, ResourceCache, etc. | 0 |
+| `0x080E4E0C–0x080E7A40` | vtable / read-only data (non-code) | __vt_\*, vtable_unk_\*, ResourceCache (C++); function slots use real Thumb symbols | 0 |
 
 </details>
 
@@ -200,7 +200,10 @@ Addresses below refer to the target Chinese ROM in GBA address space. Ranges inc
 | `0x080EDE88–0x080EF738` | `sArticleName000` article strings | Ends at `0x080EF738` |
 | `0x080EF738` | `gArticleInfo`, 95 × 12 B | Verified |
 | `0x080EFBAC` | `gProductInfo`, 103 × 4 B (`{u16, u8 id, u8}`) |  |
-| `0x080F8230` | Script pointer table, 1329 entries | `gUnk_080F89D4`; `Load(gUnk_080F89D4[id])` in `script_engine.cc`; ends at `0x080F96F4` |
+| `0x080F0D74` | Idle animation weights, 4 × 4 B | `gIdleAnimations` in [cn_animation.c](src/cn_animation.c); section `.cn_idle` |
+| `0x080F0F22` | Coordinate pairs, 4 × 4 B | `gCoordinateTable` in [cn_animation.c](src/cn_animation.c); section `.cn_coords`; alias `gUnk_080F0F22` |
+| `0x080F12DC–0x080F3834` | Ten NPC schedule blocks: 75 schedules, 374 events, 141 routes (119 `TimedKey`, 22 `RouteStep`) | Typed data in [cn_schedules.c](src/cn_schedules.c), sections `.cn_sched_0`–`.cn_sched_9`; each block ends with `bad_alloc`; selector functions link by relocation |
+| `0x080F8230` | Script pointer table, 1329 entries | `gScriptTable`; `Load(gScriptTable[id])` in [script_engine.cc](src/script_engine.cc); ends at `0x080F96F4` |
 | `0x08105A24` | Map table, 66 × 0x28 | Ends at `0x08106474`; followed by `gPieceTable` |
 | `0x08106474` | `gPieceTable`, 82 × 0x18 |  |
 | `0x0813ABCC` | `gMPlayJumpTableTemplate`, 36 × ptr |  |

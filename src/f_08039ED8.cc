@@ -7,12 +7,8 @@
 // the sign-extended index, which is why `(i8)v` lands in r0 rather than in an
 // address-computation register.
 //
-// The table is reached through a *symbol* (`gUnk_080F0F22[c*2]`), not through a
-// `(u16 *)0x080F0F22` literal: with the literal, agbcc constant-folds the two
-// accesses into two pool words (0x080F0F22 / 0x080F0F24) and emits
-// `lsls r1,r0,#2` once; the ROM instead keeps ONE base in r2 and indexes it as
-// `(c*2)*2` and `(c*2+1)*2`. The linker resolves the table address via cn_data_syms.s.
-
+// Keep the original halfword indexing: agbcp emits a different address
+// calculation for pair.y. The data itself is defined in cn_animation.c.
 extern u16 gUnk_080F0F22[];
 
 struct UnkArg_08039ED8

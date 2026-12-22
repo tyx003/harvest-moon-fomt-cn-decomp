@@ -206,7 +206,9 @@ gUnk_080F14E2:
 	.thumb_func
 gUnk_080F14F0:
 
-	.incbin "rom/HMCN_original.gba", 0xF0D50, 0x48
+	.incbin "rom/HMCN_original.gba", 0xF0D50, 0x24
+	.section .cn_after_idle,"a",%progbits
+	.incbin "rom/HMCN_original.gba", 0xF0D84, 0x14
 
 	.global gUnk_080F1538
 	.thumb_func
@@ -268,11 +270,7 @@ gUnk_080F16AE:
 
 	.incbin "rom/HMCN_original.gba", 0xF0F0E, 0x14
 
-	.global gUnk_080F16C2
-	.thumb_func
-gUnk_080F16C2:
-
-	.incbin "rom/HMCN_original.gba", 0xF0F22, 0x10
+	.section .cn_after_coords,"a",%progbits
 
 	.global gUnk_080F16D2
 	.thumb_func
@@ -292,65 +290,7 @@ gUnk_080F1904:
 
 	.incbin "rom/HMCN_original.gba", 0xF1164, 0x178
 
-	.global ScheduleInfo_Unk_080F1A80
-	.thumb_func
-ScheduleInfo_Unk_080F1A80:
-
-	.incbin "rom/HMCN_original.gba", 0xF12DC, 0x540
-
-	.global gUnk_080F1FC0
-	.thumb_func
-gUnk_080F1FC0:
-
-	.incbin "rom/HMCN_original.gba", 0xF181C, 0x84C
-
-	.global gUnk_080F280C
-	.thumb_func
-gUnk_080F280C:
-
-	.incbin "rom/HMCN_original.gba", 0xF2068, 0x1B4
-
-	.global gUnk_080F29C0
-	.thumb_func
-gUnk_080F29C0:
-
-	.incbin "rom/HMCN_original.gba", 0xF221C, 0x138
-
-	.global gUnk_080F2AF8
-	.thumb_func
-gUnk_080F2AF8:
-
-	.incbin "rom/HMCN_original.gba", 0xF2354, 0x2C8
-
-	.global gUnk_080F2DC0
-	.thumb_func
-gUnk_080F2DC0:
-
-	.incbin "rom/HMCN_original.gba", 0xF261C, 0x250
-
-	.global gUnk_080F3010
-	.thumb_func
-gUnk_080F3010:
-
-	.incbin "rom/HMCN_original.gba", 0xF286C, 0x3A8
-
-	.global gUnk_080F33B8
-	.thumb_func
-gUnk_080F33B8:
-
-	.incbin "rom/HMCN_original.gba", 0xF2C14, 0x50
-
-	.global gUnk_080F3408
-	.thumb_func
-gUnk_080F3408:
-
-	.incbin "rom/HMCN_original.gba", 0xF2C64, 0x1DC
-
-	.global gUnk_080F35E4
-	.thumb_func
-gUnk_080F35E4:
-
-	.incbin "rom/HMCN_original.gba", 0xF2E40, 0x9F4
+	.section .cn_after_schedules,"a",%progbits
 
 	.global gUnk_080F3FD8
 	.thumb_func
@@ -484,11 +424,6 @@ gUnk_080F8678:
 
 	.incbin "rom/HMCN_original.gba", 0xF7ED4, 0x35C
 
-	.global gUnk_080F89D4
-	.thumb_func
-gUnk_080F89D4:
-
-	.incbin "rom/HMCN_original.gba", 0xF8230, 0x14C4
 
 @ 0x080F96F4..0x080F9708 = src/script_engine.o 的 .rodata（bad_alloc / Error）
 
@@ -584,19 +519,9 @@ gUnk_08103FE4:
 	.thumb_func
 gUnk_0810400C:
 
-	.incbin "rom/HMCN_original.gba", 0x103B00, 0x30DC
-
-	.global gUnk_08107094
-	.thumb_func
-gUnk_08107094:
-
-	.incbin "rom/HMCN_original.gba", 0x106BDC, 0x18
-
-	.global gUnk_081070AC
-	.thumb_func
-gUnk_081070AC:
-
-	.incbin "rom/HMCN_original.gba", 0x106BF4, 0x33FD8
+	.incbin "rom/HMCN_original.gba", 0x103B00, 0x1F24
+	.section .cn_after_pieces,"a",%progbits
+	.incbin "rom/HMCN_original.gba", 0x106C24, 0x33FA8
 
 	.global gMPlayJumpTableTemplate
 	.thumb_func
@@ -656,19 +581,13 @@ gClockTable:
 	.thumb_func
 gXcmdTable:
 
-	.incbin "rom/HMCN_original.gba", 0x13AE74, 0xE84
+	.incbin "rom/HMCN_original.gba", 0x13AE74, 0x30
 
-	.global gMusicPlayerTable
-	.thumb_func
-gMusicPlayerTable:
+	.section .cn_waves,"a",%progbits
+	.incbin "rom/HMCN_original.gba", 0x13BAF8, 0x200
 
-	.incbin "rom/HMCN_original.gba", 0x13BCF8, 0x3C
-
-	.global gSongTable
-	.thumb_func
-gSongTable:
-
-	.incbin "rom/HMCN_original.gba", 0x13BD34, 0x3267EC
+	.section .cn_after_songs,"a",%progbits
+	.incbin "rom/HMCN_original.gba", 0x13C3CC, 0x326154
 
 	.global gUnk_086DC3C4
 	.thumb_func

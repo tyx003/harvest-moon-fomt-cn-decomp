@@ -2,8 +2,8 @@
 #include "gbaio.h"
 #undef EC
 
-extern i16 D_08752C7C[];
-extern i16 D_0877B76C[];
+extern const i16 gHalfwidthGlyphIndex[256];
+extern const i16 gFullwidthGlyphIndex[7850];
 extern u8 D_087515A8[];
 extern u8 D_08752E7C[];
 extern u8 D_08118D00[];
@@ -22,12 +22,12 @@ i32 func_080D05AC(void *dest, i32 charId) {
     }
     if (charId > 0) {
         if (charId <= 255) {
-            glyphIndex = D_08752C7C[charId];
+            glyphIndex = gHalfwidthGlyphIndex[charId];
             kind = 1;
         } else if (charId <= 65535) {
             sjisIndex = func_080D0558(charId);
             if (sjisIndex >= 0) {
-                glyphIndex = D_0877B76C[sjisIndex];
+                glyphIndex = gFullwidthGlyphIndex[sjisIndex];
                 kind = 2;
             }
         }
