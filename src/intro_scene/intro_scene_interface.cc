@@ -34,9 +34,9 @@ struct IntroScene
 
 // 依赖的外部符号（都还在 asm 里，按实际签名声明）
 EC void * __builtin_new(u32 size);                  // 0x080005D4  operator new
-EC void * func_08000914(void * mem);                // 0x08000914  ctx 构造函数，返回 ctx
+EC void * IntroScene_ConstructContext(void * mem) asm("func_08000914");
 EC void func_080007EC(void * self, u32 flags);      // 0x080007EC  AScene 的 deleting destructor
-EC SmartPtr<AUnk_0800080C> func_08000D64(void * ctx); // 0x08000D64  每帧步进（返回 BLKmode）
+EC SmartPtr<AUnk_0800080C> IntroScene_Update(void * ctx) asm("func_08000D64");
 
 EC void * IntroScene_Create(void * mem) asm("func_08003718");
 EC void IntroScene_Destructor(IntroScene * self, u32 flags) asm("func_0800373C");
@@ -57,7 +57,7 @@ void * IntroScene_Create(void * mem)
     IntroScene * self = (IntroScene *)mem;
 
     self->vtable = 0x080E4E58;
-    self->ctx = func_08000914(__builtin_new(0x6D34));
+    self->ctx = IntroScene_ConstructContext(__builtin_new(0x6D34));
 
     return self;
 }
@@ -106,5 +106,5 @@ void IntroScene_Destructor(IntroScene * self, u32 flags)
 // ---------------------------------------------------------------------------
 SmartPtr<AUnk_0800080C> IntroScene_Run(IntroScene * self)
 {
-    return func_08000D64(self->ctx);
+    return IntroScene_Update(self->ctx);
 }

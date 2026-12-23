@@ -24,7 +24,7 @@ typedef struct Obj {
 
 extern u8 vtable_unk_080E5B80[];
 EC void func_0800872C(void *);
-EC void func_080019D8(void *);
+extern void IntroScene_ExecutePhase(void *) asm("func_080019D8");
 EC u16 * func_08008920(void *);
 EC void * func_08008948(void *);
 EC void * __builtin_new(u32 size);
@@ -39,7 +39,7 @@ EC i32 func_080088D4(void *);
 EC void func_0805E5A4(void *, i32);
 EC void func_08000640(void *);
 EC i32 func_080003A0(void *);
-EC void func_080024E0(void *);
+extern void IntroScene_RunSegment(void *) asm("func_080024E0");
 EC i32 rand(void);
 
 #define F32(o) (*(i32 *)(p + (o)))
@@ -50,7 +50,8 @@ EC i32 rand(void);
 
 #define KeyDown(p, m) ({ i32 kk = func_080088D4(p); do { kk &= (m); } while (0); kk; })
 
-int func_08000FF8(u8 *p)
+int IntroScene_PlayFrame(u8 *p) asm("func_08000FF8");
+int IntroScene_PlayFrame(u8 *p)
 {
     volatile u16 v;
     Obj * volatile h;
@@ -67,7 +68,7 @@ int func_08000FF8(u8 *p)
     int sw;
 
     func_0800872C(p);
-    func_080019D8(p);
+    IntroScene_ExecutePhase(p);
     {
         u8 *d = (u8 *)func_08008920(p);
         v = 0x3F;
@@ -373,7 +374,7 @@ int func_08000FF8(u8 *p)
         { u16 c2; *(u16 *)((u8 *)func_08008920(p) + 0x14) = (v = (c2 = F16(0x6D30)), c2); }
         { u16 c2; *(u16 *)((u8 *)func_08008920(p) + 0x18) = (v = (c2 = F16(0x6D30)), c2); }
         { u16 c2; *(u16 *)((u8 *)func_08008920(p) + 0x1C) = (v = (c2 = F16(0x6D30)), c2); }
-        func_080024E0(p);
+        IntroScene_RunSegment(p);
     } while (q3 == 0);
 
     {

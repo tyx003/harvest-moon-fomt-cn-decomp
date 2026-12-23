@@ -13,7 +13,7 @@
 
 // --- 被调函数 ---------------------------------------------------------------
 EC void func_0800872C(void * ctx);
-EC void func_08000F5C(void * ctx);
+EC void IntroScene_InitGraphics(void * ctx) asm("func_08000F5C");
 EC void * func_08008920(void * ctx);     // = *(u32 *)ctx + 0x34
 EC void * func_08008948(void * ctx);
 EC void func_080087D0(void * ctx);
@@ -27,14 +27,14 @@ EC void func_08009380(void * slot, u32 v, u32 a, u32 b);
 extern u32 vtable_unk_080E5B80[];
 
 // --- 类型 -------------------------------------------------------------------
-struct GfxSub
+struct DisplayRegisters
 {
     /*0x00*/ u8 unk_00[0x50];
     /*0x50*/ u16 unk_50;
 };
 
 // 0x10 字节节点：两个字 + vptr@0x08 + child@0x0C
-struct Unk10
+struct IntroResourceNode
 {
     /*0x00*/ u32 unk_00;
     /*0x04*/ u32 unk_04;
@@ -43,51 +43,52 @@ struct Unk10
 };
 
 // 同布局的带虚表视图（v0 @vt+0x08，dtor @vt+0x0C，v1 @vt+0x10）
-struct Node
+struct IntroResourceOwner
 {
     /*0x00*/ u32 unk_00;
     /*0x04*/ u32 unk_04;
     /*0x08*/ virtual void v0();
-    /*0x0C*/ virtual ~Node();
+    /*0x0C*/ virtual ~IntroResourceOwner();
     /*0x10*/ virtual void v1(void * arg);
 };
 
-struct IntroCtx
+struct IntroSceneContext
 {
-    /*0x0000*/ void * eng;
+    /*0x0000*/ void * engine;
     /*0x0004*/ u32 vtable;
     /*0x0008*/ u32 songA;
     /*0x000C*/ u32 songB;
-    /*0x0010*/ u8 res[0x6A00];
+    /*0x0010*/ u8 resource_scratch[0x6A00];
     /*0x6A10*/ u8 rest[0x6D2C - 0x6A10];
-    /*0x6D2C*/ i32 unk_6D2C;
-    /*0x6D30*/ u16 unk_6D30;
+    /*0x6D2C*/ i32 frame_timer;
+    /*0x6D30*/ u16 camera_offset;
     /*0x6D32*/ i16 state;
 };
 
-EC void func_08000E1C(IntroCtx * ctx)
+EC void IntroScene_LoadFrame(IntroSceneContext * ctx) asm("func_08000E1C");
+EC void IntroScene_LoadFrame(IntroSceneContext * ctx)
 {
-    GfxSub * sub;
-    Unk10 * p;                           // agbcp 自然分配到 r4
+    DisplayRegisters * sub;
+    IntroResourceNode * p;                           // agbcp 自然分配到 r4
     void ** ch;                          // agbcp 自然分配到 r5
     void * owner;
     volatile u16 v;                     // 只作中转，必须落栈（sp+0 的 strh）
-    Unk10 * volatile obj;
+    IntroResourceNode * volatile obj;
     volatile u16 * pv;
     u16 w;
     u32 done;
 
     func_0800872C(ctx);
-    func_08000F5C(ctx);
+    IntroScene_InitGraphics(ctx);
 
-    sub = (GfxSub *)func_08008920(ctx);
+    sub = (DisplayRegisters *)func_08008920(ctx);
     pv = &v;
     w = 0x3F;
     *pv = w;
     // Keep the display write ordered before node initialization.
     *(volatile u16 *)&sub->unk_50 = w;
 
-    p = new Unk10;
+    p = new IntroResourceNode;
     owner = func_08008920(ctx);
 
     p->unk_00 = 0;
@@ -98,7 +99,7 @@ EC void func_08000E1C(IntroCtx * ctx)
     obj = p;
     func_08009354(ch, 0x889, 1, 0);
 
-    ((Node *)func_08008948(ctx))->v1(obj);
+    ((IntroResourceOwner *)func_08008948(ctx))->v1(obj);
 
     ctx->state = 0;
     func_08008B74(&ctx->songA, 0);
@@ -116,22 +117,22 @@ EC void func_08000E1C(IntroCtx * ctx)
 
             if (!nz)
             {
-                ctx->unk_6D2C = 0x78;
+                ctx->frame_timer = 0x78;
                 ctx->state = 1;
             }
             break;
         }
         case 1:
         {
-            ctx->unk_6D2C--;
+            ctx->frame_timer--;
             if (((u16)func_080088D4(ctx)) & 8)
             {
-                ctx->unk_6D2C = 0;
+                ctx->frame_timer = 0;
             }
-            if (ctx->unk_6D2C <= 0)
+            if (ctx->frame_timer <= 0)
             {
                 func_08009380(&obj->child, 0x889, 1, 0);
-                ((Node *)func_08008948(ctx))->v1(obj);
+                ((IntroResourceOwner *)func_08008948(ctx))->v1(obj);
                 ctx->state = 2;
             }
             break;
@@ -149,5 +150,5 @@ EC void func_08000E1C(IntroCtx * ctx)
         }
     } while (!done);
 
-    delete (Node *)obj;
+    delete (IntroResourceOwner *)obj;
 }

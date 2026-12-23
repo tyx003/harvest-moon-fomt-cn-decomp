@@ -305,11 +305,13 @@ def source_for_object(obj: str) -> tuple[str, str]:
             raise BuildError(f"missing source for {obj}: {repo_rel}")
         return repo_rel, f"../../{repo_rel}"
     if obj.startswith("build/src/"):
-        candidates = [
-            f"src/{stem}{ext}"
-            for ext in (".c", ".cc", ".cpp", ".s")
-            if (REPO / f"src/{stem}{ext}").is_file()
-        ]
+        candidates = []
+        for source_root in ("src", "src/intro_scene"):
+            candidates.extend(
+                f"{source_root}/{stem}{ext}"
+                for ext in (".c", ".cc", ".cpp", ".s")
+                if (REPO / f"{source_root}/{stem}{ext}").is_file()
+            )
         if len(candidates) != 1:
             raise BuildError(f"expected exactly one source for {obj}, got {candidates}")
         repo_rel = candidates[0]
@@ -506,6 +508,7 @@ def compile_target(target: Target) -> str:
     dep = (ROOT / target.obj).with_suffix('.d')
     dep.unlink(missing_ok=True)
     tmp = dep.with_suffix('.d.tmp')
+    tmp.parent.mkdir(parents=True, exist_ok=True)
     tmp.unlink(missing_ok=True)
     message = _compile_target(target, tmp)
     tmp.replace(dep)

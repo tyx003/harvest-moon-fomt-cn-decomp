@@ -1,5 +1,5 @@
 // ===========================================================================
-// func_08000F5C @ 0x08000F5C —— 156 字节 / 67 条指令   [MATCH 逐字节]
+// IntroScene_InitGraphics @ 0x08000F5C —— 156 字节 / 67 条指令   [MATCH 逐字节]
 //
 // IntroScene 的「装载阶段图形初始化」（StepLoad 0x08000E1C 第一步调用）。
 //
@@ -35,7 +35,8 @@ EC u16 * func_08008920(void * ctx);                      // 0x08008920 = *(u32 *
 #define GFX_PALETTE ((void *)0x084D529C)
 #define GFX_MAP     ((void *)0x084D52BC)
 
-EC void func_08000F5C(void * ctx)
+EC void IntroScene_InitGraphics(void * ctx) asm("func_08000F5C");
+EC void IntroScene_InitGraphics(void * ctx)
 {
     u16 v;      // 只作写寄存器的中转值，必须落栈（ROM 里是 sp+0 的 strh）
     u16 zero;   // ROM 的 `movs r4,#0` 出现在第 1 组两条 strh 之间

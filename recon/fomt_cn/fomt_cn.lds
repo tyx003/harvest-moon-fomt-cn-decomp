@@ -11,7 +11,7 @@ SECTIONS
 {
     .cn_fill_000 0x08000000 : { *(.cn_fill_000) }
     .cn_fill_001 0x080000C0 : { *(.cn_fill_001) }
-    .cn_obj_002 0x0800018C : { */src/main.o(.text) }
+    .cn_obj_002 0x0800018C : { */src/system_main.o(.text) }
     .cn_obj_003 0x080002E0 : { */src/sram_proxy_1.o(.text) }
     .cn_obj_004 0x080004C4 : { */src/interrupt.o(.text) }
     .cn_obj_005 0x0800059C : { */src/new.o(.text) }
@@ -19,15 +19,15 @@ SECTIONS
     .cn_obj_007 0x0800063C : { */src/sram_proxy_2.o(.text) }
     .cn_obj_008 0x080007EC : { */src/scene.o(.text) }
     .cn_obj_009 0x0800082C : { */src/scene_main.o(.text) }
-    .cn_obj_010_00 0x08000914 : { */src/intro_scene_08000914.o(.text) }
-    .cn_obj_010_01 0x08000D64 : { */src/intro_scene_08000D64.o(.text) }
-    .cn_obj_010_02 0x08000E1C : { */src/intro_scene_08000E1C.o(.text) }
-    .cn_obj_010_03 0x08000F5C : { */src/intro_scene_08000F5C.o(.text) }
-    .cn_obj_010_04 0x08000FF8 : { */src/intro_scene_08000FF8.o(.text) }
-    .cn_obj_010_05 0x080019D8 : { */src/intro_scene_080019D8.o(.text) }
-    .cn_obj_010_06 0x080024E0 : { */src/intro_scene_080024E0.o(.text) }
-    .cn_obj_010_07 0x080035E0 : { */src/intro_scene_080035E0.o(.text) }
-    .cn_obj_010_08 0x08003718 : { */src/intro_scene_iface.o(.text) }
+    .cn_obj_010_00 0x08000914 : { */src/intro_scene/intro_scene_main.o(.text) }
+    .cn_obj_010_01 0x08000D64 : { */src/intro_scene/intro_scene_update.o(.text) }
+    .cn_obj_010_02 0x08000E1C : { */src/intro_scene/intro_scene_load.o(.text) }
+    .cn_obj_010_03 0x08000F5C : { */src/intro_scene/intro_scene_graphics_init.o(.text) }
+    .cn_obj_010_04 0x08000FF8 : { */src/intro_scene/intro_scene_play.o(.text) }
+    .cn_obj_010_05 0x080019D8 : { */src/intro_scene/intro_scene_execute_phase.o(.text) }
+    .cn_obj_010_06 0x080024E0 : { */src/intro_scene/intro_scene_run_segment.o(.text) }
+    .cn_obj_010_07 0x080035E0 : { */src/intro_scene/intro_scene_draw.o(.text) }
+    .cn_obj_010_08 0x08003718 : { */src/intro_scene/intro_scene_interface.o(.text) }
     .cn_obj_011_00 0x080037A8 : { */src/f_080037A8.o(.text) }
     .cn_obj_011_01 0x08003B58 : { */src/f_08003B58.o(.text) }
     .cn_obj_011_02 0x08003BCC : { */src/f_08003BCC.o(.text) }
@@ -954,7 +954,7 @@ SECTIONS
     .cn_m_080349E0 0x080349E0 : { */src/f_080349E0.o(.text) }
     .cn_m_080349F8 0x080349F8 : { */src/f_080349F8.o(.text) }
     .cn_obj_039 0x08034A80 : { */src/npc_entity.o(.text) }
-    .cn_m_08034C94 0x08034C94 : { */src/f_08034C94.o(.text) }
+    .cn_m_08034C94 0x08034C94 : { */src/npc_entity_schedule.o(.text) }
     .cn_obj_34CEC_08035114 0x08035114 : { */src/f_08035114.o(.text) }
     .cn_obj_34CEC_0803569C 0x0803569C : { */src/f_0803569C.o(.text) }
     .cn_obj_34CEC_080356D4 0x080356D4 : { */src/f_080356D4.o(.text) }
@@ -1048,7 +1048,7 @@ SECTIONS
     .cn_obj_34CEC_08036C04 0x08036C04 : { */src/f_08036C04.o(.text) }
     .cn_obj_34CEC_08036C84 0x08036C84 : { */src/f_08036C84.o(.text) }
     .cn_obj_34CEC_08036CA0 0x08036CA0 : { */src/f_08036CA0.o(.text) }
-    .cn_obj_34CEC_08036CFC 0x08036CFC : { */src/f_08036CFC.o(.text) }
+    .cn_obj_34CEC_08036CFC 0x08036CFC : { */src/entity_ai_idle_animation.o(.text) }
     .cn_obj_34CEC_08036D9C 0x08036D9C : { */src/f_08036D9C.o(.text) }
     .cn_obj_34CEC_08036DDC 0x08036DDC : { */src/f_08036DDC.o(.text) }
     .cn_obj_34CEC_08036E2C 0x08036E2C : { */src/f_08036E2C.o(.text) }
@@ -1157,7 +1157,7 @@ SECTIONS
     .cn_obj_34CEC_08039C2C 0x08039C2C : { */src/f_08039C2C.o(.text) }
     .cn_obj_34CEC_08039CE4 0x08039CE4 : { */src/f_08039CE4.o(.text) }
     .cn_obj_34CEC_08039D24 0x08039D24 : { */src/f_08039D24.o(.text) }
-    .cn_obj_34CEC_08039ED8 0x08039ED8 : { */src/f_08039ED8.o(.text) }
+    .cn_obj_34CEC_08039ED8 0x08039ED8 : { */src/entity_ai_npc_color_coordinate.o(.text) }
     .cn_obj_34CEC_08039F14 0x08039F14 : { */src/f_08039F14.o(.text) }
     .cn_obj_34CEC_0803A0B4 0x0803A0B4 : { */src/f_0803A0B4.o(.text) }
     .cn_obj_34CEC_0803A0C8 0x0803A0C8 : { */src/f_0803A0C8.o(.text) }
@@ -2132,7 +2132,7 @@ SECTIONS
     .cn_059_000A3984 0x080A3984 : { */src/f_080A3984.o(.text) }
     .cn_059_000A3FE0 0x080A3FE0 : { */src/f_080A3FE0.o(.text) }
     .cn_059_000A4088 0x080A4088 : { */src/f_080A4088.o(.text) }
-    .cn_059_000A40D0 0x080A40D0 : { */src/f_080A40D0.o(.text) }
+    .cn_059_000A40D0 0x080A40D0 : { */src/world_map_header.o(.text) }
     .cn_059_000A40E4 0x080A40E4 : { */src/f_080A40E4.o(.text) }
     .cn_059_000A4178 0x080A4178 : { */src/f_080A4178.o(.text) }
     .cn_059_000A41EC 0x080A41EC : { */src/f_080A41EC.o(.text) }
@@ -2833,7 +2833,7 @@ SECTIONS
     .cn_059_000D0538 0x080D0538 : { */src/f_080D0538.o(.text) }
     .cn_059_000D054C 0x080D054C : { *(.cn_059_000D054C) }
     .cn_m_080D0558 0x080D0558 : { */src/f_080D0558.o(.text) }
-    .cn_m_080D05AC 0x080D05AC : { */src/f_080D05AC.o(.text) }
+    .cn_m_080D05AC 0x080D05AC : { */src/font_glyph_copy.o(.text) }
     .cn_runtime_div 0x080D0674 : { */asm/runtime_div.o(.text) }
     .cn_059_000D07C4 0x080D07C4 : { */src/f_080D07C4.o(.text) }
     .cn_059_000D07D4 0x080D07D4 : { */src/f_080D07D4.o(.text) }

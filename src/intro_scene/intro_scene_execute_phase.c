@@ -55,7 +55,9 @@ static inline u16 size19(Slice19 *p){return p->data?p->size:0;}
 typedef void (*Get19p)(Result19*,void*,u32);
 #define fetch19p(t,a) ({Anim19 *_a=(a);u32 _id;Result19 *_q;((Get19p)(_a->obj->vt[4]))(_q,_a->obj,(_id=frameid19(&_a->frames,_a->idx*4),_q=(Result19*)((u8*)&r+(((u32)(u16)(u32)(_id))>>16)+32),_id));memcpy_(&t,&t,32);})
 #define WR16(d,v) ({u16 *_d=(d);u16 _v[2];*_v=(v);*_d=*_v;})
-void func_080019D8(u8 *p)
+void IntroScene_ExecutePhase(u8 *p) asm("func_080019D8");
+extern void IntroScene_ExecutePhase(u8 *p);
+void IntroScene_ExecutePhase(u8 *p)
 {
 i32 i,j,k;
 u16 *a,*c;

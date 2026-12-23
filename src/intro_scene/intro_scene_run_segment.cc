@@ -9,7 +9,7 @@
 //   UpdateAnimationPlayback->func_0805E634, ResolveTileSlot->func_08007D54,
 //   HandleToIndex->func_080074C8, GetTransferQueue->func_08008918,
 //   GetSceneResQueue->func_08008928, sub_0805E9B0->func_0805E6E0,
-//   sub_080035D4->func_080035E0, sub_080024F4->func_080024E0
+//   sub_080035D4->func_080035E0, sub_080024F4->IntroScene_RunSegment
 
 #include "prelude.h"
 #include "gbaio.h"
@@ -90,7 +90,7 @@ i16 func_080074C8(void *, u32);
 Vec *func_08008918(void *);
 void *func_08008928(void *);
 void func_0805E6E0(void *, const void *, u16, void *);
-void func_080035E0(void *, i16, i16, i32);
+void IntroScene_DrawPart(void *, i16, i16, i32) asm("func_080035E0");
 }
 }
 struct Part24 {
@@ -145,7 +145,9 @@ static inline void Upload24(u8 *self, Bundle24 &bundle, u8 *q) {
  Elem *r; i32 tr[4]; r = (Elem *)tr;
  Vec *v = R24::func_08008918(self); const void *p1 = bundle.tiles.data; u32 val = TileP24(q); PushC24(r, v, p1, val, bundle.tiles.Count(), (MEM_VRAM + 0x10000));
 }
-extern "C" void func_080024E0(u8 *self) {
+extern "C" void IntroScene_RunSegment(u8 *self) asm("func_080024E0");
+extern "C" void IntroScene_RunSegment(u8 *self);
+extern "C" void IntroScene_RunSegment(u8 *self) {
  Draw24 params; Bundle24 bundle; u8 *q;
  Tick24(&AT(self, i32, 0x6AA0 + 0x14), self + 0x6AA0);
  Tick24(&AT(self, i32, 0x6AC0 + 0x14), self + 0x6AC0);
@@ -182,29 +184,29 @@ extern "C" void func_080024E0(u8 *self) {
  bundle = Frame24(self, 0x6AA0); Position24(self, 0x6AA0, params); params.priority = 0;
  q = self + 0x6C78; params.tile = TileP24(q); params.palette = Palette24(self, 0x6C80); params.mode = 0; params.mosaic = true;
  if ((i32)((u32)AT(self, u8, 0x6AB4) << 30) < 0) Upload24(self, bundle, q);
- Render24(self, bundle, params); R24::func_080035E0(self, params.x, params.y, 1);
+ Render24(self, bundle, params); R24::IntroScene_DrawPart(self, params.x, params.y, 1);
  bundle = Frame24(self, 0x6AC0); Position24(self, 0x6AC0, params); params.priority = 0;
  q = self + 0x6CB0; params.tile = TileP24(q); params.palette = Palette24(self, 0x6CB8); params.mosaic = true;
  if ((i32)((u32)AT(self, u8, 0x6AD4) << 30) < 0) Upload24(self, bundle, q);
- Render24(self, bundle, params); R24::func_080035E0(self, params.x, params.y, 0);
+ Render24(self, bundle, params); R24::IntroScene_DrawPart(self, params.x, params.y, 0);
  if (AT(self, i8, 0x6C6C) != 0) {
   bundle = Frame24(self, 0x6B40); Position24(self, 0x6B40, params); params.priority = 0;
   q = self + 0x6CC0; params.tile = TileP24(q); params.palette = Palette24(self, 0x6CC8); params.mosaic = true;
   if ((i32)((u32)AT(self, u8, 0x6B54) << 30) < 0) Upload24(self, bundle, q);
-  Render24(self, bundle, params); if ((u16)params.y == 148) R24::func_080035E0(self, params.x, 148, 0);
+  Render24(self, bundle, params); if ((u16)params.y == 148) R24::IntroScene_DrawPart(self, params.x, 148, 0);
   Position24(self, 0x6B60, params); Render24(self, bundle, params);
-  if ((u16)params.y == 148) R24::func_080035E0(self, params.x, 148, 0);
+  if ((u16)params.y == 148) R24::IntroScene_DrawPart(self, params.x, 148, 0);
  }
  bundle = Frame24(self, 0x6AE0); params.x = AT(self, Animated24, 0x6AE0).GetX() - AT(self, u16, 0x6D30); params.y = AT(self, Animated24, 0x6AE0).GetY(); params.priority = 0;
  q = self + 0x6C88; params.tile = TileP24(q); params.palette = Palette24(self, 0x6C90); params.mosaic = true;
  if ((i32)((u32)AT(self, u8, 0x6AF4) << 30) < 0) Upload24(self, bundle, q);
- Render24(self, bundle, params); R24::func_080035E0(self, params.x, params.y, 2);
+ Render24(self, bundle, params); R24::IntroScene_DrawPart(self, params.x, params.y, 2);
  bundle = Frame24(self, 0x6B00); Position24(self, 0x6B00, params); params.priority = 0;
  q = self + 0x6C98; params.tile = TileP24(q); params.palette = Palette24(self, 0x6CA0); params.mosaic = true;
  if ((i32)((u32)AT(self, u8, 0x6B14) << 30) < 0) Upload24(self, bundle, q);
- Render24(self, bundle, params); R24::func_080035E0(self, params.x, params.y, 2);
+ Render24(self, bundle, params); R24::IntroScene_DrawPart(self, params.x, params.y, 2);
  bundle = Frame24(self, 0x6B20); Position24(self, 0x6B20, params); params.priority = 0;
  q = self + 0x6CA8; params.tile = TileP24(q); params.palette = Palette24(self, 0x6CC8); params.mosaic = true;
  if ((i32)((u32)AT(self, u8, 0x6B34) << 30) < 0) Upload24(self, bundle, q);
- Render24(self, bundle, params); R24::func_080035E0(self, params.x, params.y, 2);
+ Render24(self, bundle, params); R24::IntroScene_DrawPart(self, params.x, params.y, 2);
 }

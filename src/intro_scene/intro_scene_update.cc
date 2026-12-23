@@ -22,8 +22,8 @@
 
 // --- 被调函数 -------------------------------------------------------------
 EC void * __builtin_new(u32 size);   // 0x080005D4  operator new
-EC void func_08000E1C(void * ctx);   // 0x08000E1C  IntroScene_StepLoad
-EC u32 func_08000FF8(void * ctx);    // 0x08000FF8  IntroScene_StepPlay（1 = 演出结束）
+EC void IntroScene_LoadFrame(void * ctx) asm("func_08000E1C");
+EC u32 IntroScene_PlayFrame(void * ctx) asm("func_08000FF8");
 
 // --- 命令对象的两个虚表（ROM 里的数据，编译器生成不出来）-------------------
 //   A: 0x080E4E3C（ELF 绝对符号 vtable_unk_080E59FC，值是 0x080E4E9C，差 0x60）
@@ -33,38 +33,39 @@ EC u32 func_08000FF8(void * ctx);    // 0x08000FF8  IntroScene_StepPlay（1 = �
 #define VTABLE_CMD_ABORT 0x080E4E2C
 
 // --- ctx 里本函数用到的两个字段 -------------------------------------------
-struct IntroCtx
+struct IntroSceneContext
 {
     /*0x0000*/ u8 pad_0000[0x6C6E];
-    /*0x6C6E*/ i8 unk_6C6E;    // 0 = 正常结束，非 0 = 中断
+    /*0x6C6E*/ i8 transition_mode;    // 0 = normal ending, nonzero = abort
     /*0x6C6F*/ u8 pad_6C6F[0x6D28 - 0x6C6F];
-    /*0x6D28*/ u32 unk_6D28;   // 状态机状态字
+    /*0x6D28*/ u32 frame_phase;   // 0 = load, 1 = play
 };
 
-EC SmartPtr<AUnk_0800080C> func_08000D64(void * ctx_)
+EC SmartPtr<AUnk_0800080C> IntroScene_Update(void * ctx_) asm("func_08000D64");
+EC SmartPtr<AUnk_0800080C> IntroScene_Update(void * ctx_)
 {
-    IntroCtx * ctx = (IntroCtx *)ctx_;
+    IntroSceneContext * ctx = (IntroSceneContext *)ctx_;
     i32 loop = 0;
 
     while (loop == 0)
     {
-        switch (ctx->unk_6D28)
+        switch (ctx->frame_phase)
         {
         case 0:
-            func_08000E1C(ctx);
-            ctx->unk_6D28 = 1;
+            IntroScene_LoadFrame(ctx);
+            ctx->frame_phase = 1;
             break;
 
         case 1:
-            if (func_08000FF8(ctx) == 1)
+            if (IntroScene_PlayFrame(ctx) == 1)
                 goto done;
-            ctx->unk_6D28 = 0;
+            ctx->frame_phase = 0;
             break;
         }
     }
 
 done:
-    if (ctx->unk_6C6E == 0)
+    if (ctx->transition_mode == 0)
     {
         AUnk_0800080C * cmd = (AUnk_0800080C *)__builtin_new(4);
         *(u32 *)cmd = VTABLE_CMD_NORMAL;

@@ -14,6 +14,7 @@ ref/
 vendor/
 
 # 构建产物
+recon/fomt_cn/.semantic-state.json
 recon/fomt_cn/build/
 recon/fomt_cn/rom/
 *.o
