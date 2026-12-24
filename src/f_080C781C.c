@@ -1,7 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetHeldKeys func_080088CC
 #include "prelude.h"
 #undef EC
 
-i32 func_080088CC(void);
+i32 SceneContext_InputGetHeldKeys(void);
 
 typedef struct {
     u8 pad0[0x8BC];
@@ -11,7 +13,7 @@ typedef struct {
 } Obj080C7E28;
 
 void func_080C781C(Obj080C7E28 *obj) {
-    i32 b = func_080088CC();
+    i32 b = SceneContext_InputGetHeldKeys();
     if (obj->state > 7) return;
     if (b & 0x20) {
         if (obj->state != 6)

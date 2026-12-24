@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetHeldKeys func_080088CC
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_InputGetRepeatKeys func_080088DC
 #include "prelude.h"
 #undef EC
 
@@ -5,9 +9,9 @@ typedef i32 M2C_UNK;
 typedef i8 M2C_UNK8;
 typedef i16 M2C_UNK16;
 typedef i32 M2C_UNK32;
-i32 func_080088CC(void *);
-i32 func_080088D4(void *);
-M2C_UNK func_080088DC();
+i32 SceneContext_InputGetHeldKeys(void *);
+i32 SceneContext_InputGetNewKeys(void *);
+M2C_UNK SceneContext_InputGetRepeatKeys();
 M2C_UNK func_080B2F10(void *);
 void func_080B345C(void *);
 void func_080B35DC(void *);
@@ -33,9 +37,9 @@ void func_080B2F4C(void *arg0)
   u32 delayOff;
   u8 scrollL;
   u8 scrollR;
-  func_080088DC();
-  held = func_080088CC(arg0);
-  pressed = func_080088D4(arg0);
+  SceneContext_InputGetRepeatKeys();
+  held = SceneContext_InputGetHeldKeys(arg0);
+  pressed = SceneContext_InputGetNewKeys(arg0);
   state = *((i32 *) (((i8 *) arg0) + 0x844));
   switch (state)
   {

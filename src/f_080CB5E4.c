@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -7,7 +9,7 @@ typedef struct { DmaTransfer *begin; DmaTransfer *end; i32 pad; DmaTransfer *cap
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
 static inline const u32 *LargerCount(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
 static inline void *AllocateTransferStorage(u32 bytes) {
     void *p = func_080CFA7C(bytes);
@@ -61,7 +63,7 @@ extern void func_080CA670(void*,i32,i32,i32,i32,i32,i32);
 extern void func_080CA6FC(void*,u32,i32,i32,i32,i32);
 extern u32 D_08118A44;
 static inline i32 GetPaletteSource(u8 *q){return *(i32*)(q+8);}
-static inline DmaTransfer *InitTransfer(DmaTransfer *e, i32 src, i32 dst, i32 size){func_08008F14(e,src,dst,size); return e;}
+static inline DmaTransfer *InitTransfer(DmaTransfer *e, i32 src, i32 dst, i32 size){DmaTransfer_BuildCopyDescriptor(e,src,dst,size); return e;}
 /* Queues tile and palette transfers and draws the entry's fixed tilemap labels. */
 void func_080CB5E4(u8 *renderer){
 DmaTransfer transfer;

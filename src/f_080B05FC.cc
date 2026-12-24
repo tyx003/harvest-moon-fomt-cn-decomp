@@ -1,12 +1,21 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 
 // Five-entry choreography and dialog workflow, complete reachable ROM control flow.
 #define F(p,t,o) (*(t*)((u8*)(p)+(o)))
 namespace B0B {
 extern "C" {
-void func_080087D0(void*);void func_080088C0(void*);
-void*func_080088E4(void*);void*func_08008928(void*);void*func_08008920(void*);void*func_08008948(void*);void*func_08008954(void*);
-void func_08008B74(void*,u32);
+void SceneContext_UpdateFrame(void*);void SceneContext_InputUpdateKeys(void*);
+void*SceneContext_GetInput(void*);void*SceneContext_GetResourceQueue(void*);void*SceneContext_GetDisplayRegs(void*);void*SceneContext_GetTaskQueue(void*);void*SceneContext_GetEvents(void*);
+void SoundManager_PlaySongById(void*,u32);
 void func_08009354(void*,u32,u32,bool);void func_08009380(void*,u32,u32,bool);
 i32 func_08050AC0(void*);u32 func_08050AC8(void*,void*,void*,void*,void*,void*,void*);
 void func_08050AE8(void*);void func_08050B00(void*);void func_08050B18(void*,const char*);void func_08050B64(void*);void func_08050B70(void*);
@@ -23,14 +32,14 @@ struct A8E1{u8 p[0x8E1];u8 v[5];};
 struct A91A{u8 p[0x91A];u8 v[5];};
 struct A91F{u8 p[0x91F];u8 v[5];};
 extern "C" const FiveWords D_081070CC,D_081070E0;
-#define DialogStep(self) ({void**pd=(void**)(self+0x418);void*d=*pd;void*i=func_080088E4(self);void*s=func_08008928(self);void*display=func_08008920(self);void*q=func_08008948(self);void*e=func_08008954(self);u8*w=self+0x810;func_08050AC8(d,i,s,display,q,e,w);})
-#define Enqueue(self) ({void*q=func_08008948(self);((void(*)(void*,void*))F(F(q,u8*,8),u32,16))(q,F(self,void*,0x43C));})
+#define DialogStep(self) ({void**pd=(void**)(self+0x418);void*d=*pd;void*i=SceneContext_GetInput(self);void*s=SceneContext_GetResourceQueue(self);void*display=SceneContext_GetDisplayRegs(self);void*q=SceneContext_GetTaskQueue(self);void*e=SceneContext_GetEvents(self);u8*w=self+0x810;func_08050AC8(d,i,s,display,q,e,w);})
+#define Enqueue(self) ({void*q=SceneContext_GetTaskQueue(self);((void(*)(void*,void*))F(F(q,u8*,8),u32,16))(q,F(self,void*,0x43C));})
 static inline u32 RandN(u32 n){return (n*(u16)func_080D099C())>>16;}
 static inline void Mark(u8*p,u32 v){*p=v;}
 #define SET8(p,v) ({u8*_p=(p);u32 _z=((u32)self>>16)>>16;u32 _v=(v);*_p=_v;_z;})
 static inline u32 Set8(u8*p,u32 v){u32 z=((u32)p>>16)>>16;*p=v;return z;}
 struct BF{u8 p[0x929];u32 f:8;};
-static inline void Sound(u8*self,u32 off,u32 song){func_08008B74(self+off,song);}
+static inline void Sound(u8*self,u32 off,u32 song){SoundManager_PlaySongById(self+off,song);}
 }
 extern "C" void func_080B05FC(u8*self){
  using namespace B0B;
@@ -41,17 +50,17 @@ extern "C" void func_080B05FC(u8*self){
  i32 started=0,pause=0;
  delays=D_081070CC;order=D_081070E0;
  i32 orderIndex=0,demonstrationDone=0,firstActive=0,secondActive=0,firstDone=0,secondDone=0;
- {u16*regs=(u16*)func_08008920(self);u16*pd=&disp;*regs=*pd=0x1740;}
+ {u16*regs=(u16*)SceneContext_GetDisplayRegs(self);u16*pd=&disp;*regs=*pd=0x1740;}
  DialogStep(self);void*d=F(self,void*,0x418);u16 speed=func_080B3444(self);func_08050BDC(d,speed);
  while(F(self,u32,0x838)==0){
-  func_080087D0(self);func_080088C0(self);i32 previous=func_08050AC0(F(self,void*,0x418));u32 dialog=DialogStep(self);
+  SceneContext_UpdateFrame(self);SceneContext_InputUpdateKeys(self);i32 previous=func_08050AC0(F(self,void*,0x418));u32 dialog=DialogStep(self);
   switch(dialog){
   case 0:
    if(phase==8)F(self,u32,0x838)=1;
    else if(phase==4){firstActive=1;if(firstDone){func_08050AE8(F(self,void*,0x418));phase=5;timeline=0;for(index=0;index<=4;++index){((A848*)self)->v[index]=1;((A91A*)self)->v[index]=1;}}}
    else if(phase==5){secondActive=1;if(secondDone){func_080B04E4(self);func_08050AE8(F(self,void*,0x418));phase=6;timeline=0;
     Fade*fade=F(self,Fade*,0x43C);if(!Busy(fade)){{u32 snd=0x889;u8*pt=fade->part;func_08009380(pt,snd,1,true);};Enqueue(self);}
-    while(Busy(F(self,Fade*,0x43C))){func_080087D0(self);func_080AF24C(self);}
+    while(Busy(F(self,Fade*,0x43C))){SceneContext_UpdateFrame(self);func_080AF24C(self);}
     {Fade*f=F(self,Fade*,0x43C);u32 snd=0x889;func_08009354(f->part,snd,1,true);};Enqueue(self);
    }}else{
     func_08050AE8(F(self,void*,0x418));if(phase!=0&&phase!=6){++phase;timeline=0;if(phase!=2&&phase!=8){for(index=0;index<=4;++index){((A848*)self)->v[index]=1;((A91A*)self)->v[index]=1;}}}

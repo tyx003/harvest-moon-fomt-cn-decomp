@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Release func_0800718C
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define SceneContext_Destroy func_080086C4
 #include "prelude.h"
 #undef EC
 extern u8 D_080E4E68[];
@@ -9,14 +15,14 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((i8 *)(expr) + (offset)))
 
-void func_0800718C(void *, i32);                  /* extern */
-void func_080073E8(void *, i32);                  /* extern */
-void func_080079F0(void *, i32);                  /* extern */
-void func_08007C30(void *, i32);                  /* extern */
-void func_080086C4(void *, i32);              /* extern */
+void TilePaletteManager_PalettePool_Release(void *, i32);                  /* extern */
+void TilePaletteManager_PalettePool_ReleaseHandle(void *, i32);                  /* extern */
+void TilePaletteManager_Unresolved_080079F0(void *, i32);                  /* extern */
+void TilePaletteManager_TilePool_ReleaseHandle(void *, i32);                  /* extern */
+void SceneContext_Destroy(void *, i32);              /* extern */
 void func_08050A98(i32, i32);                     /* extern */
 
-static inline void destroyNestedRange(void *first) { void *p; void *base; if(first != NULL) { p=first+16; if(first != p) { base=first; do { p-=8; func_080073E8(p, M2C_FIELD(p,i32 *,4)); func_0800718C(p,2); } while(base!=p); } } }
+static inline void destroyNestedRange(void *first) { void *p; void *base; if(first != NULL) { p=first+16; if(first != p) { base=first; do { p-=8; TilePaletteManager_PalettePool_ReleaseHandle(p, M2C_FIELD(p,i32 *,4)); TilePaletteManager_PalettePool_Release(p,2); } while(base!=p); } } }
 /* Destroys the object's embedded resource handles and owned controller. */
 void func_080E0D60(void *self, i32 flags) {
     i32 *slotPointer;
@@ -53,68 +59,68 @@ void func_080E0D60(void *self, i32 flags) {
             do {
                 rangeEnd -= 0x18;
                 destroyNestedRange(rangeEnd+8);
-                func_08007C30(rangeEnd, M2C_FIELD(rangeEnd, i32 *, 4));
-                func_080079F0(rangeEnd, 2);
+                TilePaletteManager_TilePool_ReleaseHandle(rangeEnd, M2C_FIELD(rangeEnd, i32 *, 4));
+                TilePaletteManager_Unresolved_080079F0(rangeEnd, 2);
             } while ((self + 0x658) != rangeEnd);
         }
     }
     firstResourceSlot = self + 0x650;
-    func_08007C30(firstResourceSlot, M2C_FIELD(firstResourceSlot, i32 *, 4));
-    func_080079F0(firstResourceSlot, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(firstResourceSlot, M2C_FIELD(firstResourceSlot, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(firstResourceSlot, 2);
     resourceSlot2 = self + 0x648;
-    func_080073E8(resourceSlot2, M2C_FIELD(resourceSlot2, i32 *, 4));
-    func_0800718C(resourceSlot2, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(resourceSlot2, M2C_FIELD(resourceSlot2, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(resourceSlot2, 2);
     resourceSlot3 = self + 0x640;
-    func_08007C30(resourceSlot3, M2C_FIELD(resourceSlot3, i32 *, 4));
-    func_080079F0(resourceSlot3, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(resourceSlot3, M2C_FIELD(resourceSlot3, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(resourceSlot3, 2);
     resourceSlot4 = self + 0x638;
-    func_080073E8(resourceSlot4, M2C_FIELD(resourceSlot4, i32 *, 4));
-    func_0800718C(resourceSlot4, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(resourceSlot4, M2C_FIELD(resourceSlot4, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(resourceSlot4, 2);
     resourceSlot5 = self + 0x630;
-    func_08007C30(resourceSlot5, M2C_FIELD(resourceSlot5, i32 *, 4));
-    func_080079F0(resourceSlot5, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(resourceSlot5, M2C_FIELD(resourceSlot5, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(resourceSlot5, 2);
     resourceSlot6 = self + 0x628;
-    func_08007C30(resourceSlot6, M2C_FIELD(resourceSlot6, i32 *, 4));
-    func_080079F0(resourceSlot6, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(resourceSlot6, M2C_FIELD(resourceSlot6, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(resourceSlot6, 2);
     resourceSlot7 = self + 0x620;
-    func_080073E8(resourceSlot7, M2C_FIELD(resourceSlot7, i32 *, 4));
-    func_0800718C(resourceSlot7, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(resourceSlot7, M2C_FIELD(resourceSlot7, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(resourceSlot7, 2);
     resourceSlot8 = self + 0x618;
-    func_080073E8(resourceSlot8, M2C_FIELD(resourceSlot8, i32 *, 4));
-    func_0800718C(resourceSlot8, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(resourceSlot8, M2C_FIELD(resourceSlot8, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(resourceSlot8, 2);
     resourceSlot9 = self + 0x610;
-    func_08007C30(resourceSlot9, M2C_FIELD(resourceSlot9, i32 *, 4));
-    func_080079F0(resourceSlot9, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(resourceSlot9, M2C_FIELD(resourceSlot9, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(resourceSlot9, 2);
     resourceSlot10 = self + 0x608;
-    func_080073E8(resourceSlot10, M2C_FIELD(resourceSlot10, i32 *, 4));
-    func_0800718C(resourceSlot10, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(resourceSlot10, M2C_FIELD(resourceSlot10, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(resourceSlot10, 2);
     resourceSlot11 = self + 0x600;
-    func_08007C30(resourceSlot11, M2C_FIELD(resourceSlot11, i32 *, 4));
-    func_080079F0(resourceSlot11, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(resourceSlot11, M2C_FIELD(resourceSlot11, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(resourceSlot11, 2);
     resourceSlot12 = self + 0x5F8;
-    func_080073E8(resourceSlot12, M2C_FIELD(resourceSlot12, i32 *, 4));
-    func_0800718C(resourceSlot12, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(resourceSlot12, M2C_FIELD(resourceSlot12, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(resourceSlot12, 2);
     resourceSlot13 = self + 0x5F0;
-    func_08007C30(resourceSlot13, M2C_FIELD(resourceSlot13, i32 *, 4));
-    func_080079F0(resourceSlot13, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(resourceSlot13, M2C_FIELD(resourceSlot13, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(resourceSlot13, 2);
     resourceSlot14 = self + 0x5E8;
-    func_080073E8(resourceSlot14, M2C_FIELD(resourceSlot14, i32 *, 4));
-    func_0800718C(resourceSlot14, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(resourceSlot14, M2C_FIELD(resourceSlot14, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(resourceSlot14, 2);
     resourceSlot15 = self + 0x5E0;
-    func_08007C30(resourceSlot15, M2C_FIELD(resourceSlot15, i32 *, 4));
-    func_080079F0(resourceSlot15, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(resourceSlot15, M2C_FIELD(resourceSlot15, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(resourceSlot15, 2);
     resourceSlot16 = self + 0x5D8;
-    func_080073E8(resourceSlot16, M2C_FIELD(resourceSlot16, i32 *, 4));
-    func_0800718C(resourceSlot16, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(resourceSlot16, M2C_FIELD(resourceSlot16, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(resourceSlot16, 2);
     resourceSlot17 = self + 0x5D0;
-    func_08007C30(resourceSlot17, M2C_FIELD(resourceSlot17, i32 *, 4));
-    func_080079F0(resourceSlot17, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(resourceSlot17, M2C_FIELD(resourceSlot17, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(resourceSlot17, 2);
     resourceSlot18 = self + 0x5C8;
-    func_080073E8(resourceSlot18, M2C_FIELD(resourceSlot18, i32 *, 4));
-    func_0800718C(resourceSlot18, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(resourceSlot18, M2C_FIELD(resourceSlot18, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(resourceSlot18, 2);
     resourceSlot19 = self + 0x5C0;
-    func_08007C30(resourceSlot19, M2C_FIELD(resourceSlot19, i32 *, 4));
-    func_080079F0(resourceSlot19, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(resourceSlot19, M2C_FIELD(resourceSlot19, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(resourceSlot19, 2);
     M2C_FIELD(self, i32 *, 0x1A0) = (i32)(D_080E4E68);
     M2C_FIELD(self, i32 *, 0x170) = (i32)(D_080E4E68);
     M2C_FIELD(self, i32 *, 0x140) = (i32)(D_080E4E68);
@@ -129,5 +135,5 @@ void func_080E0D60(void *self, i32 flags) {
     if (ownedController != 0) {
         func_08050A98(ownedController, 3);
     }
-    func_080086C4(self, flags);
+    SceneContext_Destroy(self, flags);
 }

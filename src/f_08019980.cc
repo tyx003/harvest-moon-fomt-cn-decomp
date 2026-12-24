@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 // WCFLAGS: -fno-exceptions -fno-rtti -fvtable-thunks
 #include "prelude.h"
 #include "gbaio.h"
@@ -6,7 +8,7 @@ extern "C" {
 void sub_0801E690(void *);
 void func_0801EEE0(void *);
 void *__builtin_new(i32);
-void func_08008E6C(void *, void *, i32);
+void DmaTransfer_CopyMemoryDma3(void *, void *, i32);
 i32 func_08016560(void *);
 void sub_0801A150(void *, u32, u32, i32);
 void func_0801D8EC(void *);
@@ -74,7 +76,7 @@ extern "C" void func_08019980(u8 *o, u16 *arg1, u8 flag) {
         u8 *m = *(u8 **)(o + 4);
         if (*(i32 *)m == 2) {
             void *dst = *(void **)(o + 0x1050);
-            if (dst) func_08008E6C(*(void **)(m + 44), dst, 0xB000);
+            if (dst) DmaTransfer_CopyMemoryDma3(*(void **)(m + 44), dst, 0xB000);
         }
     }
     {

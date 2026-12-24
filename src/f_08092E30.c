@@ -1,3 +1,14 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -10,9 +21,9 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 static inline u16 setH(i16 *t,u16 v){*t=v;return v;}
 #define setup93394(p,t,v,off) (*(i16*)((u8*)(p)+(off))=*(t)=(v))
 
-extern void func_0800872C(void*),func_080087D0(void*),func_080088C0(void*);
-extern void *func_08008920(void*),*func_080088E4(void*),*func_08008928(void*),*func_08008948(void*),*func_08008954(void*);
-extern void func_08008EC0(u32,void*,u32),func_08008E6C(void*,void*,u32);
+extern void SceneContext_SetDisplayFlagAndWait(void*),SceneContext_UpdateFrame(void*),SceneContext_InputUpdateKeys(void*);
+extern void *SceneContext_GetDisplayRegs(void*),*SceneContext_GetInput(void*),*SceneContext_GetResourceQueue(void*),*SceneContext_GetTaskQueue(void*),*SceneContext_GetEvents(void*);
+extern void DmaTransfer_FillMemoryDma3(u32,void*,u32),DmaTransfer_CopyMemoryDma3(void*,void*,u32);
 extern void func_08050AE8(void*),func_08050BDC(void*,i32),func_08050BF4(void*,i32);
 extern i32 func_0809F874(void*,i32);
 extern void func_080D0150(void),func_080D07C4(i32,void(*)(void)),func_0800050C(i32),func_08000540(i32,i32);
@@ -58,42 +69,42 @@ void func_08092E30(u8 *o)
  void *a;
  i32 v;
  u8 busy;
- func_0800872C(o);
- setup93394(func_08008920(o),&tmp,0x1d40,8);
- setup93394(func_08008920(o),&tmp,0x1e41,10);
- setup93394(func_08008920(o),&tmp,0x1f42,12);
- func_08008EC0(-1,(void*)(MEM_VRAM + 0xF000),0x800);
- func_08008EC0(-1,(void*)(MEM_VRAM + 0xF800),0x800);
- func_08008EC0(0,(void*)(MEM_VRAM + 0x7FE0),0x8000);
- {i16 *r=func_08008920(o); *r=(tmp=0x1640, zero=0, 0x1640);}
- func_08008E6C((void*)D_080F97CC[0],(void*)MEM_VRAM,D_080F97D0[0]);
- func_08008EC0(0x30003,(void*)(MEM_VRAM + 0xF800),0x800);
- func_08008E6C((void*)D_080F97D4[0],(void*)MEM_PALETTE,32);
- func_08008EC0(0x3ff03ff,(void*)(MEM_VRAM + 0xF000),0x800);
+ SceneContext_SetDisplayFlagAndWait(o);
+ setup93394(SceneContext_GetDisplayRegs(o),&tmp,0x1d40,8);
+ setup93394(SceneContext_GetDisplayRegs(o),&tmp,0x1e41,10);
+ setup93394(SceneContext_GetDisplayRegs(o),&tmp,0x1f42,12);
+ DmaTransfer_FillMemoryDma3(-1,(void*)(MEM_VRAM + 0xF000),0x800);
+ DmaTransfer_FillMemoryDma3(-1,(void*)(MEM_VRAM + 0xF800),0x800);
+ DmaTransfer_FillMemoryDma3(0,(void*)(MEM_VRAM + 0x7FE0),0x8000);
+ {i16 *r=SceneContext_GetDisplayRegs(o); *r=(tmp=0x1640, zero=0, 0x1640);}
+ DmaTransfer_CopyMemoryDma3((void*)D_080F97CC[0],(void*)MEM_VRAM,D_080F97D0[0]);
+ DmaTransfer_FillMemoryDma3(0x30003,(void*)(MEM_VRAM + 0xF800),0x800);
+ DmaTransfer_CopyMemoryDma3((void*)D_080F97D4[0],(void*)MEM_PALETTE,32);
+ DmaTransfer_FillMemoryDma3(0x3ff03ff,(void*)(MEM_VRAM + 0xF000),0x800);
  { u8 *anim=o+0x1d0;
  func_08050AE8(anim); func_08050BDC(anim,56);
  func_08050BF4(anim,func_0809F874(P(o,0x1cc)+0x1cd4,31));
  }
  func_080D07C4(7,(void(*)(void))0x080CFF89);
  func_0800050C(128); func_08000540(0,128);
- {u8 *r=func_08008920(o); tmp=63; *(i16*)(r+0x50)=63;}
+ {u8 *r=SceneContext_GetDisplayRegs(o); tmp=63; *(i16*)(r+0x50)=63;}
  { u8 *ow=func_080005D4(16); u8 *g; void *a;
- a=func_08008920(o);
+ a=SceneContext_GetDisplayRegs(o);
  W(ow,0)=zero;W(ow,4)=zero;P(ow,8)=(u8*)D_080E4FC0;
  g=ow+12; func_08009308(g,a); owned=ow;
  func_08009354(g,0x889,1,1);
- {void *m=func_08008948(o);
+ {void *m=SceneContext_GetTaskQueue(o);
  ((void(*)(void*,void*))P(P(m,8),16))(m,owned);}
  }
  done=0;
 
  do {
- func_080087D0(o);func_080088C0(o);
+ SceneContext_UpdateFrame(o);SceneContext_InputUpdateKeys(o);
  CALL(o+8,12);
  W(o,0x1d8)=func_08050AC0(o+0x1d0);
  { void *a,*b,*c,*d,*e;
- a=func_080088E4(o);b=func_08008928(o);c=func_08008920(o);d=func_08008948(o);
- W(o,0x1dc)=Upd(o+0x1d0,a,b,c,d,func_08008954(o),o+0x1d4);
+ a=SceneContext_GetInput(o);b=SceneContext_GetResourceQueue(o);c=SceneContext_GetDisplayRegs(o);d=SceneContext_GetTaskQueue(o);
+ W(o,0x1dc)=Upd(o+0x1d0,a,b,c,d,SceneContext_GetEvents(o),o+0x1d4);
  }
  if(o[0x3ec]){
  o[0x3ec]=0; lsw:
@@ -160,7 +171,7 @@ void func_08092E30(u8 *o)
  case 7:
  if(W(o,0x1dc)==3){
  func_080CFB70();done=1;{u8 *a=owned; i32 id=0x889; func_08009380(a+12,id,1,1);}
- a=func_08008948(o);((void(*)(void*,void*))P(P(a,8),16))(a,owned);
+ a=SceneContext_GetTaskQueue(o);((void(*)(void*,void*))P(P(a,8),16))(a,owned);
  SETSTATE(8);
  }break;
  case 8:break;

@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -7,7 +13,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern u8 D_0810756C[],D_081075BC[],D_08107620[],D_08107630[],D_0810755C[];
 i32 func_08050AC0(void*); i32 func_08050AC8(void*,i32,i32,i32,i32,i32,void*);
-i32 func_080088E4(void*); i32 func_08008928(void*); i32 func_08008920(void*); i32 func_08008948(void*); i32 func_08008954(void*);
+i32 SceneContext_GetInput(void*); i32 SceneContext_GetResourceQueue(void*); i32 SceneContext_GetDisplayRegs(void*); i32 SceneContext_GetTaskQueue(void*); i32 SceneContext_GetEvents(void*);
 void func_08050AE8(void*); void func_08050B00(void*); void func_08050B64(void*); void func_08050B70(void*); void func_08050B18(void*,void*); i32 func_08050B7C(void*); void func_08050BBC(void*,void*,void*,void*,i32,i32,i32);
 void func_080B9FA8(void*,i32); void func_080B4D4C(void*);
 #define P (*(void**)(scene+0x718))
@@ -15,7 +21,7 @@ void func_080B9FA8(void*,i32); void func_080B4D4C(void*);
 i32 func_080B9CF8(u8 *scene,i32 dialogueTimer) {
 i32 dialogueState,a,b,c,d,e; void *dialogueController; void *inputState; i32 zeroArg; i32 nextStep;
 dialogueState=func_08050AC0(P); dialogueController=P;
-a=func_080088E4(scene); b=func_08008928(scene); c=func_08008920(scene); d=func_08008948(scene); e=func_08008954(scene);
+a=SceneContext_GetInput(scene); b=SceneContext_GetResourceQueue(scene); c=SceneContext_GetDisplayRegs(scene); d=SceneContext_GetTaskQueue(scene); e=SceneContext_GetEvents(scene);
 inputState=scene+0x708;
 switch(func_08050AC8(dialogueController,a,b,c,d,e,inputState)) {
 case 0:

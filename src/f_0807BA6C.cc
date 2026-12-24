@@ -1,3 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -8,9 +17,9 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern "C" {
-extern void *func_08008F14(void *,i32,i32,i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 struct Elem {
- Elem(i32 source,i32 destination,i32 size) { func_08008F14(this,source,destination,size); }
+ Elem(i32 source,i32 destination,i32 size) { DmaTransfer_BuildCopyDescriptor(this,source,destination,size); }
  i32 a,b,c,d;
 };
 typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
@@ -78,8 +87,8 @@ static inline void PushBack(Vec *v, const Elem *x) {
 #define F(p,T,o) (*(T*)((u8*)(p)+(o)))
 struct TSz{u16 w,h;TSz(u16 a,u16 b):w(a),h(b){}};struct ShopTool;struct ShopToolStack {u8 id,amount;} __attribute__((packed));struct ShopArticle {u8 id;} __attribute__((packed));struct ShopChicken;
 namespace Shop {extern "C" {
- void func_0800872C(void*),func_080C7FC4(void*),func_080087D0(void*),func_080088C0(void*),func_080C90D0(void*);
- u32 func_080088D4(void*);void*func_080005D4(u32);Vec*func_08008918(void*);void*func_08008920(void*),*func_08008948(void*);
+ void SceneContext_SetDisplayFlagAndWait(void*),func_080C7FC4(void*),SceneContext_UpdateFrame(void*),SceneContext_InputUpdateKeys(void*),func_080C90D0(void*);
+ u32 SceneContext_InputGetNewKeys(void*);void*func_080005D4(u32);Vec*SceneContext_GetTransferQueue(void*);void*SceneContext_GetDisplayRegs(void*),*SceneContext_GetTaskQueue(void*);
  void func_0804E5C8(TSz,void*,u32),func_0804E780(TSz,void*,u32,u32,const void*,u32,u32);
  i32 func_0807AD2C(void*),func_0807AF54(void*),func_0807BA18(void*,u32);void func_0807B4C4(void*,i32),func_080C8A2C(void*,u32);
  void func_080758E4(void*,i16),func_08075A80(void*,i16),func_08075A14(void*,i16),func_08075A30(void*);
@@ -122,7 +131,7 @@ struct ShopSound {u32 value;};
 struct ShopEvent {u32 busy,word4;void*table;ShopSound sound;void Destroy(){((void(*)(ShopEvent*,u32))F(table,void*,12))(this,3);}};
 struct ShopQueue {u32 state,word4;void*table;void Push(ShopEvent*event){((void(*)(ShopQueue*,ShopEvent*))F(table,void*,16))(this,event);}};
 struct Blk{u8 q[3];} __attribute__((packed));struct R16 {u16 v;Blk e[0];R16(u16 x){*(u16*)&v=x;}} __attribute__((packed,aligned(2)));struct EvRef{ShopEvent*p;u8 z[0];EvRef(){}~EvRef(){}ShopEvent*operator->()const{return p;}operator ShopEvent*()const{return p;}};
-static inline void EnqueueO(u8*s,const EvRef&o){void*q=Shop::func_08008948(s);((void(*)(void*,ShopEvent*))F(F(q,void*,8),void*,16))(q,o.p);}
+static inline void EnqueueO(u8*s,const EvRef&o){void*q=Shop::SceneContext_GetTaskQueue(s);((void(*)(void*,ShopEvent*))F(F(q,void*,8),void*,16))(q,o.p);}
 static inline u8*Game(u8*self){return F(self,u8*,8);}static inline void*Coop(u8*self){return Game(self)+0x410;}static inline ShopToolStack*Held(u8*self){return (ShopToolStack*)(Game(self)+0x1C34);}
 static inline ShopProduct Product(u8*self){return ((const ShopProduct*)0x080fd0ec)[F(self,ShopIds<40>,0x2A4).ids[F(self,i32,0x10)]];}
 #define Message(s,text,mode) do{Shop::func_080CA3B0(s,(const void*)(text));Shop::func_08050BDC((s)+0x348,mode);}while(0)
@@ -140,11 +149,11 @@ static inline bool SameId(const ShopTool&t,const u32&id){return Shop::func_0800D
 #define COOP(s) (F(s,u8*,8)+0x410)
 
 extern "C" i32 func_0807BA6C(u8*const self){
- Shop::func_0800872C(self);Shop::func_080C7FC4(self);F(self,ShopIds<40>,0x2A4).Append(0);F(self,ShopIds<40>,0x2A4).Append(1);F(self,ShopIds<40>,0x2A4).Append(2);F(self,ShopIds<40>,0x2A4).Append(3);
- for(u32 i=0;i<5;++i){u32 zr=0,on=1;ShopProduct product=D_080fd0ec[i];SLOTP(self,i)->Clear();if(i>1){SLOTP(self,i)->Draw(product.label,zr,on);}u32 tile=208+i*24;Vec*q0=Shop::func_08008918(self);i32 src=(i32)SLOTP(self,i)->Bitmap();Vec*queue=q0;PushBack(queue,Ref(Elem(src,MEM_VRAM+tile*32,768)));}
+ Shop::SceneContext_SetDisplayFlagAndWait(self);Shop::func_080C7FC4(self);F(self,ShopIds<40>,0x2A4).Append(0);F(self,ShopIds<40>,0x2A4).Append(1);F(self,ShopIds<40>,0x2A4).Append(2);F(self,ShopIds<40>,0x2A4).Append(3);
+ for(u32 i=0;i<5;++i){u32 zr=0,on=1;ShopProduct product=D_080fd0ec[i];SLOTP(self,i)->Clear();if(i>1){SLOTP(self,i)->Draw(product.label,zr,on);}u32 tile=208+i*24;Vec*q0=Shop::SceneContext_GetTransferQueue(self);i32 src=(i32)SLOTP(self,i)->Bitmap();Vec*queue=q0;PushBack(queue,Ref(Elem(src,MEM_VRAM+tile*32,768)));}
  i32 height=Shop::func_0807AD2C(self);Shop::func_080758E4(F(self,void*,0x1C),F(self,i16,12));Shop::func_08075A80(F(self,void*,0x1C),(i16)((height+8)*8));Shop::func_0807B4C4(self,ITEM(self));
- {u8*regs=(u8*)Shop::func_08008920(self);F(regs,R16,0x50)=R16(63);}EvRef event;ShopEvent*e=(ShopEvent*)Shop::func_080005D4(16);void*display=Shop::func_08008920(self);e->busy=0;e->word4=0;e->table=(void*)0x080e4fc0;Shop::func_08009308(&e->sound,display);event.p=e;Shop::func_08009354(&event->sound,0x889,1,1);EnqueueO(self,event);bool closing=false;u32 capacity;
- for(;;){Shop::func_080087D0(self);Shop::func_080088C0(self);if(BUSY(event)){Shop::func_080C90D0(self);continue;}if(closing){event->Destroy();return -1;}
+ {u8*regs=(u8*)Shop::SceneContext_GetDisplayRegs(self);F(regs,R16,0x50)=R16(63);}EvRef event;ShopEvent*e=(ShopEvent*)Shop::func_080005D4(16);void*display=Shop::SceneContext_GetDisplayRegs(self);e->busy=0;e->word4=0;e->table=(void*)0x080e4fc0;Shop::func_08009308(&e->sound,display);event.p=e;Shop::func_08009354(&event->sound,0x889,1,1);EnqueueO(self,event);bool closing=false;u32 capacity;
+ for(;;){Shop::SceneContext_UpdateFrame(self);Shop::SceneContext_InputUpdateKeys(self);if(BUSY(event)){Shop::func_080C90D0(self);continue;}if(closing){event->Destroy();return -1;}
  switch(F(self,u32,0x6A4)){
  case 0:{if(F(self,i32,0x14)!=F(self,i32,0x10))Shop::func_0807B4C4(self,ITEM(self));F(self,i32,0x14)=F(self,i32,0x10);ShopIds<40>&ids=F(self,ShopIds<40>,0x2A4);Shop::func_080C8A2C(self,ids.count);
  if(F(self,u8,0x6A1)){
@@ -155,11 +164,11 @@ extern "C" i32 func_0807BA6C(u8*const self){
  u32 inSack=Shop::func_0800F9DC(Game(self)+0x1C38,product.id);u32 inHeld=0;u32 inBox=Shop::func_0800B454(Game(self)+0x380,product.id);if(!Shop::func_0800DC14(HELD(self))){ShopTool tool=Shop::func_0800DBF0(HELD(self));if(SameId(tool,product.id))inHeld=Shop::func_0800DC28(HELD(self));}u8 amount[11];Shop::func_0804E98C(inSack+inHeld+inBox,amount,7);ShopTool tool(product.id);F(self,ShopString<99>,0x22B4).Clear();const u8*name=Shop::func_0800DB14(&tool);QuantityText(self,name,amount);Shop::func_080CA0A4(self+0x684,product.price,capacity,5);F(self,u32,0x6A4)=2;break;}
  case 2:{bool poor=Poor(F(Game(self),u32,0x1AA8),pp);if(poor){Message(self,0x080fd1e4,14);F(self,u32,0x6A4)=6;break;}const u32 coff=0x410;u32 capacity=Shop::func_0800C550(Game(self)+coff);u32 chickens=Shop::func_0800C610(Game(self)+coff);u32 incubators=0;for(u32 i=0;i<Shop::func_0800C640(Coop(self));++i)if(Shop::func_0800C658(Coop(self),i))++incubators;if(capacity-chickens==incubators){Shop::func_080CA3B0(self,(void*)0x080fd264);F(self,u32,0x6A4)=6;}else{Message(self,0x080fd28c,15);F(self,u32,0x6A4)=3;}break;}
  case 3:{i32 excluded=Shop::func_0800C6B8(Coop(self));{i32 m=-1;for(i32 i=7;i>=0;--i)F(self,ShopSale,0x6AC+i*8).slot=m;}u32 i=0;for(;i<Shop::func_0800C550(COOP(self));++i){if((excluded!=-1&&i==(u32)excluded))continue;ShopChicken*chicken=Shop::func_0800C874(COOP(self),i);if(chicken&&Shop::func_0809B6E4(chicken)==1)break;}if(i==Shop::func_0800C550(COOP(self))){Shop::func_080CA3B0(self,(void*)0x080fd2b8);F(self,u32,0x6A4)=6;break;}F(self,ShopIds<8>,0x6EC).Clear();u32 sale=0;for(i=0;i<Shop::func_0800C550(COOP(self));++i){if(excluded!=-1&&i==(u32)excluded)continue;ShopChicken*chicken=Shop::func_0800C874(COOP(self),i);if(chicken&&Shop::func_0809B6E4(chicken)==1){F(self,ShopIds<8>,0x6EC).AppendV(4);{u32 t8=sale*8;u8*b=self+0x6AC+(((u32)(u16)(u32)i)>>16);*(i32*)(b+t8)=i;}F(self,ShopSales,0x6AC).e[sale].price=Shop::func_0807BA18(self,i);++sale;}}ReturnList(self,true);F(self,i32,0x10)=0;F(self,i32,0x14)=-1;F(self,u32,0x6A4)=1;break;}
- }}else if((u16)Shop::func_080088D4(self)&2){if(F(self,u8,0x6A8))Message(self,0x080fd2e0,14);else Message(self,0x080fd2f4,17);F(self,u32,0x6A4)=9;}
+ }}else if((u16)Shop::SceneContext_InputGetNewKeys(self)&2){if(F(self,u8,0x6A8))Message(self,0x080fd2e0,14);else Message(self,0x080fd2f4,17);F(self,u32,0x6A4)=9;}
  break;}
  case 1:{if(F(self,i32,0x14)!=F(self,i32,0x10))Shop::func_0807B4C4(self,F(self,u32,0x6F0+4*F(self,i32,0x10)));F(self,i32,0x14)=F(self,i32,0x10);Shop::func_080C8A2C(self,F(self,ShopIds<8>,0x6EC).count);if(F(self,u8,0x6A1)){ShopProduct unused;F(self,ShopString<127>,0x2234).Clear();u8 amount[11];Shop::func_0804E98C(F(self,ShopSales,0x6AC).e[F(self,i32,0x10)].price,amount,0);{ShopString<127>&text=F(self,ShopString<127>,0x2234);text.Append(amount);text.AppendC((u8*)0x080FD308);}const u8*t=F(self,ShopString<127>,0x2234).text;u8*q=self+0x348;Shop::func_08050BBC(q,t,(void*)0x080fd31c,(void*)0x080fd324,0,0,0);Shop::func_08050BDC(q,15);F(self,u32,0x6A4)=8;}else if(F(self,u8,0x6A3)){ReturnList(self,false);F(self,u32,0x6A4)=0;F(self,i32,0x10)=0;F(self,i32,0x14)=-1;}break;}
- case 2:if(Shop::func_080088D4(self)&1){u8*win=self+0x684;u32 remaining=F(win,u32,0x14);Shop::func_080CA304(win);ShopProduct product=GetProduct(F(self,ShopIds<40>,0x2A4).At(F(self,i32,0x10)));Shop::func_0809A6F8(Game(self)+0x1AA8,remaining*product.price);Shop::func_080C7F74(self);u32 choice=F(self,ShopIds<40>,0x2A4).At(F(self,i32,0x10));switch(choice){case 0:Shop::func_0800C774(Coop(self),remaining);Message(self,0x080fd32c,14);break;case 1:{const u32 hoff=0x1C34;bool stored=false;if(Shop::func_0800DC14(HELD(self))){ShopToolStack*held=HELD(self);ShopToolStack stack;Shop::func_0800DBC0(&stack,ShopTool(74),remaining);*held=stack;remaining=0;stored=true;}else{ShopTool tool=Shop::func_0800DBF0(HELD(self));if(Shop::func_0800DB10(&tool)==74&&Shop::func_0800DC28(HELD(self))!=99){u32 n=99-Shop::func_0800DC28(HELD(self));if(remaining<n)n=remaining;Shop::func_0800DC3C(HELD(self),n);remaining-=n;stored=true;}}if(remaining){u32 left=Shop::func_0800FEA8(Game(self)+0x1C38,74,remaining);if(remaining!=left)stored=true;if(left){Shop::func_0800B588(Game(self)+0x380,74,left);if(stored)Shop::func_080CA3B0(self,(void*)0x080fd3a0);else Shop::func_080CA3B0(self,(void*)0x080fd418);}else goto none;}else none:Shop::func_080CA3B0(self,(void*)0x080fd47c);Shop::func_08050BDC(self+0x348,15);break;}}F(self,u8,0x6A8)=1;F(self,u32,0x6A4)=6;}
- else if((u16)Shop::func_080088D4(self)&2){Shop::func_080CA304(self+0x684);F(self,u32,0x6A4)=0;F(self,i32,0x14)=-1;}else{u8*box=self+0x684;if(box[8])Shop::func_080CA19C(box);}break;
+ case 2:if(Shop::SceneContext_InputGetNewKeys(self)&1){u8*win=self+0x684;u32 remaining=F(win,u32,0x14);Shop::func_080CA304(win);ShopProduct product=GetProduct(F(self,ShopIds<40>,0x2A4).At(F(self,i32,0x10)));Shop::func_0809A6F8(Game(self)+0x1AA8,remaining*product.price);Shop::func_080C7F74(self);u32 choice=F(self,ShopIds<40>,0x2A4).At(F(self,i32,0x10));switch(choice){case 0:Shop::func_0800C774(Coop(self),remaining);Message(self,0x080fd32c,14);break;case 1:{const u32 hoff=0x1C34;bool stored=false;if(Shop::func_0800DC14(HELD(self))){ShopToolStack*held=HELD(self);ShopToolStack stack;Shop::func_0800DBC0(&stack,ShopTool(74),remaining);*held=stack;remaining=0;stored=true;}else{ShopTool tool=Shop::func_0800DBF0(HELD(self));if(Shop::func_0800DB10(&tool)==74&&Shop::func_0800DC28(HELD(self))!=99){u32 n=99-Shop::func_0800DC28(HELD(self));if(remaining<n)n=remaining;Shop::func_0800DC3C(HELD(self),n);remaining-=n;stored=true;}}if(remaining){u32 left=Shop::func_0800FEA8(Game(self)+0x1C38,74,remaining);if(remaining!=left)stored=true;if(left){Shop::func_0800B588(Game(self)+0x380,74,left);if(stored)Shop::func_080CA3B0(self,(void*)0x080fd3a0);else Shop::func_080CA3B0(self,(void*)0x080fd418);}else goto none;}else none:Shop::func_080CA3B0(self,(void*)0x080fd47c);Shop::func_08050BDC(self+0x348,15);break;}}F(self,u8,0x6A8)=1;F(self,u32,0x6A4)=6;}
+ else if((u16)Shop::SceneContext_InputGetNewKeys(self)&2){Shop::func_080CA304(self+0x684);F(self,u32,0x6A4)=0;F(self,i32,0x14)=-1;}else{u8*box=self+0x684;if(box[8])Shop::func_080CA19C(box);}break;
  case 3:if(F(self,u32,0x350)==3){ShopProduct product=GetProduct(ITEM(self));Shop::func_0809A6F8(Game(self)+0x1AA8,product.price);Shop::func_080C7F74(self);ShopActorLocation actor(ShopLocation(17,100,100),0);ShopChicken chicken;Shop::func_0809B69C(&chicken,(u8*)0x080fd0d0,&actor,7,7);i32 inserted=Shop::func_0800C89C(Coop(self),&chicken);{ShopEvent*ev=event;u32 id=0x889;Shop::func_08009380(&ev->sound,id,1,1);}EnqueueO(self,event);F(self,u32,0x6A4)=10;F(self,i32,0x2318)=inserted;}break;
  case 4:Message(self,0x080fd498,15);F(self,u8,0x6A8)=1;F(self,u32,0x6A4)=5;break;
  case 5:if(F(self,u32,0x350)==3){Message(self,0x080fd4ec,14);F(self,u32,0x6A4)=6;}break;

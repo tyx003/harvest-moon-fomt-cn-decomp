@@ -1,3 +1,10 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 /* ABI: func_0800B3F0 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
 extern i32 func_0800B3F0();
@@ -53,7 +60,7 @@ extern i32 func_08050BE8();
 extern i32 func_080C7FC4();
 /* ABI: func_080088D4's C definition returns u16, but the original callers used
    implicit int ABI without truncating r0; keep i32 to preserve codegen. */
-i32 func_080088D4(void *);
+i32 SceneContext_InputGetNewKeys(void *);
 void func_08009380(void *, i16, i32, i32);
 void * func_08050B7C(void *);
 void func_08009354(void *, i16, i32, i32);
@@ -65,12 +72,12 @@ i32 func_0809A6F8(void *, u32);
 void func_080C8A2C(void *, u32);
 void func_08082614(void *, i32, u32);
 void func_080CA3B0(i32, i32);
-void func_080088C0(void *);
-void func_080087D0(void *);
+void SceneContext_InputUpdateKeys(void *);
+void SceneContext_UpdateFrame(void *);
 void func_0808278C(i32, i32);
 void func_08082204(void *);
 i32 func_080827EC(void *, i32);
-void func_0800872C(void *);
+void SceneContext_SetDisplayFlagAndWait(void *);
 void func_080C90D0(void *);
 #undef EC
 typedef struct { u32 f0 : 10; u32 f1 : 6; u32 f2 : 10; u32 f3 : 6; u32 f4 : 10; u32 f5 : 6; } AnimDesc0809;
@@ -86,8 +93,8 @@ typedef struct { u32 a,b; void *vt; u32 payload; } MenuHandle;
 extern MenuEntry D_080FE6A0[];
 extern u8 D_080FE9E4[],D_080FEA18[],D_080FEA34[],D_080FEA5C[],D_080FEA78[],D_080FEA94[],D_080FEAB4[],D_080FEB6C[],D_080FEBB0[],D_080FEBE4[],D_080FEC2C[],D_080FEB30[],D_080E4FC0[],D_080FE9E4[],D_080FEA18[],D_080FEA34[],D_080FEA5C[],D_080FEA78[],D_080FEA94[],D_080FEAB4[],D_080FEB30[],D_080FEB48[],D_080FEB58[],D_080FEB6C[],D_080FEBB0[],D_080FEBE4[],D_080FEC2C[];
 void *func_080005D4(u32);
-u8 *func_08008920(void *);
-u8 *func_08008948(void *);
+u8 *SceneContext_GetDisplayRegs(void *);
+u8 *SceneContext_GetTaskQueue(void *);
 void *func_0800FDF8(void *,u32);
 void *func_0800FCBC(void *,u32);
 void *func_0800EB0C(void *,u32);
@@ -142,7 +149,7 @@ i32 func_08082864(u8 *o) {
  MenuList *m;
  MenuHandle *h;
  u16 *si;
- func_0800872C(o);
+ SceneContext_SetDisplayFlagAndWait(o);
  func_080C7FC4(o);
  append82(0,(MenuList *)(o+0x2A4));
  if((u8)func_080827EC(o,0x46)) append82(1,(MenuList *)(o+0x2A4));
@@ -159,18 +166,18 @@ i32 func_08082864(u8 *o) {
  append82(10,(MenuList *)(o+0x2A4));
  func_08082204(o);
  func_0808278C((i32)o,ITEM82);
- { u8 *d=func_08008920(o); set63(&local.stackItem,d);}
+ { u8 *d=SceneContext_GetDisplayRegs(o); set63(&local.stackItem,d);}
  h=func_080005D4(16);
- { u8 *d=func_08008920(o);
+ { u8 *d=SceneContext_GetDisplayRegs(o);
  h->a=0;h->b=0;h->vt=D_080E4FC0;
  func_08009308(&h->payload,d);}
  local.h=h;
  func_08009354(&h->payload,0x889,1,1);
- owncall82(func_08008948(o),local.h);
+ owncall82(SceneContext_GetTaskQueue(o),local.h);
  done=0;
  
  for(;;){
- func_080087D0(o);func_080088C0(o);
+ SceneContext_UpdateFrame(o);SceneContext_InputUpdateKeys(o);
  if(BUSY82(local.h)) goto tick;
  if(done) { ((void (*)(void *,i32))W82(local.h->vt,12))(local.h,3);return 0; }
  switch(STATE82) {
@@ -193,7 +200,7 @@ i32 func_08082864(u8 *o) {
  case 4:case 5:case 6:func_08082614(o,0x17,local.entry.c);break;
  case 7:case 8:case 9:case 10:func_08082614(o,0x16,local.entry.c);break;
  }
- } else if((u16)(func_080088D4(o)&2)) {
+ } else if((u16)(SceneContext_InputGetNewKeys(o)&2)) {
  if(o[0x6A8]) MSG82(1A8); else MSG82(1C4);
  SHOW82(0xA8);STATE82=11;
  }
@@ -274,7 +281,7 @@ i32 func_08082864(u8 *o) {
  if(i==func_0800F5D8(B82(o)+0x1C38)) {MSG82(340);SHOW82(0xA8);STATE82=4;break;}
  activate:
  {MenuHandle *hh=local.h;i32 id=0x889;func_08009380(&hh->payload,id,1,1);}
- owncall82(func_08008948(o),local.h);
+ owncall82(SceneContext_GetTaskQueue(o),local.h);
  STATE82=12;break;
  case 9:
  {u32 k=W82(o,0x48D8)>>3;
@@ -306,7 +313,7 @@ i32 func_08082864(u8 *o) {
  case 11:
  if(W82(o,0x350)==3 && !BUSY82(local.h)) {
  done=1;{i32 id=0x889;func_08009380(&local.h->payload,id,1,1);}
- owncall82(func_08008948(o),local.h);
+ owncall82(SceneContext_GetTaskQueue(o),local.h);
  }break;
  case 12:
  if(!BUSY82(local.h)) {

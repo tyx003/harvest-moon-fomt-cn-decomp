@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,11 +8,11 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void func_08008B74(void *, i32);
+void SoundManager_PlaySongById(void *, i32);
 i32 func_0800EB1C(i32);
 i32 func_0800EBA4(i32);
 void func_0802A56C(void *);
-i32 func_08008CD8(i32);
+i32 SoundManager_Unresolved_08008CD8(i32);
 void *func_080D30C8(void *, void *);
 
 void func_08025564(void *arg0, i32 arg1) {
@@ -37,7 +40,7 @@ void func_08025564(void *arg0, i32 arg1) {
     /* Actually field +4 is pointer; assign to void** directly via cast? */
     if (it != end) {
         for (;;) {
-            if ((func_08008CD8((i32)*it) << 24) == 0) {
+            if ((SoundManager_Unresolved_08008CD8((i32)*it) << 24) == 0) {
                 tmp = *it;
                 goto done;
             }
@@ -48,6 +51,6 @@ void func_08025564(void *arg0, i32 arg1) {
     }
     tmp = *(void **)((u8 *)end - 4);
 done:
-    func_08008B74(tmp, 0x6B);
+    SoundManager_PlaySongById(tmp, 0x6B);
     return;
 }

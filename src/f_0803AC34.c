@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define TilePaletteManager_Unresolved_08007CE0 func_08007CE0
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -10,7 +16,7 @@ typedef struct { ScatterBlock block; ScatterHandle handle; } ScatterEntry;
 typedef struct { u32 w[7]; } ScatterRecord;
 typedef struct { u16 *ptr; u16 n, pad; struct { u8 q[3]; } e[0]; } ScatterSectionList;
 
-void func_0800787C(void*); u32 func_08007B5C(void*,i32); u32 func_08007CE0(void*,u32); void func_08007C30(void*,u32); void func_080079F0(void*,i32); void func_080D35C4(void*,void*,u32,void*); u32 func_080D35BC(void*,void*); u8 func_080D35C0(void*,i32,void*); void func_0805E568(void*,void*,i32,i32); void func_0805E634(void*); void func_0803B1E8(void*,void*,u32,u32); u32 func_080D099C(void); u32 func_080D0706(u32,u32);
+void TilePaletteManager_TilePool_Construct(void*); u32 TilePaletteManager_TilePool_AllocHandle(void*,i32); u32 TilePaletteManager_Unresolved_08007CE0(void*,u32); void TilePaletteManager_TilePool_ReleaseHandle(void*,u32); void TilePaletteManager_Unresolved_080079F0(void*,i32); void func_080D35C4(void*,void*,u32,void*); u32 func_080D35BC(void*,void*); u8 func_080D35C0(void*,i32,void*); void func_0805E568(void*,void*,i32,i32); void func_0805E634(void*); void func_0803B1E8(void*,void*,u32,u32); u32 func_080D099C(void); u32 func_080D0706(u32,u32);
 static inline void AppendRecord(ScatterRecord *dst, ScatterRecord *src){if(dst)*dst=*src;}
 static inline void InitIndex(u32 *p) { *p=0; }
 
@@ -30,11 +36,11 @@ void *func_0803AC34(u8 *group,void **owner,void **resources,i32 mode,u32 amount)
   tmp=((ScatterBlock (*)(void*,u32))((void**)*resources)[4])(resources,*(u16*)((phaseIndex<<2)+(u8*)list.ptr));
   h=&e.handle;
   e.block=tmp;
-  func_0800787C(h);
-  h->b=func_08007B5C(h,0);
+  TilePaletteManager_TilePool_Construct(h);
+  h->b=TilePaletteManager_TilePool_AllocHandle(h,0);
   entriesBase=group+4; arrayCount=*(u32*)entriesBase;
-  if(arrayCount<=4){dst=(ScatterEntry*)(entriesBase+4+arrayCount*40); if(dst){ScatterHandle *dh; dst->block=e.block; dh=&dst->handle; func_0800787C(dh); dh->b=func_08007CE0(dh,h->b);} (*(u32*)entriesBase)++;}
-  func_08007C30(h,h->b); func_080079F0(h,2);
+  if(arrayCount<=4){dst=(ScatterEntry*)(entriesBase+4+arrayCount*40); if(dst){ScatterHandle *dh; dst->block=e.block; dh=&dst->handle; TilePaletteManager_TilePool_Construct(dh); dh->b=TilePaletteManager_Unresolved_08007CE0(dh,h->b);} (*(u32*)entriesBase)++;}
+  TilePaletteManager_TilePool_ReleaseHandle(h,h->b); TilePaletteManager_Unresolved_080079F0(h,2);
  }
  switch(mode){case 0: kind=16;break;case 1:kind=17;break;default:kind=16;break;}
  icon=((u32 (*)(void*,i32))((void**)*owner)[18])(owner,kind);

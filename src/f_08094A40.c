@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,7 +8,7 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 /* Interrupt-guard begin (paired with the end guard inside the callees). */
-void func_0800872C(u8 **);
+void SceneContext_SetDisplayFlagAndWait(u8 **);
 /* The six phase handlers of the screen; each returns -1 = finished,
  * 1 = advance, or 2/3/4 = jump to another phase. */
 i16 func_08094C88(void *);
@@ -44,7 +46,7 @@ void *func_08094A40(void **out, u8 *screen)
   u32 leftover;
   volatile Transfer949 *tp;
   i16 *state;
-  func_0800872C((u8 **) screen);
+  SceneContext_SetDisplayFlagAndWait((u8 **) screen);
   done = 0;
   tp = &loc.tr;
   do

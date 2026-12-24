@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 
 typedef struct { u32 v[3]; } EETriple;
@@ -6,7 +8,7 @@ typedef struct __attribute__((packed,aligned(2))) { u32 id:10; i32 x:16; i32 y:1
 typedef struct { i16 x,y; } EEPoint;
 typedef struct { void *ptr; EEPoint pos; u8 active,timer,flag; } EEState;
 void *__builtin_new(u32);
-void func_08008B74(void*,i32);
+void SoundManager_PlaySongById(void*,i32);
 u8 D_08008CD8(void*);
 void *__4FoodUi(void*,i32);
 i32 GetId__C4Food(void*);
@@ -58,7 +60,7 @@ i32 func_0801EB94(void *obj, EEPos *p, void *item) {
  normal=1;
  if(!active) {
   vec=(void **)_call_via_r1(obj,EEP(EEP(obj,0),0x14C));
-  func_08008B74(EESelect(vec),0x6D);
+  SoundManager_PlaySongById(EESelect(vec),0x6D);
   switch(sub_080A45D8(p)) {
    case 4:
     if(sub_0800F0B0(item)==0) {

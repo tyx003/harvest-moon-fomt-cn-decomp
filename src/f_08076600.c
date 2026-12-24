@@ -1,3 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetHeldKeys func_080088CC
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_InputGetRepeatKeys func_080088DC
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,9 +13,9 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void func_080087D0(void*); void func_080088C0(void*);
-u32 func_080088CC(void*);u32 func_080088D4(void*);u32 func_080088DC(void*);
-u8 *func_08008920(void*);void *func_08008948(void*);
+void SceneContext_UpdateFrame(void*); void SceneContext_InputUpdateKeys(void*);
+u32 SceneContext_InputGetHeldKeys(void*);u32 SceneContext_InputGetNewKeys(void*);u32 SceneContext_InputGetRepeatKeys(void*);
+u8 *SceneContext_GetDisplayRegs(void*);void *SceneContext_GetTaskQueue(void*);
 void func_08009308(void*,void*);void func_08009354(void*,i32,i32,i32);void func_08009380(void*,i32,i32,i32);
 void func_080094C0(void*,i32);void func_08075EEC(void*);void func_08076840(void*,i32);i32 func_0807684C(void*);
 extern u8 D_080E4FC0[];
@@ -30,16 +38,16 @@ static inline void StopViewerJingle(SoundTask*c){func_08009380(&c->taskPtr,0x889
  * height comes from the viewer's layout at viewer+8. */
 void func_08076600(u8 *viewer){
  u8 blendMask[4]; SoundTask task; u32 heldKeys; int max; u32 pressedKeys,keyFlags; i32 scroll;u8 closing[1];SoundTask *taskPtr;u8 *q;
- SetBlendMask(func_08008920(viewer),(u16*)blendMask);
- InitSoundTask(&task,func_08008920(viewer));{i32 id=0x889;StartViewerJingle(&task,id);}
- AttachToSceneQueue(func_08008948(viewer),&task);
+ SetBlendMask(SceneContext_GetDisplayRegs(viewer),(u16*)blendMask);
+ InitSoundTask(&task,SceneContext_GetDisplayRegs(viewer));{i32 id=0x889;StartViewerJingle(&task,id);}
+ AttachToSceneQueue(SceneContext_GetTaskQueue(viewer),&task);
  do{closing[0]=0;}while(0);scroll=func_0807684C(viewer)<<4;taskPtr=&task;
  loop: {
- func_080087D0(viewer);func_080088C0(viewer);heldKeys=func_080088CC(viewer);pressedKeys=func_080088D4(viewer);keyFlags=func_080088DC(viewer);
+ SceneContext_UpdateFrame(viewer);SceneContext_InputUpdateKeys(viewer);heldKeys=SceneContext_InputGetHeldKeys(viewer);pressedKeys=SceneContext_InputGetNewKeys(viewer);keyFlags=SceneContext_InputGetRepeatKeys(viewer);
  if((i32)((0U-(u32)task.state)|(u32)task.state)>=0){
  if(closing[0])goto done;
- if(pressedKeys&2){closing[0]=1;StopViewerJingle(&task);AttachToSceneQueue(func_08008948(viewer),taskPtr);}
- else if(viewer[0x11c]&&(pressedKeys&4)){closing[0]=1;StopViewerJingle(&task);AttachToSceneQueue(func_08008948(viewer),taskPtr);}
+ if(pressedKeys&2){closing[0]=1;StopViewerJingle(&task);AttachToSceneQueue(SceneContext_GetTaskQueue(viewer),taskPtr);}
+ else if(viewer[0x11c]&&(pressedKeys&4)){closing[0]=1;StopViewerJingle(&task);AttachToSceneQueue(SceneContext_GetTaskQueue(viewer),taskPtr);}
  }
  {u8 *k2;
  {u32 t=*(u8*)&heldKeys&0x40;k2=(u8*)&heldKeys;if(t){

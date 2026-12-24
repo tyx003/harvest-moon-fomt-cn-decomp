@@ -1,3 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Construct func_08007130
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
 #include "prelude.h"
 #undef EC
 
@@ -7,16 +12,16 @@ typedef struct { CPair pos; u8 f04[0x30];u16 a,b;u8 f38[0x14];CSub sub;u32 v[4];
 extern u8 D_084DABB8[];
 i32 func_0805E410(void *,void *);
 i32 func_0805E568(void *,void *,i32,i32);
-i32 func_0800787C(void *);
-i32 func_08007B5C(void *,i32);
-i32 func_08007130(void *);
-i32 func_08007374(void *);
+i32 TilePaletteManager_TilePool_Construct(void *);
+i32 TilePaletteManager_TilePool_AllocHandle(void *,i32);
+i32 TilePaletteManager_PalettePool_Construct(void *);
+i32 TilePaletteManager_PalettePool_AllocHandle(void *);
 static inline void setup(void *a,void *b,i32 v){func_0805E568(a,b,1,v);}
 static inline void initByte(u8 *p){*p=0;}
 static inline void initSub(CSub *p){p->a=0;p->b=0;p->c=0;p->d=0;p->e=0;
 p->f=0;p->g=0;p->h=0;p->i=0;p->j=0;}
-static inline void initA(u32 *p){func_0800787C(p);p[1]=func_08007B5C(p,4);}
-static inline void initB(u32 *p){func_08007130(p);p[1]=func_08007374(p);}
+static inline void initA(u32 *p){TilePaletteManager_TilePool_Construct(p);p[1]=TilePaletteManager_TilePool_AllocHandle(p,4);}
+static inline void initB(u32 *p){TilePaletteManager_PalettePool_Construct(p);p[1]=TilePaletteManager_PalettePool_AllocHandle(p);}
 CObj *func_080CE410(CObj *obj, CPair val){
 u32 *p;
 obj->pos=val;

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -19,7 +21,7 @@ void func_080AAE48(void *,void *,void *);
 void func_080A4244(void *,void *,void *);
 void func_080A437C(void *,void *,i32);
 void func_08094510(void *,void *);
-void *func_08008F14(void *,void *,void *,i32);
+void *DmaTransfer_BuildCopyDescriptor(void *,void *,void *,i32);
 void *func_080CFA7C(u32);
 void *func_080D3378(u32);
 void func_080CFAE4(void *);
@@ -204,7 +206,7 @@ void func_080AC648(u8 *obj,Frame *frame) {
   { i32 idx_=entry->index; u8 *pals_=(u8*)ps+32; palette=(Pal*)(pals_+idx_*sizeof(Pal)); }
   if(!palette->f82&&entry->flag)continue;
   
-   { u8 *d_=(u8*)((entry->slot<<5)+(u32)vram); do { func_08008F14(&u.transfer,palette,d_,32); } while (0); }
+   { u8 *d_=(u8*)((entry->slot<<5)+(u32)vram); do { DmaTransfer_BuildCopyDescriptor(&u.transfer,palette,d_,32); } while (0); }
   PushBack(queue,&u.transfer);
   palette->f82=0;
   if(!entry->flag&&!((u8)entry->index>>7))entry->flag=1;

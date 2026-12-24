@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -25,8 +28,8 @@ typedef struct {
 typedef struct { u32 y:8, affine:2, mode:2, mosaic:1, color:1, shape:2, x:9, matrix:5, size:2; u32 tile:10, priority:2, palette:4, unused:16; } Oam;
 typedef union { Oam f; u64 all; } Spr;
 
-i32 func_080074C8(Res *, i32);
-i32 func_08007D54(Res *, i32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(Res *, i32);
+i32 TilePaletteManager_TilePool_ResolveHandle(Res *, i32);
 Bundle func_0805E4D4(Obj *, i32);
 
 static inline u32 NZ(u32 v) { return (-v | v) >> 31; }
@@ -43,7 +46,7 @@ static inline void DrawTiles(TileSpr *t, i32 x, i32 y, i32 pal, u8 *oamBuf, void
     Res *r = &t->res;
     i32 id = r->id;
     if (NZ(id)) {
-        tile = func_08007D54(r, id);
+        tile = TilePaletteManager_TilePool_ResolveHandle(r, id);
         if (t->dirty) {
             int busy = Busy(&t->xfer);
             if (!busy) {
@@ -76,7 +79,7 @@ void func_0803C58C(Obj **arg0, i32 arg1, i32 arg2, u8 *oamBuf, void *dma) {
     id = r->id;
     if (!NZ(id))
         return;
-    pal = func_080074C8(r, id);
+    pal = TilePaletteManager_PalettePool_HandleToIndex(r, id);
     if (obj->palDirty) {
         int busy = Busy(&obj->palX);
         if (!busy) {
@@ -99,7 +102,7 @@ void func_0803C58C(Obj **arg0, i32 arg1, i32 arg2, u8 *oamBuf, void *dma) {
         r = &obj->r3;
         id = r->id;
         if (NZ(id)) {
-            tile = func_08007D54(r, id);
+            tile = TilePaletteManager_TilePool_ResolveHandle(r, id);
             if (obj->d3) {
                 int busy = Busy(&obj->x3);
                 if (!busy) {
@@ -130,8 +133,8 @@ void func_0803C58C(Obj **arg0, i32 arg1, i32 arg2, u8 *oamBuf, void *dma) {
         o.f.y = y;
         o.f.x = x + 88;
         if (obj->show4) { i32 tile;
-            tile = func_08007D54(ra, ra->id);
-            pal2 = func_080074C8(rb, rb->id);
+            tile = TilePaletteManager_TilePool_ResolveHandle(ra, ra->id);
+            pal2 = TilePaletteManager_PalettePool_HandleToIndex(rb, rb->id);
             if (obj->d4) {
                 b = Load(&obj->vtB, obj->frame4);
                 if (!Busy(&obj->x4)) {
@@ -152,7 +155,7 @@ void func_0803C58C(Obj **arg0, i32 arg1, i32 arg2, u8 *oamBuf, void *dma) {
             i32 tile; i32 id; Res *r; r = &obj->r5;
             id = r->id;
             if (NZ(id)) {
-                tile = func_08007D54(r, id);
+                tile = TilePaletteManager_TilePool_ResolveHandle(r, id);
                 if (obj->d5) {
                     int busy = Busy(&obj->x5);
                     if (!busy) {

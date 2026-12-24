@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -7,7 +11,7 @@ typedef struct { DmaEntry *begin; DmaEntry *end; i32 pad; DmaEntry *cap; } DmaQu
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
 inline static const u32 *LargerOf(const u32 *a, const u32 *b)
 {
   if ((*a) < (*b)) return b;
@@ -72,9 +76,9 @@ inline static void QueuePushBack(DmaQueue *v, const DmaEntry *x)
   else
     InsertEntries(v, v->end, 1, x);
 }
-extern DmaQueue *func_08008918(i32);
-static inline DmaEntry *MakeDmaEntry(DmaEntry *e, i32 a, i32 b, i32 c) { func_08008F14(e, a, b, c); return e; }
-extern i32 func_080074C8(i32, u32);
+extern DmaQueue *SceneContext_GetTransferQueue(i32);
+static inline DmaEntry *MakeDmaEntry(DmaEntry *e, i32 a, i32 b, i32 c) { DmaTransfer_BuildCopyDescriptor(e, a, b, c); return e; }
+extern i32 TilePaletteManager_PalettePool_HandleToIndex(i32, u32);
 extern void func_080CDD20(void *, i32, i32, i32, i32, i32);
 extern void func_080CDC90(void *, i32, i32, i32, i32, i32, i32);
 
@@ -126,11 +130,11 @@ void func_080CDDA8(u8 *p)
   off84 = 0x84; off86 = 0x86; off4c = 0x4c; off4e = 0x4e; offbc = 0xbc;
   { u8 *vt = *((u8 **) resource); u8 *arr; keyIndex = *(u16 *)(resourceDesc + 12); keyIndex *= 4; arr = *(u8 **)(p + 0x54);
   frame = (*(struct FrameResult (**)(void *, u16))(vt + 16))(resource, *(u16 *)(arr + keyIndex)); }
-  queue = func_08008918(*((i32 *) p));
+  queue = SceneContext_GetTransferQueue(*((i32 *) p));
   info = (void *)&frame.info;
   dmaSrc = info->src;
   paletteQuery = p + 0x14;
-  paletteSlot = func_080074C8((i32) paletteQuery, *((i32 *) (paletteQuery + 4)));
+  paletteSlot = TilePaletteManager_PalettePool_HandleToIndex((i32) paletteQuery, *((i32 *) (paletteQuery + 4)));
   srcPtr = &(*info).src;
   {
     i32 test = *srcPtr;

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_Destroy func_080086C4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -20,8 +22,8 @@ typedef i32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_080086C4();                             /* extern */
+M2C_UNK SceneContext_Destroy();                             /* extern */
 
 void func_080E260C(void) {
-    func_080086C4();
+    SceneContext_Destroy();
 }

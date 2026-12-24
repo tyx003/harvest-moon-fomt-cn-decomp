@@ -1,12 +1,17 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Construct func_08007130
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
 #include "prelude.h"
 #undef EC
 
 static inline u32 getcoord(u8 *p) { return *(u32 *)(p+0x298); }
 extern u8 D_084AE370[];
-void func_0800787C(void *p);
-i32 func_08007B5C(void *p, i32 n);
-void func_08007130(void *p);
-i32 func_08007374(void *p);
+void TilePaletteManager_TilePool_Construct(void *p);
+i32 TilePaletteManager_TilePool_AllocHandle(void *p, i32 n);
+void TilePaletteManager_PalettePool_Construct(void *p);
+i32 TilePaletteManager_PalettePool_AllocHandle(void *p);
 void func_0805E410(void *p, u32 v);
 void func_0805E568(void *p, void *q, i32 a, i32 b);
 static inline void InitE(void *p, void *q) { func_0805E568(p, q, 0, 0x100); }
@@ -24,11 +29,11 @@ void *func_080CD1C0(u8 *arg0, u8 *arg1, i32 arg2) {
     *(i32 *)(arg0 + 0x04) = arg2;
     *(i32 *)(arg0 + 0x08) = arg2;
     b1 = arg0 + 0x14;
-    func_0800787C(b1);
-    *(i32 *)(b1 + 4) = func_08007B5C(b1, 2);
+    TilePaletteManager_TilePool_Construct(b1);
+    *(i32 *)(b1 + 4) = TilePaletteManager_TilePool_AllocHandle(b1, 2);
     b1 += 8;
-    func_08007130(b1);
-    *(i32 *)(b1 + 4) = func_08007374(b1);
+    TilePaletteManager_PalettePool_Construct(b1);
+    *(i32 *)(b1 + 4) = TilePaletteManager_PalettePool_AllocHandle(b1);
     q = arg0 + 0x24;
     func_0805E410(q, (u32)D_084AE370);
     initPair((Pair *)(arg0 + 0x54));

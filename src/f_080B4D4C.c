@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008B90 func_08008B90
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,8 +8,8 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void func_08008B74(void*, int);
-void func_08008B90(void*, int);
+void SoundManager_PlaySongById(void*, int);
+void SoundManager_Unresolved_08008B90(void*, int);
 void func_08050B70(void*);
 void func_0805E5A4(void*, int);
 i32 func_080B8E98(void*,u32,u32);
@@ -37,20 +40,20 @@ void func_080B4D4C(BActor *p) {
  case 1: p->pattern=0; p->show=1; break;
  case 2:
  p->u.a.state0=0; p->u.a.mode0=2; p->timer=0; p->u.a.counter0=0;
- p->pattern=1; p->show=1; func_08008B90(p->music,0xCC); break;
+ p->pattern=1; p->show=1; SoundManager_Unresolved_08008B90(p->music,0xCC); break;
  case 3:
- if(p->timer==1) { func_08008B74(p->music,0xA6); func_0805E5A4(p->animator,2); p->u.a.flag1=1; }
+ if(p->timer==1) { SoundManager_PlaySongById(p->music,0xA6); func_0805E5A4(p->animator,2); p->u.a.flag1=1; }
  if(p->timer<60) { p->pattern=2; p->u.a.counter0++; p->u.a.state0=5; p->u.a.state1=3; }
  else if(p->timer<180) { p->pattern=1; p->u.a.state0=1; p->u.a.state1=1; p->u.a.extra1=p->fb64; p->u.a.mode1=2; }
  else { p->u.a.flag1=0; p->u.a.state0=0; p->u.a.state1=0; p->timer=180; } break;
  case 4:
- func_08008B90(p->music,0xCC); p->timer=0; p->u.a.counter0=0; p->u.a.state1=2; p->u.a.mode1=1; p->u.a.mode0=3;
+ SoundManager_Unresolved_08008B90(p->music,0xCC); p->timer=0; p->u.a.counter0=0; p->u.a.state1=2; p->u.a.mode1=1; p->u.a.mode0=3;
  p->u.a.centerDelta=func_080B8E98(p,p->u.a.x0,p->u.a.y0);
  if(p->u.a.centerDelta>0) p->u.a.state0=1;
  else if(p->u.a.centerDelta==0) { p->u.a.state0=0; func_08050B70(p->dialogCtl); } break;
  case 5:
  p->u.a.state1=2; p->u.a.mode1=1;
- if(p->timer==1) func_08008B74(p->music,0xA6);
+ if(p->timer==1) SoundManager_PlaySongById(p->music,0xA6);
  if(p->timer<60) { p->pattern=2; p->u.a.counter0++; p->u.a.state0=5; }
  else if(p->timer<180) { p->u.a.state0=1; p->pattern=1; }
  else p->timer=180;

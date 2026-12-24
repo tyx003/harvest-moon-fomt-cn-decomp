@@ -1,3 +1,14 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_InputGetRepeatKeys func_080088DC
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -10,20 +21,20 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 #define B(p,o) (*((u8*)(p)+(o)))
 extern u8 D_080E4FC0[],D_081005D8[],D_08100948[],D_083ED9FC[];
 void *func_080005D4(u32);
-u8 *func_08008920(void*);
+u8 *SceneContext_GetDisplayRegs(void*);
 u8 *func_0800DFB4(void*);
 void func_08050B54(void*,void*,i32,i32);
 u32 func_08050C24(u8**,u32);
 void func_08050B18(void*,void*);
-void *func_08007374(void*);
-void func_080073E8(void*,void*);
-void func_0800872C(void*);
-void func_080087D0(void*);
-void func_080088C0(void*);
-u32 func_080088DC(void*);
-u32 func_080088D4(void*);
-u8 *func_08008948(void*);
-void func_08008B74(void*,i32);
+void *TilePaletteManager_PalettePool_AllocHandle(void*);
+void TilePaletteManager_PalettePool_ReleaseHandle(void*,void*);
+void SceneContext_SetDisplayFlagAndWait(void*);
+void SceneContext_UpdateFrame(void*);
+void SceneContext_InputUpdateKeys(void*);
+u32 SceneContext_InputGetRepeatKeys(void*);
+u32 SceneContext_InputGetNewKeys(void*);
+u8 *SceneContext_GetTaskQueue(void*);
+void SoundManager_PlaySongById(void*,i32);
 void func_08009308(void*,void*);
 void func_08009354(void*,i32,i32,i32);
 void func_08009380(void*,i32,i32,i32);
@@ -55,7 +66,7 @@ void func_080CAB14(i32,i32,void*,u16,i32);
 void func_080995B0(void*);
 void func_080CD0B0(void*);
 void func_080977F4(void*);
-static inline u8 *makeMenu(u8 *p){u8 *created,*q;created=func_080005D4(16);q=func_08008920(p);*(u32*)created=0;*(u32*)(created+4)=0;*(void**)(created+8)=D_080E4FC0;func_08009308(created+12,q);return created;}
+static inline u8 *makeMenu(u8 *p){u8 *created,*q;created=func_080005D4(16);q=SceneContext_GetDisplayRegs(p);*(u32*)created=0;*(u32*)(created+4)=0;*(void**)(created+8)=D_080E4FC0;func_08009308(created+12,q);return created;}
 static inline void dispatch(u8 *p,u8 **slot) { u8 *vt; u8 *a; void *fn; vt=*(u8 **)(p+8); a=*slot; fn=*(void **)(vt+16); func_080D30CC(p,(i32)a,fn); }
 static inline i32 busy(u32 *p) {u32 v;v=*p;return (i32)(-v | v);}
 static inline void destroy2(u8 *o){if(o) func_080D30CC(o,3,*(void **)(*(u8 **)(o+8)+12));}
@@ -97,24 +108,24 @@ i32 func_08095DD0(u8 *p) {
     result=0;
     state=0;
     text[0]=result;
-    func_0800872C(p);
-    {Handle *h=(Handle*)(p+0x2e8); func_080073E8(h,(void*)h->b); h->b=(u32)func_08007374(h);}
-    {Handle *h=(Handle*)(p+0x320); func_080073E8(h,(void*)h->b); h->b=(u32)func_08007374(h);}
-    {Handle *h=(Handle*)(p+0x308); func_080073E8(h,(void*)h->b); h->b=(u32)func_08007374(h);}
+    SceneContext_SetDisplayFlagAndWait(p);
+    {Handle *h=(Handle*)(p+0x2e8); TilePaletteManager_PalettePool_ReleaseHandle(h,(void*)h->b); h->b=(u32)TilePaletteManager_PalettePool_AllocHandle(h);}
+    {Handle *h=(Handle*)(p+0x320); TilePaletteManager_PalettePool_ReleaseHandle(h,(void*)h->b); h->b=(u32)TilePaletteManager_PalettePool_AllocHandle(h);}
+    {Handle *h=(Handle*)(p+0x308); TilePaletteManager_PalettePool_ReleaseHandle(h,(void*)h->b); h->b=(u32)TilePaletteManager_PalettePool_AllocHandle(h);}
     func_08099120(p);
-    {u16 *regs=(u16*)func_08008920(p);*&mask=63;regs[40]=63;}
+    {u16 *regs=(u16*)SceneContext_GetDisplayRegs(p);*&mask=63;regs[40]=63;}
     owner=makeMenu(p);
     B(p,0x2b90)=result;
     func_08096644(p);
     col=0; row=1; saved=0; previous=-1;
     H(p,0x362)=200;
     {u8 *base=owner;i32 key=0x889;FadeIn(base,key,1);}
-    dispatch(func_08008948(p),(u8**)&owner);
+    dispatch(SceneContext_GetTaskQueue(p),(u8**)&owner);
     B(p,0x33d2)=2;
     done=0; ret=0;
     do {
-        func_080087D0(p);
-        func_080088C0(p);
+        SceneContext_UpdateFrame(p);
+        SceneContext_InputUpdateKeys(p);
         sw=state;
         switch(sw) {
         case 0:
@@ -124,11 +135,11 @@ i32 func_08095DD0(u8 *p) {
             valid=0;
             do {
                 mode=0;
-                if(({ u32 kk = func_080088DC(p)>>8; u32 r = 2; do { r &= kk; } while (0); r; }) || ({ u32 kk = func_080088DC(p)>>8; u32 r = 1; do { r &= kk; } while (0); r; })) mode=1;
-                if(mode) { col=col<=3?4:0; row=1; func_08008B74(p+0x94,203); }
-                else if((u8)func_080088DC(p)&16) { i32 t; if(col<=6){t=col+1;mode=1;} else t=0; col=t; saved=t; func_08008B74(p+0x94,203); }
-                else if((u8)func_080088DC(p)&32) { i32 t; if(col>0){t=col-1;mode=1;} else t=7; col=t; saved=t; func_08008B74(p+0x94,203); }
-                else if((u8)func_080088DC(p)&128) {
+                if(({ u32 kk = SceneContext_InputGetRepeatKeys(p)>>8; u32 r = 2; do { r &= kk; } while (0); r; }) || ({ u32 kk = SceneContext_InputGetRepeatKeys(p)>>8; u32 r = 1; do { r &= kk; } while (0); r; })) mode=1;
+                if(mode) { col=col<=3?4:0; row=1; SoundManager_PlaySongById(p+0x94,203); }
+                else if((u8)SceneContext_InputGetRepeatKeys(p)&16) { i32 t; if(col<=6){t=col+1;mode=1;} else t=0; col=t; saved=t; SoundManager_PlaySongById(p+0x94,203); }
+                else if((u8)SceneContext_InputGetRepeatKeys(p)&32) { i32 t; if(col>0){t=col-1;mode=1;} else t=7; col=t; saved=t; SoundManager_PlaySongById(p+0x94,203); }
+                else if((u8)SceneContext_InputGetRepeatKeys(p)&128) {
                     row++;
                     if(row>2) {
                         row=0;
@@ -141,9 +152,9 @@ i32 func_08095DD0(u8 *p) {
                         n=W(p,0x2ba0); col=saved;
                         if(n<=3&&n<=saved-4) col=n+3;
                     }
-                    func_08008B74(p+0x94,203);
+                    SoundManager_PlaySongById(p+0x94,203);
                 }
-                else if((u8)func_080088DC(p)&64) {
+                else if((u8)SceneContext_InputGetRepeatKeys(p)&64) {
                     row--;
                     if(row<0) {
                         row=2;
@@ -156,7 +167,7 @@ i32 func_08095DD0(u8 *p) {
                             } else col=saved;
                         }
                     } else if(col>3&&!B(p,0x2b90)&&!row) {saved=col;col=4;}
-                    func_08008B74(p+0x94,203);
+                    SoundManager_PlaySongById(p+0x94,203);
                 }
                 if((((Bits*)p)->v[row]>>(7-col))&1) valid=1;
             } while(!valid);
@@ -185,7 +196,7 @@ i32 func_08095DD0(u8 *p) {
                 else goto none;
                 } else { none: func_08050B18(p+0x80,D_081005D8); }
             }
-            if((u8)func_080088D4(p)&1) {
+            if((u8)SceneContext_InputGetNewKeys(p)&1) {
                 if(row) {
                 i=(row-1)*4+(col&3);
                 if(col>3) {
@@ -203,7 +214,7 @@ i32 func_08095DD0(u8 *p) {
                         W(p,0x2bb0+i*4)=item.v;
                         func_080CAB14(W(p,0x78),i,D_083ED9FC,id,1);
                         func_08096A70(p,&item);
-                        func_08008B74(p+0x94,197);
+                        SoundManager_PlaySongById(p+0x94,197);
                     }else{
                         c=func_0800F0C8(&item);
                         if(func_0800DF90(&c)) {
@@ -211,29 +222,29 @@ i32 func_08095DD0(u8 *p) {
                         W(p,0x2bb0+i*4)=item.v;
                         func_080CAB14(W(p,0x78),i,D_083ED9FC,id,1);
                         func_08096A70(p,&item);
-                        func_08008B74(p+0x94,197);
-                        } else func_08008B74(p+0x94,199);
+                        SoundManager_PlaySongById(p+0x94,197);
+                        } else SoundManager_PlaySongById(p+0x94,199);
                     }
-                    } else func_08008B74(p+0x94,199);
-                    } else func_08008B74(p+0x94,199);
-                    } else func_08008B74(p+0x94,199);
+                    } else SoundManager_PlaySongById(p+0x94,199);
+                    } else SoundManager_PlaySongById(p+0x94,199);
+                    } else SoundManager_PlaySongById(p+0x94,199);
                     } else {
-                        do{func_08096BD0(p,&item);}while(0);func_08008B74(p+0x94,197);
+                        do{func_08096BD0(p,&item);}while(0);SoundManager_PlaySongById(p+0x94,197);
                     }
                 }else{
                     q=p+(i*4+0x2bb0);
                     if(!func_0800F04C(q)) {
                     func_08096BD0(p,q);
                     func_08050B18(p+0x80,D_081005D8);
-                    func_08008B74(p+0x94,197);
-                    } else func_08008B74(p+0x94,199);
+                    SoundManager_PlaySongById(p+0x94,197);
+                    } else SoundManager_PlaySongById(p+0x94,199);
                 }
-                } else func_08008B74(p+0x94,199);
-            } else if((u8)func_080088D4(p)&2) {
+                } else SoundManager_PlaySongById(p+0x94,199);
+            } else if((u8)SceneContext_InputGetNewKeys(p)&2) {
                 result=2;state=3;
                 func_08050B18(p+0x80,D_081005D8);
-                func_08008B74(p+0x94,198);
-            } else if((u8)func_080088D4(p)&8) {
+                SoundManager_PlaySongById(p+0x94,198);
+            } else if((u8)SceneContext_InputGetNewKeys(p)&8) {
                 {i32 cnt;
                 cnt=0;B(p,0x35c)=0;
                 for(j=0;j<=7;j++){
@@ -250,10 +261,10 @@ i32 func_08095DD0(u8 *p) {
                     for(;cnt<=7;cnt++) H(p,0x34a+cnt*2)=0;
                     func_08050B18(p+0x80,D_081005D8);
                     result=1;state=3;
-                    func_08008B74(p+0x94,197);
+                    SoundManager_PlaySongById(p+0x94,197);
                 }else{
                     {u16 *cnt=(u16*)(p+0x33d4); u32 zero=HZ(cnt); *cnt=10; p[0x33d2]=zero;}
-                    func_08008B74(p+0x94,199);state=2;
+                    SoundManager_PlaySongById(p+0x94,199);state=2;
                 }}
             }
             break;
@@ -262,7 +273,7 @@ i32 func_08095DD0(u8 *p) {
             break;
         case 3:
             {u8 *base=owner;i32 key=0x889;Fade(base,key,1);}
-            dispatch(func_08008948(p),(u8**)&owner);
+            dispatch(SceneContext_GetTaskQueue(p),(u8**)&owner);
             state=4;
             break;
         case 4:
@@ -271,9 +282,9 @@ i32 func_08095DD0(u8 *p) {
         }
         func_080995B0(p);func_080CD0B0(p);func_080977F4(p);
     }while(!done);
-    {Handle *h=(Handle*)(p+0x2e8); func_080073E8(h,(void*)h->b); h->b=0;}
-    {Handle *h=(Handle*)(p+0x320); func_080073E8(h,(void*)h->b); h->b=0;}
-    {Handle *h=(Handle*)(p+0x308); func_080073E8(h,(void*)h->b); h->b=0;}
+    {Handle *h=(Handle*)(p+0x2e8); TilePaletteManager_PalettePool_ReleaseHandle(h,(void*)h->b); h->b=0;}
+    {Handle *h=(Handle*)(p+0x320); TilePaletteManager_PalettePool_ReleaseHandle(h,(void*)h->b); h->b=0;}
+    {Handle *h=(Handle*)(p+0x308); TilePaletteManager_PalettePool_ReleaseHandle(h,(void*)h->b); h->b=0;}
     sw=0;
     ret=result;
     destroy2(owner);

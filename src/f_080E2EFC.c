@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetNewKeys func_080088D4
 #include "prelude.h"
 #undef EC
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -17,8 +19,8 @@ typedef i32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-i32 func_080088D4(i32);                              /* extern */
+i32 SceneContext_InputGetNewKeys(i32);                              /* extern */
 
 u32 func_080E2EFC(i32 arg0) {
-    return (u32) (0 - (u8) (func_080088D4(arg0 - 8) & 2)) >> 0x1F;
+    return (u32) (0 - (u8) (SceneContext_InputGetNewKeys(arg0 - 8) & 2)) >> 0x1F;
 }

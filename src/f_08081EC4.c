@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -21,8 +24,8 @@ void func_0800DB0C(void*,i32);
 u16 func_0800DB40(void*);
 void func_080D336C(void*,void*,u32,void*);
 void func_080D314C(void*,void*,i32);
-GXVec *func_08008918(void*);
-void func_08008F14(void*,u32,u32,u32);
+GXVec *SceneContext_GetTransferQueue(void*);
+void DmaTransfer_BuildCopyDescriptor(void*,u32,u32,u32);
 void *func_080CFA7C(u32);
 void *func_080D3378(u32);
 void func_080CFAE4(void*);
@@ -80,9 +83,9 @@ void func_08081EC4(void *obj,i32 item,u32 index,i32 row){
     out = &t; func_080D314C(&v, &v, sizeof(*(Quad *)out));
     t = v;
     {u32 tile;tile=index*2+0x30C;
-    {GXVec *got=func_08008918(obj);u32 source=*(u32*)((u8*)&t+8);vec=got;func_08008F14(&v,source,(tile<<5)+MEM_VRAM,128);}
+    {GXVec *got=SceneContext_GetTransferQueue(obj);u32 source=*(u32*)((u8*)&t+8);vec=got;DmaTransfer_BuildCopyDescriptor(&v,source,(tile<<5)+MEM_VRAM,128);}
     GXAppend(vec,(GXCmd*)((u8*)&a+136));
-    {GXVec *got=func_08008918(obj);u32 source=*(u32*)((u8*)&t+16);vec=got;func_08008F14(&v,source,((index>>1)<<5)+(MEM_PALETTE + 0x20),32);}
+    {GXVec *got=SceneContext_GetTransferQueue(obj);u32 source=*(u32*)((u8*)&t+16);vec=got;DmaTransfer_BuildCopyDescriptor(&v,source,((index>>1)<<5)+(MEM_PALETTE + 0x20),32);}
     GXAppendB(vec,(GXCmd*)((u8*)&a+136));
     func_0804E81C((u8*)*(void**)((u8*)*(void**)((u8*)obj+0x1C)+0x18)+(row<<6)+index*2,(u16)tile,2,2,(u16)((index>>1)+1),32);}
     a.vt = (void *)D_080E4E68;

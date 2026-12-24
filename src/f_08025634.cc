@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
@@ -18,8 +21,8 @@ i32 func_0800F370(i32);
 i32 func_0800F614(u8 *);
 i32 *func_0800FCBC(u8 *, i32);
 void func_0802A56C(void *);
-i32 func_08008CD8(i32);
-void func_08008B74(void *, i32);
+i32 SoundManager_Unresolved_08008CD8(i32);
+void SoundManager_PlaySongById(void *, i32);
 Vec *func_080D30C8(void *, void *);
 }
 typedef struct 
@@ -55,7 +58,7 @@ extern "C" void func_08025634(Self258B4 *self)
       end = v->end;
       while (it != end)
       {
-        if ((u8) func_08008CD8((i32) (*it)))
+        if ((u8) SoundManager_Unresolved_08008CD8((i32) (*it)))
         {
           it++;
         }
@@ -68,7 +71,7 @@ extern "C" void func_08025634(Self258B4 *self)
 
       chosen = end[-1];
       found:
-      func_08008B74(chosen, 0x6B);
+      SoundManager_PlaySongById(chosen, 0x6B);
 
       return;
     }

@@ -1,3 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_InputGetRepeatKeys func_080088DC
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -15,10 +24,10 @@ extern u8 D_080E4FC0[];
 extern Item5D D_080FA898[];
 extern u16 D_080FA988[];
 void *func_080005D4(i32);
-void func_0800872C(void*),func_080087D0(void*),func_080088C0(void*);
-u32 func_080088D4(void*),func_080088DC(void*);
-u8 *func_08008920(void*),*func_08008948(void*);
-void func_08008B74(void*,i32);void func_08009308(void*,void*);
+void SceneContext_SetDisplayFlagAndWait(void*),SceneContext_UpdateFrame(void*),SceneContext_InputUpdateKeys(void*);
+u32 SceneContext_InputGetNewKeys(void*),SceneContext_InputGetRepeatKeys(void*);
+u8 *SceneContext_GetDisplayRegs(void*),*SceneContext_GetTaskQueue(void*);
+void SoundManager_PlaySongById(void*,i32);void func_08009308(void*,void*);
 void func_08009354(void*,i32,i32,i32),func_08009380(void*,i32,i32,i32);
 void func_080D314C(void*,void*,i32);
 void func_08050BDC(void*,i32);
@@ -37,9 +46,9 @@ void *func_0805CEB8(i32 *out,u8 *p) {
  i32 done,i;
  U5D *food;
 
- func_0800872C(p);
- SetTemp5D(&f.temp,func_08008920(p),63,80);
- o=func_080005D4(16);{u8 *r=func_08008920(p);o->a=0;o->b=0;o->vt=(void**)D_080E4FC0;func_08009308(o->guard,r);}f.owner=o;
+ SceneContext_SetDisplayFlagAndWait(p);
+ SetTemp5D(&f.temp,SceneContext_GetDisplayRegs(p),63,80);
+ o=func_080005D4(16);{u8 *r=SceneContext_GetDisplayRegs(p);o->a=0;o->b=0;o->vt=(void**)D_080E4FC0;func_08009308(o->guard,r);}f.owner=o;
  func_08050BDC(*(void**)(p+16),117);
  food=&f.a;
 
@@ -49,24 +58,24 @@ void *func_0805CEB8(i32 *out,u8 *p) {
  func_0805D708(p);func_0805D968(p);
  H(0xAD4)=0;H(0xAD6)=0;H(0xAD8)=0;H(0xADC)=2;H(0xADA)=0;
  {Owner5D *w=f.owner;i32 id=0x889;func_08009354(w->guard,id,1,1);}
- owncall(func_08008948(p),f.owner);
+ owncall(SceneContext_GetTaskQueue(p),f.owner);
  done=0;
  do {
-  func_080087D0(p);func_080088C0(p);
+  SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
   switch(H(0xADA)){
   case 0: {Owner5D *w=f.owner; if((i32)(-w->a|w->a)>=0)H(0xADA)++;} break;
   case 1:
-   if((u16)(func_080088DC(p)&0x40)){
-    func_08008B74(p+28,203);
+   if((u16)(SceneContext_InputGetRepeatKeys(p)&0x40)){
+    SoundManager_PlaySongById(p+28,203);
     if((CU->cursor=CU->cursor>0?--CU->cursor:0)<H(0xAD6)){H(0xAD6)--;H(0xADA)=5;}
-   }else{u8 k=func_080088DC(p)&128; if(k){
-    func_08008B74(p+28,203);
+   }else{u8 k=SceneContext_InputGetRepeatKeys(p)&128; if(k){
+    SoundManager_PlaySongById(p+28,203);
     CU->cursor=CU->cursor<9?++CU->cursor:9;
     if(H(0xAD4)-H(0xAD6)>7){H(0xAD6)++;H(0xADA)=6;}
-   }else{u32 a=func_080088D4(p)&1; if(a){
-    func_08008B74(p+28,197);H(0xADC)=0;{i32 v=((Ord5D*)p)->order[H(0xAD4)];H(0xAD8)=v;}
+   }else{u32 a=SceneContext_InputGetNewKeys(p)&1; if(a){
+    SoundManager_PlaySongById(p+28,197);H(0xADC)=0;{i32 v=((Ord5D*)p)->order[H(0xAD4)];H(0xAD8)=v;}
     if(D_080FA898[H(0xAD8)].price<=W(0xAD0)){W(0xAF0)=H(0xAD8);H(0xADA)=8;}else H(0xADA)=7;
-   }else if((u8)func_080088D4(p)&2){func_08008B74(p+28,198);H(0xADC)=0;H(0xADA)=2;}}}
+   }else if((u8)SceneContext_InputGetNewKeys(p)&2){SoundManager_PlaySongById(p+28,198);H(0xADC)=0;H(0xADA)=2;}}}
    break;
   case 2:case 3:case 4:
    if(H(0xADC)==2){if(H(0xADE)==0)H(0xADA)=11;else H(0xADA)=1;}break;
@@ -90,11 +99,11 @@ void *func_0805CEB8(i32 *out,u8 *p) {
     ((BF2_5D*)(BASE+0x2C48))->money=W(0xAD0);
     H(0xADA)=11;}else H(0xADA)=1;
    }break;
-  case 11:{Owner5D *w=f.owner;i32 id=0x889;func_08009380(w->guard,id,1,1);}owncall(func_08008948(p),f.owner);H(0xADA)++;break;
+  case 11:{Owner5D *w=f.owner;i32 id=0x889;func_08009380(w->guard,id,1,1);}owncall(SceneContext_GetTaskQueue(p),f.owner);H(0xADA)++;break;
   case 12:{Owner5D *w=f.owner; if((i32)(-w->a|w->a)>=0)done=1;}break;
   }
   func_0805D4A8(p);
-  SetTempP5D(&f.temp,func_08008920(p),&H(0x14C),22);
+  SetTempP5D(&f.temp,SceneContext_GetDisplayRegs(p),&H(0x14C),22);
   func_0805DB68(p);func_0805DD08(p);
  }while(done!=1);
  {Ref5D rf;Ref5D *ref=&rf;f.a.ptr=0;rf.pp=&food->ptr;ref->x=0;*rf.pp=0;*out=0;}

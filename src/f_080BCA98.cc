@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -8,9 +14,9 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern "C" {
-extern void *func_08008F14(void *,i32,i32,i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 struct Elem {
- Elem(i32 source,i32 destination,i32 size) { func_08008F14(this,source,destination,size); }
+ Elem(i32 source,i32 destination,i32 size) { DmaTransfer_BuildCopyDescriptor(this,source,destination,size); }
  i32 a,b,c,d;
 };
 typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
@@ -78,8 +84,8 @@ struct Size17 { Size17() {} Size17(u32 x, u32 y) : w(x), h(y) {} i16 w, h; };
 #define F(p,T,o) (*(T*)((u8*)(p)+(o)))
 namespace C17 {extern "C" {
  void *func_080005D4(u32);void func_08000608(void*);
- u32 func_08007D54(void*,u32);Vec*func_08008918(void*);
- void func_08008E6C(const void*,u32,u32);void func_08008EC0(u32,void*,u32);
+ u32 TilePaletteManager_TilePool_ResolveHandle(void*,u32);Vec*SceneContext_GetTransferQueue(void*);
+ void DmaTransfer_CopyMemoryDma3(const void*,u32,u32);void DmaTransfer_FillMemoryDma3(u32,void*,u32);
  void func_080C0EFC(void*);
  void func_0804E5C8(struct Size17,void*,u32);
  void func_0804E98C(u32,u8*,u32);
@@ -118,23 +124,23 @@ static inline const Elem*Addr17(const Elem&e){return &e;}
 static inline void Upload17(Vec*queue,const Elem&value){PushBack(queue,Addr17(value));}
 struct TileHandle17 {
  void *owner;u32 id;
- u32 Value(){return C17::func_08007D54(this,id);}
+ u32 Value(){return C17::TilePaletteManager_TilePool_ResolveHandle(this,id);}
 };
 typedef char TileHandleSize17[sizeof(TileHandle17)==8?1:-1];
-#define Tile17(self,handle) (C17::func_08007D54(&F(self,TileHandle17,handle),F(self,TileHandle17,handle).id))
+#define Tile17(self,handle) (C17::TilePaletteManager_TilePool_ResolveHandle(&F(self,TileHandle17,handle),F(self,TileHandle17,handle).id))
 #define Refresh17(self,controller,bundle) (F(self,Bundle17,bundle)=F(self,Controller17*,controller)->GetFrame())
-#define UploadTiles17(self,bundle,handle) ({Vec*_q=C17::func_08008918(self);u8*_f=&F(self,u8,(bundle)+8);i32 _p=*(i32*)_f;u8*_h=&F(self,u8,handle);u32 _t=C17::func_08007D54(_h,*(u32*)(_h+4));Upload17(_q,Elem(_p,(MEM_VRAM + 0x10000)+_t*32,*(i32*)_f?*(u16*)(_f+4):0));})
-#define UploadPalette17(self,bundle,destination) ({Vec*_v0=C17::func_08008918(self);u8*_t=&F(self,u8,(bundle)+16);i32 _d=*(i32*)_t;i32 _a;_a=_d;{u32 _n=0;if(_a)_n=*(u16*)(_t+4);Vec*_v=_v0;Upload17(_v,Elem(_a,destination,_n));}})
+#define UploadTiles17(self,bundle,handle) ({Vec*_q=C17::SceneContext_GetTransferQueue(self);u8*_f=&F(self,u8,(bundle)+8);i32 _p=*(i32*)_f;u8*_h=&F(self,u8,handle);u32 _t=C17::TilePaletteManager_TilePool_ResolveHandle(_h,*(u32*)(_h+4));Upload17(_q,Elem(_p,(MEM_VRAM + 0x10000)+_t*32,*(i32*)_f?*(u16*)(_f+4):0));})
+#define UploadPalette17(self,bundle,destination) ({Vec*_v0=C17::SceneContext_GetTransferQueue(self);u8*_t=&F(self,u8,(bundle)+16);i32 _d=*(i32*)_t;i32 _a;_a=_d;{u32 _n=0;if(_a)_n=*(u16*)(_t+4);Vec*_v=_v0;Upload17(_v,Elem(_a,destination,_n));}})
 
 
 namespace C17 {extern "C" void func_080BC8FC(void*);}
 extern "C" void func_080BCA98(u8*const self){
- C17::func_08008E6C(*(const void**)0x080F97D4,(MEM_PALETTE + 0x320),32);C17::func_080BC8FC(self);
+ C17::DmaTransfer_CopyMemoryDma3(*(const void**)0x080F97D4,(MEM_PALETTE + 0x320),32);C17::func_080BC8FC(self);
  *(u16*)(MEM_PALETTE + 0x24A)=*(u16*)(MEM_PALETTE + 0x322);*(u16*)(MEM_PALETTE + 0x24C)=*(u16*)(MEM_PALETTE + 0x324);*(u16*)(MEM_PALETTE + 0x24E)=31;*(u16*)(MEM_PALETTE + 0x250)=0x675E;
- C17::func_08008EC0(0,self+0x440,8);u8 decimal[8];C17::func_0804E98C(F(self,u8,0x5FD),decimal,0);
+ C17::DmaTransfer_FillMemoryDma3(0,self+0x440,8);u8 decimal[8];C17::func_0804E98C(F(self,u8,0x5FD),decimal,0);
  *(u16*)(MEM_PALETTE + 0x240)=0x3E0;*(u16*)(MEM_PALETTE + 0x242)=0x303;*(u16*)(MEM_PALETTE + 0x244)=0x4F15;*(u16*)(MEM_PALETTE + 0x246)=0x7FFF;*(u16*)(MEM_PALETTE + 0x248)=0x52F8;
  C17::func_0804E5C8(Size17(4,2),self+12,0);u32 color=1;C17::func_0804E780(Size17(4,2),self+12,0,0,decimal,0,color);
- {u32 tile;u32 size;Upload17(C17::func_08008918(self),Elem((i32)(self+12),(tile=Tile17(self,0x5B0),size=256,(MEM_VRAM + 0x10000)+tile*32),size));}
+ {u32 tile;u32 size;Upload17(C17::SceneContext_GetTransferQueue(self),Elem((i32)(self+12),(tile=Tile17(self,0x5B0),size=256,(MEM_VRAM + 0x10000)+tile*32),size));}
  F(self,Sprite17,0x440)=C17::func_0804E8BC(200,8,Tile17(self,0x5B0),2,0,2,1);
  NewController17(self,0x41C,0x460);NewPanel17(self,0x464);C17::func_0805E5A4(F(self,Controller17*,0x460),0);
  F(self,Panel17*,0x464)->x=64;F(self,Panel17*,0x464)->y=64;

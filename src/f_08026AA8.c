@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 #undef EC
 i32 IsRecordEmpty();
@@ -14,8 +17,8 @@ i32 sub_0800E564(void *,i32);
 i32 sub_0800DB74(void *);
 void func_08031F44(void *,i32);
 void func_0805E594(void *,void *,i32);
-u8 func_08008CD8(void *);
-void func_08008B74(void *,i32);
+u8 SoundManager_Unresolved_08008CD8(void *);
+void SoundManager_PlaySongById(void *,i32);
 typedef struct { u8 a,b; i32 c,d,e,f,g; } Reset268;
 static inline void *virt268(void *p,i32 off) { return (*(void *(**)(void *))(*(u8 **)p+off))(p); }
 static inline void *get268(void *p) { return (*(void *(**)(void *,i32))(*(u8 **)p+64))(p,44); }

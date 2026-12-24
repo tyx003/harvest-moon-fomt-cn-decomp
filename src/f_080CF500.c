@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -11,7 +13,7 @@ typedef struct {i16 a;i32 b,c,d;} Elem;
 typedef struct {Elem *begin,*end; i32 pad; Elem *cap;} Vec;
 extern u8 D_0845B664[],D_0841EF70[];
 void func_080A58D8(void*,void*);
-void func_08008F14(Elem*,i32,i32,i32);
+void DmaTransfer_BuildCopyDescriptor(Elem*,i32,i32,i32);
 void *func_080CFA7C(i32);void *func_080D3378(i32);void func_080CFAE4(void*);
 static inline const u32 *Max(const u32 *a,const u32 *b){if(*a<*b)return b;return a;}
 static inline void *Allocate(u32 bytes){void*p=func_080CFA7C(bytes);if(!p)p=func_080D3378(bytes);return p;}
@@ -30,7 +32,7 @@ Deallocate(v->begin);
 {Elem*ec=new_start+len;v->begin=new_start;v->end=new_finish;v->cap=ec;}
 }
 static inline void PushBack(Vec*v,const Elem*x){if(v->end!=v->cap){if(v->end!=0)*v->end=*x;v->end++;}else FillInsert(v,v->end,1,x);}
-static inline void MakeCmd(Elem*out,i32 src,i32 dst,i32 size){func_08008F14(out,src,dst,size);}
+static inline void MakeCmd(Elem*out,i32 src,i32 dst,i32 size){DmaTransfer_BuildCopyDescriptor(out,src,dst,size);}
 void func_080CF500(u8 *object,Vec *v){
 Elem cmd;
 func_080A58D8(object,v);

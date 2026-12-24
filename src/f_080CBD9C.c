@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
 #include "prelude.h"
 #undef EC
 
@@ -20,8 +23,8 @@ typedef struct
 } SpriteRecordCC;
 extern u32 D_08118A48[];
 extern u32 D_08118A44[];
-i32 func_08007D54(void *, i32);
-i32 func_080074C8(void *, i32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void *, i32);
 void func_080CA77C(void *);
 typedef struct{u32 w[2];} RetCC; RetCC func_0804E8BC(u32, u32, i32, i32, i32, i32, i32);
 inline static u8 IsSlotEmptyCC(u32 *p)
@@ -59,13 +62,13 @@ inline static u8 IsHeldSlotEmptyCC(u32 *p)
 inline static i32 GetHeldTileSlotCC(u8 *p)
 {
   u8 *q = p + 0x29c;
-  return func_08007D54(q, *((i32 *) (q + 4)));
+  return TilePaletteManager_TilePool_ResolveHandle(q, *((i32 *) (q + 4)));
 }
 
 inline static i32 GetHeldPaletteIndexCC(u8 *p)
 {
   u8 *q = p + 0x2a4;
-  return func_080074C8(q, *((i32 *) (q + 4)));
+  return TilePaletteManager_PalettePool_HandleToIndex(q, *((i32 *) (q + 4)));
 }
 
 void func_080CBD9C(u8 *screen, u8 *outList)
@@ -109,10 +112,10 @@ void func_080CBD9C(u8 *screen, u8 *outList)
           off = slotIndex * 8;
           q = (u8 *) (off + ((u32) screen));
           q += 0x2ac;
-          tile = func_08007D54(q, handles[0]);
+          tile = TilePaletteManager_TilePool_ResolveHandle(q, handles[0]);
           off += (u32) screen;
           off += 0x2ec;
-          palette = func_080074C8((u8 *) off, handles[16]);
+          palette = TilePaletteManager_PalettePool_HandleToIndex((u8 *) off, handles[16]);
         }
 
         AppendRecordCC(outList, (SpriteRecordCC*)({ func_0804E8BC(x, y, tile, palette, 1, 1, isEmpty).w; }));

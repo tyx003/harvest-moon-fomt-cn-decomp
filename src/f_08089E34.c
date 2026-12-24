@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 i32 func_0800F170();
@@ -24,7 +26,7 @@ i32 func_080CD994(void *, i32, i32);
 void func_080D314C(void *, void *, i32);
 void func_08050B54(void *, i32, i32, i32);
 void func_08050BBC(void *, i32, void *, void *, i32, i32, i32);
-void func_08008B74(void *, i32);
+void SoundManager_PlaySongById(void *, i32);
 inline static void ShowThrowPrompt(u8 *menu, i32 zero)
 {
   func_08050BBC(menu + 0x80, D_08118CB0, D_080FF9F4, D_080FF9FC, zero, zero, zero);
@@ -107,7 +109,7 @@ void func_08089E34(u8 *menu, i32 id)
     if (id <= 8)
   {
     do{do{do{do{do{do{do{do{do{do{panel = *((void **) (((u8 *) menu) + 0x78));}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);
- do { slot = func_080CAAF8(panel, func_080CD994(menu, id, 0)); isEmpty = IsSlotEmpty(slot); if (isEmpty) { return; } panel = *((void **) (((u8 *) menu) + 0x100)); local.rec = *func_0800FCBC(panel, func_080CD994(menu, id, 0)); if (func_0800F07C(&local.rec) == 1) { { u8 flag; flag = func_0800DF90(SetTag(&local.tags[1], func_0800F0C8(&local.rec))) ^ 1; if (flag) { cannotThrow: func_08050B54(menu + 0x80, D_08118CCC, 0, 0); *((i32 *) (((u8 *) menu) + 0x108)) = 4; func_08008B74(menu + 0xc, 199); return; } } if (0) { goto cannotThrow; } ShowThrowPrompt(menu, isEmpty); return; } ShowThrowPrompt(menu, isEmpty); } while (0);
+ do { slot = func_080CAAF8(panel, func_080CD994(menu, id, 0)); isEmpty = IsSlotEmpty(slot); if (isEmpty) { return; } panel = *((void **) (((u8 *) menu) + 0x100)); local.rec = *func_0800FCBC(panel, func_080CD994(menu, id, 0)); if (func_0800F07C(&local.rec) == 1) { { u8 flag; flag = func_0800DF90(SetTag(&local.tags[1], func_0800F0C8(&local.rec))) ^ 1; if (flag) { cannotThrow: func_08050B54(menu + 0x80, D_08118CCC, 0, 0); *((i32 *) (((u8 *) menu) + 0x108)) = 4; SoundManager_PlaySongById(menu + 0xc, 199); return; } } if (0) { goto cannotThrow; } ShowThrowPrompt(menu, isEmpty); return; } ShowThrowPrompt(menu, isEmpty); } while (0);
     return;
   }
   else

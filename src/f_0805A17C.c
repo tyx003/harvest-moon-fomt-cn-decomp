@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -8,12 +11,12 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern u32 D_080FA860[];
-void func_08008EC0(i32, i32, i32);
-void func_08008E6C(i32, i32, i32);
+void DmaTransfer_FillMemoryDma3(i32, i32, i32);
+void DmaTransfer_CopyMemoryDma3(i32, i32, i32);
 void func_0804E780(u32, void *, u32, void *, u8 *, i32, i32);
 inline static void copyTiles(void *src, void *dst, i32 n)
 {
-  func_08008E6C((i32) src, (i32) dst, n);
+  DmaTransfer_CopyMemoryDma3((i32) src, (i32) dst, n);
 }
 
 void func_0805A17C(void)
@@ -32,8 +35,8 @@ void func_0805A17C(void)
   u8 *bufptr;
   u32 width;
   u32 height;
-  func_08008EC0(0, (MEM_VRAM + 0x8000), 0x2C00);
-  func_08008EC0(0, (MEM_VRAM + 0xF800), 0x800);
+  DmaTransfer_FillMemoryDma3(0, (MEM_VRAM + 0x8000), 0x2C00);
+  DmaTransfer_FillMemoryDma3(0, (MEM_VRAM + 0xF800), 0x800);
   i = 0;
   p = D_080FA860;
   for (; i <= 0x15; i++)

@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetDisplayRegs func_08008920
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -25,11 +29,11 @@ typedef struct {
 } BackgroundScreen;
 
 /* Register-shadow accessor: returns *(i32 *)arg0 + 0x34 (DISPCNT first). */
-i32 func_08008920(void *);
+i32 SceneContext_GetDisplayRegs(void *);
 /* DMA3 block copy(src, dst, bytes); func_08008EC0 is the same wrapper with a
  * stack fill value. func_080D07E4 is the Huffman decompressor (src, dst). */
-void func_08008E6C(void *, void *, i32);
-void func_08008EC0(i32, void *, i32);
+void DmaTransfer_CopyMemoryDma3(void *, void *, i32);
+void DmaTransfer_FillMemoryDma3(i32, void *, i32);
 void func_080D07E4(void *, void *);
 
 /* Set up the three scrolling background layers: clear the VRAM tile/bg-map
@@ -42,22 +46,22 @@ void func_0805A850(void *arg0) {
     i32 bg3Strip, bg2CenterStrip, bg1Strip, nextRow, bg2Strip;
     i32 row2, rowOffset, row, vramBg3, vramBg2, vramBg1, tileX;
     /* clear 32 bytes at the end of tile VRAM, then BG3/BG2/BG1 tilemaps */
-    func_08008EC0(0, (void *)(MEM_VRAM + 0x7FE0), 0x20);
-    func_08008EC0(-1, (void *)(MEM_VRAM + 0xC800), 0x1000);
-    func_08008EC0(-1, (void *)(MEM_VRAM + 0xD800), 0x1000);
-    func_08008EC0(-1, (void *)(MEM_VRAM + 0xE800), 0x1000);
+    DmaTransfer_FillMemoryDma3(0, (void *)(MEM_VRAM + 0x7FE0), 0x20);
+    DmaTransfer_FillMemoryDma3(-1, (void *)(MEM_VRAM + 0xC800), 0x1000);
+    DmaTransfer_FillMemoryDma3(-1, (void *)(MEM_VRAM + 0xD800), 0x1000);
+    DmaTransfer_FillMemoryDma3(-1, (void *)(MEM_VRAM + 0xE800), 0x1000);
     /* 32x6-tile strips for BG3, BG2 (two variants) and BG1 */
     func_080D07E4((void *)0x084B5284, (u8 *)arg0 + 0x8CA);
     func_080D07E4((void *)0x084B5324, (u8 *)arg0 + 0x9CA);
     func_080D07E4((void *)0x084B5354, (u8 *)arg0 + 0xACA);
     func_080D07E4((void *)0x084B5D64, (u8 *)arg0 + 0xBCA);
     func_080D07E4((void *)0x084B5384, (void *)MEM_VRAM);
-    func_08008E6C((void *)0x084B5C04, (void *)MEM_PALETTE, 0x200);
+    DmaTransfer_CopyMemoryDma3((void *)0x084B5C04, (void *)MEM_PALETTE, 0x200);
     /* DISPCNT, then BG3CNT/BG2CNT/BG1CNT (map bases E800/D800/C800) */
-    ((i16 *)func_08008920(arg0))[0] = (shadow = 0x1E40);
-    ((i16 *)func_08008920(arg0))[7] = (shadow = 0x5943);
-    ((i16 *)func_08008920(arg0))[6] = (shadow = 0x5B42);
-    ((i16 *)func_08008920(arg0))[5] = (shadow = 0x5D41);
+    ((i16 *)SceneContext_GetDisplayRegs(arg0))[0] = (shadow = 0x1E40);
+    ((i16 *)SceneContext_GetDisplayRegs(arg0))[7] = (shadow = 0x5943);
+    ((i16 *)SceneContext_GetDisplayRegs(arg0))[6] = (shadow = 0x5B42);
+    ((i16 *)SceneContext_GetDisplayRegs(arg0))[5] = (shadow = 0x5D41);
     row = 0;
     do {
         tileX = 0;
@@ -73,13 +77,13 @@ void func_0805A850(void *arg0) {
         bg2Strip = ((row2 + row) << 2) + 0x9CA;
 do {
         /* replicate one 12-byte (6-tile) strip across the row, every 6 tiles */
-        func_08008E6C((u8 *)arg0 + bg3Strip, (void *)vramBg3, 0xC);
+        DmaTransfer_CopyMemoryDma3((u8 *)arg0 + bg3Strip, (void *)vramBg3, 0xC);
         if (tileX != 0x12) {
-            func_08008E6C((u8 *)arg0 + bg2Strip, (void *)vramBg2, 0xC);
+            DmaTransfer_CopyMemoryDma3((u8 *)arg0 + bg2Strip, (void *)vramBg2, 0xC);
         } else {
-            func_08008E6C((u8 *)arg0 + bg2CenterStrip, (void *)(rowOffset + (MEM_VRAM + 0xD824)), 0xC);
+            DmaTransfer_CopyMemoryDma3((u8 *)arg0 + bg2CenterStrip, (void *)(rowOffset + (MEM_VRAM + 0xD824)), 0xC);
         }
-        func_08008E6C((u8 *)arg0 + bg1Strip, (void *)vramBg1, 0xC);
+        DmaTransfer_CopyMemoryDma3((u8 *)arg0 + bg1Strip, (void *)vramBg1, 0xC);
         vramBg1 += 0xC;
         vramBg2 += 0xC;
         vramBg3 += 0xC;
@@ -101,7 +105,7 @@ i32 zero=0;
 ((BackgroundScreen*)arg0)->bg3Strip=zero;
 }
     /* BG1/BG2/BG3 vertical scroll = 0 */
-    ((i16 *)func_08008920(arg0))[0xB] = (shadow = 0);
-    ((i16 *)func_08008920(arg0))[0xD] = (shadow = 0);
-    ((i16 *)func_08008920(arg0))[0xF] = (shadow = 0);
+    ((i16 *)SceneContext_GetDisplayRegs(arg0))[0xB] = (shadow = 0);
+    ((i16 *)SceneContext_GetDisplayRegs(arg0))[0xD] = (shadow = 0);
+    ((i16 *)SceneContext_GetDisplayRegs(arg0))[0xF] = (shadow = 0);
 }

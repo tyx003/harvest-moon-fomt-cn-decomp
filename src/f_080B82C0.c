@@ -1,3 +1,27 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Construct func_08007130
+#define TilePaletteManager_PalettePool_Release func_0800718C
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define TilePaletteManager_PalettePool_RetainHandle func_08007464
+#define TilePaletteManager_PaletteHandleSet_Init func_08007714
+#define TilePaletteManager_PaletteHandleSet_Destroy func_0800771C
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define TilePaletteManager_TileHandleSet_Init func_08008364
+#define TilePaletteManager_TileHandleSet_Destroy func_0800836C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
+#define SoundManager_Unresolved_08008BB8 func_08008BB8
+#define SoundManager_PlayerStop func_08008BE8
 #include "prelude.h"
 #undef EC
 
@@ -5,18 +29,18 @@
 #define F(p,T,o) (*(T*)((u8*)(p)+(o)))
 extern u8 D_081075CC[], D_081075DC[];
 void *func_080005D4(u32);
-void func_08008364(void *); void func_08007714(void *); void func_0800771C(void *, u32); void func_0800836C(void *, u32);
-void func_0800787C(void *); void func_080079F0(void *, u32); u32 func_08007B5C(void *, u32); void func_08007C30(void *, u32);
-u32 func_08007D54(void *, u32);
-void func_08007130(void *); u32 func_08007374(void *); u32 func_08007464(void *, u32);
-void func_080073E8(void *, u32); void func_0800718C(void *, u32);
+void TilePaletteManager_TileHandleSet_Init(void *); void TilePaletteManager_PaletteHandleSet_Init(void *); void TilePaletteManager_PaletteHandleSet_Destroy(void *, u32); void TilePaletteManager_TileHandleSet_Destroy(void *, u32);
+void TilePaletteManager_TilePool_Construct(void *); void TilePaletteManager_Unresolved_080079F0(void *, u32); u32 TilePaletteManager_TilePool_AllocHandle(void *, u32); void TilePaletteManager_TilePool_ReleaseHandle(void *, u32);
+u32 TilePaletteManager_TilePool_ResolveHandle(void *, u32);
+void TilePaletteManager_PalettePool_Construct(void *); u32 TilePaletteManager_PalettePool_AllocHandle(void *); u32 TilePaletteManager_PalettePool_RetainHandle(void *, u32);
+void TilePaletteManager_PalettePool_ReleaseHandle(void *, u32); void TilePaletteManager_PalettePool_Release(void *, u32);
 i32 func_08050A4C(void *, i32, i32, i32, i32, void *, void *);
 void func_08050A98(i32, i32); void func_08050BDC(i32, i32);
-void func_080087D0(void *); void func_080088C0(void *);
-i32 func_080088E4(void *); void *func_08008928(void *); i32 func_08008920(void *); void *func_08008948(void *); i32 func_08008954(void *);
+void SceneContext_UpdateFrame(void *); void SceneContext_InputUpdateKeys(void *);
+i32 SceneContext_GetInput(void *); void *SceneContext_GetResourceQueue(void *); i32 SceneContext_GetDisplayRegs(void *); void *SceneContext_GetTaskQueue(void *); i32 SceneContext_GetEvents(void *);
 i32 func_08050AC0(i32); i32 func_08050AC8(i32, i32, void *, i32, void *, i32, void *);
 void func_08050AE8(i32); void func_08050B00(i32); void func_08050B18(i32, void *); void func_08050B64(i32); void func_08050B70(i32);
-void func_08008BB8(void *, u32); void func_08008BE8(void *); void func_08009380(void *, u32, u32, u32);
+void SoundManager_Unresolved_08008BB8(void *, u32); void SoundManager_PlayerStop(void *); void func_08009380(void *, u32, u32, u32);
 void func_080B81F8(void *); void func_080BBCBC(void *, void *); void func_080B88F0(void *, u8, u32); void func_080BA6D0(void *, u32); void func_080BB320(void *, u32);
 void func_080D30CC(void *, void *, void *); void *func_080D314C(void *, const void *, u32); u32 func_080D3330(const void *);
 typedef struct { i16 x, y; u16 palette, tile, priority; } Panel;
@@ -25,10 +49,10 @@ typedef struct { void *owner; u32 id; struct { u8 q[3]; } e[0]; } Tiles;
 typedef struct { u32 state; struct { u8 q[3]; } e[0]; } Lock;
 typedef struct { const void *address; u16 count; } Part;
 static inline u16 PartSize(Part *p) { return p->address ? p->count : 0; }
-static inline void TilesInit(Tiles *t, u32 z) { func_0800787C(t); t->id = z; }
-static inline void TilesAcquire(Tiles *t, u32 n) { func_08007C30(t, t->id); t->id = func_08007B5C(t, n); }
-static inline u32 TilesValue(Tiles *t) { return func_08007D54(t, t->id); }
-static inline void TilesFree(Tiles *t) { func_08007C30(t, t->id); func_080079F0(t, 2); }
+static inline void TilesInit(Tiles *t, u32 z) { TilePaletteManager_TilePool_Construct(t); t->id = z; }
+static inline void TilesAcquire(Tiles *t, u32 n) { TilePaletteManager_TilePool_ReleaseHandle(t, t->id); t->id = TilePaletteManager_TilePool_AllocHandle(t, n); }
+static inline u32 TilesValue(Tiles *t) { return TilePaletteManager_TilePool_ResolveHandle(t, t->id); }
+static inline void TilesFree(Tiles *t) { TilePaletteManager_TilePool_ReleaseHandle(t, t->id); TilePaletteManager_Unresolved_080079F0(t, 2); }
 static inline void SetWindow(i32 *slot, i32 value)
 {
   if (value != *slot)
@@ -64,16 +88,16 @@ static inline void NewDialog(u8 *p)
     SetWindow(slot, (i32)res);
   }
   res = func_080005D4(4);
-  func_08008364(&t1);
+  TilePaletteManager_TileHandleSet_Init(&t1);
   p2 = &t2;
-  do { func_08007714(p2); } while (0);
+  do { TilePaletteManager_PaletteHandleSet_Init(p2); } while (0);
   SetWindow((i32 *)(p + 0x718), func_08050A4C(res, 0, 15, 0, 0, &t1, p2));
-  do { func_0800771C(p2, 2); } while (0);
-  func_0800836C(&t1, 2);
+  do { TilePaletteManager_PaletteHandleSet_Destroy(p2, 2); } while (0);
+  TilePaletteManager_TileHandleSet_Destroy(&t1, 2);
 }
-static inline void PalNew(Tiles *t) { func_08007130(t); t->id = func_08007374(t); }
-static inline void PalCopy(Tiles *t, Tiles *o) { func_08007130(t); t->id = func_08007464(t, o->id); }
-static inline void PalFree(Tiles *t) { func_080073E8(t, t->id); func_0800718C(t, 2); }
+static inline void PalNew(Tiles *t) { TilePaletteManager_PalettePool_Construct(t); t->id = TilePaletteManager_PalettePool_AllocHandle(t); }
+static inline void PalCopy(Tiles *t, Tiles *o) { TilePaletteManager_PalettePool_Construct(t); t->id = TilePaletteManager_PalettePool_RetainHandle(t, o->id); }
+static inline void PalFree(Tiles *t) { TilePaletteManager_PalettePool_ReleaseHandle(t, t->id); TilePaletteManager_PalettePool_Release(t, 2); }
 #define PNLZ(z) (*(Panel **)((p + (z)) + 0xAEC + i * 4))
 
 void func_080B82C0(u8 *p)
@@ -90,7 +114,7 @@ void func_080B82C0(u8 *p)
     u8 *name;
     Tiles *pb, *pc, *pd, *pe;
     u32 zero;
-    func_0800787C(&a);
+    TilePaletteManager_TilePool_Construct(&a);
     a.id = zero = HZ(p);
     pb = &b; TilesInit(pb, zero);
     pc = &c; TilesInit(pc, zero);
@@ -118,23 +142,23 @@ void func_080B82C0(u8 *p)
     func_080B88F0(p, 0, h);
     func_080B88F0(p, 1, h);
     func_080BA6D0(p, j);
-    func_08008BB8(p + 0x710, 180);
+    SoundManager_Unresolved_08008BB8(p + 0x710, 180);
     done = 0;
     while (F(p, i32, 0xB14) == 3)
     {
       i32 *hs = (i32 *)(p + 0x718);
       i32 ret;
       f7A0 = (i32 **)(p + 0x7A0);
-      func_080087D0(p);
-      func_080088C0(p);
+      SceneContext_UpdateFrame(p);
+      SceneContext_InputUpdateKeys(p);
       old = func_08050AC0(*hs);
       {
         i32 dialog = *hs;
-        i32 input = func_080088E4(p);
-        void *sprites = func_08008928(p);
-        i32 display = func_08008920(p);
-        void *queue = func_08008948(p);
-        i32 events = func_08008954(p);
+        i32 input = SceneContext_GetInput(p);
+        void *sprites = SceneContext_GetResourceQueue(p);
+        i32 display = SceneContext_GetDisplayRegs(p);
+        void *queue = SceneContext_GetTaskQueue(p);
+        i32 events = SceneContext_GetEvents(p);
         u8 *window = p + 0x708;
         ret = func_08050AC8(dialog, input, sprites, display, queue, events, window);
       }
@@ -154,7 +178,7 @@ void func_080B82C0(u8 *p)
             void *obj;
             done = 1;
             func_08009380((u8 *)*f7A0 + 12, 0x889, 1, 1);
-            obj = func_08008948(p);
+            obj = SceneContext_GetTaskQueue(p);
             {
               void *vt = F(obj, void *, 8);
               func_080D30CC(obj, *f7A0, F(vt, void *, 16));
@@ -189,7 +213,7 @@ void func_080B82C0(u8 *p)
               phase = 1;
               break;
             case 1:
-              func_08008BE8(p + 0x710);
+              SoundManager_PlayerStop(p + 0x710);
               F(p, i32, 0xB40) = done;
               F(p, i32, 0xB44) = phase;
               F(p, i32, 0xB50) = done;
@@ -223,7 +247,7 @@ void func_080B82C0(u8 *p)
       {
         if (i <= 7)
         {
-          void *renderer = func_08008928(p);
+          void *renderer = SceneContext_GetResourceQueue(p);
           const void *data = F(p, Part, 0xACC).address;
           const void *d2 = data;
           u16 count = PartSize(&F(p, Part, 0xACC));
@@ -238,7 +262,7 @@ void func_080B82C0(u8 *p)
           PNLZ(((u16)((u32)p >> 16) >> 16))->x = F(actor, u16, 0) >> 8;
           PNLZ(((u8)(u32)p >> 8))->y = F(actor, u16, 2) >> 8;
           PNLZ(((u16)i >> 16))->priority = F(actor, u8, 11);
-          renderer = func_08008928(p);
+          renderer = SceneContext_GetResourceQueue(p);
           data = F(p, Part, 0xAA8).address;
           count = PartSize(&F(p, Part, 0xAA8));
           func_0805E6E0(renderer, data, count, PNLZ(((u8)i >> 8)));

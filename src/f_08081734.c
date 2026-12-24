@@ -1,3 +1,10 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 void func_080816B8(void *, i32);
 #undef EC
@@ -16,8 +23,8 @@ typedef struct {MetricPair m[4];} ShopRes;
 typedef struct {u8 b[48];} ShopAsset;
 typedef struct {u16 a,b,c,d,e;u32 f;u8 g,h;u32 i;u8 j;} RenderStyle;
 typedef struct {void **obj;u8 *array;u32 x;u16 index;u8 rest[6];} ShopFont;
-void func_0800872C(void*);void func_080C7FC4(void*);void func_080087D0(void*);void func_080088C0(void*);
-i32 func_080088D4(void*);void *func_08008920(void*);void *func_08008948(void*);
+void SceneContext_SetDisplayFlagAndWait(void*);void func_080C7FC4(void*);void SceneContext_UpdateFrame(void*);void SceneContext_InputUpdateKeys(void*);
+i32 SceneContext_InputGetNewKeys(void*);void *SceneContext_GetDisplayRegs(void*);void *SceneContext_GetTaskQueue(void*);
 void *func_080005D4(i32);void func_08000608(void*);
 void func_08009308(void*,void*);void func_08009354(void*,i32,i32,i32);void func_08009380(void*,i32,i32,i32);
 void func_0800DC88(void*,i32);u16 func_0800DCC0(void*);
@@ -49,7 +56,7 @@ i32 y;u32 i;ShopRecord *rec;u32 *list;u32 *ownerSlot;
 u32 *box;void *obj;
 u8 *allocated;u8 **purchase;
 ShopFont *fontptr;i32 done; i32 *state;u32 enough;u8 *owner;
-func_0800872C(p);func_080C7FC4(p);
+SceneContext_SetDisplayFlagAndWait(p);func_080C7FC4(p);
 ShopAdd(0,(u32*)(p+0x2a4));ShopAdd(1,(u32*)(p+0x2a4));ShopAdd(2,(u32*)(p+0x2a4));ShopAdd(3,(u32*)(p+0x2a4));ShopAdd(4,(u32*)(p+0x2a4));
 row.width=16;y=4;
 func_0805E410(&asset,D_083ED9FC);
@@ -77,16 +84,16 @@ y+=2;i++;
 func_080758E4(P(28),*(i16*)(p+12));
 func_08075A80(P(28),(y+8)*8);
 func_080816B8(p,W(16));
-{u8 *r=func_08008920(p);do{*(u16*)ownerSlot=63;}while(0);*(u16*)(r+80)=63;}
-box=func_080005D4(16);{void *r=func_08008920(p);
+{u8 *r=SceneContext_GetDisplayRegs(p);do{*(u16*)ownerSlot=63;}while(0);*(u16*)(r+80)=63;}
+box=func_080005D4(16);{void *r=SceneContext_GetDisplayRegs(p);
 box[0]=0;box[1]=0;box[2]=(u32)D_080E4FC0;
 func_08009308(box+3,r);}*ownerSlot=(u32)box;
 func_08009354(box+3,0x889,1,1);
-SubmitTask(func_08008948(p),ownerSlot);
+SubmitTask(SceneContext_GetTaskQueue(p),ownerSlot);
 done=0;
 {u32 one=1;u32 *ownerSlot2=ownerSlot;u32 *list2;do{do{do{do{do{list2=(u32*)(p+0x2a4);}while(0);}while(0);}while(0);}while(0);}while(0); do{do{do{do{do{do{do{do{do{do{do{purchase=(u8**)(p+0x6ac);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);
 for(;;){
-func_080087D0(p);func_080088C0(p);
+SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
 owner=(u8*)*ownerSlot2;
 if((i32)((-*(u32*)owner)|*(u32*)owner)<0)goto tick;
 if(done)goto finish;
@@ -111,7 +118,7 @@ func_0800EA48(P(8)+0x1bd8,rec->b);
 }else{
 func_080CA3B0(p,D_080FE4A0);func_08050BDC(p+0x348,0x9d);*state=one;
 }
-}else if((u16)func_080088D4(p)&2){
+}else if((u16)SceneContext_InputGetNewKeys(p)&2){
 func_080CA3B0(p,D_080FE4B8);func_08050BDC(p+0x348,0x99);*state=3;
 }
 W(20)=W(16);do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{func_080C8A2C(p,*list2);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);break;
@@ -123,7 +130,7 @@ ShopRecord *rec2=&record;
 do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{func_0809A6F8(P(8)+0x1aa8,rec2->cost);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);
 p[0x6a8]=one;func_080C7F74(p);func_080CA3B0(p,D_080FE4F4);func_08050BDC(p+0x348,0x9a);*state=one;}break;
 case 3:
-if(W(0x350)==3){done=one;func_08009380(owner+12,0x889,one,1);SubmitTask(func_08008948(p),ownerSlot2);}break;
+if(W(0x350)==3){done=one;func_08009380(owner+12,0x889,one,1);SubmitTask(SceneContext_GetTaskQueue(p),ownerSlot2);}break;
 }
 tick:func_080C90D0(p);}
 }

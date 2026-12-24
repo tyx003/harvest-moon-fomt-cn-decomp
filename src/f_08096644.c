@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -9,8 +12,8 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
 typedef struct { u32 w[4]; } Rec96;
 typedef struct { Rec96 *begin,*end,*unused,*cap; } Vec96;
-void *func_08008918(void*);
-void func_08008F14(void*,void*,void*,i32);
+void *SceneContext_GetTransferQueue(void*);
+void DmaTransfer_BuildCopyDescriptor(void*,void*,void*,i32);
 void func_0800EFCC(void*);
 i32 func_0800F04C(void*); i32 func_0800F0FC(void*); i32 func_0800F07C(void*);
 void func_0800F084(void*,void*); i8 func_0800F0C8(void*);
@@ -47,7 +50,7 @@ void func_08096644(u8 *o) {
  for(si=0;si<limit;)SLOT96(0x101c)
  if((u32)limit<=7)for(si=limit;si<=7;)SLOT96(3)
  ri=0;a=(u16*)(o+0x2c32);rtop:do{a[0]=fill;a[1]=fill;a+=32;ri++;}while(0);if(ri<=1)goto rtop;
- v=func_08008918(o);{u8 *src=o+0x2bd0;u32 zr=(((u32)(u16)(u32)v)>>16)+8;func_08008F14((u8*)&item+zr,src,D_0600F800,0x300);}Insert96(v,&rec);
+ v=SceneContext_GetTransferQueue(o);{u8 *src=o+0x2bd0;u32 zr=(((u32)(u16)(u32)v)>>16)+8;DmaTransfer_BuildCopyDescriptor((u8*)&item+zr,src,D_0600F800,0x300);}Insert96(v,&rec);
  {u8 *fp=o+0x2b90;u8 f0=*fp;u32 zz;o[0x369]=(zz=0,f0);o[0x36a]=13;o[0x36b]=8;o[0x2ba4]=zz;o[0x2ba5]=255;{i32 m1;o[0x2ba6]=(m1=-1+HZ(fp));}}
  if(!o[0x2b90]){o[0x2ba4]=8;switch(*(i32*)(o+0x2ba0)){case 2:o[0x2ba5]=252;case 4:o[0x2ba6]=240;}}
 }

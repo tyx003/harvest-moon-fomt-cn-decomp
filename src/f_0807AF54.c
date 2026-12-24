@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 u32 func_0807B498(i32, i32);
@@ -14,9 +17,9 @@ typedef struct BFixed { u32 count; BRec data[40]; } BFixed;
 typedef struct BSize { u16 w,h; } BSize;
 typedef struct BSlot { u32 hdr; u8 bmp[768]; } BSlot;
 typedef struct BIdEnt { i32 id,pad; } BIdEnt;
-BVec *func_08008918(void *);
-void *func_08008F14(void *,i32,i32,i32);
-static inline void Transfer(BRec *e,const void *src,i32 dest,i32 n) { func_08008F14(e,(i32)src,dest,n); }
+BVec *SceneContext_GetTransferQueue(void *);
+void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
+static inline void Transfer(BRec *e,const void *src,i32 dest,i32 n) { DmaTransfer_BuildCopyDescriptor(e,(i32)src,dest,n); }
 i32 func_0800C874(void *,i32);
 i32 func_0809AC2C(i32);
 u8 func_0809AC50(i32);
@@ -117,15 +120,15 @@ i32 func_0807AF54(u8 *o) {
   SlotClear(SLOTP(o,i));
   SlotDraw(SLOTP(o,i),func_0809AC2C(item),0,1);
   tile=(i+4)*24+208;
-  { BVec *q0=func_08008918(o); u8 *src=SlotBitmap(SLOTP(o,i)); queue=q0;
+  { BVec *q0=SceneContext_GetTransferQueue(o); u8 *src=SlotBitmap(SLOTP(o,i)); queue=q0;
   Transfer(&cmd,src,MEM_VRAM+tile*32,0x300);
   PushBack2(queue,Ref(&cmd)); }
   func_0804E81C(TMAP(o)+row*64+12,tile,12,2,0,32);
   icon=0x1F0;
-  queue=func_08008918(o);
+  queue=SceneContext_GetTransferQueue(o);
   Transfer(&cmd,D_084D84F8,MEM_VRAM+icon*32,128);
   PushBack(queue,Ref(&cmd));
-  queue=func_08008918(o);
+  queue=SceneContext_GetTransferQueue(o);
   Transfer(&cmd,D_084D8578,(MEM_PALETTE + 0x20),32);
   PushBack(queue,Ref(&cmd));
   for (j=0; j<func_0807B498((i32)o,item); j++)

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 // WCINC: D:/HMcnDecom/DSHworkspace/Toolkit/workbench/work/fill041/tc/stlport
 #undef __GNUC__
 #undef __GNUC_MINOR__
@@ -27,8 +29,8 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 extern "C" void *sub_080D0228(i32);
 extern "C" void *sub_080D3C0C(i32);
 extern "C" void sub_080D0290(void*);
-extern "C" void *func_08008F14(void *,i32,i32,i32);
-struct Elem { Elem(i32 source,i32 destination,i32 size) { func_08008F14(this,source,destination,size); } i32 a,b,c,d; ~Elem(){} };
+extern "C" void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
+struct Elem { Elem(i32 source,i32 destination,i32 size) { DmaTransfer_BuildCopyDescriptor(this,source,destination,size); } i32 a,b,c,d; ~Elem(){} };
 template<class T> struct Alloc {
  typedef T value_type;typedef T*pointer;typedef const T*const_pointer;typedef T&reference;typedef const T&const_reference;typedef unsigned long size_type;typedef long difference_type;
  T* allocate(size_type n,const void * =0);

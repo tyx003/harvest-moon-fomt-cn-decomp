@@ -1,11 +1,16 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
 extern u8 D_08107ADC[][4];
-void func_080087D0(void*);
-u16 *func_08008920(void*);
-u8 *func_08008948(void*);
-void func_08008B74(void*,i32);
+void SceneContext_UpdateFrame(void*);
+u16 *SceneContext_GetDisplayRegs(void*);
+u8 *SceneContext_GetTaskQueue(void*);
+void SoundManager_PlaySongById(void*,i32);
 void func_08009380(void*,i32,i32,i32);
 void func_080C2780(void*);
 void func_080C75A0(u32*,void*,u8);
@@ -40,17 +45,17 @@ while(j>=0) {nextEntry[0x8CA]++;if(!cellTaken[nextEntry[0x8CA]])j--;}
 {u8*e;do{do{do{do{e=scene+next*4;}while(0);}while(0);}while(0);}while(0);cellTaken[e[0x8CA]]=1;}
 }
 if(count<=14){u8*e=scene+count*4;e[0x8C8]=1;}
-{u16 *dest;dest=func_08008920(scene);*out=0x1640;*dest=0x1640;}
+{u16 *dest;dest=SceneContext_GetDisplayRegs(scene);*out=0x1640;*dest=0x1640;}
 func_080C2780(scene);
 record=0;
 while(*(i32*)(scene+0x89C)==2) {
-func_080087D0(scene);
+SceneContext_UpdateFrame(scene);
 state=*(i32*)(scene+0x8A0);
 switch(state) {
 case 0:
 if(timer==0) {
 if(scene[record*4+0x8C8]) {*(i32*)(scene+0x8A0)=1;break;}
-scene[0x8C5]=1;func_08008B74(scene+0x818,190);
+scene[0x8C5]=1;SoundManager_PlaySongById(scene+0x818,190);
 func_080C75A0(&cellPos1,scene,scene[record*4+0x8CA]);{u8 v=cellPos1+8;scene[0x97D]=v;}
 func_080C75A0(&cellPos2,scene,scene[record*4+0x8CA]);{u8 v=(cellPos2>>8)+24;scene[0x97E]=v;}
 } else if(timer==20) {u8*e=scene+scene[record*4+0x8CA]*4;e[0x904]=1;}
@@ -62,7 +67,7 @@ if(wait==finishWait) {
 q=*(u8**)(scene+0x544);busy=*(i32*)q;
 if(((-busy)|busy)>=0) {
 func_08009380(q+12,0x889,1,1);
-handler=func_08008948(scene);
+handler=SceneContext_GetTaskQueue(scene);
 ((DialogNotifyFn)*(void**)(*(u8**)(handler+8)+16))(handler,*(i32*)(scene+0x544));
 }
 }

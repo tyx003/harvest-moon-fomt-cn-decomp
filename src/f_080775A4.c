@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -24,7 +27,7 @@ typedef struct
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
 extern i32 ResolveTileSlot(void *, i32);
 inline static const u32 *Max(const u32 *a, const u32 *b)
 {
@@ -141,7 +144,7 @@ inline static void PushBack(TransferQueue *v, const DmaTransfer *x)
   }
 }
 
-extern void *func_08008918(void *);
+extern void *SceneContext_GetTransferQueue(void *);
 extern void func_0804E780(u32, void *, i32, i32, void *, i32, i32);
 extern void func_0807A2B0(void *, i32, void *);
 extern i32 *D_081082E4[];
@@ -164,7 +167,7 @@ inline static Size *MakeSize(Size *p, u16 x, u16 y)
 
 inline static void QueueDma(DmaTransfer *e, void *src, i32 dest)
 {
-  func_08008F14(e, (i32) src, dest, 0x700);
+  DmaTransfer_BuildCopyDescriptor(e, (i32) src, dest, 0x700);
 }
 
 typedef struct
@@ -249,7 +252,7 @@ for (i = 0; i <= 30; i++) lineText[i] = 32; lineText[32] = 0;
   (*((i32 *) (((u8 *) window) + 0x71c)))++;
   {
     DmaTransfer *rp;
-    TransferQueue *t = queuePtr = func_08008918(window);
+    TransferQueue *t = queuePtr = SceneContext_GetTransferQueue(window);
     u8 *src = window + 0x14;
     queue = t;
     QueueDma(&transfer, src, (tileBank * 0x700) + (MEM_VRAM + 0xC00));

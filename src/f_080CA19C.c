@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetRepeatKeys func_080088DC
+#define SoundManager_PlaySongById func_08008B74
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #undef EC
 
@@ -12,12 +16,12 @@ typedef struct
   u32 quantity;    /* current selected quantity */
   void *owner;     /* owning scene: +0x18 music, +0x1C text window */
 } ShopQuantityRow;
-i32 func_080088DC(void *p);
-void func_08008EC0(i32 color, i32 dest, i32 len);
+i32 SceneContext_InputGetRepeatKeys(void *p);
+void DmaTransfer_FillMemoryDma3(i32 color, i32 dest, i32 len);
 i32 func_0804EBDC(i32 number, i32 tiles, u16 base, u16 pal, i32 stride);
 i32 func_0804EB50(i32 number, i32 tiles, u16 base, u16 pal, i32 stride);
 void func_08075824(void *obj, i32 start, i32 end);
-void func_08008B74(void *p, u16 id);
+void SoundManager_PlaySongById(void *p, u16 id);
 
 /* func_080CA19C: dpad-driven quantity stepper for a shop purchase row.
  * Up/Down step quantity by 1 (wrapping 1..maxValue); Right/Left jump by 10
@@ -35,7 +39,7 @@ void func_080CA19C(ShopQuantityRow *this)
   u32 blankPair; /* 0x03FF03FF: two blank-tile tilemap entries */
   void *window;
   i16 w;
-  if (((short) func_080088DC(this->owner)) & 0x40) /* Up */
+  if (((short) SceneContext_InputGetRepeatKeys(this->owner)) & 0x40) /* Up */
   {
     this->quantity = this->quantity + 1;
     if (this->quantity > this->maxValue)
@@ -44,7 +48,7 @@ void func_080CA19C(ShopQuantityRow *this)
     }
   }
   else
-    if (((short) func_080088DC(this->owner)) & 0x80) /* Down */
+    if (((short) SceneContext_InputGetRepeatKeys(this->owner)) & 0x80) /* Down */
   {
     this->quantity = this->quantity - 1;
     if (this->quantity == 0)
@@ -53,7 +57,7 @@ void func_080CA19C(ShopQuantityRow *this)
     }
   }
   else
-    if (((short) func_080088DC(this->owner)) & 0x10) /* Right */
+    if (((short) SceneContext_InputGetRepeatKeys(this->owner)) & 0x10) /* Right */
   {
     if (this->quantity == this->maxValue)
     {
@@ -70,7 +74,7 @@ void func_080CA19C(ShopQuantityRow *this)
   }
   else
   {
-    w = func_080088DC(this->owner) & 0x20; /* Left */
+    w = SceneContext_InputGetRepeatKeys(this->owner) & 0x20; /* Left */
     if (w)
     {
       if (this->quantity == 1)
@@ -102,7 +106,7 @@ void func_080CA19C(ShopQuantityRow *this)
       void *p = *((void **) (((u8 *) this->owner) + 0x1C));
       i32 row = this->mapRow + 1;
       i32 base = *((i32 *) (((u8 *) p) + 0x18));
-      func_08008EC0(blankPair, (base + (row << 6)) + ((this->mapCol + 1) << 1), 4);
+      DmaTransfer_FillMemoryDma3(blankPair, (base + (row << 6)) + ((this->mapCol + 1) << 1), 4);
     }
     if (this->owner && this->owner)
     {
@@ -111,13 +115,13 @@ void func_080CA19C(ShopQuantityRow *this)
       void *p = *((void **) (((u8 *) this->owner) + 0x1C));
       i32 row = this->mapRow;
       i32 base = *((i32 *) (((u8 *) p) + 0x18));
-      func_08008EC0(blankPair, (base + (row << 6)) + 0x18, 0x1C);
+      DmaTransfer_FillMemoryDma3(blankPair, (base + (row << 6)) + 0x18, 0x1C);
     }
     {
       void *p = *((void **) (((u8 *) this->owner) + 0x1C));
       i32 row = this->mapRow + 1;
       i32 base = *((i32 *) (((u8 *) p) + 0x18));
-      func_08008EC0(blankPair, (base + (row << 6)) + 0x18, 0x1C);
+      DmaTransfer_FillMemoryDma3(blankPair, (base + (row << 6)) + 0x18, 0x1C);
     }
     {
       void *p = *((void **) (((u8 *) this->owner) + 0x1C));
@@ -137,6 +141,6 @@ void func_080CA19C(ShopQuantityRow *this)
     window = *((void **) (((u8 *) this->owner) + 0x1C));
     w = *((i16 *) (((u8 *) window) + 0xC));
     func_08075824(window, w / 8, (w + 0x100) / 8);
-    func_08008B74((void *) (((u8 *) this->owner) + 0x18), 0xCB);
+    SoundManager_PlaySongById((void *) (((u8 *) this->owner) + 0x18), 0xCB);
   }
 }

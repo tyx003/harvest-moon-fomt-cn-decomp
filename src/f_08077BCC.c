@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 i32 func_08077E4C(void *, u32, u32, void *);
 #undef EC
@@ -7,7 +9,7 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 /* Moves the map sprite within bounds, then selects animation data for its current region. */
-i32 func_08008928(void*);i32 func_08010E28(void*);i32 func_08010E30(void*);i32 func_08010E38(void*);void func_08050B54(void*,void*,i32,i32);void func_0805E634(void*);void func_08075744(void*,i32,void*,i32,i32);u32 func_0809DEE4(void*);void func_080D336C(void*,void*,u16,i32);void func_080D314C(void*,void*,i32);
+i32 SceneContext_GetResourceQueue(void*);i32 func_08010E28(void*);i32 func_08010E30(void*);i32 func_08010E38(void*);void func_08050B54(void*,void*,i32,i32);void func_0805E634(void*);void func_08075744(void*,i32,void*,i32,i32);u32 func_0809DEE4(void*);void func_080D336C(void*,void*,u16,i32);void func_080D314C(void*,void*,i32);
 typedef struct AnimationRegion {void *a,*b;i32 c,d,e;} AnimationRegion;extern AnimationRegion D_080FC7E8[];extern u8 D_080FC7FC[],D_080FC810[],D_080FC5EC[],D_080FCCB8[];
 typedef struct MapSpritePosition {u8 pad[140];i32 pixelX,pixelY;} MapSpritePosition;
 typedef struct SpriteFrameRecord {i32 words[8];} SpriteFrameRecord;
@@ -16,8 +18,8 @@ SpriteFrameRecord frame;i32 pixelX,pixelY,tileX,tileY,regionId,regionIndex,regio
 pixelX=((MapSpritePosition*)sprite)->pixelX+deltaX;if(pixelX>0xE800)pixelX=0xE800;else if(pixelX<0x800)pixelX=0x800;
 pixelY=((MapSpritePosition*)sprite)->pixelY+deltaY;if(pixelY>0x6000)pixelY=0x6000;else if(pixelY<0x400)pixelY=0x400;
 *(i32*)(sprite+140)=pixelX;((MapSpritePosition*)sprite)->pixelY=pixelY;tileX=pixelX/256;tileY=pixelY/256;
-if(deltaX==0&&deltaY==0){animator=sprite+120;func_0805E634(animator);spriteId=func_08008928(sprite);controller=*(void**)(sprite+120);vtable=*(i32**)controller;frameIndex=*(u16*)(animator+12);frameIndex*=4;frame=((SpriteFrameRecord(*)(void*,u16))vtable[4])(controller,*(u16*)(*(u8**)(sprite+124)+frameIndex));func_080D314C(&frame,&frame,32);func_08075744(sprite+32,spriteId,&frame,tileX,tileY);}
-else func_08075744(sprite+32,func_08008928(sprite),sprite+88,tileX,tileY);
+if(deltaX==0&&deltaY==0){animator=sprite+120;func_0805E634(animator);spriteId=SceneContext_GetResourceQueue(sprite);controller=*(void**)(sprite+120);vtable=*(i32**)controller;frameIndex=*(u16*)(animator+12);frameIndex*=4;frame=((SpriteFrameRecord(*)(void*,u16))vtable[4])(controller,*(u16*)(*(u8**)(sprite+124)+frameIndex));func_080D314C(&frame,&frame,32);func_08075744(sprite+32,spriteId,&frame,tileX,tileY);}
+else func_08075744(sprite+32,SceneContext_GetResourceQueue(sprite),sprite+88,tileX,tileY);
 regionId=*(i32*)(sprite+148);regionSlot=(i32*)(sprite+148);
 if(deltaX!=0||deltaY!=0){regionId=40;
 if((u8)func_08010E28(*(void**)(sprite+8))&&(u8)func_08077E4C(sprite,tileX,tileY,D_080FC7E8))regionId=0;

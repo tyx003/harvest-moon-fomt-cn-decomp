@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -11,8 +14,8 @@ typedef struct {u16 time;u8 value,pad;} TimeEntry;
 extern TimeEntry *D_08105760[][4];
 u8 func_080A4088(u8 a,u8 b,i32 c,i32 d);
 void func_080D30CC(void*,i32,void*);
-void func_08007C30(void*,i32);
-void func_080079F0(void*,i32);
+void TilePaletteManager_TilePool_ReleaseHandle(void*,i32);
+void TilePaletteManager_Unresolved_080079F0(void*,i32);
 void func_08000608(void*);
 void func_080A41EC(u8 *p,i32 flags) {
 u32 i;u8 *q;void *obj;void *member;
@@ -22,7 +25,7 @@ obj=*(void**)p;
 ((void(*)(void*,i32))(*(void***)obj)[19])(obj,*q);
 q++;i++;
 }while(i<*(u32*)(p+16));}
-member=p+4;func_08007C30(member,*(i32*)((u8*)member+4));func_080079F0(member,2);
+member=p+4;TilePaletteManager_TilePool_ReleaseHandle(member,*(i32*)((u8*)member+4));TilePaletteManager_Unresolved_080079F0(member,2);
 if(flags&1)func_08000608(p);
 }
 void func_080A437C(u8 *p,u8 *src,u8 mode);

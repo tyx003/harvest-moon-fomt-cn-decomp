@@ -1,3 +1,10 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 #undef EC
 i32 func_0800F170();
@@ -17,7 +24,7 @@ extern u8 D_080E4FC0[];
 extern char D_080FDC40[], D_080FDC84[], D_080FDCC8[], D_080FDCD0[], D_080FDD4C[], D_080FDEA4[], D_080FDF18[];
 extern char D_080FDDCC[], D_080FDDEC[], D_080FDE28[], D_080FDE5C[], D_080FDE84[];
 extern char *D_081189FC, *D_08118A10;
-void func_0800872C(void *);
+void SceneContext_SetDisplayFlagAndWait(void *);
 void func_080C7FC4(void *);
 u8 func_0800E920(void *);
 i32 func_0800DC14(void *);
@@ -31,15 +38,15 @@ i32 func_0807F250(u8 *);
 void func_080758E4(void *, i16);
 void func_08075A80(void *, i16);
 void func_0807F1EC(void *, i32);
-u8 *func_08008920(void *);
+u8 *SceneContext_GetDisplayRegs(void *);
 void *func_080005D4(u32);
 void func_08009308(void *, void *);
 void func_08009354(void *, i32, i32, i32);
 void func_08009380(void *, i32, i32, i32);
-u8 *func_08008948(void *);
-void func_080087D0(void *);
-void func_080088C0(void *);
-u32 func_080088D4(void *);
+u8 *SceneContext_GetTaskQueue(void *);
+void SceneContext_UpdateFrame(void *);
+void SceneContext_InputUpdateKeys(void *);
+u32 SceneContext_InputGetNewKeys(void *);
 void func_080C90D0(void *);
 void func_080C8A2C(void *, u32);
 i32 func_0800F970(void *, i32);
@@ -167,7 +174,7 @@ void func_0807F430(u8 *p)
     OwnX *tmp;
     i32 done;
 
-    func_0800872C(p);
+    SceneContext_SetDisplayFlagAndWait(p);
     func_080C7FC4(p);
 
     ok = 1;
@@ -231,22 +238,22 @@ void func_0807F430(u8 *p)
     func_08075A80(WIN, (row + 8) << 3);
     func_0807F1EC(p, CUR);
     {
-        u8 *t = func_08008920(p);
+        u8 *t = SceneContext_GetDisplayRegs(p);
         *(u16 *)&FA.h = 63;
         *(u16 *)(t + 0x50) = FA.h;
     }
 
     tmp = func_080005D4(16);
-    FA.obj = ctor(tmp, func_08008920(p));
+    FA.obj = ctor(tmp, SceneContext_GetDisplayRegs(p));
     func_08009354(FA.obj->sub, 0x889, 1, 1);
-    {u8 *dispatch = func_08008948(p);
+    {u8 *dispatch = SceneContext_GetTaskQueue(p);
     ((void (*)(void *, void *))(*(void ***)(dispatch + 8))[4])(dispatch, FA.obj);}
 
     done = 0;
 top:
     {
-        func_080087D0(p);
-        func_080088C0(p);
+        SceneContext_UpdateFrame(p);
+        SceneContext_InputUpdateKeys(p);
         if (!busy(&FA.obj)) {
             if (done)
                 goto out;
@@ -387,7 +394,7 @@ top:
                         func_08050BDC(p + 0x348, 0x74);
                         STATE = 2;
                     }
-                } else if ((u16)func_080088D4(p) & 2) {
+                } else if ((u16)SceneContext_InputGetNewKeys(p) & 2) {
                     if (p[0x70C]) {
                         func_080CA3B0(p, D_080FDE28);
                         func_08050BDC(p + 0x348, 0x73);
@@ -415,7 +422,7 @@ top:
                 }
                 break;
             case 3:
-                if (func_080088D4(p) & 1) {
+                if (SceneContext_InputGetNewKeys(p) & 1) {
                     u32 count, n;
                     i32 flag;
                     u8 *q = p + 0x684;
@@ -467,7 +474,7 @@ top:
                     func_08050BDC(p + 0x348, 0x73);
                     STATE = 1;
                     p[0x70C] = 1;
-                } else if ((u16)func_080088D4(p) & 2) {
+                } else if ((u16)SceneContext_InputGetNewKeys(p) & 2) {
                     func_080CA304(p + 0x684);
                     STATE = 0;
                     func_0807F1EC(p, CUR);
@@ -483,7 +490,7 @@ top:
                         STATE = 0;
                         done = 1;
                         { i32 id = 0x889; func_08009380(FA.obj->sub, id, 1, 1); }
-                        {u8 *d = func_08008948(p);
+                        {u8 *d = SceneContext_GetTaskQueue(p);
                         ((void (*)(void *, void *))(*(void ***)(d + 8))[4])(d, FA.obj);}
                     }
                 }

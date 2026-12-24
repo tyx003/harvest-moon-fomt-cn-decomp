@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 
 typedef struct __attribute__((packed)) {u8 value;} CtorFlag17C;
@@ -14,7 +16,7 @@ typedef struct __attribute__((packed)) {u8 value;} CtorFlag17C;
 i32 sub_0800E510(void *);
 void sub_0800ED40(void *);
 i32 D_08008CD8(void *);
-void func_08008B74(void *,i32);
+void SoundManager_PlaySongById(void *,i32);
 i32 sub_080A45D8(void *);
 void sub_080A14B4(void *,void *,void *);
 void *__builtin_new(i32);
@@ -100,7 +102,7 @@ B(a,0x10C8)=0;V1(a,60,75);
 sub_0800ED40(P(a,0x1038)+0x1BD8);
 {u8 *r=P(a,0x1038)+0x1CCC;u8 *obj;
 if(!B(a,0x10C9)){
-func_08008B74(choose((u8 *)V0(a,0x14C)),109);
+SoundManager_PlaySongById(choose((u8 *)V0(a,0x14C)),109);
 if(sub_080A45D8(r)!=2){
 base=P(a,0x1038);sub_080A14B4(base+0x1CD4,r,base+0x214C);
 setPoint(&point,((Position *)r)->x,((Position *)r)->y);

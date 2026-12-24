@@ -1,8 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetRepeatKeys func_080088DC
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
-extern i32 func_080088DC(void);
-extern void func_08008B74(void *, i32);
+extern i32 SceneContext_InputGetRepeatKeys(void);
+extern void SoundManager_PlaySongById(void *, i32);
 extern void func_080B8CE8(void *);
 static inline u8 inline_fn(u8 *arg0)
 {
@@ -15,7 +18,7 @@ void func_080BA0EC(u8 *p)
   i32 x;
   u8 v;
   u8 *q;
-  x = func_080088DC();
+  x = SceneContext_InputGetRepeatKeys();
   v = inline_fn(p);
   if ((v == 1) && (x & v))
   {
@@ -28,7 +31,7 @@ void func_080BA0EC(u8 *p)
       p[0x88] = z;
       p[0x99] = v;
       *((u32 *) (p + 0x6C)) = 5;
-      func_08008B74(p + 0x70C, 0xCC);
+      SoundManager_PlaySongById(p + 0x70C, 0xCC);
     }
   }
   if (p[0xDC] == 1)

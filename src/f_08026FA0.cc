@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -15,8 +18,8 @@ i32 sub_0800E564(void *,i32);
 i32 sub_0800DB74(void *);
 void func_08031F44(void *,i32);
 void func_0805E594(void *,void *,i32);
-u8 func_08008CD8(void *);
-void func_08008B74(void *,i32);
+u8 SoundManager_Unresolved_08008CD8(void *);
+void SoundManager_PlaySongById(void *,i32);
 }
 typedef struct { u8 a,b; i32 c,d,e,f,g; } Reset268;
 static inline void *virt268(void *p,i32 off) { return (*(void *(**)(void *))(*(u8 **)p+off))(p); }
@@ -24,7 +27,7 @@ static inline void *get268(void *p) { return (*(void *(**)(void *,i32))(*(u8 **)
 static inline i32 item268(u8 *p) { u8 *base=*(u8 **)(p+56); return sub_0800E564(base,func_0800DBF0(base+92)); }
 static inline i32 range268(i32 i){if(i>5)return 0;if(i<0)return 0;return 1;}
 static inline void ensure268(void *obj,i32 value){if(*(u16 *)((u8 *)obj+34)!=value)func_08031F44(obj,value);}
-static inline void *select272(void **it,void **end) {while(it!=end){if(!func_08008CD8(*it))return *it;it++;}return end[-1];}
+static inline void *select272(void **it,void **end) {while(it!=end){if(!SoundManager_Unresolved_08008CD8(*it))return *it;it++;}return end[-1];}
 extern "C" i32 func_08026FA0(u8 *p, void *arg)
 {
  u8 t0,t1,t2,t3,t4,t5,t6;
@@ -79,5 +82,5 @@ extern "C" i32 func_08026FA0(u8 *p, void *arg)
  }
  func_08031F44(p,(u16)anim);
  vec=(void**)virt268(*(void **)p,332);it=(void **)vec[0];end=(void **)vec[1];
- func_08008B74(select272((void **)vec[0],(void **)vec[1]),188);{i32 v;v=1;p[192]=v;return v;}
+ SoundManager_PlaySongById(select272((void **)vec[0],(void **)vec[1]),188);{i32 v;v=1;p[192]=v;return v;}
 }

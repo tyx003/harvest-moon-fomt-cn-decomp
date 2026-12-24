@@ -1,3 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetDisplayRegs func_08008920
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -10,10 +15,10 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 extern i32 D_080FD090[];
 extern u8 D_080FD0B0[];
 extern i32 *D_08107DAC[];
-i32 func_08007D54(void*,i32);
-i32 func_08008920(i32*);
-void func_08008E6C(void*,u32,u32);
-void func_08008EC0(i32,u32,u32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void*,i32);
+i32 SceneContext_GetDisplayRegs(i32*);
+void DmaTransfer_CopyMemoryDma3(void*,u32,u32);
+void DmaTransfer_FillMemoryDma3(i32,u32,u32);
 u8 func_0800BD20(void*,i32);
 i32 func_0800BF64(void*);i32 func_0800BF7C(void*);i32 func_0800BFAC(void*);
 i32 func_0800C028(void*);i32 func_0800C040(void*);i32 func_0800C05C(void*);
@@ -22,7 +27,7 @@ void func_0804E3D4(u32,void*,i32,i32,i32,i32,i32);
 void func_0807A2B0(void*,i32,void*);
 typedef struct {u16 w,h;} HMSize;
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
-static inline i32 TB(u8 *p){return func_08007D54(p,*(i32*)(p+4));}
+static inline i32 TB(u8 *p){return TilePaletteManager_TilePool_ResolveHandle(p,*(i32*)(p+4));}
 static inline u32 HMGetSize(i32 w,u16 h,HMSize *p){p->w=w;p->h=h;return *(u32*)p;}
 static inline u32 HMGetSizeP(HMSize *p,u16 w,u16 h){p->w=w;p->h=h;return *(u32*)p;}
 static inline void F4T(u32 sz, void *t){func_0804E5C8(sz,t,0);}
@@ -78,10 +83,10 @@ void func_080795EC(u8 *o) {
     func_0804E780(HMGetSize(one,2,(HMSize*)((u8*)&b + HZ(j1))),o+0x14,0,0,text,0,k1);
    }
   }
-  func_08008E6C(o+0x14,(MEM_VRAM + 0xC00)+(((*(u16*)(o+0x840)>>4)+j1)&15)*0x700,0x700);
+  DmaTransfer_CopyMemoryDma3(o+0x14,(MEM_VRAM + 0xC00)+(((*(u16*)(o+0x840)>>4)+j1)&15)*0x700,0x700);
   j1++;
  }while(j1<=10);
- func_08008EC0(0,(MEM_VRAM + 0x10000)+(TB(o+0x820)<<5),0x700);
+ DmaTransfer_FillMemoryDma3(0,(MEM_VRAM + 0x10000)+(TB(o+0x820)<<5),0x700);
  j2=0;
  do {
   text[0]=ch=D_080FD0B0[j2*2+(o[0xa57]&1)*9];
@@ -91,11 +96,11 @@ void func_080795EC(u8 *o) {
   two=2;
   col=(text[0]<<8)|text[1];
   DGT(HMGetSizeP(&d,two,two),tiles,col);
-  func_08008E6C(tiles,(MEM_VRAM + 0x10000)+((TB(o+0x820)+j2*4+HZ(two+j2)+HZ(j2))<<5),0x80);
+  DmaTransfer_CopyMemoryDma3(tiles,(MEM_VRAM + 0x10000)+((TB(o+0x820)+j2*4+HZ(two+j2)+HZ(j2))<<5),0x80);
   j2++;
  }while(j2<=8);
  done:
- out=(u16*)func_08008920((i32*)o);
+ out=(u16*)SceneContext_GetDisplayRegs((i32*)o);
  *(u16*)text=0x1e40;
  *out=0x1e40;
 }

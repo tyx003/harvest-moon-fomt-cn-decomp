@@ -1,11 +1,17 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
 #include "prelude.h"
 #undef EC
 
-i32 func_080088E4(void *);
-i32 func_08008920(void *);
-i32 func_08008928(void *);
-i32 func_08008948(void *);
-i32 func_08008954(void *);
+i32 SceneContext_GetInput(void *);
+i32 SceneContext_GetDisplayRegs(void *);
+i32 SceneContext_GetResourceQueue(void *);
+i32 SceneContext_GetTaskQueue(void *);
+i32 SceneContext_GetEvents(void *);
 void func_08050AC8(i32, i32, i32, i32, i32, i32, void *);
 
 typedef struct {
@@ -39,11 +45,11 @@ void func_080B4024(Obj *obj) {
     obj->bB3E = 0x16;
     obj->bB3F = 0x16;
     v = obj->w718;
-    a1 = func_080088E4(obj);
-    a2 = func_08008928(obj);
-    a3 = func_08008920(obj);
-    a4 = func_08008948(obj);
-    a5 = func_08008954(obj);
+    a1 = SceneContext_GetInput(obj);
+    a2 = SceneContext_GetResourceQueue(obj);
+    a3 = SceneContext_GetDisplayRegs(obj);
+    a4 = SceneContext_GetTaskQueue(obj);
+    a5 = SceneContext_GetEvents(obj);
     end = &obj->unk708;
     func_08050AC8(v, a1, a2, a3, a4, a5, end);
 }

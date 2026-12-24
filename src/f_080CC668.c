@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -19,8 +23,8 @@ typedef struct
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
-extern i32 func_08007D54(void *, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
+extern i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
 inline static const u32 *Max(const u32 *a, const u32 *b)
 {
   if ((*a) < (*b))
@@ -146,7 +150,7 @@ inline static i32 getSrc(u8 *q)
   return *((i32 *) (q + 8));
 }
 
-extern i32 func_080074C8(void *, i32);
+extern i32 TilePaletteManager_PalettePool_HandleToIndex(void *, i32);
 inline static i32 TileDest(u8 *pairp, i32 base)
 {
   i32 row;
@@ -182,17 +186,17 @@ void func_080CC668(u8 *obj, i32 index, u16 flags, u32 count)
   state = obj + 0x280;
   func_080CA528(state, index, flags);
   q = obj + 0x29C;
-  tile_index = func_08007D54(q, *((i32 *) (q + 4)));
+  tile_index = TilePaletteManager_TilePool_ResolveHandle(q, *((i32 *) (q + 4)));
   q = obj + 0x2A4;
-  pal_index = func_080074C8(q, *((i32 *) (q + 4)));
+  pal_index = TilePaletteManager_PalettePool_HandleToIndex(q, *((i32 *) (q + 4)));
   gfx_src = *((i32 *) (state + 4));
   queue = *((Vec **) (obj + 0x278));
   tile_shift = 5;
-  func_08008F14(&req, gfx_src, (tile_index << tile_shift) + (MEM_VRAM + 0x10000), 128);
+  DmaTransfer_BuildCopyDescriptor(&req, gfx_src, (tile_index << tile_shift) + (MEM_VRAM + 0x10000), 128);
   PushBack(queue, &req);
   gfx_src = getSrc(obj + 0x280);
   queue = *((Vec **) (obj + 0x278));
-  func_08008F14(&req, gfx_src, (pal_index << tile_shift) + (MEM_PALETTE + 0x200), 32);
+  DmaTransfer_BuildCopyDescriptor(&req, gfx_src, (pal_index << tile_shift) + (MEM_PALETTE + 0x200), 32);
   PushBack(queue, &req);
   t = D_08118A44;
   pos_lo = (u8) (t + 15);

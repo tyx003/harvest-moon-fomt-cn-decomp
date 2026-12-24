@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #include <new>
@@ -88,8 +91,8 @@ static inline void PushBack(Vec *v, const Elem *x) {
 }
 
 
-void *func_08008918(i32);                            
-void func_08008F14(Elem *, void *, i32, i32);              
+void *SceneContext_GetTransferQueue(i32);                            
+void DmaTransfer_BuildCopyDescriptor(Elem *, void *, i32, i32);              
 i32 func_0800C738(void *);                           
 i32 func_0800C748(void *);                           
 i32 func_0800D1DC(void *);                           
@@ -127,7 +130,7 @@ static inline void InitArchive(Archive *p,i32 source){func_0805E410(p,source);}
 static inline i32 RowBytes(i32 row){return row*64;}
 static inline u8 *SceneMember(u8 *base, u32 offset) { return base + offset; }
 static inline Size MakeSize(Size *p, u32 x, u32 y) { InitSize(p, x, y); return *p; }
-static inline void Tr(Elem *e, void *src, i32 dest, i32 size) { func_08008F14(e, src, dest, size); }
+static inline void Tr(Elem *e, void *src, i32 dest, i32 size) { DmaTransfer_BuildCopyDescriptor(e, src, dest, size); }
 typedef struct { u32 a, b; } IconPair;
 struct Money10 { u16 v:10; };
 static inline u32 Map(void *b) { return FIELD(b, 0x18); }
@@ -143,7 +146,7 @@ static inline u32 Map(void *b) { return FIELD(b, 0x18); }
         func_0804E5C8(MakeSize(&SZA, 0xC, 2), (void *)SceneMember(arg0, OFF), 0); \
         { i32 name = NAME((void *)(STATE + SOFF)); Size SZB; \
         func_0804E718(MakeSize(&SZB, 0xC, 2), (void *)SceneMember(arg0, OFF), 0, 0, name); \
-        { void *result = func_08008918(FIELD(arg0, 0x0)); i32 size = 0x300; V = result; \
+        { void *result = SceneContext_GetTransferQueue(FIELD(arg0, 0x0)); i32 size = 0x300; V = result; \
         Tr(&transfer, (void *)SceneMember(arg0, OFF), DEST, size); } \
         PushBack((Vec *)V, &transfer); \
         DRAW(DOFF, DTILE, 0xC, 2); \
@@ -155,7 +158,7 @@ static inline u32 Map(void *b) { return FIELD(b, 0x18); }
 #define BLOCK(SZ, W, TEXT, OFF, DEST, BYTES, V, EXTRA) { \
     Size SZ; i32 text_##SZ = TEXT; \
     func_0804E718(MakeSize(&SZ, W, 2), (void *)SceneMember(arg0, OFF), 0, 0, text_##SZ); \
-    { void *result = func_08008918(FIELD(arg0, 0x0)); i32 size = BYTES; V = result; \
+    { void *result = SceneContext_GetTransferQueue(FIELD(arg0, 0x0)); i32 size = BYTES; V = result; \
     Tr(&transfer, (void *)SceneMember(arg0, OFF), DEST, size); } \
     EXTRA \
     PushBack((Vec *)V, &transfer);

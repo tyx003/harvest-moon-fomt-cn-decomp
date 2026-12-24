@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,11 +11,11 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void *func_080088E4(void*);
-void *func_08008928(void*);
-void *func_08008920(void*);
-void *func_08008948(void*);
-void *func_08008954(void*);
+void *SceneContext_GetInput(void*);
+void *SceneContext_GetResourceQueue(void*);
+void *SceneContext_GetDisplayRegs(void*);
+void *SceneContext_GetTaskQueue(void*);
+void *SceneContext_GetEvents(void*);
 u32 func_08050AC8(void*,void*,void*,void*,void*,void*,void*);
 void func_08050AE8(void*);
 void func_08050B00(void*);
@@ -24,7 +30,7 @@ extern u8 D_080FA280[],D_080FA294[],D_080FA29C[],D_080FA2A4[],D_080FA2B4[],D_080
 static inline void openChoiceDialog(void*controller,void*world,void*menuState,void*inputState,void*selection){func_08050BBC(controller,world,menuState,inputState,0,0,selection);}
 void func_08059608(u8 *menu){
  void *controller,*world,*menuState,*inputState,*viewState,*clockState,*selection; i32 state,choice,zeroValue,three;
- controller=MP(menu,16);world=func_080088E4(menu);menuState=func_08008928(menu);inputState=func_08008920(menu);viewState=func_08008948(menu);clockState=func_08008954(menu);selection=menu+20;
+ controller=MP(menu,16);world=SceneContext_GetInput(menu);menuState=SceneContext_GetResourceQueue(menu);inputState=SceneContext_GetDisplayRegs(menu);viewState=SceneContext_GetTaskQueue(menu);clockState=SceneContext_GetEvents(menu);selection=menu+20;
  switch(func_08050AC8(controller,world,menuState,inputState,viewState,clockState,selection)){
  case 0:
  if(MB(menu,0x1109)==0){func_08050AE8(MP(menu,16));MB(menu,0x1109)=3;}else MB(menu,0x1109)=2;

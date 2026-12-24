@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -23,7 +26,7 @@ typedef struct
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
 extern i32 ResolveTileSlot(void *, i32);
 inline static const u32 *Max(const u32 *a, const u32 *b)
 {
@@ -140,8 +143,8 @@ inline static void PushBack(Vec *v, const Elem *x)
   }
 }
 
-extern Vec *func_08008918(void *);
-static inline Elem *MakeUp(Elem *e,i32 a,i32 b,i32 c){func_08008F14(e,a,b,c);return e;}
+extern Vec *SceneContext_GetTransferQueue(void *);
+static inline Elem *MakeUp(Elem *e,i32 a,i32 b,i32 c){DmaTransfer_BuildCopyDescriptor(e,a,b,c);return e;}
 
 /* func_08054E3C: repaints the surface strip of the dig-minigame tile
  * buffer (rows 6..17 of the 32-tile-wide map at scene+0x1D5A) for the given
@@ -210,6 +213,6 @@ void func_08054E3C(u8 *scene, i32 level)
     }
     while (row > 5);
   }
-  v = func_08008918(scene);
+  v = SceneContext_GetTransferQueue(scene);
   PushBack(v, MakeUp(&e, (i32) (scene + 0x1D5A), (MEM_VRAM + 0xF000), 0x500));
 }

@@ -1,9 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #undef EC
 
 i32 func_080A40D0(i32);
 i32 func_080D07E4(i32, i32);
-i32 func_08008EC0(i32, i32, i32);
+i32 DmaTransfer_FillMemoryDma3(i32, i32, i32);
 void *func_080A5324(void *, void *, i32, i32);
 i32 func_080A4178(void *, i32, i32, i32);
 i32 sub_0805E838(void *, i32, i32, i32);
@@ -22,7 +24,7 @@ void func_080A56F8(void *p) {
         if (((TS5 *)t)->slots[i] != 0) {
             func_080D07E4(((TS5 *)t)->slots[i], *(i32 *)q);
         } else {
-            func_08008EC0(0x03FF03FF, *(i32 *)q, ((TB5 *)t)->a * (((TB5 *)t)->b << 1));
+            DmaTransfer_FillMemoryDma3(0x03FF03FF, *(i32 *)q, ((TB5 *)t)->a * (((TB5 *)t)->b << 1));
         }
         q += 4;
         i++;

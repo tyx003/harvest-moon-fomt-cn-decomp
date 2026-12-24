@@ -1,3 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -8,13 +16,13 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((i8 *)(expr) + (offset)))
 
 void *func_080005D4(i32);                            /* extern */
-i32 func_08007374(void *);                           /* extern */
-i32 func_080073E8(void *, i32);                  /* extern */
-i32 func_0800872C(void *);                       /* extern */
-i32 func_080087D0(void *);                       /* extern */
-i32 func_080088C0(void *);                       /* extern */
-void *func_08008920(void *);                         /* extern */
-void *func_08008948(void *);                         /* extern */
+i32 TilePaletteManager_PalettePool_AllocHandle(void *);                           /* extern */
+i32 TilePaletteManager_PalettePool_ReleaseHandle(void *, i32);                  /* extern */
+i32 SceneContext_SetDisplayFlagAndWait(void *);                       /* extern */
+i32 SceneContext_UpdateFrame(void *);                       /* extern */
+i32 SceneContext_InputUpdateKeys(void *);                       /* extern */
+void *SceneContext_GetDisplayRegs(void *);                         /* extern */
+void *SceneContext_GetTaskQueue(void *);                         /* extern */
 i32 func_08009308(void *, void *);               /* extern */
 void func_08009354(void *, i16, i32, i32);        /* extern */
 void func_08009380(void *, i16, i32, i32);        /* extern */
@@ -50,20 +58,20 @@ i32 func_080975A0(void *dialogue, i32 mode) {
 
     choiceResult = 0;
     phase = 0;
-    func_0800872C(dialogue);
+    SceneContext_SetDisplayFlagAndWait(dialogue);
     initialHandle = dialogue + 0x320;
-    func_080073E8(initialHandle, M2C_FIELD(initialHandle, i32 *, 4));
-    M2C_FIELD(initialHandle, i32 *, 4) = func_08007374(initialHandle);
+    TilePaletteManager_PalettePool_ReleaseHandle(initialHandle, M2C_FIELD(initialHandle, i32 *, 4));
+    M2C_FIELD(initialHandle, i32 *, 4) = TilePaletteManager_PalettePool_AllocHandle(initialHandle);
     if (mode == 0) {
         func_080984A4(dialogue, dialogue + 0x348);
     } else {
         func_080984A4(dialogue, dialogue + 0x334);
     }
-    input = func_08008920(dialogue);
+    input = SceneContext_GetDisplayRegs(dialogue);
     {i16 *v;v=&dialogueMask;*(volatile i16*)((u8*)v+(u32)input-(u32)input)=63;}
     M2C_FIELD(input, i16 *, 0x50) = 0x3F;
     popupObject = func_080005D4(0x10);
-    inputState = func_08008920(dialogue);
+    inputState = SceneContext_GetDisplayRegs(dialogue);
     M2C_FIELD(popupObject, i32 *, 0) = 0;
     M2C_FIELD(popupObject, i32 *, 4) = 0;
     M2C_FIELD(popupObject, i32 *, 8) = 0x080E4FC0;
@@ -71,13 +79,13 @@ i32 func_080975A0(void *dialogue, i32 mode) {
     func_08009308(popupBody, inputState);
     popup = popupObject;
     func_08009354(popupBody, 0x889, 1, 1);
-    view = func_08008948(dialogue);
+    view = SceneContext_GetTaskQueue(dialogue);
     ((void(*)(void*,void*))(*(void*** )((u8*)view+8))[4])(view,popup);
     M2C_FIELD(dialogue, u8 *, 0x33D2) = 2U;
     done = 0;
 dialogueLoop:
-    func_080087D0(dialogue);
-    func_080088C0(dialogue);
+    SceneContext_UpdateFrame(dialogue);
+    SceneContext_InputUpdateKeys(dialogue);
     switch ((i8)phase) {                               /* switch 1; irregular */
     case 0:                                         /* switch 1 */
         openingState = M2C_FIELD(popup, i32 *, 0);
@@ -110,7 +118,7 @@ dialogueLoop:
     case 2:                                         /* switch 1 */
         func_08050B18(dialogue + 0x80, 0x081005D8);
         func_08009380(popup + 0xC, 0x889, 1, 1);
-        viewAfterClose = func_08008948(dialogue);
+        viewAfterClose = SceneContext_GetTaskQueue(dialogue);
         ((void(*)(void*,void*))(*(void*** )((u8*)viewAfterClose+8))[4])(viewAfterClose,popup);
         phase = 3;
         break;
@@ -132,7 +140,7 @@ dialogueLoop:
         goto dialogueLoop;
     }
     activeHandle = dialogue + 0x320;
-    func_080073E8(activeHandle, M2C_FIELD(activeHandle, i32 *, 4));
+    TilePaletteManager_PalettePool_ReleaseHandle(activeHandle, M2C_FIELD(activeHandle, i32 *, 4));
     M2C_FIELD(activeHandle, i32 *, 4) = 0;
     done=choiceResult;
     if (popup != NULL) {

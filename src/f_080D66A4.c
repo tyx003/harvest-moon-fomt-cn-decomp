@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_Bitmap_FreeAligned func_0800784C
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,7 +8,7 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 i32 func_080D6684(i32);
-void func_0800784C(i32);
+void TilePaletteManager_Bitmap_FreeAligned(i32);
 void func_080D66C4(void *p);
 
 void func_080D66A4(void *arg0) {

@@ -1,3 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 /* ABI: func_080BCA98 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
 extern i32 func_080BCA98();
@@ -6,7 +14,7 @@ extern i32 func_080BCA98();
 void func_080BC8F0(void *);
 void func_08009380(void *, i16, i32, i32);
 void func_08009354(void *, i16, i32, i32);
-void func_08008B74(void *, u16);
+void SoundManager_PlaySongById(void *, u16);
 void func_080BD974(void *);
 void func_080BF190(void *);
 void func_080BED74(void *);
@@ -17,14 +25,14 @@ void func_080BE470(void *);
 void func_080BE390(void *);
 void func_080BC9E0(void *);
 i32 func_08050AC8(void *, i32, i32, i32, i32, i32, i32);
-void func_080087D0(void *);
+void SceneContext_UpdateFrame(void *);
 #undef EC
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-extern u8 *func_08008920(),*func_08008948(),*func_08008928(),*func_08008954(),*func_080088E4();
+extern u8 *SceneContext_GetDisplayRegs(),*SceneContext_GetTaskQueue(),*SceneContext_GetResourceQueue(),*SceneContext_GetEvents(),*SceneContext_GetInput();
 static inline void AttachToSceneQueue(u8 *p,u8 **slot){void (**v)(void*,void*);v=*(void(***)(void*,void*))(p+8);v[4](p,*slot);}
 static inline void SetBlendMask(u8 *p,u16 *tmp,u16 v){*(volatile u16*)tmp=v;*(u16*)(p+80)=v;}
 static inline int busy(u8 *p){i32 v;v=*(i32*)p;return ((-v)|v)<0;}
@@ -42,13 +50,13 @@ static inline int busy(u8 *p){i32 v;v=*(i32*)p;return ((-v)|v)<0;}
  * that watched *out (always empty here): *out is cleared and returned. */
 void *func_080BC714(void **out,u8 *scene){
 struct {u16 mask;void *owner[3];} frame;void **windowSlot;void **owner;void **owner2;u8 **seSlot;void *window,*input,*sprites,*display,*taskQueue,*events;
-func_080BC8F0(scene);{u8 *q;q=func_08008920(scene);SetBlendMask(q,&frame.mask,63);}
+func_080BC8F0(scene);{u8 *q;q=SceneContext_GetDisplayRegs(scene);SetBlendMask(q,&frame.mask,63);}
 {u8 **seSlot;seSlot=(u8**)(scene+1084);{u8*q;i32 id;q=*seSlot;id=2185;q+=12;func_08009354(q,id,1,1);}
-AttachToSceneQueue(func_08008948(scene),seSlot);}
-func_080BE390(scene);func_080BE470(scene);func_080BC9E0(scene);func_080BCA98(scene);func_08008B74(scene+1400,34);
+AttachToSceneQueue(SceneContext_GetTaskQueue(scene),seSlot);}
+func_080BE390(scene);func_080BE470(scene);func_080BC9E0(scene);func_080BCA98(scene);SoundManager_PlaySongById(scene+1400,34);
 {u32 state;state=*(u32*)(scene+1440);owner=frame.owner;owner2=frame.owner+1;
 if(state!=5) do{
-func_080087D0(scene);
+SceneContext_UpdateFrame(scene);
 switch(*(u32*)(scene+1440)){
 case 0:func_080BE510(scene);break;
 case 1:func_080BEB28(scene);break;
@@ -57,11 +65,11 @@ case 3:func_080BED74(scene);break;
 case 4:func_080BF190(scene);break;
 }}while(*(u32*)(scene+1440)!=5);}
 {u8 **seSlot;seSlot=(u8**)(scene+1084);
-if(!busy(*seSlot)){{u8*q;i32 id;q=*seSlot;id=2185;q+=12;func_08009380(q,id,1,1);}AttachToSceneQueue(func_08008948(scene),seSlot);}}
+if(!busy(*seSlot)){{u8*q;i32 id;q=*seSlot;id=2185;q+=12;func_08009380(q,id,1,1);}AttachToSceneQueue(SceneContext_GetTaskQueue(scene),seSlot);}}
 seSlot=(u8**)(scene+1084);
 {i32 busyBits; {i32 v=*(i32*)*seSlot; busyBits=-v; busyBits|=v;} if(busyBits<0){u8 *sound;windowSlot=(void**)(scene+1048);sound=scene+1404;do{
-func_080087D0(scene);
-window=*windowSlot;input=func_080088E4(scene);sprites=func_08008928(scene);display=func_08008920(scene);taskQueue=func_08008948(scene);events=func_08008954(scene);
+SceneContext_UpdateFrame(scene);
+window=*windowSlot;input=SceneContext_GetInput(scene);sprites=SceneContext_GetResourceQueue(scene);display=SceneContext_GetDisplayRegs(scene);taskQueue=SceneContext_GetTaskQueue(scene);events=SceneContext_GetEvents(scene);
 func_08050AC8(window,(i32)input,(i32)sprites,(i32)display,(i32)taskQueue,(i32)events,(i32)sound);func_080BD974(scene);
 {i32 v=**(i32**)(scene+1084); busyBits=-v; busyBits|=v;}}while(busyBits<0);}}
 frame.owner[0]=0;frame.owner[1]=owner;owner2[1]=0;*owner=0;*out=0;

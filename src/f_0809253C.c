@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -21,7 +23,7 @@ i32 func_080CD994(void*,i32,i32);
 void func_08050B54(void*,void*,i32,i32);
 void func_08050BBC(void*,void*,void*,void*,i32,i32,i32);
 void func_08050BDC(void*,i32);
-void func_08008B74(void*,i32);
+void SoundManager_PlaySongById(void*,i32);
 i32 func_0800F170(void*);
 #define MSG_CANT_WRAP ((u8*)0x080FFD64) /* "Sorry, but I don't think\nI can wrap that!" */
 #define MSG_HOW_IS_THIS ((u8*)0x080FFD9C) /* "How is this?" */
@@ -88,7 +90,7 @@ void func_0809253C(u8*menu,i32 index){
   }
   func_08050B54(menu+0x80,MSG_CANT_WRAP,0,0);func_08050BDC(menu+0x80,0x43);*(i32*)(menu+0x108)=2;
 playBuzzer:
-  func_08008B74(menu+12,0xc7);
+  SoundManager_PlaySongById(menu+12,0xc7);
   return;
 askConfirm:
   func_08050BBC(menu+0x80,MSG_HOW_IS_THIS,MSG_CHOICE_YES,MSG_CHOICE_NO,check,check,check);func_08050BDC(menu+0x80,0x43);*(i32*)(menu+0x108)=1;

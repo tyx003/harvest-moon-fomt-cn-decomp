@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -7,8 +10,8 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 typedef struct RaceEntry { i32 start,limit,step,retreat,speed,pos; i16 timer,energy; u8 tick,pad1d,pad1e,rank; u16 pad20,state; u8 chance[8]; } RaceEntry;
 void func_0805E5A4(void*,i32);
-i32 func_080088D4(void*);
-void func_08008B74(void*,i32);
+i32 SceneContext_InputGetNewKeys(void*);
+void SoundManager_PlaySongById(void*,i32);
 i32 func_080D0680(i32,i32);
 i32 func_080D0688(i32,i32);
 i32 func_080D099C(void);
@@ -105,8 +108,8 @@ i32 func_0805C6B4(u8 *obj)
      func_0805E5A4(sprite,k);RaceScale(sprite,256);
     }
    }else if(B(0x10ee)==1&&j==2){
-    {i32 keys=func_080088D4(obj);u8 m1[1];m1[0]=1;if(HZ(keys)){m1[0]=2;}if(keys&m1[0]){
-     func_08008B74(obj+28,168);
+    {i32 keys=SceneContext_InputGetNewKeys(obj);u8 m1[1];m1[0]=1;if(HZ(keys)){m1[0]=2;}if(keys&m1[0]){
+     SoundManager_PlaySongById(obj+28,168);
      if(p->energy>40){
       switch(p->state){
       case 0:case 4:p->state=1;goto energy;
@@ -126,7 +129,7 @@ i32 func_0805C6B4(u8 *obj)
      if(kc>func_080D0688(func_080D099C(),100)){
       if(p->energy>39){
        p->energy-=40;p->state=1;
-       if(B(0x10ee)==0)func_08008B74(obj+28,168);
+       if(B(0x10ee)==0)SoundManager_PlaySongById(obj+28,168);
       }
      }else p->timer=12;
     }

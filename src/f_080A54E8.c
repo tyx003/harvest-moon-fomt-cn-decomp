@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -7,7 +9,7 @@ typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
 
 static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
 static inline void *Allocate(u32 bytes) {
@@ -74,6 +76,6 @@ void func_080A54E8(void *unused, u8 *source, i32 index, Vec *v) {
     src = (i32)(p + ((count * index) << 5));
     pal = *(u16 *)source;
     size = count << 5;
-    func_08008F14(&newElem, src, (pal << 5) + MEM_VRAM, size);
+    DmaTransfer_BuildCopyDescriptor(&newElem, src, (pal << 5) + MEM_VRAM, size);
     PushBack(v, &newElem);
 }

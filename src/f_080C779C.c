@@ -1,16 +1,19 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
-i32 func_080088D4(void);
-void func_08008B74(void *p, i32 n);
+i32 SceneContext_InputGetNewKeys(void);
+void SoundManager_PlaySongById(void *p, i32 n);
 void func_080C779C(u8 *arg0)
 {
   u8 *p;
   i32 off;
   i32 v;
-  if (func_080088D4() & 8)
+  if (SceneContext_InputGetNewKeys() & 8)
   {
-    func_08008B74(arg0 + 0x81C, 0xB8);
+    SoundManager_PlaySongById(arg0 + 0x81C, 0xB8);
     switch (*((i32 *) (arg0 + 0x8A4)))
     {
       case 0:

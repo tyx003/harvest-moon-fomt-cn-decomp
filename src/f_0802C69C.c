@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,8 +8,8 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void func_08008B74(void *, i32);
-i32 func_08008CD8(void **);
+void SoundManager_PlaySongById(void *, i32);
+i32 SoundManager_Unresolved_08008CD8(void **);
 typedef struct { void **begin, **end; } Vec;
 Vec *func_080D30C8(void *, void *);
 typedef struct {
@@ -36,7 +39,7 @@ void func_0802C69C(Self *self) {
                 it = v->begin;
                 end = v->end;
                 while (it != end) {
-                    if ((u8)func_08008CD8(*it)) {
+                    if ((u8)SoundManager_Unresolved_08008CD8(*it)) {
                         it++;
                     } else {
                         chosen = *it;
@@ -45,7 +48,7 @@ void func_0802C69C(Self *self) {
                 }
                 chosen = end[-1];
             found:
-                func_08008B74(chosen, 0xB8);
+                SoundManager_PlaySongById(chosen, 0xB8);
             }
         }
     }

@@ -1,3 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetEvents func_08008954
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -8,7 +17,7 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern "C" {
-extern void *func_08008F14(void *,i32,i32,i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 struct Elem {
  Elem(){}
  i32 a,b,c,d;
@@ -81,9 +90,9 @@ static inline void PushBack(Vec *v, const Elem *x) {
 #define F(p,T,o) (*(T*)((u8*)(p)+(o)))
 namespace C85 {extern "C" {
  void *func_080005D4(u32);void func_08000608(void*);
- u32 func_08007D54(void*,u32);u32 func_080074C8(void*,u32);Vec*func_08008918(void*);
- void func_08008E6C(const void*,void*,u32);void func_08008EC0(u32,void*,u32);
- u16 *func_08008920(void*);void *func_08008954(void*);
+ u32 TilePaletteManager_TilePool_ResolveHandle(void*,u32);u32 TilePaletteManager_PalettePool_HandleToIndex(void*,u32);Vec*SceneContext_GetTransferQueue(void*);
+ void DmaTransfer_CopyMemoryDma3(const void*,void*,u32);void DmaTransfer_FillMemoryDma3(u32,void*,u32);
+ u16 *SceneContext_GetDisplayRegs(void*);void *SceneContext_GetEvents(void*);
  void func_080510AC(void*,i32,i32,i32,i32,i32,i32);
  void func_08050AE8(void*);
  void func_0804E81C(void*,u32,u32,u32,u32,u32);
@@ -125,58 +134,58 @@ static inline void Glyph(Size60 s,u8*d,u32 z,u32 a,u32 ch,u32 b,u32 c){C85::func
 #define SetReg16(r,x) (*(R16*)(r)=R16(C16<x>()))
 struct D16 {u16 v;Blk3 e[0];template<int X> D16(C16<X>):e(){*(u16*)&v=X;}} __attribute__((packed,aligned(2)));
 #define SetDisp16(r,x) ({D16*_d=(D16*)(r);D16 _t=D16(C16<x>());z=0;*_d=_t;})
-static inline Elem *MakeUp(Elem *e,i32 a,i32 b,i32 c){func_08008F14(e,a,b,c);return e;}
+static inline Elem *MakeUp(Elem *e,i32 a,i32 b,i32 c){DmaTransfer_BuildCopyDescriptor(e,a,b,c);return e;}
 static inline void PushC(Vec*v0,i32 p,u32 val,u32 n,i32 base){Elem e;Vec*v=v0;PushBack(v,MakeUp(&e,p,(val<<5)+base,n));}
 static inline void PushE(Vec*v0,const Part60*t,u32 val,i32 base){Elem r;Vec*v=v0;i32 data=(i32)t->address;PushBack(v,MakeUp(&r,data,(val<<5)+base,t->Size()));}
 #define GETFRAME(c) ((c).archive->GetBundle((c).sequence.At((c).index).id))
 #define MAKEN(b) (n=b.palette.Size(),MakeUp(&e,data,(val<<5)+(MEM_PALETTE + 0x200),n))
 #define MAKEN2 (MakeUp(&e,data,(val<<5)+(MEM_PALETTE + 0x200),n))
-#define TILE(sl) C85::func_08007D54((sl),F(sl,u32,4))
-#define TILEB(sl) C85::func_080074C8((sl),F(sl,u32,4))
+#define TILE(sl) C85::TilePaletteManager_TilePool_ResolveHandle((sl),F(sl,u32,4))
+#define TILEB(sl) C85::TilePaletteManager_PalettePool_HandleToIndex((sl),F(sl,u32,4))
 
 extern "C" void func_080C7FC4(u8*const self){u32 z;u32 one;
- SetReg16(C85::func_08008920(self)+4,0x1C40);
- SetReg16(C85::func_08008920(self)+5,0x1D42);
- SetReg16(C85::func_08008920(self)+6,0x3E41);
- SetReg16(C85::func_08008920(self)+7,0x1F40);
- C85::func_08008EC0(0xFFFFFFFF,(void*)(MEM_VRAM + 0xE800),0x800);
- C85::func_08008EC0(0xFFFFFFFF,(void*)(MEM_VRAM + 0xF000),0x800);
- C85::func_08008EC0(0xFFFFFFFF,(void*)(MEM_VRAM + 0xF800),0x800);
- C85::func_08008EC0(0,(void*)MEM_VRAM,0x8000);
- SetDisp16(C85::func_08008920(self)+0,0x1E40);
- C85::func_08008E6C(*(void**)0x080F97CC,(void*)MEM_VRAM,*(u32*)0x080F97D0);
- C85::func_08008EC0(0x00030003,(void*)(MEM_VRAM + 0xF000),0x800);
+ SetReg16(C85::SceneContext_GetDisplayRegs(self)+4,0x1C40);
+ SetReg16(C85::SceneContext_GetDisplayRegs(self)+5,0x1D42);
+ SetReg16(C85::SceneContext_GetDisplayRegs(self)+6,0x3E41);
+ SetReg16(C85::SceneContext_GetDisplayRegs(self)+7,0x1F40);
+ C85::DmaTransfer_FillMemoryDma3(0xFFFFFFFF,(void*)(MEM_VRAM + 0xE800),0x800);
+ C85::DmaTransfer_FillMemoryDma3(0xFFFFFFFF,(void*)(MEM_VRAM + 0xF000),0x800);
+ C85::DmaTransfer_FillMemoryDma3(0xFFFFFFFF,(void*)(MEM_VRAM + 0xF800),0x800);
+ C85::DmaTransfer_FillMemoryDma3(0,(void*)MEM_VRAM,0x8000);
+ SetDisp16(C85::SceneContext_GetDisplayRegs(self)+0,0x1E40);
+ C85::DmaTransfer_CopyMemoryDma3(*(void**)0x080F97CC,(void*)MEM_VRAM,*(u32*)0x080F97D0);
+ C85::DmaTransfer_FillMemoryDma3(0x00030003,(void*)(MEM_VRAM + 0xF000),0x800);
  C85::func_080510AC((void*)(MEM_VRAM + 0xF000),0,0,30,3,z,z);
- C85::func_08008E6C(*(void**)0x080F97D4,(void*)MEM_PALETTE,32);
- C85::func_08008EC0(0x03FF03FF,(void*)(MEM_VRAM + 0xE800),0x800);
- SetReg16(C85::func_08008920(self)+15,0x1EB);
+ C85::DmaTransfer_CopyMemoryDma3(*(void**)0x080F97D4,(void*)MEM_PALETTE,32);
+ C85::DmaTransfer_FillMemoryDma3(0x03FF03FF,(void*)(MEM_VRAM + 0xE800),0x800);
+ SetReg16(C85::SceneContext_GetDisplayRegs(self)+15,0x1EB);
  u8 pad4[4];u8 buf[128];Elem e;
  {
   i32 i=0;
   do{
    Glyph(Size60(2,2),buf,0,0,D_081189DE[i],0,1);
-   C85::func_08008E6C(buf,(u8*)(MEM_VRAM + 0x1400)+i*128,128);
+   C85::DmaTransfer_CopyMemoryDma3(buf,(u8*)(MEM_VRAM + 0x1400)+i*128,128);
    i++;
   }while(i<=9);
  }
  C85::func_08050AE8(self+0x348);
  C85::func_0804E5C8(Size60(2,2),self+0x454,0);
  {const u8*d=(const u8*)0x081189F4;one=1;C85::func_0804E780(Size60(2,2),self+0x454,0,0,d,0,one);}
- {Vec*v=C85::func_08008918(self);PushBack(v,MakeUp(&e,(i32)(self+0x454),(MEM_VRAM + 0x400),128));}
+ {Vec*v=C85::SceneContext_GetTransferQueue(self);PushBack(v,MakeUp(&e,(i32)(self+0x454),(MEM_VRAM + 0x400),128));}
  C85::func_0804E81C((void*)(MEM_VRAM + 0xFFB4),32,2,2,0,32);
  C85::func_080C7F74(self);
- {Vec*v0=C85::func_08008918(self);u8*sl=self+0x354;u32 val=TILE(sl);Vec*v=v0;i32 data=0x084D8F38;PushBack(v,MakeUp(&e,data,(val<<5)+(MEM_VRAM + 0x10000),128));}
- {Vec*v0=C85::func_08008918(self);u8*sl=self+0x35C;u32 val=TILEB(sl);Vec*v=v0;i32 data=0x084D8FB8;PushBack(v,MakeUp(&e,data,(val<<5)+(MEM_PALETTE + 0x200),32));}
+ {Vec*v0=C85::SceneContext_GetTransferQueue(self);u8*sl=self+0x354;u32 val=TILE(sl);Vec*v=v0;i32 data=0x084D8F38;PushBack(v,MakeUp(&e,data,(val<<5)+(MEM_VRAM + 0x10000),128));}
+ {Vec*v0=C85::SceneContext_GetTransferQueue(self);u8*sl=self+0x35C;u32 val=TILEB(sl);Vec*v=v0;i32 data=0x084D8FB8;PushBack(v,MakeUp(&e,data,(val<<5)+(MEM_PALETTE + 0x200),32));}
  {
-  TilePool *t=new TilePool(100,(int)C85::func_08008954(self),(int)C85::func_08008920(self),(MEM_VRAM + 0xE800));
+  TilePool *t=new TilePool(100,(int)C85::SceneContext_GetEvents(self),(int)C85::SceneContext_GetDisplayRegs(self),(MEM_VRAM + 0xE800));
   TilePool **slot=(TilePool**)(self+28);
   TilePool *n=t;
   TilePool *o=*slot;
   if(n!=o&&o){o->~TilePool();C85::func_08000608(o);}
   *slot=n;
  }
- C85::func_08008920(self)[2]|=0x20;
- C85::func_08008920(self)[2]|=0x1700;
+ C85::SceneContext_GetDisplayRegs(self)[2]|=0x20;
+ C85::SceneContext_GetDisplayRegs(self)[2]|=0x1700;
  C85::func_0800050C(4);
  F(self,u16,0x434)=C85::func_08000540(0,4);
  F(self,u16,0x564)=232;
@@ -184,10 +193,10 @@ extern "C" void func_080C7FC4(u8*const self){u32 z;u32 one;
  F(self,u16,0x59C)=232;
  F(self,u16,0x59E)=96;
  Bundle60 b1=F(self,Controller60,0x64C).GetFrame();
- {Vec*v0=C85::func_08008918(self);const Part60*t=&b1.palette;i32 data=(i32)t->address;u8*sl=self+0x36C;u32 val=TILEB(sl);u32 n=t->Size();Vec*v=v0;PushBack(v,MAKEN2);}
+ {Vec*v0=C85::SceneContext_GetTransferQueue(self);const Part60*t=&b1.palette;i32 data=(i32)t->address;u8*sl=self+0x36C;u32 val=TILEB(sl);u32 n=t->Size();Vec*v=v0;PushBack(v,MAKEN2);}
  Bundle60 b2=F(self,Controller60,0x568).GetFrame();
- {Vec*v0=C85::func_08008918(self);const Part60*t=&b2.palette;i32 data=(i32)t->address;u8*sl=self+0x384;u32 val=TILEB(sl);u32 n=t->Size();Vec*v=v0;PushBack(v,MAKEN2);}
+ {Vec*v0=C85::SceneContext_GetTransferQueue(self);const Part60*t=&b2.palette;i32 data=(i32)t->address;u8*sl=self+0x384;u32 val=TILEB(sl);u32 n=t->Size();Vec*v=v0;PushBack(v,MAKEN2);}
  Bundle60 b3=F(self,Controller60,0x5D8).GetFrame();
- {Vec*v0=C85::func_08008918(self);const Part60*t=&b3.palette;i32 data=(i32)t->address;u8*sl=self+0x39C;u32 val=TILEB(sl);u32 n=t->Size();Vec*v=v0;PushBack(v,MAKEN2);}
+ {Vec*v0=C85::SceneContext_GetTransferQueue(self);const Part60*t=&b3.palette;i32 data=(i32)t->address;u8*sl=self+0x39C;u32 val=TILEB(sl);u32 n=t->Size();Vec*v=v0;PushBack(v,MAKEN2);}
  one=100; one=101; one=102; one=103; one=104; one=105; one=106; one=107; one=108; one=109; one=110; one=111; one=112; one=113; one=114; one=115; one=116; one=117; one=118; one=119; one=120; one=121; one=122; one=123; one=124; one=125; one=126; one=127; one=128; one=129; one=130; one=131; one=132; one=133; one=134; one=135; one=136; one=137; one=138; one=139; one=140; one=141; one=142; one=143; one=144; one=145; one=146; one=147; one=148; one=149; one=150; one=151; one=152; one=153; one=154; one=155; one=156; one=157; one=158; one=159; one=160;
     }

@@ -1,3 +1,17 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetRepeatKeys func_080088DC
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -8,10 +22,10 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern "C" {
-extern void *func_08008F14(void *,i32,i32,i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 struct Elem {
- Elem(i32 source,i32 destination,i32 size) { func_08008F14(this,source,destination,size); }
- Elem(i32 source,i32 tile,i32 size,i32 k) { func_08008F14(this,source,k+(tile<<5),size); }
+ Elem(i32 source,i32 destination,i32 size) { DmaTransfer_BuildCopyDescriptor(this,source,destination,size); }
+ Elem(i32 source,i32 tile,i32 size,i32 k) { DmaTransfer_BuildCopyDescriptor(this,source,k+(tile<<5),size); }
  i32 a,b,c,d;
 };
 typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
@@ -118,13 +132,13 @@ struct ResourceBundle {
 };
 
 #define Field(p,T,o) (*(T*)((u8*)(p)+(o)))
-extern void func_0800787C(void*),func_080079F0(void*,i32),func_08007C30(void*,u32);
-extern u32 func_08007B5C(void*,u32);extern i32 func_08007D54(void*,u32);
+extern void TilePaletteManager_TilePool_Construct(void*),TilePaletteManager_Unresolved_080079F0(void*,i32),TilePaletteManager_TilePool_ReleaseHandle(void*,u32);
+extern u32 TilePaletteManager_TilePool_AllocHandle(void*,u32);extern i32 TilePaletteManager_TilePool_ResolveHandle(void*,u32);
 struct TemporaryTiles {
  u32 manager,id;
- TemporaryTiles(){func_0800787C(this);id=0;}
- ~TemporaryTiles(){func_08007C30(this,id);func_080079F0(this,2);}
- i32 Acquire(u32 size){func_08007C30(this,id);id=func_08007B5C(this,size);return func_08007D54(this,id);}
+ TemporaryTiles(){TilePaletteManager_TilePool_Construct(this);id=0;}
+ ~TemporaryTiles(){TilePaletteManager_TilePool_ReleaseHandle(this,id);TilePaletteManager_Unresolved_080079F0(this,2);}
+ i32 Acquire(u32 size){TilePaletteManager_TilePool_ReleaseHandle(this,id);id=TilePaletteManager_TilePool_AllocHandle(this,size);return TilePaletteManager_TilePool_ResolveHandle(this,id);}
 };
 struct ResourceArchive;
 struct ArchiveMethods {void *reserved[3];ResourcePart(*GetEntry)(ResourceArchive*,u32);ResourceBundle(*GetBundle)(ResourceArchive*,u32);};
@@ -155,10 +169,10 @@ extern u32 func_0805E634(Animation*);
 static inline u32 Changed(u32 v){union{u32 w;struct{u32 done:1,changed:1;}s;}u;u.w=v;return u.s.changed;}
 extern void func_0805E6E0(SpriteList*,const u8*,i32,const SpriteParameters*);
 extern void func_080B6FB0(void*),func_080B6B98(void*,i32);
-extern void func_08008EC0(u32,void*,u32);
-extern void func_080087D0(void*),func_080088C0(void*);extern u32 func_080088DC(void*);
-extern Vec *func_08008918(void*);extern SpriteList *func_08008928(void*);struct CommandQueue {u32 m0,m1;virtual void v0();virtual void v1();virtual void Push(void *command);};
-extern CommandQueue *func_08008948(void*);
+extern void DmaTransfer_FillMemoryDma3(u32,void*,u32);
+extern void SceneContext_UpdateFrame(void*),SceneContext_InputUpdateKeys(void*);extern u32 SceneContext_InputGetRepeatKeys(void*);
+extern Vec *SceneContext_GetTransferQueue(void*);extern SpriteList *SceneContext_GetResourceQueue(void*);struct CommandQueue {u32 m0,m1;virtual void v0();virtual void v1();virtual void Push(void *command);};
+extern CommandQueue *SceneContext_GetTaskQueue(void*);
 extern void func_08009354(void*,i16,i32,i32),func_08009380(void*,i16,i32,i32);
 extern u32 func_080D3330(const void*);
 static inline void ReplaceOwned(void **slot,void *value){if(value!=*slot)func_08000608(*slot);*slot=value;}
@@ -171,12 +185,12 @@ static inline ResourceBundle CurrentBundle(Animation *animation){ResourceArchive
 static inline ResourceBundle ArchiveBundle(ResourceArchive *archive,u32 id){return archive->vtable->GetBundle(archive,id);}
 static inline void Upload(Vec *queue,const u8 *data,u32 size,u32 destination){Elem value((i32)data,destination,size);Elem *vp=&value;PushBack(queue,vp);}
 static inline void Upload2(Vec *queue,const u8 *data,u32 size,u32 destination){Elem value((i32)data,destination,size);Elem *vp=&value;PushBack2(queue,vp);}
-#define UploadPart(owner,part,destination) Upload(func_08008918(owner),(part).GetData(),(part).GetSize(),destination)
-#define UploadPartD(owner,part,destination) Upload(func_08008918(owner),(part).data,(part).data?(part).count:0,destination)
+#define UploadPart(owner,part,destination) Upload(SceneContext_GetTransferQueue(owner),(part).GetData(),(part).GetSize(),destination)
+#define UploadPartD(owner,part,destination) Upload(SceneContext_GetTransferQueue(owner),(part).data,(part).data?(part).count:0,destination)
 static inline ResourceBundle *At(u8*o,i32 off){return (ResourceBundle*)(o+off);}
-#define UploadPartT(owner,part,tile) UploadT(func_08008918(owner),(part).GetData(),(part).GetSize(),tile)
-#define DrawPart(owner,part,parameters) {SpriteList *list=func_08008928(owner);func_0805E6E0(list,(part).GetData(),(part).GetSize(),parameters);}
-#define EnqueueFade(owner) {func_08008948(owner)->Push(Field(owner,void*,0x7a0));}
+#define UploadPartT(owner,part,tile) UploadT(SceneContext_GetTransferQueue(owner),(part).GetData(),(part).GetSize(),tile)
+#define DrawPart(owner,part,parameters) {SpriteList *list=SceneContext_GetResourceQueue(owner);func_0805E6E0(list,(part).GetData(),(part).GetSize(),parameters);}
+#define EnqueueFade(owner) {SceneContext_GetTaskQueue(owner)->Push(Field(owner,void*,0x7a0));}
 static inline void FlipFirst(u8 *o){Field(o,SpriteParameters*,0x9e8)->flip=1;}
 static inline void UploadT(Vec *queue,const u8 *data,u32 size,i32 tile){Elem value((i32)data,tile,size,(MEM_VRAM + 0x10000));Elem *vp=&value;PushBack(queue,vp);}
 static inline u8 FlagA(u8 *f,u32 k){return f[k];}
@@ -198,7 +212,7 @@ void func_080B5258(u8 *const owner){
  TemporaryTiles h0,h1,h2,h3,h4,h5;
  i32 t0=h0.Acquire(6),t1=h1.Acquire(5),t2=h2.Acquire(8),t3=h3.Acquire(3),t4=h4.Acquire(7),t5=h5.Acquire(6);
  func_080B6FB0(owner);func_080B6B98(owner,t0);
- for(i=0;i<6;++i)func_08008EC0(0,&text[i],8);
+ for(i=0;i<6;++i)DmaTransfer_FillMemoryDma3(0,&text[i],8);
  for(i=0;i<6;++i){SpriteAttributes &s=text[i];s.size=2;s.shape=1;s.palette=0;s.tile=i*8+t0;s.mosaic=1;if(i<=2){{i32 base=56+i*32;s.x=base-(func_080D3330(owner+0x9e)>>1)*8;}s.y=48;}else{{i32 base=88+i*32;s.x=base-(func_080D3330(owner+0xde)>>1)*8;}s.y=136;}}
  Animation *a=MakeAnimation(owner,0x788,0x96c);SpriteParameters *p=NewSprite(owner,0x970);
  func_0805E5A4(Field(owner,Animation*,0x96c),Field(owner,i32,0xb18));SetSpriteF(Field(owner,SpriteParameters*,0x970),96,8,t1,1);
@@ -210,23 +224,23 @@ void func_080B5258(u8 *const owner){
  a=MakeAnimation(owner,0x790,0x9bc);p=NewSprite(owner,0x9c0);func_0805E5A4(Field(owner,Animation*,0x9bc),FlagA(owner+0xb3d,Field(owner,u32,0xb18)));SetSpriteF(Field(owner,SpriteParameters*,0x9c0),144,38,t2+220,3);
  ResourceBundle &third=Field(owner,ResourceBundle,0x9c4);third=CurrentBundle(Field(owner,Animation*,0x9bc));UploadPart(owner,Field(owner,ResourcePart,0x9cc),(MEM_VRAM + 0x11B80)+(t2<<5));UploadPart(owner,Field(owner,ResourcePart,0x9d4),(MEM_PALETTE + 0x260));
  a=MakeAnimation(owner,0x794,0x9e4);func_0805E5A4(a,0);
- u32 zs=0;for(i=0;i<2;++i){i32 tile=t3+i*4;{SpriteParameters *q_=(SpriteParameters*)func_080005D4(28);{i16 *h=(i16*)q_;u8 *b=(u8*)q_;h[0]=0;h[1]=0;h[2]=0;h[3]=0;h[4]=0;*(u32*)(b+12)=zs;b[16]=0;b[17]=0;*(u32*)(b+20)=zs;b[24]=0;}void **slot=(void**)(owner+(0x9e8+i*4));if(q_!=*slot)func_08000608(*slot);*slot=q_;SetSpriteF(q_,40+i*158,14,tile,4);}if(i==0)FlipFirst(owner);*At(owner,0x9f0+i*32)=CurrentBundle(Field(owner,Animation*,0x9e4));UploadT(func_08008918(owner),At(owner,0x9f0+i*32)->section1.data,At(owner,0x9f0+i*32)->section1.data?At(owner,0x9f0+i*32)->section1.count:0,tile);UploadPart(owner,Field(owner+i*32,ResourceBundle,0x9f0).section2,(MEM_PALETTE + 0x280));}
+ u32 zs=0;for(i=0;i<2;++i){i32 tile=t3+i*4;{SpriteParameters *q_=(SpriteParameters*)func_080005D4(28);{i16 *h=(i16*)q_;u8 *b=(u8*)q_;h[0]=0;h[1]=0;h[2]=0;h[3]=0;h[4]=0;*(u32*)(b+12)=zs;b[16]=0;b[17]=0;*(u32*)(b+20)=zs;b[24]=0;}void **slot=(void**)(owner+(0x9e8+i*4));if(q_!=*slot)func_08000608(*slot);*slot=q_;SetSpriteF(q_,40+i*158,14,tile,4);}if(i==0)FlipFirst(owner);*At(owner,0x9f0+i*32)=CurrentBundle(Field(owner,Animation*,0x9e4));UploadT(SceneContext_GetTransferQueue(owner),At(owner,0x9f0+i*32)->section1.data,At(owner,0x9f0+i*32)->section1.data?At(owner,0x9f0+i*32)->section1.count:0,tile);UploadPart(owner,Field(owner+i*32,ResourceBundle,0x9f0).section2,(MEM_PALETTE + 0x280));}
  a=MakeAnimation(owner,0x798,0xa30);func_0805E5A4(a,0);Field(owner,Animation*,0xa30)->step=144;
  for(i=0;i<2;++i){i32 yy=i*36;MakeSprite(owner,0xa34+i*4,16+(i<<7),74-yy,t4,5);}
  a=MakeAnimation(owner,0x79c,0xa7c);func_0805E5A4(a,0);MakeSprite(owner,0xa80,96,72,t5,6);
  bool firstFrame=true,finishing=false;
  if(!Field(owner,u32,0xb14))do{void **fade=&Field(owner,void*,0x7a0);
-  func_080087D0(owner);func_080088C0(owner);u32 pressed=func_080088DC(owner);
-  if(firstFrame){func_08009354((u8*)*fade+12,0x889,1,1);func_08008948(owner)->Push(*fade);firstFrame=false;}
+  SceneContext_UpdateFrame(owner);SceneContext_InputUpdateKeys(owner);u32 pressed=SceneContext_InputGetRepeatKeys(owner);
+  if(firstFrame){func_08009354((u8*)*fade+12,0x889,1,1);SceneContext_GetTaskQueue(owner)->Push(*fade);firstFrame=false;}
   if(finishing){if(!Busy(*fade))Field(owner,u32,0xb14)=1;}
-  else{pressed&=1;if(pressed){u32 k=((u32)(u16)pressed>>16)+0x700;k+=0xa0;void **f2=(void**)((u32)owner+k);if(!Busy(*f2)){finishing=true;func_08009380((u8*)*f2+12,0x889,1,1);func_08008948(owner)->Push(*f2);}}}
-  for(i=0;i<6;++i)func_08008928(owner)->Append(text[i]);a=(Animation*)fade;
+  else{pressed&=1;if(pressed){u32 k=((u32)(u16)pressed>>16)+0x700;k+=0xa0;void **f2=(void**)((u32)owner+k);if(!Busy(*f2)){finishing=true;func_08009380((u8*)*f2+12,0x889,1,1);SceneContext_GetTaskQueue(owner)->Push(*f2);}}}
+  for(i=0;i<6;++i)SceneContext_GetResourceQueue(owner)->Append(text[i]);a=(Animation*)fade;
   DrawPart(owner,Field(owner,ResourceBundle,0x974).section0,Field(owner,SpriteParameters*,0x970));
   DrawPart(owner,Field(owner,ResourceBundle,0x99c).section0,Field(owner,SpriteParameters*,0x998));
   if(FlagA(owner+0xb3d,Field(owner,u32,0xb18)))DrawPart(owner,Field(owner,ResourceBundle,0x9c4).section0,Field(owner,SpriteParameters*,0x9c0));
   DrawPart(owner,staticBundle.section0,&staticParameters);
   {i=0;ResourceBundle *b=&Field(owner,ResourceBundle,0x9f0);dl:do{DrawPart(owner,b->section0,Field(owner+i*4,SpriteParameters*,0x9e8));b++;i++;}while(0);if(i<=1)goto dl;}
-  {for(i=0;i<2;++i){const ResourcePart *sp;Animation **slot=&Field(owner,Animation*,0xa30);if(Changed(func_0805E634(*slot))){ResourceBundle &copy=Field(owner+i*32,ResourceBundle,0xa3c);copy=CurrentBundle(*slot);UploadT(func_08008918(owner),(sp=&Field(owner+i*32,ResourceBundle,0xa3c).section1)->GetData(),sp->GetSize(),t4);Upload2(func_08008918(owner),Field(owner+i*32,ResourceBundle,0xa3c).section2.GetData(),Field(owner+i*32,ResourceBundle,0xa3c).section2.GetSize(),(MEM_PALETTE + 0x2A0));}{SpriteList *list=func_08008928(owner);func_0805E6E0(list,Field(owner+i*32,ResourceBundle,0xa3c).section0.GetData(),(sp=(const ResourcePart*)(owner+i*32),sp=(const ResourcePart*)((const u8*)sp+0xa3c),sp->data?sp->count:0),Field(owner+i*4,SpriteParameters*,0xa34));}a=(Animation*)slot;}}
+  {for(i=0;i<2;++i){const ResourcePart *sp;Animation **slot=&Field(owner,Animation*,0xa30);if(Changed(func_0805E634(*slot))){ResourceBundle &copy=Field(owner+i*32,ResourceBundle,0xa3c);copy=CurrentBundle(*slot);UploadT(SceneContext_GetTransferQueue(owner),(sp=&Field(owner+i*32,ResourceBundle,0xa3c).section1)->GetData(),sp->GetSize(),t4);Upload2(SceneContext_GetTransferQueue(owner),Field(owner+i*32,ResourceBundle,0xa3c).section2.GetData(),Field(owner+i*32,ResourceBundle,0xa3c).section2.GetSize(),(MEM_PALETTE + 0x2A0));}{SpriteList *list=SceneContext_GetResourceQueue(owner);func_0805E6E0(list,Field(owner+i*32,ResourceBundle,0xa3c).section0.GetData(),(sp=(const ResourcePart*)(owner+i*32),sp=(const ResourcePart*)((const u8*)sp+0xa3c),sp->data?sp->count:0),Field(owner+i*4,SpriteParameters*,0xa34));}a=(Animation*)slot;}}
   if(Changed(func_0805E634(Field(owner,Animation*,0xa7c)))){Field(owner,ResourceBundle,0xa84)=CurrentBundle(Field(owner,Animation*,0xa7c));UploadPartT(owner,Field(owner,ResourcePart,0xa8c),t5);UploadPart(owner,Field(owner,ResourcePart,0xa94),(MEM_PALETTE + 0x2C0));}
   DrawPart(owner,Field(owner,ResourceBundle,0xa84).section0,Field(owner,SpriteParameters*,0xa80));
  }while(!Field(owner,u32,0xb14));

@@ -1,3 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Construct func_08007130
+#define TilePaletteManager_PalettePool_SetReservedRange func_080071C4
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_Unresolved_08007A30 func_08007A30
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
+#define SceneContext_Construct func_0800844C
+#define SoundManager_Unresolved_08008B5C func_08008B5C
 // ===========================================================================
 // func_08000914 @ 0x08000914 —— IntroScene ctx 构造函数
 // 1104 B = 函数体 924（0x08000914..0x08000CB0）+ 字面池 45 字（0x08000CB0..0x08000D64）
@@ -9,17 +18,17 @@
 #include "prelude.h"
 
 // --- 被调函数（原型按调用点反推，全仓库此前无声明，见 notes/u4 §4）---------
-EC void func_0800844C(void * self);                       // 基类构造：self->[4] = vtable
-EC void func_08008B5C(void * self, u32 index);            // self->[0] = func_08008B2C(index)
+EC void SceneContext_Construct(void * self);                       // 基类构造：self->[4] = vtable
+EC void SoundManager_Unresolved_08008B5C(void * self, u32 index);            // self->[0] = func_08008B2C(index)
 EC void Unpack(void * src, void * dst);                   // 0x080D07E4 LZ 解压
 EC void func_0805E410(void * self, void * src);           // SprRes 构造（0x30 字节）
 EC void func_0805E568(void * self, void * res, u32 w, u32 h); // Anim 初始化（0x20 字节）
-EC void func_0800787C(void * self);                       // 槽初始化 A（配 func_08007B5C）
-EC void func_08007A30(void * self, u32 a, u32 b);
-EC u32 func_08007B5C(void * self, u32 n);
-EC void func_08007130(void * self);                       // 槽初始化 B（配 func_08007374）
-EC void func_080071C4(void * self, u32 a, u32 b);
-EC u32 func_08007374(void * self);
+EC void TilePaletteManager_TilePool_Construct(void * self);                       // 槽初始化 A（配 func_08007B5C）
+EC void TilePaletteManager_Unresolved_08007A30(void * self, u32 a, u32 b);
+EC u32 TilePaletteManager_TilePool_AllocHandle(void * self, u32 n);
+EC void TilePaletteManager_PalettePool_Construct(void * self);                       // 槽初始化 B（配 func_08007374）
+EC void TilePaletteManager_PalettePool_SetReservedRange(void * self, u32 a, u32 b);
+EC u32 TilePaletteManager_PalettePool_AllocHandle(void * self);
 
 // ROM 字面值。ELF 的 .set 符号（vtable_unk_080E5A0C=0x080E4EAC、
 // gUnk_08747A74=0x08746F14 等）与 CN ROM 真值不一致，会写错池字，
@@ -71,8 +80,8 @@ struct IntroSceneContext
 
 static inline void InitGraphicsContext(u8 *p, u32 a, u32 b)
 {
-    func_0800787C(p);
-    func_08007A30(p, a, b);
+    TilePaletteManager_TilePool_Construct(p);
+    TilePaletteManager_Unresolved_08007A30(p, a, b);
 }
 
 static inline void InitAnimation(IntroAnimation *p, void *res, u32 width)
@@ -84,14 +93,14 @@ static inline void InitAnimation(IntroAnimation *p, void *res, u32 width)
 
 static inline void InitSpriteSlotA(IntroSpriteSlot *p, u32 n)
 {
-    func_0800787C(p);
-    p->unk_4 = func_08007B5C(p, n);
+    TilePaletteManager_TilePool_Construct(p);
+    p->unk_4 = TilePaletteManager_TilePool_AllocHandle(p, n);
 }
 
 static inline void InitSpriteSlotB(IntroSpriteSlot *p)
 {
-    func_08007130(p);
-    p->unk_4 = func_08007374(p);
+    TilePaletteManager_PalettePool_Construct(p);
+    p->unk_4 = TilePaletteManager_PalettePool_AllocHandle(p);
 }
 
 EC void *IntroScene_ConstructContext(void *mem) asm("func_08000914");
@@ -100,10 +109,10 @@ EC void *IntroScene_ConstructContext(void *mem)
     u8 *p = (u8 *)mem;
     IntroSceneContext *self = (IntroSceneContext *)p;
     u8 *main_sprite_resource, *secondary_sprite_resource, *tertiary_sprite_resource, *res;
-    func_0800844C(p);
+    SceneContext_Construct(p);
     self->vtable = INTRO_VTABLE;
-    func_08008B5C(&self->songA, 0);
-    func_08008B5C(&self->songB, 1);
+    SoundManager_Unresolved_08008B5C(&self->songA, 0);
+    SoundManager_Unresolved_08008B5C(&self->songB, 1);
     res = self->resource_scratch;
     Unpack(INTRO_UNPACK, res);
     main_sprite_resource = self->sprite_resource_main;
@@ -130,8 +139,8 @@ EC void *IntroScene_ConstructContext(void *mem)
 
     InitGraphicsContext((u8 *)&self->graphics_context_a, 0, 0x300);
     u8 *gfx = (u8 *)&self->graphics_context_b;
-    func_08007130(gfx);
-    func_080071C4(gfx, 9, 7);
+    TilePaletteManager_PalettePool_Construct(gfx);
+    TilePaletteManager_PalettePool_SetReservedRange(gfx, 9, 7);
 
     InitSpriteSlotA(&self->sprite_slots[0], 4);
     InitSpriteSlotB(&self->sprite_slots[1]);

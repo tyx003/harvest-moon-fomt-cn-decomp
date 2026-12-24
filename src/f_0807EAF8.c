@@ -1,3 +1,10 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 void func_0807EA7C(void *, i32);
 #undef EC
@@ -18,14 +25,14 @@ typedef struct {u32 id,price,x8,mode,a,b,c;} ShopItem;
 typedef struct {u32 a,b;void *vt;void *guard;} ShopOwner;
 extern u8 D_083ED9FC[],D_080E4FC0[],D_080FDB50[],D_080FDB74[],D_080FDBAC[];
 #define TBL ((ShopItem*)D_080FDA54)
-void func_0800872C(void*);void func_080C7FC4(void*);void func_0805E410(void*,void*);void func_0805E568(void*,void*,u32,u32);
+void SceneContext_SetDisplayFlagAndWait(void*);void func_080C7FC4(void*);void func_0805E410(void*,void*);void func_0805E568(void*,void*,u32,u32);
 void func_0805E5A4(void*,u32);void func_080D314C(void*,void*,u32);
 void func_0804EB50(u32,void*,u32,u32,u32);
 void func_0804E81C(void*,u32,u32,u32,u32,u32);void func_080758E4(void*,i16);void func_08075A80(void*,i16);
 void *func_0800DC88(void*,u32);u16 func_0800DCC0(void*);
-void *func_08008920(void*);void *func_080005D4(u32);void func_08000608(void*);void func_08009308(void*,void*);void func_08009354(void*,u32,u32,u32);void func_08009380(void*,u32,u32,u32);
-void *func_08008948(void*);void func_080087D0(void*);void func_080088C0(void*);void func_080C90D0(void*);
-u32 func_080088D4(void*);
+void *SceneContext_GetDisplayRegs(void*);void *func_080005D4(u32);void func_08000608(void*);void func_08009308(void*,void*);void func_08009354(void*,u32,u32,u32);void func_08009380(void*,u32,u32,u32);
+void *SceneContext_GetTaskQueue(void*);void SceneContext_UpdateFrame(void*);void SceneContext_InputUpdateKeys(void*);void func_080C90D0(void*);
+u32 SceneContext_InputGetNewKeys(void*);
 void func_080CA3B0(void*,void*);void func_08050BDC(void*,u32);void func_08050BE8(void*);
 void func_0809A6F8(void*,u32);void func_080C7F74(void*);void func_080C8A2C(void*,u32);
 void func_0800F4F0(void*,u16);void func_0800E9C4(void*,u32);void func_0800EA48(void*,u32);void func_080A0454(void*,u32);
@@ -48,7 +55,7 @@ static inline void initflag(u8 *a){*a=0;}
 void func_0807EAF8(u8 *p) {
  ShopEntry entry;ShopItem item;ShopAsset asset;u16 point[2];ShopAnim anim;ShopDraw draw;struct{u8 v;struct{u8 q[3];}e[0];}flag;ShopRes res;struct{ShopOwner *o;struct{u8 q[3];}e[0];}own;ShopRes tmp;ShopItem *it,*ip;
  u32 row;u32 *cnt;ShopAnim *a;u32 done;u32 *list;u32 i,idx,seq;ShopOwner *o,*lo;ShopItem *ii;u32 one;u32 d1,d2;u32 *lp;
- one=1;func_0800872C(p);func_080C7FC4(p);shopadd((u32*)(p+0x2a4),0);
+ one=1;SceneContext_SetDisplayFlagAndWait(p);func_080C7FC4(p);shopadd((u32*)(p+0x2a4),0);
  if(((u32)((u8*)SP(8))[18]<<27>>27)<=17){
   shopadd((u32*)(p+0x2a4),1);shopadd((u32*)(p+0x2a4),2);shopadd((u32*)(p+0x2a4),3);shopadd((u32*)(p+0x2a4),4);shopadd((u32*)(p+0x2a4),5);
  }else{
@@ -71,11 +78,11 @@ void func_0807EAF8(u8 *p) {
  }while(i<*cnt);}
  func_080758E4(SP(0x1c),*(i16*)(p+12));func_08075A80(SP(0x1c),(row+8)*8);
  func_0807EA7C(p,SW(16));
- {u8 *r=func_08008920(p);*(u16*)&own=63;*(u16*)(r+80)=63;}
- o=func_080005D4(16);{void *r=func_08008920(p);o->a=0;o->b=0;o->vt=D_080E4FC0;func_08009308(&o->guard,r);}own.o=o;
- func_08009354(&o->guard,0x889,1,1);owncall(func_08008948(p),own.o);done=0;
+ {u8 *r=SceneContext_GetDisplayRegs(p);*(u16*)&own=63;*(u16*)(r+80)=63;}
+ o=func_080005D4(16);{void *r=SceneContext_GetDisplayRegs(p);o->a=0;o->b=0;o->vt=D_080E4FC0;func_08009308(&o->guard,r);}own.o=o;
+ func_08009354(&o->guard,0x889,1,1);owncall(SceneContext_GetTaskQueue(p),own.o);done=0;
  for(;;){
- func_080087D0(p);func_080088C0(p);
+ SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
  {lo=own.o;list=(u32*)(p+0x2a4);
  if((i32)(-lo->a|lo->a)>=0){
  if(done)goto out;
@@ -96,7 +103,7 @@ void func_0807EAF8(u8 *p) {
     func_0800EA48((u8*)SP(8)+0x1bd8,it->b);
     {u32 *w2=*(u32**)(p+0x6ac);w2[2]=it->a;w2[3]=it->b;}
    }else{func_080CA3B0(p,D_080FDB50);func_08050BDC(p+0x348,0x55);SW(0x6a4)=one;}}
-  }else if((u16)func_080088D4(p)&2){func_080CA3B0(p,D_080FDB74);func_08050BDC(p+0x348,0x53);SW(0x6a4)=3;}
+  }else if((u16)SceneContext_InputGetNewKeys(p)&2){func_080CA3B0(p,D_080FDB74);func_08050BDC(p+0x348,0x53);SW(0x6a4)=3;}
   SW(20)=SW(16);func_080C8A2C(p,*list);break;
  case 1:
   if(SW(0x350)==3){if(p[0x6a8])SW(0x6a4)=SW(0x350);else{func_08050BE8(p+0x348);SW(0x6a4)=done;SW(20)=-1;}}
@@ -107,7 +114,7 @@ void func_0807EAF8(u8 *p) {
   func_0809A6F8((u8*)SP(8)+0x1aa8,it->price);p[0x6a8]=one;func_080C7F74(p);
   func_080CA3B0(p,D_080FDBAC);func_08050BDC(p+0x348,0x54);SW(0x6a4)=1;break;
  case 3:
-  if(SW(0x350)==3){done=1;func_08009380(&lo->guard,0x889,1,1);owncall(func_08008948(p),own.o);}
+  if(SW(0x350)==3){done=1;func_08009380(&lo->guard,0x889,1,1);owncall(SceneContext_GetTaskQueue(p),own.o);}
   break;
  }
  }

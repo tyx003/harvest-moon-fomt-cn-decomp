@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -14,9 +18,9 @@ static inline void call5B(void*out,void*m,u32 k,TargetFn*fn){func_080D30D0(out,m
 static inline u32 SeqE5B(Seq5B *s,u32 i){u32 off=i*4;return *(u16*)((u8*)s->data+off);}
 
 void *func_080D314C(void*,const void*,u32);
-i32 func_080074C8(void*,u32);
-i32 func_08007D54(void*,u32);
-void func_08008E6C(void*,void*,u32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void*,u32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void*,u32);
+void DmaTransfer_CopyMemoryDma3(void*,void*,u32);
 void func_0805E5A4(void*,i32);
 void func_0805E4D4(Frame5B*,void*,i32);
 static inline u8 **Table5B(u8 *anim){return (u8**)(anim+4);}
@@ -30,14 +34,14 @@ static inline void GetFrame5B(Frame5B *out,u8 *anim) {
 static inline void InitChunk5B(Chunk5B *p){p->p=0;p->n=0;}
 static inline u32 ChunkSize5B(Chunk5B *p){return p->p?p->n:0;}
 #define ChunkPtr5B(q) ((q)->p)
-static inline i32 palget(u8 *a){return func_080074C8(a,Handle5B(a));}
-static inline i32 tileget(u8 *a){return func_08007D54(a,Handle5B(a));}
-#define PAL(ch,k) func_08008E6C(ChunkPtr5B(ch),(void*)((MEM_PALETTE + 0x200)+(palget(o+(k))<<5)),ChunkSize5B(ch))
-#define TILE(ch,k,b,n) func_08008E6C(ChunkPtr5B(ch),(void*)((b)+((tileget(o+(k))+(n))<<5)),ChunkSize5B(ch))
-#define PAL2(k) { u8 *d; d=ChunkPtr5B(&frame.c[2]); func_08008E6C(d,(void*)((MEM_PALETTE + 0x200)+(palget(o+(k))<<5)),ChunkSize5B(&frame.c[2])>>1); \
- d=(u8*)ChunkPtr5B(&frame.c[2])+(ChunkSize5B(&frame.c[2])>>1); func_08008E6C(d,(void*)((MEM_PALETTE + 0x200)+(palget(o+(k)+8)<<5)),ChunkSize5B(&frame.c[2])>>1); }
+static inline i32 palget(u8 *a){return TilePaletteManager_PalettePool_HandleToIndex(a,Handle5B(a));}
+static inline i32 tileget(u8 *a){return TilePaletteManager_TilePool_ResolveHandle(a,Handle5B(a));}
+#define PAL(ch,k) DmaTransfer_CopyMemoryDma3(ChunkPtr5B(ch),(void*)((MEM_PALETTE + 0x200)+(palget(o+(k))<<5)),ChunkSize5B(ch))
+#define TILE(ch,k,b,n) DmaTransfer_CopyMemoryDma3(ChunkPtr5B(ch),(void*)((b)+((tileget(o+(k))+(n))<<5)),ChunkSize5B(ch))
+#define PAL2(k) { u8 *d; d=ChunkPtr5B(&frame.c[2]); DmaTransfer_CopyMemoryDma3(d,(void*)((MEM_PALETTE + 0x200)+(palget(o+(k))<<5)),ChunkSize5B(&frame.c[2])>>1); \
+ d=(u8*)ChunkPtr5B(&frame.c[2])+(ChunkSize5B(&frame.c[2])>>1); DmaTransfer_CopyMemoryDma3(d,(void*)((MEM_PALETTE + 0x200)+(palget(o+(k)+8)<<5)),ChunkSize5B(&frame.c[2])>>1); }
 #define HZ(x) ((u32)(x)>>16>>16)
-#define TILEH(ch,k,b,n,h) func_08008E6C(ChunkPtr5B(ch),(void*)((b)+((tileget(o+HZ(h)+(k))+(n))<<5)),ChunkSize5B(ch))
+#define TILEH(ch,k,b,n,h) DmaTransfer_CopyMemoryDma3(ChunkPtr5B(ch),(void*)((b)+((tileget(o+HZ(h)+(k))+(n))<<5)),ChunkSize5B(ch))
 static inline u32 B5B(u8*p){return *p;}
 #define FRAME(a) GetFrame5B(&temp,o+(a)); func_080D314C(&temp,&temp,32); frame=temp;
 

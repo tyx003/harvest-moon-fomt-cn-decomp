@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 #undef EC
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -5,7 +7,7 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 typedef struct {u32 words[8];} Result;
-i32 func_08008928(void *);
+i32 SceneContext_GetResourceQueue(void *);
 void func_08075744(void *, i32, void *, i32, i32);
 void *func_080D314C(void *, const void *, u32);
 
@@ -31,7 +33,7 @@ void func_0806FD9C(void *arg0) {
             i32 sp0;
             u8 *bufptr;
 
-            r6 = func_08008928(p);
+            r6 = SceneContext_GetResourceQueue(p);
             entry = *(void **)((u8 *)cur + 8);
             tmp = *entry;
             idx = *(u16 *)((u8 *)cur + 0x14);

@@ -1,5 +1,12 @@
-// 0x08000FF8 —— StepPlay（intro_scene 演出主循环/状态机），中文版
-//
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008B90 func_08008B90
 // 来源：移植自美版工程 harvest-moon-fomt-decomp 的 src/sub_0800100C.c
 //   （美版地址 0x0800100C = 中文版 0x08000FF8，两版函数长度同为 2528 B / 0x9E0）
 //
@@ -23,19 +30,19 @@ typedef struct Obj {
 } Obj;
 
 extern u8 vtable_unk_080E5B80[];
-EC void func_0800872C(void *);
+EC void SceneContext_SetDisplayFlagAndWait(void *);
 extern void IntroScene_ExecutePhase(void *) asm("func_080019D8");
-EC u16 * func_08008920(void *);
-EC void * func_08008948(void *);
+EC u16 * SceneContext_GetDisplayRegs(void *);
+EC void * SceneContext_GetTaskQueue(void *);
 EC void * __builtin_new(u32 size);
 EC void func_08009308(void *, void *);
 EC void func_08009354(void *, i32, i32, i32);
 EC void func_08009380(void *, i32, i32, i32);
-EC void func_08008B74(void *, i32);
-EC void func_08008B90(void *, i32);
-EC void func_080087D0(void *);
-EC void func_080088C0(void *);
-EC i32 func_080088D4(void *);
+EC void SoundManager_PlaySongById(void *, i32);
+EC void SoundManager_Unresolved_08008B90(void *, i32);
+EC void SceneContext_UpdateFrame(void *);
+EC void SceneContext_InputUpdateKeys(void *);
+EC i32 SceneContext_InputGetNewKeys(void *);
 EC void func_0805E5A4(void *, i32);
 EC void func_08000640(void *);
 EC i32 func_080003A0(void *);
@@ -48,7 +55,7 @@ EC i32 rand(void);
 #define BIT2(o) ((i32)(*(u8 *)(p + (o)) << 29) < 0)
 #define VT(o) (*(void ***)((u8 *)(o) + 8))
 
-#define KeyDown(p, m) ({ i32 kk = func_080088D4(p); do { kk &= (m); } while (0); kk; })
+#define KeyDown(p, m) ({ i32 kk = SceneContext_InputGetNewKeys(p); do { kk &= (m); } while (0); kk; })
 
 int IntroScene_PlayFrame(u8 *p) asm("func_08000FF8");
 int IntroScene_PlayFrame(u8 *p)
@@ -67,16 +74,16 @@ int IntroScene_PlayFrame(u8 *p)
     u16 zq[1];
     int sw;
 
-    func_0800872C(p);
+    SceneContext_SetDisplayFlagAndWait(p);
     IntroScene_ExecutePhase(p);
     {
-        u8 *d = (u8 *)func_08008920(p);
+        u8 *d = (u8 *)SceneContext_GetDisplayRegs(p);
         v = 0x3F;
         *(u16 *)(d + 0x50) = 0x3F;
     }
     {
         Obj *obj = (Obj *)__builtin_new(0x10);
-        void *a = func_08008920(p);
+        void *a = SceneContext_GetDisplayRegs(p);
         obj->f0 = 0;
         obj->f4 = 0;
         obj->vt = (void **)vtable_unk_080E5B80;
@@ -84,10 +91,10 @@ int IntroScene_PlayFrame(u8 *p)
         h = obj;
         func_08009354(&obj->m, 0x889, 1, 0);
     }
-    o2 = func_08008948(p);
+    o2 = SceneContext_GetTaskQueue(p);
     vt = VT(o2);
     ((void (*)(void *, void *))vt[4])(o2, h);
-    func_08008B74(p + 8, 0x23);
+    SoundManager_PlaySongById(p + 8, 0x23);
     { i16 *m = &F16(0x6C64); i32 k; zq[0] = 0; k = 0x400; *m = k;
     F16(0x6C66) = 0;
     F16(0x6C68) = 0;
@@ -107,8 +114,8 @@ int IntroScene_PlayFrame(u8 *p)
 
     do {
         rand();
-        func_080087D0(p);
-        func_080088C0(p);
+        SceneContext_UpdateFrame(p);
+        SceneContext_InputUpdateKeys(p);
         if (q0 == 0) {
             int t = KeyDown(p, 1) || KeyDown(p, 2) || KeyDown(p, 8);
             if (t)
@@ -144,7 +151,7 @@ int IntroScene_PlayFrame(u8 *p)
             }
             if (F32(0x6D2C) <= 0) {
                 func_0805E5A4(p + 0x6AA0, 0x1FD);
-                func_08008B74(p + 0xC, 0x67);
+                SoundManager_PlaySongById(p + 0xC, 0x67);
                 F16(0x6D32) = 6;
             }
             break;
@@ -240,7 +247,7 @@ int IntroScene_PlayFrame(u8 *p)
                         F32(0x6C58) = 0x880000;
                     }
                     F32(0x6D2C) = 0x708;
-                    func_08008B74(p + 0xC, 0xCB);
+                    SoundManager_PlaySongById(p + 0xC, 0xCB);
                 }
             }
             { int t = KeyDown(p, 1) || KeyDown(p, 8);
@@ -250,7 +257,7 @@ int IntroScene_PlayFrame(u8 *p)
                 else
                     func_0805E5A4(p + 0x6C00, 7);
                 F32(0x6D2C) = 0x3C;
-                func_08008B74(p + 0xC, 0xC5);
+                SoundManager_PlaySongById(p + 0xC, 0xC5);
                 F16(0x6D32) = 14;
             } else if (--F32(0x6D2C) <= 0) {
                 F16(0x6D32) = 15;
@@ -264,7 +271,7 @@ int IntroScene_PlayFrame(u8 *p)
             break;
         case 15:
             { Obj *e = h; i32 id = 0x889; func_08009380(&e->m, id, 1, 0); }
-            o2 = func_08008948(p);
+            o2 = SceneContext_GetTaskQueue(p);
             vt = VT(o2);
             ((void (*)(void *, void *))vt[4])(o2, h);
             F16(0x6D32) = 16;
@@ -288,12 +295,12 @@ int IntroScene_PlayFrame(u8 *p)
         { sw = v6; switch (sw) {
         case 1:
             func_0805E5A4(p + 0x6AC0, 0x370);
-            func_08008B74(p + 0xC, 0xA9);
+            SoundManager_PlaySongById(p + 0xC, 0xA9);
             v6 = 2;
             break;
         case 2:
             if (BIT2(0x6AD4))
-                func_08008B90(p + 0xC, 0xA9);
+                SoundManager_Unresolved_08008B90(p + 0xC, 0xA9);
             break;
         case 3:
             if (BIT2(0x6AD4)) {
@@ -370,10 +377,10 @@ int IntroScene_PlayFrame(u8 *p)
             break;
         }
 
-        { u16 c2; *(u16 *)((u8 *)func_08008920(p) + 0x10) = (v = (c2 = F16(0x6D30)), c2); }
-        { u16 c2; *(u16 *)((u8 *)func_08008920(p) + 0x14) = (v = (c2 = F16(0x6D30)), c2); }
-        { u16 c2; *(u16 *)((u8 *)func_08008920(p) + 0x18) = (v = (c2 = F16(0x6D30)), c2); }
-        { u16 c2; *(u16 *)((u8 *)func_08008920(p) + 0x1C) = (v = (c2 = F16(0x6D30)), c2); }
+        { u16 c2; *(u16 *)((u8 *)SceneContext_GetDisplayRegs(p) + 0x10) = (v = (c2 = F16(0x6D30)), c2); }
+        { u16 c2; *(u16 *)((u8 *)SceneContext_GetDisplayRegs(p) + 0x14) = (v = (c2 = F16(0x6D30)), c2); }
+        { u16 c2; *(u16 *)((u8 *)SceneContext_GetDisplayRegs(p) + 0x18) = (v = (c2 = F16(0x6D30)), c2); }
+        { u16 c2; *(u16 *)((u8 *)SceneContext_GetDisplayRegs(p) + 0x1C) = (v = (c2 = F16(0x6D30)), c2); }
         IntroScene_RunSegment(p);
     } while (q3 == 0);
 

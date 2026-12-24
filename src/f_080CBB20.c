@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -12,8 +15,8 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern u32 D_08118A44, D_08118A48[];
-void func_08008EC0(u32,void*,u32);
-void func_08008F14(void*,void*,u32,u32);
+void DmaTransfer_FillMemoryDma3(u32,void*,u32);
+void DmaTransfer_BuildCopyDescriptor(void*,void*,u32,u32);
 void func_0804E780(u32,void*,i32,i32,void*,i32,i32);
 void func_080CA670(void*,u32,i32,i32,i32,i32,i32);
 void *func_080CFA7C(u32);
@@ -21,7 +24,7 @@ void *func_080D3378(u32);
 void func_080CFAE4(void*);
 i32 func_080D3330(void*);
 static inline u8 IsEmptyString(u8 *s){u8 v=0;if(!*s)v=1;return v;}
-static inline Dma3Request *MakeDmaRequest(Dma3Request *e,void *s,u32 d,u32 n){func_08008F14(e,s,d,n);return e;}
+static inline Dma3Request *MakeDmaRequest(Dma3Request *e,void *s,u32 d,u32 n){DmaTransfer_BuildCopyDescriptor(e,s,d,n);return e;}
 static inline u8 *PosBytes(TilemapPos *p){return p->bytes;}
 static inline u32 FirstSlotTilemapAddr(TilemapPos *p){u32 y,x,k;y=PosBytes(p)[1]<<6;x=PosBytes(p)[0]*2;do{k=(MEM_VRAM + 0xF800);}while(0);x+=k;return y+x;}
 static inline u32 GridSlotTilemapAddr(TilemapPos *p){u32 y,x;y=PosBytes(p)[1]<<6;x=PosBytes(p)[0]*2+(MEM_VRAM + 0xF800);return y+x;}
@@ -50,7 +53,7 @@ struct {Dma3Request dma;TilemapPos tilePos;TileSize clearSize,labelSize;} locals
 #define labelSize locals.labelSize
 u8 *map0Row,*map1Row,*label,*tiles; i32 row,labelEmpty,labelX,one;u32 slot;Dma3RequestVec*queue;
 map0Row=(u8*)(MEM_VRAM + 0xF01E);map1Row=(u8*)(MEM_VRAM + 0xF822);row=19;
-do{func_08008EC0(0x30003,map1Row,28);func_08008EC0(0x03ff03ff,map0Row,32);map0Row+=64;map1Row+=64;row--;}while(row>=0);
+do{DmaTransfer_FillMemoryDma3(0x30003,map1Row,28);DmaTransfer_FillMemoryDma3(0x03ff03ff,map0Row,32);map0Row+=64;map1Row+=64;row--;}while(row>=0);
 {u32 t;t=D_08118A44;{u32 low;low=(u8)(t+15);t&=0xffffff00;t|=low;tilePos.word=t;}}
 if(obj[0x27c])func_080CA670(obj,FirstSlotTilemapAddr(&tilePos),28,2,2,1,32);
 for(slot=0;slot<*(u32*)(obj+0x214);slot++){{u32 t;t=*(u32*)((slot<<2)+(u32)D_08118A48);{u32 low;low=(u8)(t+15);t&=0xffffff00;t|=low;tilePos.word=t;}}func_080CA670(obj,GridSlotTilemapAddr(&tilePos),28,2,2,1,32);}

@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetRepeatKeys func_080088DC
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,5 +9,5 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 static inline u8 Mask(i32 a){return a&2;}
-i32 func_080088DC(void*); void func_08008B74(void*,i32);
-i32 func_0806DF60(u8 *p){i32 result=0; i8 *flag; if(Mask(func_080088DC(p))){func_08008B74(p+20,108);flag=(i8*)(p+57);if(*flag>0){u8 *q=p+58;u8 v;v=*q;*(q-2)=v;*flag=result;*(i16*)(p+82)=19;*(i16*)(p+90)=19;}else result=1;}return result;}
+i32 SceneContext_InputGetRepeatKeys(void*); void SoundManager_PlaySongById(void*,i32);
+i32 func_0806DF60(u8 *p){i32 result=0; i8 *flag; if(Mask(SceneContext_InputGetRepeatKeys(p))){SoundManager_PlaySongById(p+20,108);flag=(i8*)(p+57);if(*flag>0){u8 *q=p+58;u8 v;v=*q;*(q-2)=v;*flag=result;*(i16*)(p+82)=19;*(i16*)(p+90)=19;}else result=1;}return result;}

@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 #undef EC
 i32 IsRecordEmpty();
@@ -13,8 +16,8 @@ void func_08031F44(void *,i32);
 u32 func_0800DBF0(void *);
 u32 sub_0800E564(void *,u32);
 u32 sub_0800DB74(void *);
-u32 func_08008CD8(void *);
-void func_08008B74(void *,i32);
+u32 SoundManager_Unresolved_08008CD8(void *);
+void SoundManager_PlaySongById(void *,i32);
 typedef struct { u8 a,b; u16 c; i32 d,e,f,g,h; } Init27730;
 static inline void *virt27730(void *p,u32 off) { return (*(void *(**)(void *))(*(u8 **)p+off))(p); }
 static inline void *get27730(void *p) { return (*(void *(**)(void *,i32))(*(u8 **)p+64))(p,44); }
@@ -70,7 +73,7 @@ void func_080274B0(u8 *p,i32 arg)
  }
  func_08031F44(p,(u16)seq);
  vec=virt27730(*(void **)p,332);it=(void **)vec[0];end=(void **)vec[1];
- for(;it!=end;it++) {if(!(u8)func_08008CD8(*it)) {found=*it;goto done;}}
+ for(;it!=end;it++) {if(!(u8)SoundManager_Unresolved_08008CD8(*it)) {found=*it;goto done;}}
  found=end[-1];
- done:func_08008B74(found,106);p[192]=1;
+ done:SoundManager_PlaySongById(found,106);p[192]=1;
 }

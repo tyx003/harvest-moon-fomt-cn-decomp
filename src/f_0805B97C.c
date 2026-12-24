@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -16,11 +22,11 @@ typedef struct { u8 bytes[3]; u8 last; } __attribute__((aligned(4))) TargetFn;
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
-extern i32 func_08007D54(void *, i32);
-extern i32 func_080074C8(void *, i32);
-extern Vec *func_08008918(void *);
-extern void *func_08008928(void *);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
+extern i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
+extern i32 TilePaletteManager_PalettePool_HandleToIndex(void *, i32);
+extern Vec *SceneContext_GetTransferQueue(void *);
+extern void *SceneContext_GetResourceQueue(void *);
 extern i32 func_0805E634(void *);
 extern void func_0805E5A4(void *, i32);
 extern void func_0805E6E0(void *, void *, u32, void *);
@@ -80,15 +86,15 @@ static inline void PushBack(Vec *v, const Elem *x) {
 static inline void InitPanel(Panel *p, void *v) { p->x=(i16)(i32)v; p->y=(i16)(i32)v; p->a=(i16)(i32)v; p->b=(i16)(i32)v; p->c=(i16)(i32)v; p->d=(i32)v; p->e=0; p->f=0; p->g=(i32)v; p->h=0; }
 static inline void InitPart(Part *p, void *v) { p->p=v; p->n=(u16)(i32)v; }
 static inline u32 ResSize(Part *r) { return r->p ? r->n : 0; }
-static inline Elem *MakeUpload(Elem *e, void *s, i32 d, i32 z) { func_08008F14(e, (i32)s, d, z); return e; }
+static inline Elem *MakeUpload(Elem *e, void *s, i32 d, i32 z) { DmaTransfer_BuildCopyDescriptor(e, (i32)s, d, z); return e; }
 static inline void PushC(Elem *r, Vec *v0, void *p, u32 val, u32 n, i32 base) { Vec *v=v0; PushBack(v, MakeUpload(r, p, (val<<5)+base, n)); }
 static inline void callF(Temp *out, void *m, u16 k, TargetFn *fn) { func_080D30D0(out, m, k, *fn); }
 static inline void GetF(Temp *t, u8 *o, u8 *a, u32 k) { void *res=*(void**)a; u8 *vt=*(u8**)res; u32 idx=*(u16*)(a+0xc); u8 **pp=(u8**)(o+k); u32 s=idx*4; callF(t, res, *(u16*)(*pp+s), (TargetFn*)(vt+16)); }
 static inline void GetF2(Temp *t, u8 *o, u8 *a, u32 k) { u8 **pp=(u8**)(o+k); void *res=*(void**)a; u8 *vt=*(u8**)res; u32 idx=*(u16*)(a+0xc); u32 s=idx*4; callF(t, res, *(u16*)(*pp+s), (TargetFn*)(vt+16)); }
 static inline void GetF3(Temp *t, u8 *o, u8 *a, u32 k) { void *res=*(void**)a; u8 *vt=*(u8**)res; u8 **pp=(u8**)(o+k); u32 idx=*(u16*)(a+0xc); u32 s=idx*4; callF(t, res, *(u16*)(*pp+s), (TargetFn*)(vt+16)); }
 static inline u32 FrameIdx(u8 *o, u8 *a, u32 k) { u32 idx=*(u16*)(a+0xc); u8 **pp=(u8**)(o+k); u32 s=idx*4; return *(u16*)(*pp+s); }
-static inline i32 palget(u8 *a) { return func_080074C8(a, *(i32*)(a+4)); }
-static inline i32 tileget(u8 *a) { return func_08007D54(a, *(i32*)(a+4)); }
+static inline i32 palget(u8 *a) { return TilePaletteManager_PalettePool_HandleToIndex(a, *(i32*)(a+4)); }
+static inline i32 tileget(u8 *a) { return TilePaletteManager_TilePool_ResolveHandle(a, *(i32*)(a+4)); }
 static inline i32 RowX(u8 *r) { return *(i16*)(r+2); }
 #define W(k) (*(i32*)(o+(k)))
 #define HU(k) (*(u16*)(o+(k)))
@@ -96,8 +102,8 @@ static inline i32 RowX(u8 *r) { return *(i16*)(r+2); }
 #define B(k) (*(u8*)(o+(k)))
 #define FRAMEX(bb,aa,kk) GetF(&temp,bb,aa,kk); func_080D314C(&temp,&temp,32); parts=temp.b;
 #define FRAME(a,k) GetF(&temp,o,a,k); func_080D314C(&temp,&temp,32); parts=temp.b;
-#define DRAW {void*root=func_08008928(o);void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_0805E6E0(root,qq,m,&panel);}
-#define PUSHT(q) {Vec*v=func_08008918(o);void*p1=parts.b.p;u32 val=tileget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.b),(MEM_VRAM + 0x10000));}
+#define DRAW {void*root=SceneContext_GetResourceQueue(o);void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_0805E6E0(root,qq,m,&panel);}
+#define PUSHT(q) {Vec*v=SceneContext_GetTransferQueue(o);void*p1=parts.b.p;u32 val=tileget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.b),(MEM_VRAM + 0x10000));}
 void func_0805B97C(u8 *o)
 {
  Panel panel;

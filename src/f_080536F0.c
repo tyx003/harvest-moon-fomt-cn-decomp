@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SoundManager_PlaySongById func_08008B74
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -11,10 +17,10 @@ typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
-extern i32 func_08007D54(void *, i32);
-extern i32 func_080074C8(void *, i32);
-extern void *func_08008918(void *);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
+extern i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
+extern i32 TilePaletteManager_PalettePool_HandleToIndex(void *, i32);
+extern void *SceneContext_GetTransferQueue(void *);
 
 static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
 static inline void *Allocate(u32 bytes) {
@@ -68,14 +74,14 @@ static inline void PushBack(Vec *v, const Elem *x0) { const Elem *x = x0;
 }
 
 static inline void Upload(Vec *v, Elem *buf, u32 src, i32 slot, u16 cnt, const Elem *x, i32 base) {
-    func_08008F14(buf, src, (slot << 5) + base, cnt);
+    DmaTransfer_BuildCopyDescriptor(buf, src, (slot << 5) + base, cnt);
     PushBack(v, x);
 }
 
-static inline i32 PalSlot(void *h) { return func_080074C8(h, *(i32 *)((u8 *)h + 4)); }
-static inline i32 ObjSlot(void *h) { return func_08007D54(h, *(i32 *)((u8 *)h + 4)); }
+static inline i32 PalSlot(void *h) { return TilePaletteManager_PalettePool_HandleToIndex(h, *(i32 *)((u8 *)h + 4)); }
+static inline i32 ObjSlot(void *h) { return TilePaletteManager_TilePool_ResolveHandle(h, *(i32 *)((u8 *)h + 4)); }
 
-static inline Elem *MakeUp(Elem *e, i32 a, i32 b, i32 c) { func_08008F14(e, a, b, c); return e; }
+static inline Elem *MakeUp(Elem *e, i32 a, i32 b, i32 c) { DmaTransfer_BuildCopyDescriptor(e, a, b, c); return e; }
 
 static inline void SetH(i16 *p, i32 v) { *p = v; }
 static inline u16 FrameAt(u32 **f, u32 k) { return *(u16 *)((u8 *)*f + k); }
@@ -88,7 +94,7 @@ static inline void Tick(i32 *dst, void *a) { *dst = func_0805E634(a); }
 typedef struct { u32 ptr; u16 count; } Tex;
 typedef struct { u32 a, b; Tex obj; Tex pal; u32 c, d; } Res;
 
-void func_08008B74(void *, u16);
+void SoundManager_PlaySongById(void *, u16);
 void func_0805E5A4(void *, i32);
 void func_0800DF30(void *, i32);
 i32 func_080D099C(void);
@@ -219,7 +225,7 @@ i32 func_080536F0(u8 *self) {
                     W(0x22B8) += W(0x22B4) >> 1;
                     W(0x22BC) = (W(0x22B4) - (W(0x22B4) >> 1)) / (div + 12);
                 }
-                func_08008B74(self + 0x1C, 0x95);
+                SoundManager_PlaySongById(self + 0x1C, 0x95);
                 W(0x229C) = 0;
                 { u8 one; H(0x22C0) = (one = 1) + ((u16)(u32)self>>16); B(0x34C) = one; }
             }
@@ -369,7 +375,7 @@ i32 func_080536F0(u8 *self) {
             H(0x2292) = 3;
         } else {
             if ((++W(0x2284) & 0x3F) == 0 && (func_080D099C() & 1)) {
-                func_08008B74(self + 0x1C, 0xA9);
+                SoundManager_PlaySongById(self + 0x1C, 0xA9);
             }
         }
         break;
@@ -385,12 +391,12 @@ i32 func_080536F0(u8 *self) {
         break;
     case 5:
         if (W(0x2268) - 0x600000 >= W(0x2270) - 0x100000) {
-            func_08008B74(self + 0x1C, 0xA9);
+            SoundManager_PlaySongById(self + 0x1C, 0xA9);
             W(0x2280) = 0x10000;
             H(0x2292)++;
         } else {
             if ((++W(0x2284) & 0x3F) == 0 && (func_080D099C() & 1)) {
-                func_08008B74(self + 0x1C, 0xA9);
+                SoundManager_PlaySongById(self + 0x1C, 0xA9);
             }
         }
         break;
@@ -442,7 +448,7 @@ i32 func_080536F0(u8 *self) {
             }
         } else {
             if ((++W(0x2284) & 0x3F) == 0 && (func_080D099C() & 1)) {
-                func_08008B74(self + 0x1C, 0xA9);
+                SoundManager_PlaySongById(self + 0x1C, 0xA9);
             }
         }
         break;
@@ -479,7 +485,7 @@ i32 func_080536F0(u8 *self) {
             H(0x2292) = 11;
         } else {
             if ((++W(0x2284) & 0x3F) == 0 && (func_080D099C() & 1)) {
-                func_08008B74(self + 0x1C, 0xA9);
+                SoundManager_PlaySongById(self + 0x1C, 0xA9);
             }
         }
         break;
@@ -571,7 +577,7 @@ i32 func_080536F0(u8 *self) {
                 m = *(void ***)a;
                 res = ((Res (*)(void *, i32))((void **)*m)[4])(m, FrameAt(frames, *(u16 *)(a + 12) * 4));
 
-                queue = func_08008918(self);
+                queue = SceneContext_GetTransferQueue(self);
                 src = res.pal.ptr;
                 dest = PalSlot(self + 0x4F8);
                 cnt = res.pal.ptr != 0 ? pal->count : 0;
@@ -581,7 +587,7 @@ i32 func_080536F0(u8 *self) {
                     MakeUp(&e, src, d2, cnt); PushBack(saved, ep);
                 }
 
-                queue2 = func_08008918(self);
+                queue2 = SceneContext_GetTransferQueue(self);
                 src = res.obj.ptr;
                 dest = ObjSlot(self + 0x4F0);
                 cnt = res.obj.ptr != 0 ? obj->count : 0;

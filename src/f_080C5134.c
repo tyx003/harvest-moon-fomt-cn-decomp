@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -10,16 +16,16 @@ void *func_080005D4(u32);
 void func_08000608(void *);
 void *func_0805E568(void *,i32,i32,i32);
 void func_0805E5A4(void *,i32);
-i32 func_08008918(i32 *);
-u32 func_08007D54(i32,u32);
-void *func_08008F14(void *,i32,i32,i32);
+i32 SceneContext_GetTransferQueue(i32 *);
+u32 TilePaletteManager_TilePool_ResolveHandle(i32,u32);
+void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 void *func_080D314C(void *,const void *,u32);
 void *func_080CFA7C(u32);
 void *func_080D3378(u32);
 void func_080CFAE4(void *);
 void func_080C2780(void *);
-void func_080087D0(u8 **);
-void func_080088C0(i32 *);
+void SceneContext_UpdateFrame(u8 **);
+void SceneContext_InputUpdateKeys(i32 *);
 void func_080C7614(void *);
 void func_080C781C(void *);
 void func_080C70F8(void *);
@@ -33,7 +39,7 @@ static inline EntryCS *UFillN(u32 n, EntryCS *first, const EntryCS *x) { for (; 
 static inline void Destroy(EntryCS *first, EntryCS *last) { for (; first != last; first++) { } }
 static inline void Deallocate(EntryCS *p) { if (p != 0) { func_080CFAE4(p); } }
 static inline void FillInsert(VecCS *v, EntryCS *pos, u32 n, const EntryCS *x) { u32 old_size = v->end - v->begin; u32 len = old_size + *Max(&old_size, &n); EntryCS *new_start = AllocElems(len); EntryCS *new_finish; new_finish = new_start; new_finish = UCopy(v->begin, pos, new_finish); if (n == 1) { if (new_finish != 0) { *new_finish = *x; } new_finish++; } else { new_finish = UFillN(n, new_finish, x); } { EntryCS *l = v->end; Destroy(v->begin, l); } Deallocate(v->begin); { EntryCS *ec = (EntryCS *)(len * sizeof(EntryCS) + (u32)new_start); v->begin = new_start; v->end = new_finish; v->cap = ec; } }
-static inline EntryCS *MakeUp(EntryCS *e,i32 a,i32 b,i32 c){func_08008F14(e,a,b,c);return e;}
+static inline EntryCS *MakeUp(EntryCS *e,i32 a,i32 b,i32 c){DmaTransfer_BuildCopyDescriptor(e,a,b,c);return e;}
 static inline void PushBack(VecCS *v, const EntryCS *x) { if (v->end != v->cap) { if (v->end != 0) { *v->end = *x; } v->end++; } else { FillInsert(v, v->end, 1, x); } }
 static inline EntryCS *UCopyJ(EntryCS *first, EntryCS *last, EntryCS *result) { goto test; do { if (result != 0) { *result = *first; } do { first++; } while (0); result++; test:; } while (first != last); return result; }
 static inline void FillInsertJ(VecCS *v, EntryCS *pos, u32 n, const EntryCS *x) { u32 old_size = v->end - v->begin; u32 len = old_size + *Max(&old_size, &n); EntryCS *new_start = AllocElems(len); EntryCS *new_finish; new_finish = new_start; new_finish = UCopyJ(v->begin, pos, new_finish); if (n == 1) { if (new_finish != 0) { *new_finish = *x; } new_finish++; } else { new_finish = UFillN(n, new_finish, x); } { EntryCS *l = v->end; Destroy(v->begin, l); } Deallocate(v->begin); { EntryCS *ec = (EntryCS *)(len * sizeof(EntryCS) + (u32)new_start); v->begin = new_start; v->end = new_finish; v->cap = ec; } }
@@ -65,11 +71,11 @@ void func_080C5134(u8 *p) {
  idx=CF(an,u16,12)*4;frames=CF(an,u8*,4);}
  tmp=((TmpU (*)(void *,i32))CF(vt,void *,16))(root,CF(frames,u16,idx));
  func_080D314C(&tmp,&tmp,32);*out=tmp.block;
- {VecCS*v1=(VecCS *)func_08008918((i32 *)p);u8*f1=p+0x560;i32 p1=CF(f1,i32,0);u8*sl=p+0x844;u32 val=func_08007D54((i32)sl,CF(sl,i32,4));PushC((EntryCS*)&tmp,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
- PushE((EntryCS*)&tmp,(VecCS *)func_08008918((i32 *)p),p+0x568,(MEM_PALETTE + 0x260));
+ {VecCS*v1=(VecCS *)SceneContext_GetTransferQueue((i32 *)p);u8*f1=p+0x560;i32 p1=CF(f1,i32,0);u8*sl=p+0x844;u32 val=TilePaletteManager_TilePool_ResolveHandle((i32)sl,CF(sl,i32,4));PushC((EntryCS*)&tmp,v1,p1,val,CF(f1,i32,0)?CF(f1,u16,4):0,(MEM_VRAM + 0x10000));}
+ PushE((EntryCS*)&tmp,(VecCS *)SceneContext_GetTransferQueue((i32 *)p),p+0x568,(MEM_PALETTE + 0x260));
  func_080C2780(p);
  while(CF(p,i32,0x89c)==4){
-  func_080087D0((u8 **)p);func_080088C0((i32 *)p);
+  SceneContext_UpdateFrame((u8 **)p);SceneContext_InputUpdateKeys((i32 *)p);
   switch(CF(p,i32,0x8a4)){
   case 0:func_080C7614(p);func_080C781C(p);func_080C70F8(p);func_080C779C(p);
    {i32 t;t=tick+1;tick=t;func_080C3310(p,t);if(t==60)tick=0;}break;

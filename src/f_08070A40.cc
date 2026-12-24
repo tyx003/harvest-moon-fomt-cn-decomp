@@ -1,9 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
-void func_08008918();
-void func_08008918();
-void func_08008918();
-void func_08008918();
+void SceneContext_GetTransferQueue();
+void SceneContext_GetTransferQueue();
+void SceneContext_GetTransferQueue();
+void SceneContext_GetTransferQueue();
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 extern u8 D_080E4E68[];
@@ -12,7 +15,7 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-extern "C" void *func_08008F14(void *,i32,i32,i32);
+extern "C" void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 struct Elem70;
 extern "C" void *func_080CFA7C(u32);
 extern "C" void func_080CFAE4(void *);
@@ -44,7 +47,7 @@ struct Dimensions70 {i16 x,y;Dimensions70(){}Dimensions70(u32 a,u32 b):x(a),y(b)
 struct Item70 {u32 v;};
 static inline Dimensions70 *InitSize(Dimensions70 *p,u16 x,u16 y){p->x=x;p->y=y;return p;}
 namespace N70 {extern "C" {
-void*func_08070880(void*,void*,void*,i32,const void*);Vec70*func_08008918(void*);void func_0804E718(u32,void*,i32,i32,const void*);
+void*func_08070880(void*,void*,void*,i32,const void*);Vec70*SceneContext_GetTransferQueue(void*);void func_0804E718(u32,void*,i32,i32,const void*);
 void func_0804E81C(void*,u16,u32,u32,u16,i32);void func_0804EB50(u32,void*,i32,i32,i32);void func_08075A80(void*,i16);
 void*func_0805E410(void*,const void*);u8 func_0800B104(void*,i32);u32 func_0800B120(void*,i32);
 void func_0800E0D8(Item70*,i32);u16 func_0800E1F4(Item70*);const char*func_0800E1A0(Item70*);
@@ -73,14 +76,14 @@ static inline void Tiles70(u16*dst,u16 tile,u32 width){N70::func_0804E81C(dst,ti
 static inline void Number70(void*view,i32 r,i32 c,u32 number){N70::func_0804EB50(number,TP70(view,r,c-1),288,0,32);}
 static inline Bundle70 Icon70(const Resource70*res,u32 icon){ResourceTable70*t=res->table;return t->GetBundle(res,*(const u16*)t->GetEntry(res,icon).address);}
 struct BH70{Bundle70 b;static void *operator new(unsigned long,void*p){return p;}BH70(const Resource70*r,u32 icon):b(Icon70(r,icon)){}};
-static inline void Xfer70(Elem70*e,u8*src,u32 dst,u32 size){func_08008F14(e,(i32)src,dst,size);}
+static inline void Xfer70(Elem70*e,u8*src,u32 dst,u32 size){DmaTransfer_BuildCopyDescriptor(e,(i32)src,dst,size);}
 static inline const void*Addr70(const Part70&p){return p.address;}
 extern "C" void*func_08070A40(u8*self,void*owner,void*state){
  Elem70 rec;Resource70 archive;Bundle70 bundle;NameRow70 line;Elem70 command;Dimensions70 size;
  void*view;i32 row;u32 count;i32 id,item;
  N70::func_08070880(self,owner,state,0x1A0,N70::D_080FB764);F(self,u32*,0x5B4)=N70::D_080E6F4C;
  {const void*txt=N70::D_080FB76C;u8*buf;{u32 sz=*(u32*)InitSize(&size,2,2);N70::func_0804E718(sz,self+0x427C,0,0,txt);}buf=self+0x427C;
- {Vec70*q;{Vec70*result=N70::func_08008918(F(self,void*,0));u32 sz=128;q=result;Xfer70(&rec,buf,(MEM_VRAM + 0x700),sz);PushBack(q,&rec);}}}
+ {Vec70*q;{Vec70*result=N70::SceneContext_GetTransferQueue(F(self,void*,0));u32 sz=128;q=result;Xfer70(&rec,buf,(MEM_VRAM + 0x700),sz);PushBack(q,&rec);}}}
  N70::func_0805E410(&archive,N70::D_083ED9FC);view=F(self,void*,4);row=4;count=0;
  for(id=0;id<=102;++id){item=id;if(!N70::func_0800B104((u8*)F(self,void*,0x58C)+84,item))continue;
   {Item70 it;

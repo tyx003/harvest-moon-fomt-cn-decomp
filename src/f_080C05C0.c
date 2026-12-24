@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetNewKeys func_080088D4
 #include "prelude.h"
 #undef EC
 
@@ -16,7 +18,7 @@ typedef struct {
     u8 f60E;
 } Obj080C0BC4;
 
-i32 func_080088D4(void **object);
+i32 SceneContext_InputGetNewKeys(void **object);
 void func_080C033C(void *object);
 
 void func_080C05C0(Obj080C0BC4 *o)
@@ -24,7 +26,7 @@ void func_080C05C0(Obj080C0BC4 *o)
     u32 flag;
     i32 v;
 
-    flag = func_080088D4((void **)o);
+    flag = SceneContext_InputGetNewKeys((void **)o);
     flag &= 1;
     if (flag == 0) {
         if (o->f609 != 0) {

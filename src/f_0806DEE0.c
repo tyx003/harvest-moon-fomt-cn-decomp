@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -7,7 +9,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern i32 GetKeyFlags(void *);
 static inline i32 band(i32 v,i32 m){i32 out;out=m;out&=v;return out;}
-extern void func_08008B74(void *, i32);
+extern void SoundManager_PlaySongById(void *, i32);
 extern i32 func_080D0680(i32, i32);
 extern i32 func_080D0688(i32, i32);
 i32 func_0806DEE0(void *arg0) {
@@ -17,7 +19,7 @@ u8 *p38;
 r7=0;r5=0;
 if ((u16)(GetKeyFlags(arg0)&1)||(u16)(GetKeyFlags(arg0)&8)) r5=1;
 if(r5){
-func_08008B74((u8*)arg0+0x14,0x6A);
+SoundManager_PlaySongById((u8*)arg0+0x14,0x6A);
 p39=(i8*)arg0+0x39;
 if(*p39==0){
 p38=(u8*)arg0+0x38;

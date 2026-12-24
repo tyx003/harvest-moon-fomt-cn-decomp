@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 // 0x0803A0E4 -- 逐字节 MATCH（见 ../NOTES.md）
 // 68 B: 虚表槽 0x14C 取列表 + 线性搜索 + func_08008B74
 
@@ -14,8 +17,8 @@ struct UnkSelf_0803A0E4
     /* +00 */ void * game_object;
 };
 
-EC bool func_08008CD8(void * entity);
-EC void func_08008B74(void * entity, u16 value);
+EC bool SoundManager_Unresolved_08008CD8(void * entity);
+EC void SoundManager_PlaySongById(void * entity, u16 value);
 
 EC void func_0803A0E4(UnkSelf_0803A0E4 * self, u32 value)
 {
@@ -31,7 +34,7 @@ EC void func_0803A0E4(UnkSelf_0803A0E4 * self, u32 value)
     {
         do
         {
-            if (func_08008CD8(*it))
+            if (SoundManager_Unresolved_08008CD8(*it))
             {
                 it++;
             }
@@ -46,5 +49,5 @@ EC void func_0803A0E4(UnkSelf_0803A0E4 * self, u32 value)
     entity = end[-1];
 
 call:
-    func_08008B74(entity, (u16)value);
+    SoundManager_PlaySongById(entity, (u16)value);
 }

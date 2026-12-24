@@ -1,3 +1,10 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetTaskQueue func_08008948
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -15,18 +22,18 @@ extern u8 D_083ED9FC[];
 extern u8 D_08100B95[];
 void func_080CCE30(void *);
 void *func_080005D4(u32);
-void *func_08008918(void *);
-void *func_08008948(void *);
+void *SceneContext_GetTransferQueue(void *);
+void *SceneContext_GetTaskQueue(void *);
 void *func_080CA7D4(void *, void *, void *, u32, void *, UiFlagByte);
 void func_080CA8A0(void *);
 void func_080CAB14(void *, i32, void *, u16, i32);
 void func_080D30CC(void *, i32, void *);
 void *func_080D314C(void *, const void *, u32);
 void func_0805E4D4(void *, void *, u32);
-i32 func_080074C8(void *, u32);
-i32 func_08007D54(void *, u32);
-void func_08008E6C(void *, u32, u32);
-void func_08008EC0(i32, u32, u32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void *, u32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *, u32);
+void DmaTransfer_CopyMemoryDma3(void *, u32, u32);
+void DmaTransfer_FillMemoryDma3(i32, u32, u32);
 void func_0804E5C8(u32, void *, u32);
 void func_0804E3D4(u32, void *, u32, u32, u32, u32, u32);
 
@@ -46,8 +53,8 @@ inline static void InitAssetRef(UiAssetRef *ref) { ref->p = 0; ref->n = 0; }
 inline static void *AssetPointer(UiAssetRef *ref) { return ref->p; }
 inline static u16 AssetSize(UiAssetRef *ref) { return (ref->p) ? (ref->n) : (0); }
 inline static void Prep98(u16 *hp, u16 w, u16 h) { hp[0] = w; hp[1] = h; }
-inline static i32 Res98(u8 *p) { return func_08007D54(p, *(u32 *)(p + 4)); }
-inline static i32 Hdl98(u8 *p) { return func_080074C8(p, *(u32 *)(p + 4)); }
+inline static i32 Res98(u8 *p) { return TilePaletteManager_TilePool_ResolveHandle(p, *(u32 *)(p + 4)); }
+inline static i32 Hdl98(u8 *p) { return TilePaletteManager_PalettePool_HandleToIndex(p, *(u32 *)(p + 4)); }
 typedef union { u32 word; u16 half[2]; } Sz98;
 inline static void Prep98s(Sz98 *s, u16 w, u16 h) { s->half[0] = w; s->half[1] = h; }
 inline static u16 First98(UiAssetLookup *l) { return l->p[0]; }
@@ -81,7 +88,7 @@ void func_080987B0(u8 *ui)
   {void *t = pad;} flagByte[0] = 0;
   func_080CCE30(ui);
   ReplaceOwnedSlot((void **) (ui + 120), 0);
-  ReplaceOwnedSlot((void **) (ui + 120), func_080CA7D4(func_080005D4(668), func_08008918(ui), func_08008948(ui), 8, D_08100B68, (UiFlagByte){flagByte[0]}));
+  ReplaceOwnedSlot((void **) (ui + 120), func_080CA7D4(func_080005D4(668), SceneContext_GetTransferQueue(ui), SceneContext_GetTaskQueue(ui), 8, D_08100B68, (UiFlagByte){flagByte[0]}));
   func_080CA8A0(*((void **) (ui + 120)));
   toolIndex = 0;
   do
@@ -106,14 +113,14 @@ void func_080987B0(u8 *ui)
   func_080D314C(&assetsCopy, &assetsCopy, 32);
   assets = assetsCopy;
   p = AssetPointer(&assets.p[2]);
-  func_08008E6C(p, (MEM_PALETTE + 0x200) + (Hdl98(ui + 800) << 5), AssetSize(&assets.p[2]));
+  DmaTransfer_CopyMemoryDma3(p, (MEM_PALETTE + 0x200) + (Hdl98(ui + 800) << 5), AssetSize(&assets.p[2]));
   func_0805E4D4(&assetsCopy, ui + 200, 0);
   assets = assetsCopy;
   p = AssetPointer(&assets.p[2]);
-  func_08008E6C(p, (MEM_PALETTE + 0x200) + (Hdl98(ui + 760) << 5), AssetSize(&assets.p[2]));
+  DmaTransfer_CopyMemoryDma3(p, (MEM_PALETTE + 0x200) + (Hdl98(ui + 760) << 5), AssetSize(&assets.p[2]));
   p = AssetPointer(&assets.p[1]);
-  func_08008E6C(p, (MEM_VRAM + 0x10000) + (Res98(ui + 752) << 5), AssetSize(&assets.p[1]));
-  func_08008EC0(0, (MEM_VRAM + 0x10000) + (Res98(ui + 768) << 5), 0x700);
+  DmaTransfer_CopyMemoryDma3(p, (MEM_VRAM + 0x10000) + (Res98(ui + 752) << 5), AssetSize(&assets.p[1]));
+  DmaTransfer_FillMemoryDma3(0, (MEM_VRAM + 0x10000) + (Res98(ui + 768) << 5), 0x700);
   i = 0;
   ab = (u8 *)&assets;
   one = 1;
@@ -127,7 +134,7 @@ void func_080987B0(u8 *ui)
       Prep98s(&sz0, 2, 2); Fill98(sz0.word, tiles);
       c = (ab[0] << 8) | ab[1];
       Prep98(sz1.half, 2, 2); Draw98(*(u32 *)sz1.half, tiles, c, one);
-          func_08008E6C(tiles, (MEM_VRAM + 0x10000) + ((Res98(ui + 768) + i * 20 + j * 4) << 5), 128);
+          DmaTransfer_CopyMemoryDma3(tiles, (MEM_VRAM + 0x10000) + ((Res98(ui + 768) + i * 20 + j * 4) << 5), 128);
     }
   }
   h = ui + 776;

@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 #undef EC
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
@@ -16,21 +20,21 @@ void func_0805E5A4(void*,i32);
 void func_080D336C(void*,void*,u16,void*);
 void *func_080D314C(void*,const void*,u32);
 void func_0805E6E0(u8*,void*,i32,void*);
-i32 func_080074C8(i32,u32);
-i32 func_08007D54(void*,i32);
-i32 func_08008928(i32*);
+i32 TilePaletteManager_PalettePool_HandleToIndex(i32,u32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void*,i32);
+i32 SceneContext_GetResourceQueue(i32*);
 #define H(o) (*(i16*)(p+(o)))
 #define W(o) (*(i32*)(p+(o)))
 #define PAL(o) palget(p+(o))
 #define TILE(o) tileget(p+(o))
-static inline i32 palget(u8 *a){return func_080074C8((i32)a,*(u32*)(a+4));}
-static inline i32 tileget(u8 *a){return func_08007D54(a,*(i32*)(a+4));}
+static inline i32 palget(u8 *a){return TilePaletteManager_PalettePool_HandleToIndex((i32)a,*(u32*)(a+4));}
+static inline i32 tileget(u8 *a){return TilePaletteManager_TilePool_ResolveHandle(a,*(i32*)(a+4));}
 static inline void initpiece(Piece *p) { p->w=0; p->h=0; }
 static inline Frame *const FP(Frame *f){return f;}
 static inline void getframe(Frame *f,u8 *a,u8 *root,i32 off) {void *v;void **vt;u32 idx;u8 *data;v=*(void**)a;vt=*(void***)v;idx=*(u16*)(a+12);{u8 **slot;slot=(u8**)(root+off);idx*=4;data=*slot;}*FP(f)=((Frame (*)(void*,u16))vt[4])(v,*(u16*)(data+idx));func_080D314C(f,f,32);}
 static inline void *pieceptr(Piece *p){return (void*)p->w;}
 static inline u16 piecesize(Piece *p){u32 a=p->w;u16 b=0;if(a)b=p->h;return b;}
-static inline void draw(u8*p,Draw*d){u8 *o=(u8*)func_08008928((i32*)p);func_0805E6E0(o,pieceptr((Piece*)(d+1)),piecesize((Piece*)(d+1)),d);}
+static inline void draw(u8*p,Draw*d){u8 *o=(u8*)SceneContext_GetResourceQueue((i32*)p);func_0805E6E0(o,pieceptr((Piece*)(d+1)),piecesize((Piece*)(d+1)),d);}
 static inline void GetF(Frame *t,u8 *a,u8 *root,i32 off){void *v;void **vt;u32 idx;u8 *data;v=*(void**)a;vt=*(void***)v;idx=*(u16*)(a+12);{u8 **slot;slot=(u8**)(root+off);idx*=4;data=*slot;}{u16 ix=*(u16*)(data+idx);u32 k=(ix>>16)+60;*FP((Frame*)((u8*)t+k))=((Frame (*)(void*,u16))vt[4])(v,ix);}}
 void func_0805A4B8(u8*p) {
 DrawAll all;
@@ -53,7 +57,7 @@ while(H(0x8b8+HZ((u32)(p+0x8b8)))>=0) {
 {i32 k=0x73c;o.tile=(u16)(TILE(0x610)+*(i16*)((p+k)+(H(0x8b8)<<3))*4);}
 {i32 k=0x73c;if(*(i16*)((p+k)+(H(0x8b8)<<3))!=20){o.pal=(u16)PAL(0x618);}
 else {o.pal=(u16)PAL(0x620);}}
-q=(u8*)func_08008928((i32*)p);n=*q;if(n<=127){{Piece *dest=(Piece*)(q+4)+n;dest->w=*(u32*)&o;dest->h=*((u16*)&o+2);}*q=n+1;}
+q=(u8*)SceneContext_GetResourceQueue((i32*)p);n=*q;if(n<=127){{Piece *dest=(Piece*)(q+4)+n;dest->w=*(u32*)&o;dest->h=*((u16*)&o+2);}*q=n+1;}
 H(0x8b8+HZ((u32)(p+0x8b8)))--;
 }
 }

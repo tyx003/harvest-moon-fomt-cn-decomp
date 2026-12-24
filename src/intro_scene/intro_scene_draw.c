@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 
 // DrawPart: submit one layer of an intro segment. The four resource entries
@@ -14,9 +18,9 @@ typedef struct {
 } IntroDrawParams;
 
 void func_0805E5A4(void *, u32);
-u16 func_08007D54(void *, u32);
-u16 func_080074C8(void *, u32);
-void *func_08008928(void *);
+u16 TilePaletteManager_TilePool_ResolveHandle(void *, u32);
+u16 TilePaletteManager_PalettePool_HandleToIndex(void *, u32);
+void *SceneContext_GetResourceQueue(void *);
 void func_0805E6E0(void *, u32, u16, void *);
 
 // Pass the virtual method in r3 and the structure return buffer in r0.
@@ -64,17 +68,17 @@ void IntroScene_DrawPart(void *ctx, u32 x, u32 y, int kind)
     case 0:
         func_0805E5A4((u8 *)ctx + 0x6B80, 0x91A);
         slot = (u8 *)ctx + 0x6CD0;
-        draw.tile = func_08007D54(slot, *(u32 *)(slot + 4));
+        draw.tile = TilePaletteManager_TilePool_ResolveHandle(slot, *(u32 *)(slot + 4));
         break;
     case 1:
         func_0805E5A4((u8 *)ctx + 0x6B80, 0x91B);
         slot = (u8 *)ctx + 0x6CD8;
-        draw.tile = func_08007D54(slot, *(u32 *)(slot + 4));
+        draw.tile = TilePaletteManager_TilePool_ResolveHandle(slot, *(u32 *)(slot + 4));
         break;
     case 2:
         func_0805E5A4((u8 *)ctx + 0x6B80, 0x91C);
         slot = (u8 *)ctx + 0x6CE0;
-        draw.tile = func_08007D54(slot, *(u32 *)(slot + 4));
+        draw.tile = TilePaletteManager_TilePool_ResolveHandle(slot, *(u32 *)(slot + 4));
         break;
     }
 
@@ -91,9 +95,9 @@ void IntroScene_DrawPart(void *ctx, u32 x, u32 y, int kind)
     draw.y = y;
     draw.priority = 0;
     slot = (u8 *)ctx + 0x6CE8;
-    draw.palette = func_080074C8(slot, *(u32 *)(slot + 4));
+    draw.palette = TilePaletteManager_PalettePool_HandleToIndex(slot, *(u32 *)(slot + 4));
     draw.enabled = 1;
-    queue = func_08008928(ctx);
+    queue = SceneContext_GetResourceQueue(ctx);
     ptr = ReadResourcePointer(&draw.resources.entries[0].data);
     count = 0;
     if (ptr)

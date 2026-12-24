@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -11,7 +13,7 @@ typedef struct __attribute__((packed)){u8 pad[11];u32 low:7;u32 state:8;u8 tail;
 void func_0803BAF4(Status *p);
 typedef void (*DrawFn)(i32,i32,i32,i32,i32,void*,i32,i32,void*);
 void func_0803ABEC(u8 *p,i32 a,i32 b,i32 c,i32 i);
-void func_08008B74(void *,u16);
+void SoundManager_PlaySongById(void *,u16);
 i32 func_08008A64(void **);
 typedef struct {void **begin,**end;} Vec;
 Vec *func_080D35BC(void*,void*);

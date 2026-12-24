@@ -1,9 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
-void func_08008918();
-void func_08008918();
-void func_08008918();
-void func_08008918();
+void SceneContext_GetTransferQueue();
+void SceneContext_GetTransferQueue();
+void SceneContext_GetTransferQueue();
+void SceneContext_GetTransferQueue();
 #include <new>
 #include <vector.h>
 extern u8 D_080E4E68[];
@@ -12,12 +15,12 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-extern "C" void *func_08008F14(void *,i32,i32,i32);
+extern "C" void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 extern "C" void *func_080CFA7C(u32);
 extern "C" void func_080CFAE4(void *);
 extern "C" void *func_080D3378(u32);
 struct Elem {
- Elem(i32 source,i32 destination,i32 size) { func_08008F14(this,source,destination,size); }
+ Elem(i32 source,i32 destination,i32 size) { DmaTransfer_BuildCopyDescriptor(this,source,destination,size); }
  ~Elem(){}
  i32 a,b,c,d;
 };
@@ -37,7 +40,7 @@ template<class T> struct Vector { typedef vector<T,Alloc<T> > type; };
 #define F(p,t,o) (*(t*)((u8*)(p)+(o)))
 struct Dimensions713 {i16 x,y;Dimensions713(u32 a,u32 b):x(a),y(b){}};
 namespace N713 {extern "C" {
-void*func_08070880(void*,void*,void*,i32,const void*);Vec*func_08008918(void*);void func_0804E718(Dimensions713,void*,i32,i32,const void*);
+void*func_08070880(void*,void*,void*,i32,const void*);Vec*SceneContext_GetTransferQueue(void*);void func_0804E718(Dimensions713,void*,i32,i32,const void*);
 void func_0804E81C(void*,u16,u32,u32,u16,i32);void func_0804EB50(u32,void*,i32,i32,i32);void func_08075A80(void*,i16);
 void*func_0805E410(void*,const void*);u32 func_0809C854(void*,i32);u32 func_0809C85C(void*,i32);u16 func_0809C868(void*,i32);const char*func_0809C8B4(void*,i32);
 u32 func_080D3330(const char*);void*func_080D314C(void*,const void*,u32);char*func_080D32E0(char*,const char*);u32 func_080D0692(u32,u32);u32 func_080D0706(u32,u32);
@@ -62,7 +65,7 @@ struct Resource713 {
 typedef char RowSize713[sizeof(NameRow713)==44?1:-1];typedef char RowText713[((u32)&((NameRow713*)0)->text)==4?1:-1];typedef char MarkerSize713[sizeof(IconRow713)==16?1:-1];typedef char ResourceSize713[sizeof(Resource713)==48?1:-1];typedef char PartSize713[sizeof(Part713)==8?1:-1];
 static inline void Push713(Vec*q,u8*src,u32 target,u32 size){Elem transfer((i32)src,target,size);PushBack(q,&transfer);}
 static inline u8*Text713(u8*self,u32 buffer,Dimensions713 d,const void*text){N713::func_0804E718(d,self+buffer,0,0,text);return self+buffer;}
-#define Label713(self,buffer,width,text,target,bytes) {const void*txt=text;u8*buf=Text713(self,buffer,Dimensions713(width,2),txt);Vec*q;{Vec*result=N713::func_08008918(F(self,void*,0));u32 size=bytes;q=result;Push713(q,buf,target,size);}}
+#define Label713(self,buffer,width,text,target,bytes) {const void*txt=text;u8*buf=Text713(self,buffer,Dimensions713(width,2),txt);Vec*q;{Vec*result=N713::SceneContext_GetTransferQueue(F(self,void*,0));u32 size=bytes;q=result;Push713(q,buf,target,size);}}
 static inline u16*Row713(u16*map,i32 r){return map+r*32;}
 static inline u16*Col713(u16*p,i32 c){return p+c;}
 #define TP713(view,r,c) Col713(Row713(F(view,u16*,24),r),c)

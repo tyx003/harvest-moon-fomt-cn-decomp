@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -26,13 +32,13 @@ typedef struct ElemCE { u32 w0, w1, w2, w3; } ElemCE;
 
 void func_0805E634(void *object);
 void sub_080D3964(ResDescCE *out, void *res, u16 index, i32 cb);
-i32 func_080074C8(void *object, i32 arg);
-i32 func_08007D54(void *object, i32 arg);
-void *func_08008928(void *base);
-void *func_08008918(void *base);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void *object, i32 arg);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *object, i32 arg);
+void *SceneContext_GetResourceQueue(void *base);
+void *SceneContext_GetTransferQueue(void *base);
 void func_0805E6E0(void *oam, void *entries, u32 count, CfgCE *cfg);
-void func_08008F14(ElemCE *out, void *src, u32 vram, u16 count);
-static inline void F20(ElemCE *out, void *s, u32 v, u32 c) { func_08008F14(out, s, (MEM_VRAM + 0x10000) + (v << 5), c); }
+void DmaTransfer_BuildCopyDescriptor(ElemCE *out, void *src, u32 vram, u16 count);
+static inline void F20(ElemCE *out, void *s, u32 v, u32 c) { DmaTransfer_BuildCopyDescriptor(out, s, (MEM_VRAM + 0x10000) + (v << 5), c); }
 void *func_080CFA7C(i32 size);
 void *func_080D3378(i32 size);
 void func_080CFAE4(void *ptr);
@@ -65,7 +71,7 @@ static inline void insertCS(VecCS *v,EntryCS *val){
  else FillInsertCS(v,v->end,1,val);
 }
 
-static inline void F20V(VecCS *v0, ElemCE *out, void *s, u32 v, u32 c) { VecCS *vv = v0; func_08008F14(out, s, (MEM_VRAM + 0x10000) + (v << 5), c); { ElemCE *cp = out; insertCS(vv, cp); } }
+static inline void F20V(VecCS *v0, ElemCE *out, void *s, u32 v, u32 c) { VecCS *vv = v0; DmaTransfer_BuildCopyDescriptor(out, s, (MEM_VRAM + 0x10000) + (v << 5), c); { ElemCE *cp = out; insertCS(vv, cp); } }
 static __inline__ ResDescCE frameCE2(u8 *base, i32 off, u8 *spr) {
  void *res;u32 *vt;u32 index;u8 **ap;u32 oo;
  res=*(void**)(base+off);vt=*(u32**)res;index=*(u16*)(spr+12);ap=(u8**)(base+off+4);oo=index*4;
@@ -126,15 +132,15 @@ void func_080CDFA0(u8 *o)
         cfg.y = *(u16 *)(o + 0x4E);
         cfg.flag = one;
         obj14 = o + 0x14;
-        cfg.tile = func_080074C8(obj14, *(i32 *)(obj14 + 4));
+        cfg.tile = TilePaletteManager_PalettePool_HandleToIndex(obj14, *(i32 *)(obj14 + 4));
         obj4 = o + 4;
-        cfg.pal = func_08007D54(obj4, *(i32 *)(obj4 + 4));
+        cfg.pal = TilePaletteManager_TilePool_ResolveHandle(obj4, *(i32 *)(obj4 + 4));
         cfg.b18 = 1;
-        func_0805E6E0(func_08008928(*(void **)o), rd.a.ptr, ASzCE(&rd.a), &cfg);
+        func_0805E6E0(SceneContext_GetResourceQueue(*(void **)o), rd.a.ptr, ASzCE(&rd.a), &cfg);
 
-        { VecCE *vec = func_08008918(*(void **)o);
+        { VecCE *vec = SceneContext_GetTransferQueue(*(void **)o);
         void *sB = PtrCE(&rd.b);
-        spr = func_08007D54(obj4, *(i32 *)(obj4 + 4));
+        spr = TilePaletteManager_TilePool_ResolveHandle(obj4, *(i32 *)(obj4 + 4));
         F20V((VecCS *)vec, &elem, sB, spr, ASzCE(&rd.b)); }
     }
 
@@ -151,15 +157,15 @@ void func_080CDFA0(u8 *o)
         
         cfg.flag = one2 = 1;
         obj14 = o + 0x14;
-        cfg.tile = func_080074C8(obj14, *(i32 *)(obj14 + 4));
+        cfg.tile = TilePaletteManager_PalettePool_HandleToIndex(obj14, *(i32 *)(obj14 + 4));
         objC = o + 0xC;
-        cfg.pal = func_08007D54(objC, *(i32 *)(objC + 4));
+        cfg.pal = TilePaletteManager_TilePool_ResolveHandle(objC, *(i32 *)(objC + 4));
         cfg.b18 = 1;
-        func_0805E6E0(func_08008928(*(void **)o), rd.a.ptr, ASzCE(&rd.a), &cfg);
+        func_0805E6E0(SceneContext_GetResourceQueue(*(void **)o), rd.a.ptr, ASzCE(&rd.a), &cfg);
 
-        { VecCE *vec = func_08008918(*(void **)o);
+        { VecCE *vec = SceneContext_GetTransferQueue(*(void **)o);
         srcB = PtrCE(&rd.b);
-        spr = func_08007D54(objC, *(i32 *)(objC + 4));
+        spr = TilePaletteManager_TilePool_ResolveHandle(objC, *(i32 *)(objC + 4));
         F20V((VecCS *)vec, &elem, srcB, spr, ASzCE(&rd.b)); }
     }
 }

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
@@ -21,7 +23,7 @@ typedef struct {
     u8 f60E;
 } Obj;
 
-void func_08008B74(void *object, i32 arg);
+void SoundManager_PlaySongById(void *object, i32 arg);
 
 void func_080C033C(Obj *o) {
     u8 v = o->f5FA;
@@ -41,10 +43,10 @@ void func_080C033C(Obj *o) {
         o->f609 = 0;
         if (o->f60A == 0) {
             o->f5FF = o->f5FF + 1;
-            func_08008B74(o->w580, 0xC7);
+            SoundManager_PlaySongById(o->w580, 0xC7);
         } else {
             o->f5FE = o->f5FE + 1;
-            func_08008B74(o->w580, 0xBC);
+            SoundManager_PlaySongById(o->w580, 0xBC);
         }
         o->w5AC = 0;
         o->f60E = 1;

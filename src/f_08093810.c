@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetNewKeys func_080088D4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,11 +8,11 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 /* identical to func_080936C0 (matched), with its names changed by decompdecomp */
-u32 func_080088D4(void);
+u32 SceneContext_InputGetNewKeys(void);
 
 i32 func_08093810(void)
 {
-    if ((u16)func_080088D4() & 2)
+    if ((u16)SceneContext_InputGetNewKeys() & 2)
         return 1;
     return 0;
 }

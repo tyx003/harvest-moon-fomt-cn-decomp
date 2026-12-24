@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -9,7 +11,7 @@ extern u8 D_08106CB0[],D_08106CBC[],D_08106CC8[],D_08106CD4[],D_08106CE0[],D_081
 extern u8 D_08106D10[],D_08106D1C[],D_08106D28[],D_08106D34[],D_08106D40[];
 typedef struct { i32 a,b,c,d; } Elem;
 typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
-extern void *func_08008F14(void *,i32,i32,i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
@@ -66,7 +68,7 @@ static inline void PushBack(Vec *v, const Elem *x) {
     }
 }
 static inline void Upload(Vec *out,const void *source,u32 destination,u32 length) {
-    Elem e; func_08008F14(&e,(i32)source,destination,length);PushBack(out,&e);
+    Elem e; DmaTransfer_BuildCopyDescriptor(&e,(i32)source,destination,length);PushBack(out,&e);
 }
 typedef struct { u8 frame,active,pad[2]; } Anim;
 static inline void animA(u8 *p,Anim *a,const u8 *d,Vec *v) {

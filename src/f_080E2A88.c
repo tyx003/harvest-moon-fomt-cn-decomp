@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_Destroy func_080086C4
 #include "prelude.h"
 #undef EC
 extern u8 D_080E4E68[];
@@ -12,7 +14,7 @@ void func_0807532C(void *a, i32 b);
 void func_0803C564(void *a, i32 b);
 void func_08050A98(void *a, i32 b);
 void func_080D30CC(void *a, i32 b, i32 c);
-void func_080086C4(void *a, i32 b);
+void SceneContext_Destroy(void *a, i32 b);
 
 void func_080E2A88(u8 *arg0, i32 arg1) {
     u8 *p = arg0 + 0x1DC;
@@ -53,5 +55,5 @@ void func_080E2A88(u8 *arg0, i32 arg1) {
             func_080D30CC(obj, 3, *(i32 *)(*(u8 **)obj + 8));
         }
     }
-    func_080086C4(arg0, arg1);
+    SceneContext_Destroy(arg0, arg1);
 }

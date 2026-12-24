@@ -1,3 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetDisplayRegs func_08008920
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -9,8 +14,8 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 #define PackTileSize(p,x,y) ({u16*pp=(p);pp[0]=x;pp[1]=y;*(u32*)pp;})
-i32 func_08007D54(void*,i32); i16 *func_08008920(void*);
-void func_08008E6C(void*,void*,i32); void func_08008EC0(i32,void*,i32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void*,i32); i16 *SceneContext_GetDisplayRegs(void*);
+void DmaTransfer_CopyMemoryDma3(void*,void*,i32); void DmaTransfer_FillMemoryDma3(i32,void*,i32);
 void func_0804E780(u32,void*,i32,i32,void*,i32,i32);
 void func_0804E3D4(u32,void*,i32,i32,i32,i32,i32);
 i32 func_08079E54(void*,i32); void func_0807A2B0(void*,u8*,void*);
@@ -63,17 +68,17 @@ i=0;if(i<lineCount) {itop:
 {u8 *s2;do{s2=LINE_TEXT[i+1];}while(0);if(((s2[0]<<8)|s2[1])==0x819A){do{do{do{win.val=i;}while(0);}while(0);}while(0);VecAppend((VecA*)(scene+0xA60),&win.val);}
 }i++;
 if(i<lineCount) goto itop;}
-func_08008EC0(0,(void*)(MEM_VRAM + 0xC00),0xE00);
+DmaTransfer_FillMemoryDma3(0,(void*)(MEM_VRAM + 0xC00),0xE00);
 {i32 one,zz;one=1;zz=0;offC=184;row=0;do {
 {u16 vx=28,vy=2;func_0804E5C8(PackTileSizeSplit((u16*)((u8*)&win+offC),&win.sizes[0],vx,vy),scene+20,0);}
 {u8*ln;u16*q2;if(row<lineCount && LINE_TEXT[row+1]) {
 {func_0807A2B0(scene,LINE_TEXT[row+1],(ln=win.text.part.line,q2=&win.sizes[2],ln));
 func_0804E780(PackTileSize(q2,28,2),scene+20,0,0,ln,zz,one);}}
 }
-func_08008E6C(scene+20,(void*)((MEM_VRAM + 0x1A00)+row*0x700),0x700);
+DmaTransfer_CopyMemoryDma3(scene+20,(void*)((MEM_VRAM + 0x1A00)+row*0x700),0x700);
 row++;}while(row<=8);
 }
-{u8 *tb=scene+0x820; func_08008EC0(0,(void*)((func_08007D54(tb,*(i32*)(tb+4))<<5)+(MEM_VRAM + 0x10000)),0x700);}
+{u8 *tb=scene+0x820; DmaTransfer_FillMemoryDma3(0,(void*)((TilePaletteManager_TilePool_ResolveHandle(tb,*(i32*)(tb+4))<<5)+(MEM_VRAM + 0x10000)),0x700);}
 if(LINE_TEXT[0]) {
 func_0807A2B0(scene,LINE_TEXT[0],win.text.title);
 glyph=0;offA=40;offB=40;
@@ -84,9 +89,9 @@ gb[1]=win.text.title[glyph*2+1];
 {u8*b1,*b2;i32 zg;func_0804E5C8(SZK(&win.sizes[4],b1,offA),b1,0);
 ch=((u32)gb[0]<<8)|gb[1];
 func_0804E3D4(SZKZ(&win.sizes[6],b2,offB,zg),b2,0,0,ch,zg,1);}
-{u8 *tb=scene+0x820; func_08008E6C(win.tile,(void*)(((func_08007D54(tb,*(i32*)(tb+4))+glyph*4)<<5)+(MEM_VRAM + 0x10000)),128);}
+{u8 *tb=scene+0x820; DmaTransfer_CopyMemoryDma3(win.tile,(void*)(((TilePaletteManager_TilePool_ResolveHandle(tb,*(i32*)(tb+4))+glyph*4)<<5)+(MEM_VRAM + 0x10000)),128);}
 } gdone:;
 }
-out=func_08008920(scene);*(u16*)win.text.title=0x1E40;*out=0x1E40;
+out=SceneContext_GetDisplayRegs(scene);*(u16*)win.text.title=0x1E40;*out=0x1E40;
  j=100; j=101; j=102; j=103; j=104;
     }

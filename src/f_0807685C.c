@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -11,8 +17,8 @@ typedef struct { DmaTransfer *begin; DmaTransfer *end; i32 pad; DmaTransfer *cap
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
-extern i32 func_08007D54(void *, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
+extern i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
 
 static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
 static inline void *Allocate(u32 bytes) {
@@ -67,8 +73,8 @@ static inline void PushBack(TransferQueue *v, const DmaTransfer *x) {
 
 
 
-extern void *func_08008918(void*);
-extern i32 func_08008948(void*),func_08008920(void*);
+extern void *SceneContext_GetTransferQueue(void*);
+extern i32 SceneContext_GetTaskQueue(void*),SceneContext_GetDisplayRegs(void*);
 extern void *func_080005D4(i32);
 extern void *func_0807575C(void*,i32,i32,i32,i32);
 extern void func_0804E5C8(u32,void*,i32);
@@ -78,16 +84,16 @@ extern u8 D_080E6FB8[];
 typedef struct {u16 x,y;} WindowSize;
 typedef struct {i32 a,b;} WordPair;
 static inline WindowSize *mkSize(WindowSize *p,u16 x,u16 y){p->x=x;p->y=y;return p;}
-static inline void QueueVramUpload(DmaTransfer *e,void *src,i32 size){func_08008F14(e,(i32)src,(MEM_VRAM + 0x8020),size);}
-static inline void Transfer(DmaTransfer *e,void *src,i32 dest){func_08008F14(e,(i32)src,dest,0x580);}
+static inline void QueueVramUpload(DmaTransfer *e,void *src,i32 size){DmaTransfer_BuildCopyDescriptor(e,(i32)src,(MEM_VRAM + 0x8020),size);}
+static inline void Transfer(DmaTransfer *e,void *src,i32 dest){DmaTransfer_BuildCopyDescriptor(e,(i32)src,dest,0x580);}
 /* Construct a 22x2-tile text window: set up its tile pool and state, render the
  * string centred in the scratch buffer, then queue its upload to VRAM. */
 void *func_0807685C(u8 *p,void *owner,i32 windowId,i32 tilePoolArg,void *text){
 u8 unusedPad[8];DmaTransfer transfer;WindowSize clearSize,textSizeEven,textSizeOdd;
 i32 textLength,widthTiles,heightTiles;u32 zero;u16 *stateFlag;void *tilePoolMem;i32 sceneResource;u8 *tileBuffer;TransferQueue *queue;WordPair *wordPair;
 *(void**)(p+0x5b4)=D_080E6FB8;*(void**)p=owner;
-tilePoolMem=func_080005D4(76);sceneResource=func_08008948(owner);
-*(void**)(p+4)=func_0807575C(tilePoolMem,tilePoolArg,sceneResource,func_08008920(owner),(MEM_VRAM + 0xF000));
+tilePoolMem=func_080005D4(76);sceneResource=SceneContext_GetTaskQueue(owner);
+*(void**)(p+4)=func_0807575C(tilePoolMem,tilePoolArg,sceneResource,SceneContext_GetDisplayRegs(owner),(MEM_VRAM + 0xF000));
 *(i32*)(p+0x58c)=windowId;stateFlag=(u16*)(p+0x590);zero=0;*stateFlag=zero;
 wordPair=(WordPair*)(p+0x594);wordPair->a=zero;wordPair->b=zero;
 wordPair=(WordPair*)(p+0x59c);wordPair->b=zero;
@@ -97,7 +103,7 @@ wordPair=(WordPair*)(p+0x5ac);wordPair->b=zero;
 func_0804E5C8(*(u32*)&clearSize,p+12,0);tileBuffer=p+12;
 textLength=func_080D3330(text);
 {i32 x;x=(widthTiles-textLength)*4;func_0804E718(*(u32*)mkSize(&textSizeEven,widthTiles,heightTiles),tileBuffer,x,0,text);}
-{void *result=func_08008918(owner);u8 *src=p+12;i32 size=0x580;queue=result;QueueVramUpload(&transfer,src,size);}
+{void *result=SceneContext_GetTransferQueue(owner);u8 *src=p+12;i32 size=0x580;queue=result;QueueVramUpload(&transfer,src,size);}
 {DmaTransfer *cp=&transfer; PushBack(queue,cp);} {void *t=unusedPad;}
 return p;
 }

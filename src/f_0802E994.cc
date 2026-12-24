@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
@@ -12,8 +15,8 @@ extern "C" i32 func_0800F1E4(void *);
 extern "C" i32 func_0800F340(void *);
 extern "C" void func_0800F370(void *);
 extern "C" i32 func_0802AC38(void *);
-extern "C" i32 func_08008CD8(void *);
-extern "C" void func_08008B74(void *,i32);
+extern "C" i32 SoundManager_Unresolved_08008CD8(void *);
+extern "C" void SoundManager_PlaySongById(void *,i32);
 static inline void *func_080D30C8(void *p,void *cb) {return ((void *(*)(void *))cb)(p);}
 static inline void *func_080D30CC(void *p,void *a,void *cb) {return ((void *(*)(void *,void *))cb)(p,a);}
 struct __attribute__((packed,aligned(2))) S9Position { u16 map:10;i16 x:16;i16 y:16; };
@@ -38,10 +41,10 @@ static inline void *getSound(void *p) {
  void **a,**e; void *q;
  q=func_080D30C8(W(p,0),W(W(W(p,0),0),0x14c));
  a=(void **)W(q,0); e=(void **)W(q,4);
- while(a!=e) { if(!(u8)func_08008CD8(*a)) return *a; a++; }
+ while(a!=e) { if(!(u8)SoundManager_Unresolved_08008CD8(*a)) return *a; a++; }
  return e[-1];
 }
-static inline void *findSound(void **a,void **e){ while(a!=e) { if(!(u8)func_08008CD8(*a)) return *a; a++; } return e[-1]; }
+static inline void *findSound(void **a,void **e){ while(a!=e) { if(!(u8)SoundManager_Unresolved_08008CD8(*a)) return *a; a++; } return e[-1]; }
 extern "C" void func_0802E994(u8 *p,void *input) {
  u8 table[4]; u32 pressed,held;
  void *item; u16 *timer;u8 *state; void **scan, **scanEnd; void *sound; u8 *motion, *duration, *tail; u8 old,dir,x,y,n; u32 pending; u8 one; u8 hb; u32 zero; i32 k,flag; u32 i; void *q; void *root; void *cb;
@@ -57,8 +60,8 @@ extern "C" void func_0802E994(u8 *p,void *input) {
  {void *qs=func_080D30C8(W(p,0),W(W(W(p,0),0),0x14c));
  scan=(void **)W(qs,0); scanEnd=(void **)W(qs,4);}
  input=p+0x3c; timer=(u16 *)(p+0xa6); motion=p+0x88; duration=p+0x3d;
- while(scan!=scanEnd){ if(!(u8)func_08008CD8(*scan)){ sound=*scan; goto found;} scan++; } sound=scanEnd[-1]; found:
- func_08008B74(sound,0xb6); func_0800F370((u8 *)W(p,0x38)+0x54);
+ while(scan!=scanEnd){ if(!(u8)SoundManager_Unresolved_08008CD8(*scan)){ sound=*scan; goto found;} scan++; } sound=scanEnd[-1]; found:
+ SoundManager_PlaySongById(sound,0xb6); func_0800F370((u8 *)W(p,0x38)+0x54);
  S9LaunchP((i32*)motion,-0x80000,0,0x110000);
  *(u8 *)input=0x2f; *timer=0; *duration=0x78; return;
  case 0xb:case 0x62:case 0x6b:case 0xf7:case 0x155:case 0x180:case 0x18c:case 0x191:case 0x1a6:
@@ -105,9 +108,9 @@ extern "C" void func_0802E994(u8 *p,void *input) {
  B(p,0xc4)=0; root=W(p,0); cb=(u8 *)W(root,0)+0x120; S9Position pos=func_0801FC28(p);
  if((u8)(u32)func_080D30CC(root,&pos,W(cb,0))) {
  if(I(p,0x10)) func_0802B200(W(p,0x10));
- if(func_0800E304((u8 *)W(p,0x34)+0x10)!=3) func_08008B74(getSound(p),0xd0);
- else func_08008B74(getSound(p),0xd1);
- } else func_08008B74(getSound(p),0xd0);
+ if(func_0800E304((u8 *)W(p,0x34)+0x10)!=3) SoundManager_PlaySongById(getSound(p),0xd0);
+ else SoundManager_PlaySongById(getSound(p),0xd1);
+ } else SoundManager_PlaySongById(getSound(p),0xd0);
  }
  flag=0; if(H(p,0x24)==0) flag=1;
  if(flag) { if(B(p,0x3e)==1) {func_0802AB14(p);return;} else if(B(p,0x3e)==2) {func_0802AB14(p);func_0802AB14(p);} }

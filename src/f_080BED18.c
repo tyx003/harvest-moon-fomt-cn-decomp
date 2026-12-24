@@ -1,16 +1,20 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_GetDisplayRegs func_08008920
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
-i32 func_080087D0(void *);
-i16 *func_08008920();
-i32 func_08008B74(void *,i32);
+i32 SceneContext_UpdateFrame(void *);
+i16 *SceneContext_GetDisplayRegs();
+i32 SoundManager_PlaySongById(void *,i32);
 i32 func_080BD974(void *);
 void func_080BED18(u8 *p) {
  volatile i16 temp; i16 *q; i32 count=0;
- q=func_08008920(); temp=0x1640; *q=0x1640;
- func_080BD974(p); func_08008B74(p+0x580,0xBB);
+ q=SceneContext_GetDisplayRegs(); temp=0x1640; *q=0x1640;
+ func_080BD974(p); SoundManager_PlaySongById(p+0x580,0xBB);
  if(*(i32 *)(p+0x5A0)==2) {
- do { func_080087D0(p); func_080BD974(p); count++;
+ do { SceneContext_UpdateFrame(p); func_080BD974(p); count++;
  if(count>120) *(i32 *)(p+0x5A0)=3;
  } while(*(i32 *)(p+0x5A0)==2);
  }

@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 #undef EC
 
@@ -29,10 +33,10 @@ typedef struct
   EntryList list;
 } SpriteDesc;
 void func_0805E5A4(void *, i32);
-i32 func_08007D54(void *, i32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
 void func_080D314C(void *, const void *, u32);
-i32 func_080074C8(i32, u32);
-i32 func_08008928(i32 *);
+i32 TilePaletteManager_PalettePool_HandleToIndex(i32, u32);
+i32 SceneContext_GetResourceQueue(i32 *);
 void func_0805E6E0(i32, void *, u16, void *);
 typedef struct 
 {
@@ -109,7 +113,7 @@ void func_080A3050(u8 *actor, i32 x, i32 y, i32 digit, i32 source)
   s.h.x = x;
   s.h.y = y;
   slots = actor + 0x174;
-  tileOffset = func_08007D54(slots, *((i32 *) (slots + 4)));
+  tileOffset = TilePaletteManager_TilePool_ResolveHandle(slots, *((i32 *) (slots + 4)));
   s.h.f6 = ((struct 
   {
     u8 pad[0x140];
@@ -120,21 +124,21 @@ void func_080A3050(u8 *actor, i32 x, i32 y, i32 digit, i32 source)
     case 0:
     {
       u8 *w = actor + 0x17C;
-      s.h.f4 = func_080074C8((i32) w, *((i32 *) (w + 4)));
+      s.h.f4 = TilePaletteManager_PalettePool_HandleToIndex((i32) w, *((i32 *) (w + 4)));
     }
       break;
 
     case 1:
     {
       u8 *w = actor + 0x184;
-      s.h.f4 = func_080074C8((i32) w, *((i32 *) (w + 4)));
+      s.h.f4 = TilePaletteManager_PalettePool_HandleToIndex((i32) w, *((i32 *) (w + 4)));
     }
       break;
 
     case 2:
     {
       u8 *w = actor + 0x18C;
-      s.h.f4 = func_080074C8((i32) w, *((i32 *) (w + 4)));
+      s.h.f4 = TilePaletteManager_PalettePool_HandleToIndex((i32) w, *((i32 *) (w + 4)));
     }
       break;
 
@@ -142,7 +146,7 @@ void func_080A3050(u8 *actor, i32 x, i32 y, i32 digit, i32 source)
 
   s.h.f8 = 1;
   s.h.f18 = 1;
-  renderer = func_08008928((i32 *) actor);
+  renderer = SceneContext_GetResourceQueue((i32 *) actor);
   ptr = rd(&s.list.e[0].ptr);
   count = 0;
   if (ptr != 0)

@@ -1,3 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define TilePaletteManager_Unresolved_08007DC0 func_08007DC0
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -12,13 +20,13 @@ typedef struct {N757 *node;} I757;
 typedef struct {u32 key,value;} P757;
 typedef struct {u16 a:14,mode:2;u16 b:14,shape:2;u16 tileIndex:10,unused:2,palette:4;u16 d;} E757;
 typedef struct {E757 *entries;u16 count,pad;u32 tiles,unused,palette;} A757;
-void *func_08007B5C(void*,u32);
-void func_08007C30(void*,u32);
-u32 func_08007D54(void*,void*);
-u32 func_08007DC0(void*,u32);
-void *func_08007374(void*);
-u32 func_080074C8(void*,void*);
-void func_08008E6C(u32,u32,u32);
+void *TilePaletteManager_TilePool_AllocHandle(void*,u32);
+void TilePaletteManager_TilePool_ReleaseHandle(void*,u32);
+u32 TilePaletteManager_TilePool_ResolveHandle(void*,void*);
+u32 TilePaletteManager_Unresolved_08007DC0(void*,u32);
+void *TilePaletteManager_PalettePool_AllocHandle(void*);
+u32 TilePaletteManager_PalettePool_HandleToIndex(void*,void*);
+void DmaTransfer_CopyMemoryDma3(u32,u32,u32);
 void func_080CFAE4(void*);
 void func_080E1BE4(void*,void*,void*,void*);
 void func_080E2110(void*,void*,void*,void*);
@@ -54,17 +62,17 @@ size=(shapeBits>>((entry->shape)*4))&15;
 tile=tileSource+(entry->tileIndex*32);
 lower757(&it,t,&tile);
 if(missing757(&it,&end,t,&tile)){
-node=func_08007B5C(obj,size);if(node){tmp=it;pair.key=tile;pair.value=(u32)node;hint=it;func_080E1BE4(&loc.result,t,&hint,&pair);func_08008E6C(tile,(MEM_VRAM + 0x10000)+32*func_08007D54(obj,node),32<<size);}
-}else if(func_08007DC0(obj,it.node->value)<size){
-void *replacement;func_08007C30(obj,it.node->value);replacement=func_08007B5C(obj,size);
-if(replacement)func_08008E6C(tile,(MEM_VRAM + 0x10000)+32*func_08007D54(obj,replacement),32<<size);
+node=TilePaletteManager_TilePool_AllocHandle(obj,size);if(node){tmp=it;pair.key=tile;pair.value=(u32)node;hint=it;func_080E1BE4(&loc.result,t,&hint,&pair);DmaTransfer_CopyMemoryDma3(tile,(MEM_VRAM + 0x10000)+32*TilePaletteManager_TilePool_ResolveHandle(obj,node),32<<size);}
+}else if(TilePaletteManager_Unresolved_08007DC0(obj,it.node->value)<size){
+void *replacement;TilePaletteManager_TilePool_ReleaseHandle(obj,it.node->value);replacement=TilePaletteManager_TilePool_AllocHandle(obj,size);
+if(replacement)DmaTransfer_CopyMemoryDma3(tile,(MEM_VRAM + 0x10000)+32*TilePaletteManager_TilePool_ResolveHandle(obj,replacement),32<<size);
 else erase757(t,&it,&tmp,&loc.result);
 }
 pal=paletteSource+(entry->palette*32);
 lower757(&it,pt,&pal);
 if(missing757(&it,&end,pt,&pal)){
-u8 *palettePool;palettePool=obj+20;node=func_08007374(palettePool);
-if(node){tmp=it;pair.key=pal;pair.value=(u32)node;hint=it;func_080E2110(&loc.result,pt,&hint,&pair);func_08008E6C(pal,(MEM_PALETTE + 0x200)+32*func_080074C8(palettePool,node),32);}
+u8 *palettePool;palettePool=obj+20;node=TilePaletteManager_PalettePool_AllocHandle(palettePool);
+if(node){tmp=it;pair.key=pal;pair.value=(u32)node;hint=it;func_080E2110(&loc.result,pt,&hint,&pair);DmaTransfer_CopyMemoryDma3(pal,(MEM_PALETTE + 0x200)+32*TilePaletteManager_PalettePool_HandleToIndex(palettePool,node),32);}
 }do{entry++;}while(0);
 }
 }

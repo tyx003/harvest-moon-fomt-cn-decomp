@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -11,9 +15,9 @@ typedef struct { Transfer *start,*end,*unused,*limit; } Transfers;
 typedef struct { i16 x,pad; i32 image,tiles,palette; } Entry;
 typedef struct { Entry *start,*end,*unused,*limit; } Entries;
 typedef struct { i32 root,child; u8 pad[0x588]; i16 scroll,pad2; Entries sprites,transfers; } Scene;
-Transfers *func_08008918(i32);
-u8 *func_08008928(i32);
-void func_08008F14(Transfer*,i32,i32,i32);
+Transfers *SceneContext_GetTransferQueue(i32);
+u8 *SceneContext_GetResourceQueue(i32);
+void DmaTransfer_BuildCopyDescriptor(Transfer*,i32,i32,i32);
 void func_0804E8BC(void*,i32,i32,i32,i32,i32,i32,i32);
 void func_080758E4(i32,i16);
 void *func_080CFA7C(i32);
@@ -79,9 +83,9 @@ i32 func_08076AE0(Scene *s) {
   sprites=&s->sprites;
   {Entry *st=sprites->start; if(*(i16*)((u32)st+(i<<4))>s->scroll+160)continue;}
   n=tile*4+32;pal=tile+2;
-  {Transfers *q=func_08008918(s->root); Entry *e=sprites->start+i; v=q; func_08008F14(&t,e->tiles,(n<<5)+(MEM_VRAM + 0x10000),128); append(v,&t);}
-  {Transfers *q=func_08008918(s->root); Entry *e=sprites->start+i; v=q; func_08008F14(&t,e->palette,(pal<<5)+(MEM_PALETTE + 0x200),32); append(v,&t);}
-  out=func_08008928(s->root);
+  {Transfers *q=SceneContext_GetTransferQueue(s->root); Entry *e=sprites->start+i; v=q; DmaTransfer_BuildCopyDescriptor(&t,e->tiles,(n<<5)+(MEM_VRAM + 0x10000),128); append(v,&t);}
+  {Transfers *q=SceneContext_GetTransferQueue(s->root); Entry *e=sprites->start+i; v=q; DmaTransfer_BuildCopyDescriptor(&t,e->palette,(pal<<5)+(MEM_PALETTE + 0x200),32); append(v,&t);}
+  out=SceneContext_GetResourceQueue(s->root);
   {Entry *st=sprites->start; i32 dx=*(i16*)((u32)st+(i<<4))-s->scroll; func_0804E8BC(&sprite,sprites->start[i].image,dx,n,pal,1,1,0);}
   AppendSprite(out, &sprite);
   tile++;
@@ -90,7 +94,7 @@ i32 func_08076AE0(Scene *s) {
   for(;i<EntriesSize(&s->transfers);i++) {
    Entries *transfers=&s->transfers;
    {Entry *st=transfers->start; if(*(i16*)((u32)st+(i<<4))>s->scroll+160)continue;}
-   {Transfers *q=func_08008918(s->root); Entry *e=transfers->start+i; v=q; func_08008F14(&t,e->image,e->tiles,e->palette); append(v,&t);}
+   {Transfers *q=SceneContext_GetTransferQueue(s->root); Entry *e=transfers->start+i; v=q; DmaTransfer_BuildCopyDescriptor(&t,e->image,e->tiles,e->palette); append(v,&t);}
   }
  }}
  func_080758E4(s->child,s->scroll);

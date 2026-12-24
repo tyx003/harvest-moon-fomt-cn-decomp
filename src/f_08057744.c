@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -9,13 +12,13 @@ typedef struct { u32 w0, w4; } Spr57;
 typedef struct { i16 x, y; u16 pad4; u16 tile; u16 priority; u32 effect; u8 flip; u8 pad11[3]; i32 mode; u8 mosaic; } Xform57;
 typedef struct { u8 count; u8 pad[3]; u32 oam[128][2]; } OamList57;
 typedef struct { i32 a, b; } PalEnt57;
-i32 func_080074C8(i32, u32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(i32, u32);
 static inline u32 ShpOf(u32 a) { return (a << 16) >> 30; }
-static inline u16 PalAt(PalEnt57 *p) { return func_080074C8((i32)p, (u32)p->b); }
+static inline u16 PalAt(PalEnt57 *p) { return TilePaletteManager_PalettePool_HandleToIndex((i32)p, (u32)p->b); }
 static inline i32 GetEff(Xform57 *t) { return t->effect; }
 static inline i32 GetMode(Xform57 *t) { return t->mode; }
 static inline u8 GetMos(Xform57 *t) { return t->mosaic; }
-i32 func_08008928(i32 *);
+i32 SceneContext_GetResourceQueue(i32 *);
 
 /* Transform visible sprites and append them to the OAM list. */
 void func_08057744(i32 renderer, Spr57 *sprites, i32 count, Xform57 *transform, u8 *palettes)
@@ -128,7 +131,7 @@ void func_08057744(i32 renderer, Spr57 *sprites, i32 count, Xform57 *transform, 
                     entry.w0 = (entry.w0 & mz) | mo;
                 }
             }
-            oamList = (OamList57 *)func_08008928((i32 *)renderer);
+            oamList = (OamList57 *)SceneContext_GetResourceQueue((i32 *)renderer);
             index = oamList->count;
             if (index <= 127) {
                 oam = oamList->oam[index];

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_ExecuteDescriptors func_08008FEC
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -8,7 +10,7 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-i32 func_08008FEC(i32,i32);
+i32 DmaTransfer_ExecuteDescriptors(i32,i32);
 i32 func_0800986C(i32);
 i32 func_08000528(i32); i32 func_0800050C(i32); i32 func_080D07C4(i32,void*); void func_080D7098(void);
 i32 func_080D6FE4(void *p);

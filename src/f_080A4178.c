@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -15,9 +19,9 @@ typedef struct
   u8 data[16];
   void *vt;
 } A47;
-i32 func_0800787C(void *);
-i32 func_08007B5C(void *, i32);
-i32 func_08007D54(void *, i32);
+i32 TilePaletteManager_TilePool_Construct(void *);
+i32 TilePaletteManager_TilePool_AllocHandle(void *, i32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
 u8 func_080D30CC(void *, i32, void *);
 i32 func_080D323C(void *, u8, i32);
 extern u8 D_080E7708[];
@@ -35,11 +39,11 @@ void *func_080A4178(u8 *p, void **arg1, i32 arg2, i32 arg3)
   *((void **) (p + 36)) = (void *)0x080E7708;
   dst = (void **) p;
   *(dst++) = arg1;
-  func_0800787C(dst);
-  t = (new_var = (void *) func_08007B5C(dst, arg2));
+  TilePaletteManager_TilePool_Construct(dst);
+  t = (new_var = (void *) TilePaletteManager_TilePool_AllocHandle(dst, arg2));
   u = t;
   dst[1] = u;
-  val = (((A47 *) p)->val = func_08007D54(dst, (i32) t));
+  val = (((A47 *) p)->val = TilePaletteManager_TilePool_ResolveHandle(dst, (i32) t));
   z = 0;
   zero = 0;
   one = 1;

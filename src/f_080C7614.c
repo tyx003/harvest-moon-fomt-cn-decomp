@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetHeldKeys func_080088CC
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
@@ -16,14 +19,14 @@
  * miss (state 9, song 199, misses++); otherwise the step is marked watered and
  * revealed (state 8, songs 188/190) -- if it is the next step of the pattern
  * and no mistake was made yet the streak grows, else the mistake flag is set. */
-i32 func_080088CC(void*);
-void func_08008B74(void*, i32);
+i32 SceneContext_InputGetHeldKeys(void*);
+void SoundManager_PlaySongById(void*, i32);
 #define W(p, o) (*(i32 *)((p) + (o)))
 void func_080C7614(u8 *game)
 {
     i32 state, cell, i;
 
-    if (!(func_080088CC(game) & 1)) /* A button */
+    if (!(SceneContext_InputGetHeldKeys(game) & 1)) /* A button */
         return;
     state = W(game, 0x8bc);
     if (state > 3) /* only while the cursor rests (0..3) */
@@ -40,7 +43,7 @@ void func_080C7614(u8 *game)
             W(game, 0x8bc) = 9;
             game[0x8c4] = 1;
             game[0x969] = 1;
-            func_08008B74(game + 0x820, 199);
+            SoundManager_PlaySongById(game + 0x820, 199);
             break;
         }
         if (game[0x8ca + 4 * i] == cell) { /* step points at the cursor's cell */
@@ -49,7 +52,7 @@ void func_080C7614(u8 *game)
                 game[0x8c4] = 1;
                 game[0x978]++;
                 game[0x969] = 1;
-                func_08008B74(game + 0x820, 199);
+                SoundManager_PlaySongById(game + 0x820, 199);
             } else {
                 game[0x8c9 + 4 * i] = 1;
                 if (i == game[0x96f] - 1 && !game[0x969]) /* next step in order */
@@ -58,8 +61,8 @@ void func_080C7614(u8 *game)
                     game[0x969] = 1;
                 W(game, 0x8bc) = 8;
                 game[0x8c4] = 1;
-                func_08008B74(game + 0x820, 188);
-                func_08008B74(game + 0x818, 190);
+                SoundManager_PlaySongById(game + 0x820, 188);
+                SoundManager_PlaySongById(game + 0x818, 190);
                 game[0x97f]++;
             }
             break;
@@ -71,6 +74,6 @@ void func_080C7614(u8 *game)
         W(game, 0x8bc) = 9;
         game[0x8c4] = 1;
         game[0x969] = 1;
-        func_08008B74(game + 0x820, 199);
+        SoundManager_PlaySongById(game + 0x820, 199);
     }
 }

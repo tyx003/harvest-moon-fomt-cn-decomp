@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -19,7 +23,7 @@ extern void func_080CFAE4(void *);
 extern void *sub_080D3C0C(i32);
 extern void *BuildDmaTransfer(void *, i32, i32, i32);
 static inline UploadRec *MakeUpload(UploadRec *e,i32 src,i32 dst,i32 size){BuildDmaTransfer(e,src,dst,size);return e;}
-extern i32 func_08007D54(void *, i32);
+extern i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
 static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
 static inline void *Allocate(u32 bytes) {
     void *p = func_080CFA7C(bytes);
@@ -68,9 +72,9 @@ static inline void PushBack(Vec *v, const UploadRec *x) {
         FillInsert(v, v->end, 1, x);
     }
 }
-extern void *func_08008918(void*);
+extern void *SceneContext_GetTransferQueue(void*);
 void D_08008C30(void*,i32);
-void func_08008B74(void*,i32);
+void SoundManager_PlaySongById(void*,i32);
 void func_0804E98C(u8,void*,i32);
 void func_080D314C(void*,void*,i32);
 void func_0804E780(u32,void*,i32,i32,void*,i32,i32);
@@ -100,14 +104,14 @@ func_0804E5C8(*(u32*)mkSize(&sizeClear,4,2),self+12,zero);
 if(value>9){pal=1;func_0804E780(*(u32*)mkSize(&sizeHi,4,2),digitTiles,0,0,text,zero,pal);}
 else{pal=3;func_0804E780(*(u32*)mkSize(&sizeLo,4,2),digitTiles,0,0,text,zero,pal);}
 }
-uploads=func_08008918(self);
-alloc=self+0x888;vramSlot=func_08007D54(alloc,*(i32*)(alloc+4));
+uploads=SceneContext_GetTransferQueue(self);
+alloc=self+0x888;vramSlot=TilePaletteManager_TilePool_ResolveHandle(alloc,*(i32*)(alloc+4));
 size=0x100;uploads2=uploads;newReq=MakeUpload(&req,(i32)digitTiles,(MEM_VRAM + 0x10000)+vramSlot*32,size);
 PushBack(uploads2,newReq);
 if(self[0x90B]==0){
 *(i32*)(self+0x838)=4;
 D_08008C30(self+0x80C,0x100);
-func_08008B74(self+0x814,0xBB);
+SoundManager_PlaySongById(self+0x814,0xBB);
 }
 }
 }

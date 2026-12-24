@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -20,8 +22,8 @@ typedef i32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_08008E6C(i32, i32, i32);                /* extern */
+M2C_UNK DmaTransfer_CopyMemoryDma3(i32, i32, i32);                /* extern */
 
 void func_08009784(i32 arg0) {
-    func_08008E6C(arg0 + 4, MEM_OAM, 0x400);
+    DmaTransfer_CopyMemoryDma3(arg0 + 4, MEM_OAM, 0x400);
 }

@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -7,12 +13,12 @@ typedef struct {Rec *begin,*end,*unused,*cap;} Vec;
 typedef struct {void *p;u16 n,pad;} Res;
 typedef struct {Res r0,r1,r2,r3;} Frame;
 typedef struct {u16 x,y,a,b,c;u32 d;u8 e,f;u32 g;u8 h;} Draw;
-i32 func_080074C8(void*,i32); i32 func_08007D54(void*,i32);
-Vec *func_08008918(void*); void *func_08008928(void*);
-void func_08008F14(Rec*,void*,i32,u16);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void*,i32); i32 TilePaletteManager_TilePool_ResolveHandle(void*,i32);
+Vec *SceneContext_GetTransferQueue(void*); void *SceneContext_GetResourceQueue(void*);
+void DmaTransfer_BuildCopyDescriptor(Rec*,void*,i32,u16);
 void func_0805E634(void*); void func_0805E6E0(void*,void*,u16,Draw*);
 void *func_080CFA7C(i32); void func_080CFAE4(void*); void *func_080D3378(i32);
-static inline Rec *MakeUpload(Rec *e,void *s,i32 d,i32 z){func_08008F14(e,s,d,z);return e;}
+static inline Rec *MakeUpload(Rec *e,void *s,i32 d,i32 z){DmaTransfer_BuildCopyDescriptor(e,s,d,z);return e;}
 static inline u32 ResSize(Res *r){return r->p?r->n:0;}
 static inline const u32 *Max(const u32 *a,const u32 *b){if(*a<*b)return b;return a;}
 static inline void *Allocate(u32 bytes){void *p=func_080CFA7C(bytes);if(p==0)p=func_080D3378(bytes);return p;}
@@ -39,8 +45,8 @@ if(W(P(o,0),0x88)==3)func_0805E634(o+0x58);
 {void*a0=o+0x58;
 frame=GetFrame(o,a0);}{
 d=*(Draw*)(o+0x6c);d.x=*x;d.y=*y;d.c=(one[0]=1,flag);
-a=o+0x1c;d.a=func_080074C8(a,W(a,4));b=o+0x14;d.b=func_08007D54(b,W(b,4));d.h=one[0];
-root=func_08008928(P(o,0));{void*q=frame.r0.p;Res*fr=&frame.r0;u32 m=0;a2=a;if(q)m=fr->n;func_0805E6E0(root,q,m,&d);}}
-{Vec*v=func_08008918(P(o,0));void*p1=(&frame.r1)->p;u32 val;do{val=func_08007D54(b,W(b,4));}while(0);PushC(&r,v,p1,val,ResSize(&frame.r1),(MEM_VRAM + 0x10000));}
-{Vec*v=func_08008918(P(o,0));void*p2=(&frame.r2)->p;u32 val=func_080074C8(a2,W(a2,4));PushC(&r,v,p2,val,ResSize(&frame.r2),(MEM_PALETTE + 0x200));}
+a=o+0x1c;d.a=TilePaletteManager_PalettePool_HandleToIndex(a,W(a,4));b=o+0x14;d.b=TilePaletteManager_TilePool_ResolveHandle(b,W(b,4));d.h=one[0];
+root=SceneContext_GetResourceQueue(P(o,0));{void*q=frame.r0.p;Res*fr=&frame.r0;u32 m=0;a2=a;if(q)m=fr->n;func_0805E6E0(root,q,m,&d);}}
+{Vec*v=SceneContext_GetTransferQueue(P(o,0));void*p1=(&frame.r1)->p;u32 val;do{val=TilePaletteManager_TilePool_ResolveHandle(b,W(b,4));}while(0);PushC(&r,v,p1,val,ResSize(&frame.r1),(MEM_VRAM + 0x10000));}
+{Vec*v=SceneContext_GetTransferQueue(P(o,0));void*p2=(&frame.r2)->p;u32 val=TilePaletteManager_PalettePool_HandleToIndex(a2,W(a2,4));PushC(&r,v,p2,val,ResSize(&frame.r2),(MEM_PALETTE + 0x200));}
 }

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -13,7 +15,7 @@ P *func_080CAAF8(void *, i32);
 P *func_080CBF1C(void *, i32);
 i32 func_080CD994(void *, i32, i32);
 void func_08050B54(void *, u32, i32, i32);
-void func_08008B74(void *, i32);
+void SoundManager_PlaySongById(void *, i32);
 
 void func_0809040C(u8 *arg0, i32 arg1) {
     P pos;
@@ -34,6 +36,6 @@ void func_0809040C(u8 *arg0, i32 arg1) {
     if (flag == 0) {
         func_08050B54(arg0 + 0x80, D_08118CCC[0], 0, 0);
         *(u32 *)(arg0 + 0x108) = 1;
-        func_08008B74(arg0 + 0xC, 0xC7);
+        SoundManager_PlaySongById(arg0 + 0xC, 0xC7);
     }
 }

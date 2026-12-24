@@ -1,3 +1,15 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PaletteHandleSet_Init func_08007714
+#define TilePaletteManager_PaletteHandleSet_Destroy func_0800771C
+#define TilePaletteManager_TileHandleSet_Init func_08008364
+#define TilePaletteManager_TileHandleSet_Destroy func_0800836C
+#define SceneContext_Unresolved_08008AE8 func_08008AE8
+#define SceneContext_WaitForVBlank func_08008AF8
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
+#define DmaTransfer_BuildFillDescriptor func_08008F68
+#define InputManager_Construct func_080091AC
+#define InputManager_ConstructDefault func_080091F0
+#define InputManager_UpdateRepeatKeys func_08009270
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -27,11 +39,11 @@ extern u8 D_080E4F30[], D_080E52B4[], D_080E52F4[], D_080E5054[], D_080E5284[], 
 extern u8 D_080E5194[], D_080E5294[], D_080E52E4[], D_080E5134[];
 extern u8 D_080EFDF8[], D_080EFE08[], D_080EFE18[], D_080EFE24[], D_080EFE2B[];
 
-void func_080091AC(void *, i32, i32);
+void InputManager_Construct(void *, i32, i32);
 void func_0800974C(void *, i32, i32);
-void *func_08008AE8(void *);
+void *SceneContext_Unresolved_08008AE8(void *);
 void func_080D30CC(void *, void *, void *);
-void func_08008AF8(void *);
+void SceneContext_WaitForVBlank(void *);
 void func_080098B4(void *, i32);
 void *func_080CFA7C(u32);
 void *func_080D3378(u32);
@@ -52,10 +64,10 @@ void func_0803CB10(void *, void *, i32);
 void func_0803D014(void *, i32);
 void func_08009354(void *, i32, i32, i32);
 void func_08009380(void *, i32, i32, i32);
-void func_08008364(void *);
-void func_08007714(void *);
-void func_0800771C(void *, i32);
-void func_0800836C(void *, i32);
+void TilePaletteManager_TileHandleSet_Init(void *);
+void TilePaletteManager_PaletteHandleSet_Init(void *);
+void TilePaletteManager_PaletteHandleSet_Destroy(void *, i32);
+void TilePaletteManager_TileHandleSet_Destroy(void *, i32);
 void *func_08050A4C(void *, i32, i32, i32, i32, void *, void *);
 void func_08050A98(void *, i32);
 void func_08050AF4(void *);
@@ -66,12 +78,12 @@ void func_08050B98(void *, void *, void *, void *, void *, i32, i32, i32);
 void func_0803F52C(void *, u32);
 void func_0803F4EC(void *, u32, u32);
 void func_080D76F4(void *);
-void func_08009270(void *);
+void InputManager_UpdateRepeatKeys(void *);
 i32 func_080D099C(void);
 i16 func_080094AC(void *);
 i32 func_0803BDA0(void *, void *, void *, void *, void *, void *, void *);
 i32 func_08050AC8(void *, void *, void *, void *, void *, void *, void *);
-void func_080091F0(void *, u32);
+void InputManager_ConstructDefault(void *, u32);
 u32 func_0803BC30(void *);
 u8 func_08037E9C(void *);
 u32 func_08050AC0(void *);
@@ -81,8 +93,8 @@ void func_0803C2D8(void *);
 u8 func_08032104(void *);
 u8 func_080385A0(void *);
 u8 func_0803856C(void *);
-u8 func_08008CD8(void *);
-void func_08008F68(void *, u16, i32, i32);
+u8 SoundManager_Unresolved_08008CD8(void *);
+void DmaTransfer_BuildFillDescriptor(void *, u16, i32, i32);
 u32 func_080D0706(u32, u32);
 u32 func_080D0692(u32, u32);
 void func_0803CFB4(void *, i32);
@@ -166,14 +178,14 @@ static inline void MkRefI(Ref *t0, void *o, void *v) { Ref *u = t0; u->owner = o
 /* build a Rec16 in t (func_08008F68) and push it */
 static inline void PushRecR(RVec *v0, u32 *t, u16 h, i32 k) {
     RVec *v = v0; const Rec16 *x;
-    func_08008F68(t, h, k, 2);
+    DmaTransfer_BuildFillDescriptor(t, h, k, 2);
     x = (const Rec16 *)Id(t);
     if (v0->end != v0->cap) { if (v0->end != 0) { *v0->end = *x; } v0->end++; } else { FillInsertR(v, v0->end, 1, x); }
 }
 /* same, the fast-path copy re-reads x (hidden zero = cse cannot replace x by &t) */
 static inline void PushRecR2(RVec *v0, u32 *t, u16 h, i32 k) {
     RVec *v = v0; const Rec16 *x;
-    func_08008F68(t, h, k, 2);
+    DmaTransfer_BuildFillDescriptor(t, h, k, 2);
     x = (const Rec16 *)Id(t);
     if (v0->end != v0->cap) { if (v0->end != 0) { *v0->end = *x; } v0->end++; } else { FillInsertR(v, v0->end, 1, x); }
 }
@@ -193,8 +205,8 @@ static inline void BeginExit(u8 *s) { B(s, 0xE8) = 1; B(s, 0xE9) = 0; FadeFlags(
 static inline void SetOpt(u8 *q, i32 id, Bits b) { q[0] = 1; W(q, 4) = id; *(Bits *)(q + 8) = b; }
 static inline void BitsInit(Bits *p) { p->a = 6; p->b = 0; }
 static inline void KeyClr(KeyBits *k) { k->b1 = 0; k->b6 = 0; k->b7 = 0; k->b5 = 0; k->b4 = 0; }
-static inline void Dtor7728(void *p) { func_0800771C(p, 2); }
-static inline void Dtor8378(void *p) { func_0800836C(p, 2); }
+static inline void Dtor7728(void *p) { TilePaletteManager_PaletteHandleSet_Destroy(p, 2); }
+static inline void Dtor8378(void *p) { TilePaletteManager_TileHandleSet_Destroy(p, 2); }
 static inline void LocInit(Location *l, u32 m, i32 x, i32 y) { l->map = m; l->x = x; l->y = y; }
 static inline void Init4(void **a, void *p0, void *p1, void *p2, void *p3) { a[0] = p0; a[1] = p1; a[2] = p2; a[3] = p3; }
 static inline void ResetV0d(void **dst, void **slot, void *t) { void *p = t; void *old = *slot; if (p != old && old != 0) { VC0(old, 8, FnD)(old, 3); } *dst = p; }
@@ -292,12 +304,12 @@ static inline void SendEvt2(u8 *scene, Pair *p) { func_080DBA48(scene, p->a, p->
 #define DLG_NEW() { \
         void *w = func_080005D4(4); void *d; u32 *ta; \
         d = (void *)tA; d = 0; ta = tA; \
-        func_08008364(ta); \
-        func_08007714(tA1); \
+        TilePaletteManager_TileHandleSet_Init(ta); \
+        TilePaletteManager_PaletteHandleSet_Init(tA1); \
         d = func_08050A4C(w, 0, 31, 0, 1, ta, tA1); \
         ResetD(&DLG, d); \
-        func_0800771C(tA1, 2); \
-        func_0800836C(tA, 2); \
+        TilePaletteManager_PaletteHandleSet_Destroy(tA1, 2); \
+        TilePaletteManager_TileHandleSet_Destroy(tA, 2); \
     }
 
 #define HUD_FILL(slot) { \
@@ -307,7 +319,7 @@ static inline void SendEvt2(u8 *scene, Pair *p) { func_080DBA48(scene, p->a, p->
         { u8 *hm = HUD; HudMoney(hm, W(GAME, 8)); } \
     }
 
-#define UPD_HUD(h) HudUpdate(h, buf, scene + 0x10, Spr(scene), func_08008AE8(scene + 0x68))
+#define UPD_HUD(h) HudUpdate(h, buf, scene + 0x10, Spr(scene), SceneContext_Unresolved_08008AE8(scene + 0x68))
 
 #define tA ((u32 *)Id(tA_.w))
 /* address of the u16 temp at tA, hidden from cse/gcse until combine (ROM rebuilds it for the stores) */
@@ -325,7 +337,7 @@ void **func_080D7930(void **out, u8 *scene)
     u8 tB[36];
     u32 dz;
 
-    func_080091AC(&keys, 30, 4);
+    InputManager_Construct(&keys, 30, 4);
     func_0800974C(buf, 0, 32);
     {
         u16 *flag = (u16 *)(scene + 0x10);
@@ -336,8 +348,8 @@ void **func_080D7930(void **out, u8 *scene)
         t = (T16 *)tA;
         t->a = zero; t->b = zero; t->vt = D_080E4F30; t->ptr = flag;
         b = scene + 0x68;
-        { u8 *v = func_08008AE8(b); func_080D30CC(v, t, *(void **)(*(u8 **)(v + 8) + 16)); }
-        func_08008AF8(b);
+        { u8 *v = SceneContext_Unresolved_08008AE8(b); func_080D30CC(v, t, *(void **)(*(u8 **)(v + 8) + 16)); }
+        SceneContext_WaitForVBlank(b);
         func_080098B4(t, 2);
     }
     {
@@ -445,7 +457,7 @@ void **func_080D7930(void **out, u8 *scene)
     /*PAD*/ dz = 2; dz = 3; dz = 4; dz = 5; dz = 6; dz = 7; dz = 8; dz = 9; dz = 10; dz = 11; dz = 12; dz = 13; dz = 14; dz = 15; dz = 16; dz = 17; dz = 18; dz = 19; dz = 20; dz = 21; dz = 22; dz = 23; dz = 24; dz = 25; dz = 26; dz = 27; dz = 28; dz = 29; dz = 30; dz = 31; dz = 32; dz = 33; dz = 34; dz = 35; dz = 36; dz = 37; dz = 38; dz = 39; dz = 40; dz = 41; dz = 42; dz = 43; dz = 44; dz = 45; dz = 46; dz = 47; dz = 48; dz = 49; dz = 50; dz = 51; dz = 52; dz = 53; dz = 54; dz = 55; dz = 56; dz = 57; dz = 58; dz = 59; dz = 60; dz = 61; dz = 62; dz = 63; dz = 64; dz = 65; dz = 66; dz = 67; dz = 68; dz = 69; dz = 70; dz = 71; dz = 72; dz = 73; dz = 74; dz = 75; dz = 76; dz = 77; dz = 78; dz = 79; dz = 80; dz = 81; dz = 82; dz = 83; dz = 84; dz = 85; dz = 86; dz = 87; dz = 88; dz = 89; dz = 90; dz = 91; dz = 92; dz = 93; dz = 94; dz = 95; dz = 96; dz = 97; dz = 98; dz = 99; dz = 100; dz = 101; dz = 102; dz = 103; dz = 104; dz = 105; dz = 106; dz = 107; dz = 108; dz = 109; dz = 110; dz = 111; dz = 112; dz = 113; dz = 114; dz = 115; dz = 116; dz = 117; dz = 118; dz = 119; dz = 120; dz = 121; dz = 122; dz = 123; dz = 124; dz = 125; dz = 126; dz = 127; dz = 128; dz = 129; dz = 130; dz = 131; dz = 132; dz = 133; dz = 134; dz = 135; dz = 136; dz = 137; dz = 138; dz = 139; dz = 140; dz = 141; dz = 142; dz = 143; dz = 144; dz = 145; dz = 146; dz = 147; dz = 148; dz = 149; dz = 150; dz = 151; dz = 152; dz = 153; dz = 154; dz = 155; dz = 156; dz = 157; dz = 158; dz = 159; dz = 160; dz = 161; dz = 162; dz = 163; dz = 164; dz = 165; dz = 166; dz = 167; dz = 168; dz = 169; dz = 170; dz = 171; dz = 172; dz = 173; dz = 174; dz = 175; dz = 176; dz = 177; dz = 178; dz = 179; dz = 180; dz = 181; dz = 182; dz = 183; dz = 184; dz = 185; dz = 186; dz = 187; dz = 188; dz = 189; dz = 190; dz = 191; dz = 192; dz = 193; dz = 194; dz = 195; dz = 196; dz = 197; dz = 198; dz = 199; dz = 200; dz = 201; dz = 0;
     for (;;) {
         u32 date; u32 busy;
-        func_08009270(&keys);
+        InputManager_UpdateRepeatKeys(&keys);
         date = W(GAME, 16);
         func_080D099C();
         busy = dz;
@@ -462,18 +474,18 @@ void **func_080D7930(void **out, u8 *scene)
             { void *h = HUD; UPD_HUD(h); }
             break;
         case 1: case 8: case 9: case 13:
-            { void *m = MENU; MenuUpdate(m, &keys, buf, scene + 0x10, Spr(scene), func_08008AE8(scene + 0x68), scene + 0xC8); }
+            { void *m = MENU; MenuUpdate(m, &keys, buf, scene + 0x10, Spr(scene), SceneContext_Unresolved_08008AE8(scene + 0x68), scene + 0xC8); }
             break;
         case 6: case 10: case 11: case 12:
-            { void *d = DLG; DlgUpdate(d, &keys, buf, scene + 0x10, Spr(scene), func_08008AE8(scene + 0x68), scene + 0xC8); }
+            { void *d = DLG; DlgUpdate(d, &keys, buf, scene + 0x10, Spr(scene), SceneContext_Unresolved_08008AE8(scene + 0x68), scene + 0xC8); }
             break;
         case 2:
-            { void *d = DLG; if (d != 0) { DlgUpdate(d, &keys, buf, scene + 0x10, Spr(scene), func_08008AE8(scene + 0x68), scene + 0xC8); } }
+            { void *d = DLG; if (d != 0) { DlgUpdate(d, &keys, buf, scene + 0x10, Spr(scene), SceneContext_Unresolved_08008AE8(scene + 0x68), scene + 0xC8); } }
         case 21: case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29:
             if (B(scene, 0xE8) == 0) { void *h = HUD; if (h != 0) { UPD_HUD(h); } }
             break;
         case 14: case 15: case 16: case 20:
-            { void *d = DLG; if (d != 0) { DlgUpdate(d, &keys, buf, scene + 0x10, Spr(scene), func_08008AE8(scene + 0x68), scene + 0xC8); } }
+            { void *d = DLG; if (d != 0) { DlgUpdate(d, &keys, buf, scene + 0x10, Spr(scene), SceneContext_Unresolved_08008AE8(scene + 0x68), scene + 0xC8); } }
             break;
         case 17:
             {
@@ -481,8 +493,8 @@ void **func_080D7930(void **out, u8 *scene)
                 if (d != 0) {
                     u32 kb = *(u16 *)&keys.bits;
                     KeyClr((KeyBits *)&kb);
-                    func_080091F0(tB, kb);
-                    DlgUpdate(d, tB, buf, scene + 0x10, Spr(scene), func_08008AE8(scene + 0x68), scene + 0xC8);
+                    InputManager_ConstructDefault(tB, kb);
+                    DlgUpdate(d, tB, buf, scene + 0x10, Spr(scene), SceneContext_Unresolved_08008AE8(scene + 0x68), scene + 0xC8);
                 }
             }
             break;
@@ -878,7 +890,7 @@ void **func_080D7930(void **out, u8 *scene)
             if (func_0803856C(VC0(MAP, 64, FnG)(MAP, 93))) { STATE = 2; }
             break;
         case 29:
-            if (!func_08008CD8(scene + 0xBC)) { STATE = 2; }
+            if (!SoundManager_Unresolved_08008CD8(scene + 0xBC)) { STATE = 2; }
             break;
         }
 

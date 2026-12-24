@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -34,9 +38,9 @@ typedef struct
 } SpriteDesc;
 void func_0805E634(void *);
 void func_080D314C(void *, const void *, u32);
-u32 func_08007D54(i32, u32);
-i32 func_080074C8(i32, u32);
-i32 func_08008928(i32 *);
+u32 TilePaletteManager_TilePool_ResolveHandle(i32, u32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(i32, u32);
+i32 SceneContext_GetResourceQueue(i32 *);
 void func_0805E6E0(i32, void *, u16, void *);
 inline static u32 rd(u32 *p)
 {
@@ -108,11 +112,11 @@ void func_08099E18(u8 *obj)
   h->x = *((u16 *) (obj + 0x360));
   h->y = *((u16 *) (obj + 0x362));
   t2 = obj + 0x2f0;
-  s.h.f6 = func_08007D54((i32)t2, *((u32 *) (t2 + 4)));
-  { u8 *w = obj + 0x2F8; s.h.f4 = func_080074C8((i32) w, *((i32 *) (w + 4))); }
+  s.h.f6 = TilePaletteManager_TilePool_ResolveHandle((i32)t2, *((u32 *) (t2 + 4)));
+  { u8 *w = obj + 0x2F8; s.h.f4 = TilePaletteManager_PalettePool_HandleToIndex((i32) w, *((i32 *) (w + 4))); }
   s.h.f8 = 1;
   s.h.f18 = 1;
-  renderer = func_08008928((i32 *) obj);
+  renderer = SceneContext_GetResourceQueue((i32 *) obj);
   a = rd(&p->e[0].ptr);
   n = 0;
   if (a)

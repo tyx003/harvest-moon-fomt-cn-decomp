@@ -1,3 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_PaletteHandleSet_Acquire func_08007778
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define TilePaletteManager_Unresolved_08007CE0 func_08007CE0
+#define TilePaletteManager_TileHandleSet_Acquire func_080083D8
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -11,13 +19,13 @@ extern u8 D_080E4FF4[],D_080E5018[],D_080E6CC8[],func_080E6CF0[],D_080E6CB8[],D_
 extern u32 D_080F97D0,D_080F97CC;
 void *func_080005D4(u32);
 void func_08000608(void*);
-void func_08007778(void*,i32);
-void func_080083D8(void*,i32,i32);
-void func_0800787C(void*);
-void func_080079F0(void*,i32);
-void func_08007C30(void*,i32);
-i32 func_08007CE0(void*,i32);
-i32 func_080074C8(void*,u32);
+void TilePaletteManager_PaletteHandleSet_Acquire(void*,i32);
+void TilePaletteManager_TileHandleSet_Acquire(void*,i32,i32);
+void TilePaletteManager_TilePool_Construct(void*);
+void TilePaletteManager_Unresolved_080079F0(void*,i32);
+void TilePaletteManager_TilePool_ReleaseHandle(void*,i32);
+i32 TilePaletteManager_Unresolved_08007CE0(void*,i32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void*,u32);
 void func_080AD77C(void*);
 void func_080AD638(void*);
 void func_0805E410(void*,void*);
@@ -58,8 +66,8 @@ Grid *grid;
 ((Bits*)p)->d=((b&7)<<6)+20;
 ((Bits*)p)->e=c;
 W(p,4)=d;W(p,8)=0;B(p,12)=0;B(p,13)=1;
-func_08007778(p+16,f);
-func_080083D8(p+24,e,2);
+TilePaletteManager_PaletteHandleSet_Acquire(p+16,f);
+TilePaletteManager_TileHandleSet_Acquire(p+24,e,2);
 {u8 *q=p+32; u8 *dd;
 W(q,0)=0;W(q,4)=0;W(q,8)=(u32)D_080E4FF4; dd=p+48; W(q,12)=(u32)dd;
 W(dd,0)=0;W(dd,4)=0;W(dd,8)=(u32)D_080E5018;
@@ -75,22 +83,22 @@ Row *rows,*row; i32 n;
 rows=func_080005D4(112);
 row=rows;n=6;
 do {
-{void **cursor=(void **)row; *cursor++=func_080005D4(260); func_0800787C(cursor); ((Owner *)cursor)->b=0; row->flag=0;}
+{void **cursor=(void **)row; *cursor++=func_080005D4(260); TilePaletteManager_TilePool_Construct(cursor); ((Owner *)cursor)->b=0; row->flag=0;}
 row++;}while(--n!=-1);
 { Row **slot; Row *old; slot=(Row**)((u32*)grid+i); slot+=2; old=*slot;
 if(rows!=old && old!=0){
 Row *end=old+7;
-while(old!=end){Owner *o;--end;o=&end->owner;func_08007C30(o,o->b);func_080079F0(o,2);func_08000608(end->tiles);}
+while(old!=end){Owner *o;--end;o=&end->owner;TilePaletteManager_TilePool_ReleaseHandle(o,o->b);TilePaletteManager_Unresolved_080079F0(o,2);func_08000608(end->tiles);}
 func_08000608(old);
 }
 *slot=rows; }
 {Row **s2; for(j=0,s2=(Row**)((u32*)grid+i),s2+=2;j<=6;j++){
 Row *row2; struct {u32 a,b; struct{u8 q[3];} e_[0];} tmp; Owner *o; u32 fl;
 {Row *bs=*s2; row2=bs+j;}
-func_080083D8(&tmp,e,3);
+TilePaletteManager_TileHandleSet_Acquire(&tmp,e,3);
 o=&row2->owner;
-if((Owner*)&tmp!=o){func_08007C30(o,o->b);o->b=func_08007CE0(o,tmp.b);}
-func_08007C30(&tmp,tmp.b);func_080079F0(&tmp,2);
+if((Owner*)&tmp!=o){TilePaletteManager_TilePool_ReleaseHandle(o,o->b);o->b=TilePaletteManager_Unresolved_08007CE0(o,tmp.b);}
+TilePaletteManager_TilePool_ReleaseHandle(&tmp,tmp.b);TilePaletteManager_Unresolved_080079F0(&tmp,2);
 fl=(u32)(-o->b | o->b)>>31;
 if(fl){clear4f(row2);fl=1;}
 row2->flag=fl;
@@ -114,7 +122,7 @@ W(other,0)=z;W(other,4)=z;W(other,8)=(u32)D_080E6D10;W(other,12)=data;W(other,16
 }
 {u32 bank,tile,pal,count; u8 *other;
 bank=((u32)B(p,0)<<25)>>27;tile=((RBits*)p)->d;pal=((u32)B(p,2)<<25)>>28;
-{u8 *h=p+16; count=func_080074C8(h,W(h,4));}
+{u8 *h=p+16; count=TilePaletteManager_PalettePool_HandleToIndex(h,W(h,4));}
 other=p+328;W(other,0)=z;W(other,4)=z;W(other,8)=(u32)D_080E6CA8;
 ((TileBits*)(other+12))->a=bank;
 ((TileBits*)(other+12))->b=tile;
@@ -124,13 +132,13 @@ other=p+328;W(other,0)=z;W(other,4)=z;W(other,8)=(u32)D_080E6CA8;
 W(p,344)=z;
 func_0805E410(p+352,D_084AE370);other=p+400;func_0805E410(other,D_084AF4E4);
 func_0805E568(p+448,other,0,256);
-func_080083D8(p+468,e,7);
+TilePaletteManager_TileHandleSet_Acquire(p+468,e,7);
 ((Fl2*)(p+476))->a=0;((Fl2*)(p+476))->b=0;
-func_080AD638(p+484);func_08007778(p+488,f);
+func_080AD638(p+484);TilePaletteManager_PaletteHandleSet_Acquire(p+488,f);
 ((Fl2*)(p+496))->a=0;((Fl2*)(p+496))->b=0;
 n=3;do{}while(--n!=-1);
 B(p,1280)=0;other=p+1284;func_0805E410(other,D_084AE488);func_0805E568(p+1332,other,0,256);
-func_08007778(p+1352,f);B(p,1360)|=63;
+TilePaletteManager_PaletteHandleSet_Acquire(p+1352,f);B(p,1360)|=63;
  z=100; z=101; z=102; z=103; z=104; z=105; z=106; z=107; z=108; z=109; z=110;
      z=100; z=101; z=102; z=103; z=104; z=105; z=106; z=107; z=108; z=109; z=110; z=111; z=112; z=113; z=114; z=115; z=116; z=117; z=118; z=119; z=120; z=121; z=122; z=123; z=124; z=125; z=126; z=127; z=128; z=129; z=130; z=131; z=132; z=133; z=134; z=135; z=136; z=137; z=138; z=139; z=140; z=141; z=142; z=143; z=144;
     return p;

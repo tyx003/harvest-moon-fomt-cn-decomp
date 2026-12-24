@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -13,8 +16,8 @@ extern "C" {
 #define F253(p,o) (*(u32*)((u8*)(p)+(o)))
 typedef struct {u32 a,b,c;} Map253;
 typedef struct {u16 x1,y1,x2,y2;} Rect253;
-void func_08008B74(i32, i32);
-i32 func_08008CD8(i32);
+void SoundManager_PlaySongById(i32, i32);
+i32 SoundManager_Unresolved_08008CD8(i32);
 u32 func_08024F90(void *,void*,void*,i32,i32);
 u32 func_08024FDC(void *,void*,void*,i32,i32);
 u8 func_08025028(void *,void*,i32,void*);
@@ -185,13 +188,13 @@ block_19:
                 temp_r5 = (*(u32**)((u8*)temp_r0_6+0x4));
                 if ((u32*)var_r4 != temp_r5) {
                     do {
-                        if (!(u8)func_08008CD8(*var_r4)) { var_r0_2 = *var_r4; goto song_ready; }
+                        if (!(u8)SoundManager_Unresolved_08008CD8(*var_r4)) { var_r0_2 = *var_r4; goto song_ready; }
                         ++var_r4;
                     } while ((u32*)var_r4 != temp_r5);
                 }
                 var_r0_2=((i32*)temp_r5)[-1];
 song_ready:
-                func_08008B74(var_r0_2, 0x69);
+                SoundManager_PlaySongById(var_r0_2, 0x69);
                 var_r3 = 0;
                 var_r5 = 0;
                 switch(arg1) {

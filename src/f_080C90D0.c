@@ -1,3 +1,13 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 /* func_080C90D0 (CN 0x080C90D0, 3604 B) - ARCHIVED MATCH
  * US source: src/sub_080C96F4.c (US 0x080C96F4, 4144 B, delta 0x624)
  * CN/JP version has no RB-tree tile/pal cache; single nt counter indexes both
@@ -35,10 +45,10 @@ typedef struct {u32 count;Item items[1];} ItemList;
 static inline u8 Flag8(u8 *f){return f[8];}
 #define LIST ((ItemList*)(p+32))
 static inline Item *At(ItemList *l,u32 i){return &l->items[i];}
-i32 func_080074C8(void*,i32); i32 func_08007D54(void*,i32);
-i32 func_080088E4(void*); Vec *func_08008918(void*); i32 func_08008920(void*); u8 *func_08008928(void*);
-u32 func_08008948(void*); i32 func_08008954(void*);
-void func_08008F14(Rec*,void*,i32,u16);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void*,i32); i32 TilePaletteManager_TilePool_ResolveHandle(void*,i32);
+i32 SceneContext_GetInput(void*); Vec *SceneContext_GetTransferQueue(void*); i32 SceneContext_GetDisplayRegs(void*); u8 *SceneContext_GetResourceQueue(void*);
+u32 SceneContext_GetTaskQueue(void*); i32 SceneContext_GetEvents(void*);
+void DmaTransfer_BuildCopyDescriptor(Rec*,void*,i32,u16);
 RetCC func_0804E8BC(i32,i32,i32,i32,i32,i32,i32);
 i32 func_08050AC0(void*); i32 func_08050AC8(void*,i32,u8*,i32,u32,i32,void*);
 void func_0805E634(void*); void func_0805E6E0(void*,void*,u16,Draw*);
@@ -55,7 +65,7 @@ typedef union {i32 i;i16 h[2];} U32;
 #define P(p,o) (*(void**)((u8*)(p)+(o)))
 #define H(p,o) (*(u16*)((u8*)(p)+(o)))
 #define B(p,o) (*((u8*)(p)+(o)))
-static inline Rec *MakeUpload(Rec *e,void *s,i32 d,i32 z){func_08008F14(e,s,d,z);return e;}
+static inline Rec *MakeUpload(Rec *e,void *s,i32 d,i32 z){DmaTransfer_BuildCopyDescriptor(e,s,d,z);return e;}
 static inline void *ResP(Res *r){return r->p;}
 static inline u32 ResSize(Res *r){return r->p?r->n:0;}
 static inline const u32 *Max(const u32 *a,const u32 *b){if(*a<*b)return b;return a;}
@@ -82,8 +92,8 @@ static inline void PushSpriteC(u8 *list,RetB v){u32 n=*list;if(n<=127){u8 *dst=l
 #define SPRO ((void(*)(RetCC*,i32,i32,i32,i32,i32,i32,i32))func_0804E8BC)
 static inline void PushSpriteK(u8 *list,const RetCC v){u32 n=*list;if(n<=127){u8 *dst=list+(n*8+4);*(u32*)dst=v.w[0];*(u16*)(dst+4)=v.w[1];*list=n+1;}}
 static inline void PushSpriteL(u8 *list,const RetCC v){u32 n=*list;if(n<=127){u8 *dst=list+(n*8+4);*(u32*)dst=v.w[0];*(u16*)(dst+4)=*(u16*)&v.w[1];*list=n+1;}}
-static inline i32 TileIdx(u8 *s){return func_08007D54(s,W(s,4));}
-static inline i32 PalIdx(u8 *s){return func_080074C8(s,W(s,4));}
+static inline i32 TileIdx(u8 *s){return TilePaletteManager_TilePool_ResolveHandle(s,W(s,4));}
+static inline i32 PalIdx(u8 *s){return TilePaletteManager_PalettePool_HandleToIndex(s,W(s,4));}
 #define TILE(sl) TileIdx(sl)
 #define PAL(sl) PalIdx(sl)
 #define HS(p,o) (*(i16*)((u8*)(p)+(o)))
@@ -102,7 +112,7 @@ static inline void MakeP(Pair *q,u32 k,i32 v){q->key=k;q->value=v;func_080D314C(
 static inline It InsertH(Tree *t,It hint,const u32 *key,const i32 *cnt){Pair v;Pair r;It pos;{Pair *q=(Pair*)((u8*)&r+HZ(hint.node));r.key=*key;r.value=*cnt;func_080D314C(&r,q,8);}v.key=r.key;v.value=r.value;pos=hint;return func_080E4E1C(t,&pos,&v);}
 static inline It InsertH1(Tree *t,It hint,const u32 *key,const i32 *cnt){Pair v;Pair r;It pos;It x;{Pair *q=(Pair*)((u8*)&r+HZ(hint.node));r.key=*key;r.value=*cnt;func_080D314C(&r,q,8);}v.key=r.key;v.value=r.value;pos=hint;return func_080E4E1C(t,&pos,&v);}
 static inline void InitTreeP(Tree *t){Node *h;Node **hp=&t->hu.n;u32 *xp=&t->extra;*hp=0;h=Allocate(24);t->hu.n=h;t->count=0;*xp=0;h->color=0;h->parent=0;t->hu.n->left=t->hu.n;t->hu.n->right=t->hu.n;}
-#define CACHE(RES,T,KEY,CNT,OFF,GET,NN,BASE,INS,it,DECL,STMT,EX) {u32 key=KEY;u8 ins;DECL It e;Node *en;STMT;ins=0;{e.node=en;} if((ItEqP(&it,&e)||key<it.node->key)&&CNT+EX<=8){ins=1;} if(ins){  {int d_;{int e_;INS(T,it,&key,&CNT);}}  {Rec r;Rec*rp=&r;RES=GET(p+(OFF)+CNT*8);{PUSHK(rp,func_08008918(p),(void*)key,RES,NN,BASE,CNT)}}  CNT++; }else{  RES=GET(p+(OFF)+it.node->value*8); }}
+#define CACHE(RES,T,KEY,CNT,OFF,GET,NN,BASE,INS,it,DECL,STMT,EX) {u32 key=KEY;u8 ins;DECL It e;Node *en;STMT;ins=0;{e.node=en;} if((ItEqP(&it,&e)||key<it.node->key)&&CNT+EX<=8){ins=1;} if(ins){  {int d_;{int e_;INS(T,it,&key,&CNT);}}  {Rec r;Rec*rp=&r;RES=GET(p+(OFF)+CNT*8);{PUSHK(rp,SceneContext_GetTransferQueue(p),(void*)key,RES,NN,BASE,CNT)}}  CNT++; }else{  RES=GET(p+(OFF)+it.node->value*8); }}
 static inline Frame GetFrame(u8 *o,u32 off,u8 *a){void *root=P(a,0);void *vt=P(root,0);u32 idx=H(a,0xc);u8 **pp=(u8**)(o+off+4);idx*=4;return ((Frame (*)(void*,u32))P(vt,0x10))(root,H(*pp,idx));}
 #define DRAWPART(BASE,PALO,TILEO,MODE,TICK) DRAWX((BASE)+8,(BASE)+28,H(p,BASE),bv,PALO,TILEO,MODE,TICK,i32 bv;,bv=W(p,(BASE)+4);)
 #define DRAWB(O,PALO,TILEO,MODE,TICK) DRAWX((O)+8,(O)+28,H(p,(O)+4),H(p,(O)+6),PALO,TILEO,MODE,TICK,,)
@@ -111,14 +121,14 @@ static inline Frame GetFrame(u8 *o,u32 off,u8 *a){void *root=P(a,0);void *vt=P(r
  frame=GetFrame(p,AN,p+(AN));\
  draw=*(Draw*)(p+(CP));draw.a=AV;PRE draw.b=BV;draw.e=MODE;\
  draw.c=PAL(p+(PALO));tl=p+(TILEO);draw.d=TILE(tl);draw.j=1;\
- {void *root=func_08008928(p);void *q0=frame.r0.p;void *qq=q0;u16 m=0;if(qq)m=frame.r0.n;func_0805E6E0(root,qq,m,&draw);}\
- {Vec*v=func_08008918(p);void*p1=ResP(&frame.r1);u32 val=TILE(tl);PushC(&r,v,p1,val,ResSize(&frame.r1),(MEM_VRAM + 0x10000));}}
+ {void *root=SceneContext_GetResourceQueue(p);void *q0=frame.r0.p;void *qq=q0;u16 m=0;if(qq)m=frame.r0.n;func_0805E6E0(root,qq,m,&draw);}\
+ {Vec*v=SceneContext_GetTransferQueue(p);void*p1=ResP(&frame.r1);u32 val=TILE(tl);PushC(&r,v,p1,val,ResSize(&frame.r1),(MEM_VRAM + 0x10000));}}
 void func_080C90D0(u8 *p){
  i32 tick;
  tick=1;
- {u8 *list=func_08008928(p);i32 tile=TILE(p+0x354);i32 pal=PAL(p+0x35c);PushSprite(list,(RetCC*)({func_0804E8BC(16,4,tile,pal,0,tick,0).w;}));}
+ {u8 *list=SceneContext_GetResourceQueue(p);i32 tile=TILE(p+0x354);i32 pal=PAL(p+0x35c);PushSprite(list,(RetCC*)({func_0804E8BC(16,4,tile,pal,0,tick,0).w;}));}
  {u8 *dlg=p+0x348;W(p,0x34c)=func_08050AC0(dlg);
- {i32 a=func_080088E4(p);u8 *list=func_08008928(p);i32 c=func_08008920(p);u32 b=func_08008948(p);i32 d=func_08008954(p);u8 *t24=p+24;
+ {i32 a=SceneContext_GetInput(p);u8 *list=SceneContext_GetResourceQueue(p);i32 c=SceneContext_GetDisplayRegs(p);u32 b=SceneContext_GetTaskQueue(p);i32 d=SceneContext_GetEvents(p);u8 *t24=p+24;
  W(p,0x350)=func_08050AC8(dlg,a,list,c,b,d,t24);}}
  tick=0;if(W(p,0x350)==3&&!Flag8(p+0x684))tick=1;
     {/*LISTBEGIN*/
@@ -130,9 +140,9 @@ i32 pdi0; i32 pdi1; i32 pdi2; i32 pdi3; i32 pdi4; i32 pdi5; i32 pdi6; i32 pdi7; 
     Rec r;
     if(At(LIST,i)->x>HS(p,12)+104)continue;
      tile=TILE(p+0x3a4+nt*8);pal=PAL(p+0x3ec+nt*8);
-     {Vec*v=func_08008918(p);PushK(&r,v,&At(LIST,i)->tileKey,tile,128,(MEM_VRAM + 0x10000));}
-     {Vec*v=func_08008918(p);PushK(&r,v,&At(LIST,i)->palKey,pal,32,(MEM_PALETTE + 0x200));}
-     {u8 *list=func_08008928(p);PushSprite(list,(RetCC*)({func_0804E8BC(At(LIST,i)->z,At(LIST,i)->x-HS(p,12),tile,pal,2,1,0).w;}));}
+     {Vec*v=SceneContext_GetTransferQueue(p);PushK(&r,v,&At(LIST,i)->tileKey,tile,128,(MEM_VRAM + 0x10000));}
+     {Vec*v=SceneContext_GetTransferQueue(p);PushK(&r,v,&At(LIST,i)->palKey,pal,32,(MEM_PALETTE + 0x200));}
+     {u8 *list=SceneContext_GetResourceQueue(p);PushSprite(list,(RetCC*)({func_0804E8BC(At(LIST,i)->z,At(LIST,i)->x-HS(p,12),tile,pal,2,1,0).w;}));}
      nt++;
     }
   }

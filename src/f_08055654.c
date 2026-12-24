@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -11,8 +17,8 @@ typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
-extern i32 func_08007D54(void *, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
+extern i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
 
 static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
 static inline void *Allocate(u32 bytes) {
@@ -65,9 +71,9 @@ static inline void PushBack(Vec *v, const Elem *x) {
     }
 }
 
-extern Vec *func_08008918(void*);
-extern void *func_08008928(void*);
-extern i32 func_080074C8(void*,i32);
+extern Vec *SceneContext_GetTransferQueue(void*);
+extern void *SceneContext_GetResourceQueue(void*);
+extern i32 TilePaletteManager_PalettePool_HandleToIndex(void*,i32);
 extern i32 func_0805E634(void*);
 extern void func_0805E5A4(void*,i32);
 extern void func_0805E6E0(void*,void*,u32,void*);
@@ -85,9 +91,9 @@ p->x=0;p->y=0;p->a=0;p->b=0;p->c=0;p->d=0;p->e=0;p->f=0;p->g=0;p->h=0;
 }
 static inline void InitPart(Part*p){p->p=0;p->n=0;}
 static inline u32 ResSize(Part *r){return r->p?r->n:0;}
-static inline Elem *MakeUpload(Elem *e,void *s,i32 d,i32 z){func_08008F14(e,(i32)s,d,z);return e;}
+static inline Elem *MakeUpload(Elem *e,void *s,i32 d,i32 z){DmaTransfer_BuildCopyDescriptor(e,(i32)s,d,z);return e;}
 static inline void PushC(Elem *r,Vec *v0,void *p,u32 val,u32 n,i32 base){Vec*v=v0;PushBack(v,MakeUpload(r,p,(val<<5)+base,n));}
-static inline Elem *MakeUp2(Elem *e,void *s,u32 val,i32 base,i32 z){func_08008F14(e,(i32)s,(val<<5)+base,z);return e;}
+static inline Elem *MakeUp2(Elem *e,void *s,u32 val,i32 base,i32 z){DmaTransfer_BuildCopyDescriptor(e,(i32)s,(val<<5)+base,z);return e;}
 static inline void *PP(Part *r){return r->p;}
 static inline void PushCH(Elem *r,Vec *v0,u8 *p,u32 h,u32 val,u32 n,i32 base){Vec*v=v0;PushBack(v,MakeUp2(r,p+h,val,base,n));}
 typedef struct {u8 bytes[3];u8 last;} __attribute__((aligned(4))) TargetFn;
@@ -96,15 +102,15 @@ static inline void callF(Temp *out, void *m, u16 k, TargetFn *fn){func_080D30D0(
 static inline void GetF(Temp *t,u8 *o,u8 *a,u32 k){void *res=*(void**)a;u8 *vt=*(u8**)res;u32 idx=*(u16*)(a+0xc);u8 **pp=(u8**)(o+k);u32 s=idx*4;callF(t,res,*(u16*)(*pp+s),(TargetFn*)(vt+16));}
 static inline u32 FrameIdx(u8*o,u8*a,u32 k){u32 idx=*(u16*)(a+0xc);u8 **pp=(u8**)(o+k);u32 s=idx*4; return *(u16*)(*pp+s);}
 static inline u8 *Member(u8*o,u32 k){return o+k;}
-static inline i32 palget(u8 *a){return func_080074C8(a,*(i32*)(a+4));}
-static inline i32 tileget(u8 *a){return func_08007D54(a,*(i32*)(a+4));}
+static inline i32 palget(u8 *a){return TilePaletteManager_PalettePool_HandleToIndex(a,*(i32*)(a+4));}
+static inline i32 tileget(u8 *a){return TilePaletteManager_TilePool_ResolveHandle(a,*(i32*)(a+4));}
 #define W(k) (*(i32*)(o+(k)))
 #define HU(k) (*(u16*)(o+(k)))
 #define B(k) (*(u8*)(o+(k)))
 #define FRAME(a,k) GetF(&temp,o,a,k); func_080D314C(&temp,&temp,32); parts=temp.b;
-#define DRAW {void*root=func_08008928(o);void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_0805E6E0(root,qq,m,&panel);}
-#define PUSHT(q) {Vec*v=func_08008918(o);void*p1=parts.b.p;u32 val=tileget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.b),(MEM_VRAM + 0x10000));}
-#define PUSHP(q) {Vec*v=func_08008918(o);void*p1=parts.c.p;u32 val=palget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.c),(MEM_PALETTE + 0x200));}
+#define DRAW {void*root=SceneContext_GetResourceQueue(o);void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_0805E6E0(root,qq,m,&panel);}
+#define PUSHT(q) {Vec*v=SceneContext_GetTransferQueue(o);void*p1=parts.b.p;u32 val=tileget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.b),(MEM_VRAM + 0x10000));}
+#define PUSHP(q) {Vec*v=SceneContext_GetTransferQueue(o);void*p1=parts.c.p;u32 val=palget(q);PushC(&temp.e,v,p1,val,ResSize(&parts.c),(MEM_PALETTE + 0x200));}
 #define STATE(n,off) \
     func_0805E4D4(&temp,o+(off),0); parts=temp.b; \
     if(W(0x2260)!=(n)){ PUSHT(o+0x498) PUSHP(o+0x4a0) W(0x2260)=(n); }
@@ -113,7 +119,7 @@ static inline i32 tileget(u8 *a){return func_08007D54(a,*(i32*)(a+4));}
     if(flag==1){ \
         FRAME(o+(aoff),(aoff)+4) panel=*(Panel*)(o+(aoff)+0x14); \
         panel.x=XE; panel.y=YE; panel.c=2; q=o+(qoff); \
-        panel.b=func_08007D54(q,*(i32*)(q+4)); panel.a=palget(o+(roff)); panel.h=1; \
+        panel.b=TilePaletteManager_TilePool_ResolveHandle(q,*(i32*)(q+4)); panel.a=palget(o+(roff)); panel.h=1; \
         if((i32)(B(bitoff)<<30)<0) PUSHT(q) \
         DRAW \
     }}
@@ -168,18 +174,18 @@ if(B(0x2324)==1){
 if(HU(0x2330)<=255){
     FRAME(o+0x200,0x204) panel=*(Panel*)(o+0x214);
     panel.x=64-HU(0x2330); panel.y=80; panel.c=2; q=o+0x540;
-    panel.b=func_08007D54(q,*(i32*)(q+4)); panel.a=palget(o+0x548); panel.h=1;
+    panel.b=TilePaletteManager_TilePool_ResolveHandle(q,*(i32*)(q+4)); panel.a=palget(o+0x548); panel.h=1;
     if((i32)(B(0x230)<<30)<0){
         PUSHT(q)
-        {Vec*v=func_08008918(o);void*p1=parts.c.p;u32 val=palget(o+0x548);PushC(&temp.e,v,p1,val,ResSize(&parts.c)>>1,(MEM_PALETTE + 0x200));}
-        {Vec*v=func_08008918(o);u8*pp;u32 h;u32 val;pp=PP(&parts.c);h=ResSize(&parts.c)>>1;val=palget(o+0x550);PushCH(&temp.e,v,pp,h,val,ResSize(&parts.c)>>1,(MEM_PALETTE + 0x200));}
+        {Vec*v=SceneContext_GetTransferQueue(o);void*p1=parts.c.p;u32 val=palget(o+0x548);PushC(&temp.e,v,p1,val,ResSize(&parts.c)>>1,(MEM_PALETTE + 0x200));}
+        {Vec*v=SceneContext_GetTransferQueue(o);u8*pp;u32 h;u32 val;pp=PP(&parts.c);h=ResSize(&parts.c)>>1;val=palget(o+0x550);PushCH(&temp.e,v,pp,h,val,ResSize(&parts.c)>>1,(MEM_PALETTE + 0x200));}
     }
     {void*q0=parts.a.p;void*qq=q0;u32 m=0;if(qq)m=parts.a.n;func_08057744(o,qq,m,&panel,o+0x540);}
 }
 SPR(0x384,0x350,(W(0x2268)>>16)-HU(0x2330),W(0x226c)>>16,0x4c8,0x4d8,0x380)
 FRAME(o+0x238,0x23c) panel=*(Panel*)(o+0x24c);
 panel.x=(W(0x2268)>>16)-HU(0x2330); panel.y=W(0x226c)>>16; panel.c=2; q=o+0x468;
-panel.b=func_08007D54(q,*(i32*)(q+4)); panel.a=palget(o+0x470); panel.h=1;
+panel.b=TilePaletteManager_TilePool_ResolveHandle(q,*(i32*)(q+4)); panel.a=palget(o+0x470); panel.h=1;
 if((i32)(B(0x268)<<30)<0) PUSHT(q)
 DRAW
 SPR(0x42c,0x3f8,(W(0x2268)>>16)-HU(0x2330)-8,(W(0x226c)>>16)-24,0x4e0,0x4e8,0x428)

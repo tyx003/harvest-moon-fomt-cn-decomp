@@ -1,3 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -10,10 +15,10 @@ typedef struct {DataSpan image,tiles,palette,extra;} FrameData;
 typedef struct {void **resource; u16 *sequence; u32 a; u16 frame,b; u32 c;} Anim;
 void *func_080005D4(u32);
 void func_08000608(void *);
-i32 func_080074C8(i32,u32);
-Transfers *func_08008918(void *);
-void *func_08008928(void *);
-void func_08008F14(Transfer *,void *,u32,u16);
+i32 TilePaletteManager_PalettePool_HandleToIndex(i32,u32);
+Transfers *SceneContext_GetTransferQueue(void *);
+void *SceneContext_GetResourceQueue(void *);
+void DmaTransfer_BuildCopyDescriptor(Transfer *,void *,u32,u16);
 Anim *func_0805E568(void *,void *,i32,i32);
 void func_0805E5A4(Anim *,u16);
 void func_0805E6E0(void *,void *,u16,SpriteParams *);
@@ -28,14 +33,14 @@ void func_080D314C(void *,const void *,u32);
 #define WORD(o,n) (*(u32 *)((u8 *)(o)+(n)))
 static inline u8 *Fi(u8 *o,i32 i,u32 k,u32 off){u8 *b=(u8 *)(i*k+(u32)o);return b+=off;}
 #define FIK(o,i,m,kv,K) ({u8 *b_=(u8 *)((i)*(m)+(u32)(o));kv=K;b_+=kv;b_;})
-static inline void MakeElem(Transfer *t,void *src,u32 dst,u32 n){func_08008F14(t,src,dst,n);}
-#define UPTILESI(o,i,K,dst,this) {Transfers *v0=func_08008918(o);u8 *t_=Fi(o,i,32,K);void *d0=*(void **)t_;void *a_;a_=d0;{u32 n_=0;if(a_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)(this),a_,dst,n_);pushTransfer(vv,(Transfer *)(this));}}}
-#define UPTILES(o,f,dst,this) {Transfers *v0=func_08008918(o);u8 *t_=(f)+8;void *d_=*(void **)t_;{u32 n_=0;if(d_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)(this),d_,dst,n_);pushTransfer(vv,(Transfer *)(this));}}}
-#define UPPAL(o,i,k,pal) {Transfers *v_=func_08008918(o);void *s_=*(void **)FIK(o,i,32,kp,k);i32 p_=Pal(pal);u8 *t2=Fi(o,i,32,kp);void *d2=*(void **)t2;u32 n_=0;if(d2)n_=*(u16 *)(t2+4);MakeElem((Transfer *)DATA,s_,(MEM_PALETTE + 0x200)+p_*32,n_);{Transfer *pv=(Transfer *)DATA;pushTransfer(v_,pv);}}
-#define UPQ(o,i,k,spr) {void *q_=func_08008928(o);u32 kq;void *d_=*(void **)FIK(o,i,32,kq,k);u8 *t2=Fi(o,i,32,kq);void *d2=*(void **)t2;u32 n_=0;if(d2)n_=*(u16 *)(t2+4);func_0805E6E0(q_,d_,n_,spr);}
+static inline void MakeElem(Transfer *t,void *src,u32 dst,u32 n){DmaTransfer_BuildCopyDescriptor(t,src,dst,n);}
+#define UPTILESI(o,i,K,dst,this) {Transfers *v0=SceneContext_GetTransferQueue(o);u8 *t_=Fi(o,i,32,K);void *d0=*(void **)t_;void *a_;a_=d0;{u32 n_=0;if(a_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)(this),a_,dst,n_);pushTransfer(vv,(Transfer *)(this));}}}
+#define UPTILES(o,f,dst,this) {Transfers *v0=SceneContext_GetTransferQueue(o);u8 *t_=(f)+8;void *d_=*(void **)t_;{u32 n_=0;if(d_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)(this),d_,dst,n_);pushTransfer(vv,(Transfer *)(this));}}}
+#define UPPAL(o,i,k,pal) {Transfers *v_=SceneContext_GetTransferQueue(o);void *s_=*(void **)FIK(o,i,32,kp,k);i32 p_=Pal(pal);u8 *t2=Fi(o,i,32,kp);void *d2=*(void **)t2;u32 n_=0;if(d2)n_=*(u16 *)(t2+4);MakeElem((Transfer *)DATA,s_,(MEM_PALETTE + 0x200)+p_*32,n_);{Transfer *pv=(Transfer *)DATA;pushTransfer(v_,pv);}}
+#define UPQ(o,i,k,spr) {void *q_=SceneContext_GetResourceQueue(o);u32 kq;void *d_=*(void **)FIK(o,i,32,kq,k);u8 *t2=Fi(o,i,32,kq);void *d2=*(void **)t2;u32 n_=0;if(d2)n_=*(u16 *)(t2+4);func_0805E6E0(q_,d_,n_,spr);}
 #define ASSIGN(slot,value) {void *v_=(value);void **s_=(void **)(slot);if(v_!=*s_)func_08000608(*s_);*s_=v_;}
 #define ASSIGNK(o,i,kv,K,value) {void *v_=(value);u8 *s_=(u8 *)((i)*4+(u32)(o));kv=K;s_+=kv;if(v_!=*(void **)s_)func_08000608(*(void **)s_);*(void **)s_=v_;}
-static inline i32 Pal(u8 *p){return func_080074C8((i32)p,WORD(p,4));}
+static inline i32 Pal(u8 *p){return TilePaletteManager_PalettePool_HandleToIndex((i32)p,WORD(p,4));}
 static inline void SetPal(SpriteParams *s,u16 p){s->palette=p;}
 static inline void assignOwned(void **slot,void *value) {
  if(value!=*slot) func_08000608(*slot);
@@ -161,7 +166,7 @@ void func_080BA6D0(u8 *o,i32 base) {
  {u8 *f=o+0x8D4;{FrameData *z_;frameOf(ANI(o,0x8CC));}func_080D314C(DATA,DATA,32);
  *(FrameData *)f=*DATA;}
  {Transfer *pt=(Transfer *)DATA;UPTILES(o,o+0x8D4,(MEM_VRAM + 0x10D20)+base*32,pt);}
- {Transfers *v0=func_08008918(o);u8 *t_=o+0x8E4;void *s_=*(void **)t_;i32 p_=Pal(o+0x774);void *e_=*(void **)t_;u32 n_=0;if(e_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)DATA,s_,(MEM_PALETTE + 0x200)+p_*32,n_);{Transfer *pv=(Transfer *)DATA;pushTransfer(vv,pv);}}}
- {void *q_=func_08008928(o);u8 *t_=o+0x8D4;void *d0=*(void **)t_;void *d_=d0;u32 n_=0;if(d_)n_=*(u16 *)(t_+4);func_0805E6E0(q_,d_,n_,SPR(o,0x8D0));}
+ {Transfers *v0=SceneContext_GetTransferQueue(o);u8 *t_=o+0x8E4;void *s_=*(void **)t_;i32 p_=Pal(o+0x774);void *e_=*(void **)t_;u32 n_=0;if(e_)n_=*(u16 *)(t_+4);{Transfers *vv=v0;MakeElem((Transfer *)DATA,s_,(MEM_PALETTE + 0x200)+p_*32,n_);{Transfer *pv=(Transfer *)DATA;pushTransfer(vv,pv);}}}
+ {void *q_=SceneContext_GetResourceQueue(o);u8 *t_=o+0x8D4;void *d0=*(void **)t_;void *d_=d0;u32 n_=0;if(d_)n_=*(u16 *)(t_+4);func_0805E6E0(q_,d_,n_,SPR(o,0x8D0));}
  }
 }

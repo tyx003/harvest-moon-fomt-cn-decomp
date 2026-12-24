@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 
@@ -5,9 +7,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *func_08008F14(void *,i32,i32,i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 typedef struct { i32 a,b,c,d; } Elem;
-static inline Elem MakeElem(i32 source,i32 destination,i32 size) { Elem e;func_08008F14(&e,source,destination,size);return e; }
+static inline Elem MakeElem(i32 source,i32 destination,i32 size) { Elem e;DmaTransfer_BuildCopyDescriptor(&e,source,destination,size);return e; }
 typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
@@ -133,11 +135,11 @@ static inline void PushValue(Vec *out,Elem value) { PushBack(out,&value); }
 static inline void UploadArchive(Vec *out,ResourceArchive *archive,ResourceBundle *copy,u16 id,u32 destination) {
     union {ResourceBundle bundle;Elem elem;} temp;
     {ResourceBundle *t=GetResourceBundle(&temp.bundle,archive,id);func_080D314C(t,t,32);*copy=*t;}
-    func_08008F14(&temp.elem,(i32)PartData(&copy->section1),destination,PartSize(&copy->section1));
+    DmaTransfer_BuildCopyDescriptor(&temp.elem,(i32)PartData(&copy->section1),destination,PartSize(&copy->section1));
     PushBack(out,&temp.elem);
 }
 static inline void Upload(Vec *out,const void *source,u32 destination,u32 length) {
-    Elem e; func_08008F14(&e,(i32)source,destination,length);PushBack(out,&e);
+    Elem e; DmaTransfer_BuildCopyDescriptor(&e,(i32)source,destination,length);PushBack(out,&e);
 }
 static inline void LoadGraphics(const u8 *table) {
     const void *source=*(const void **)(table+0x18);
@@ -243,7 +245,7 @@ void func_080A6EC4(MapRenderer *self,Vec *out) {
     while(IteratorDifferent(node,end)) {
             u16 id=func_080AA960(node.node->kind,0);
         ResourceBundle resource=GetBundleV(&archive,id); Elem elem;
-        {const u8 *data=PartData(&resource.section1);u32 tile=node.node->tile;ResourcePart *part=&resource.section1;u32 count=0;if(data)count=part->count;func_08008F14(&elem,(i32)data,MEM_VRAM+(tile<<5),count);PushBack(out,(Elem *)((u8 *)&archive+80+((u32)(u16)(u32)out>>16)));}
+        {const u8 *data=PartData(&resource.section1);u32 tile=node.node->tile;ResourcePart *part=&resource.section1;u32 count=0;if(data)count=part->count;DmaTransfer_BuildCopyDescriptor(&elem,(i32)data,MEM_VRAM+(tile<<5),count);PushBack(out,(Elem *)((u8 *)&archive+80+((u32)(u16)(u32)out>>16)));}
         node.node=func_080E22C8(node.node);
     }
     archive.vtable=(ResourceArchiveVTable *)D_080E4E68;

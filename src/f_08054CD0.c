@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetDisplayRegs func_08008920
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -6,9 +10,9 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-u16 *func_08008920(void *obj);
-void func_08008E6C(void *src, void *dst, u32 size);
-void func_08008EC0(i32 val, void *dst, u32 size);
+u16 *SceneContext_GetDisplayRegs(void *obj);
+void DmaTransfer_CopyMemoryDma3(void *src, void *dst, u32 size);
+void DmaTransfer_FillMemoryDma3(i32 val, void *dst, u32 size);
 void func_080D07E4(const void *src, void *dst);
 
 /* func_08054CD0: one-shot VRAM/palette/display setup for the digging
@@ -25,26 +29,26 @@ void func_080D07E4(const void *src, void *dst);
 void func_08054CD0(u8 *scene)
 {
 volatile u16 regValue; u16 zero;
-func_08008EC0(0,(void*)(MEM_VRAM + 0x7FE0),0x20);
-func_08008EC0(-1,(void*)(MEM_VRAM + 0xE000),0x800);
-func_08008EC0(-1,(void*)(MEM_VRAM + 0xE800),0x800);
-func_08008EC0(-1,(void*)(MEM_VRAM + 0xF000),0x800);
+DmaTransfer_FillMemoryDma3(0,(void*)(MEM_VRAM + 0x7FE0),0x20);
+DmaTransfer_FillMemoryDma3(-1,(void*)(MEM_VRAM + 0xE000),0x800);
+DmaTransfer_FillMemoryDma3(-1,(void*)(MEM_VRAM + 0xE800),0x800);
+DmaTransfer_FillMemoryDma3(-1,(void*)(MEM_VRAM + 0xF000),0x800);
 func_080D07E4((void*)0x084BEC40,scene+0x1D5A);
-func_08008E6C(scene+0x1D5A,(void*)(MEM_VRAM + 0xE000),0x500);
-func_08008E6C(scene+0x1D5A,(void*)(MEM_VRAM + 0xE800),0xC0);
+DmaTransfer_CopyMemoryDma3(scene+0x1D5A,(void*)(MEM_VRAM + 0xE000),0x500);
+DmaTransfer_CopyMemoryDma3(scene+0x1D5A,(void*)(MEM_VRAM + 0xE800),0xC0);
 func_080D07E4((void*)0x084BEE30,scene+0x1D5A);
 func_080D07E4((void*)0x084BEE58,scene+0x1D5A);
 func_080D07E4((void*)0x084BEE84,(void*)MEM_VRAM);
-func_08008E6C((void*)0x084BFB2C,(void*)MEM_PALETTE,0x200);
+DmaTransfer_CopyMemoryDma3((void*)0x084BFB2C,(void*)MEM_PALETTE,0x200);
 func_080D07E4((void*)0x084BFBCC,scene+0x558);
-{ u16 *displayRegs; displayRegs=func_08008920(scene); regValue=0x1E40; zero=0; displayRegs[0]=0x1E40; }
-{ u16 *displayRegs; displayRegs=func_08008920(scene); regValue=0x1C43; displayRegs[7]=0x1C43; }
-{ u16 *displayRegs; displayRegs=func_08008920(scene); regValue=0x1D42; displayRegs[6]=0x1D42; }
-{ u16 *displayRegs; displayRegs=func_08008920(scene); regValue=0x1E41; displayRegs[5]=0x1E41; }
-{ u16 *displayRegs; displayRegs=func_08008920(scene); regValue=zero; displayRegs[10]=zero; }
-{ u16 *displayRegs; displayRegs=func_08008920(scene); regValue=zero; displayRegs[11]=zero; }
-{ u16 *displayRegs; displayRegs=func_08008920(scene); regValue=zero; displayRegs[12]=zero; }
-{ u16 *displayRegs; displayRegs=func_08008920(scene); regValue=zero; displayRegs[13]=zero; }
-{ u16 *displayRegs; displayRegs=func_08008920(scene); regValue=zero; displayRegs[14]=zero; }
-{ u16 *displayRegs; displayRegs=func_08008920(scene); regValue=zero; displayRegs[15]=zero; }
+{ u16 *displayRegs; displayRegs=SceneContext_GetDisplayRegs(scene); regValue=0x1E40; zero=0; displayRegs[0]=0x1E40; }
+{ u16 *displayRegs; displayRegs=SceneContext_GetDisplayRegs(scene); regValue=0x1C43; displayRegs[7]=0x1C43; }
+{ u16 *displayRegs; displayRegs=SceneContext_GetDisplayRegs(scene); regValue=0x1D42; displayRegs[6]=0x1D42; }
+{ u16 *displayRegs; displayRegs=SceneContext_GetDisplayRegs(scene); regValue=0x1E41; displayRegs[5]=0x1E41; }
+{ u16 *displayRegs; displayRegs=SceneContext_GetDisplayRegs(scene); regValue=zero; displayRegs[10]=zero; }
+{ u16 *displayRegs; displayRegs=SceneContext_GetDisplayRegs(scene); regValue=zero; displayRegs[11]=zero; }
+{ u16 *displayRegs; displayRegs=SceneContext_GetDisplayRegs(scene); regValue=zero; displayRegs[12]=zero; }
+{ u16 *displayRegs; displayRegs=SceneContext_GetDisplayRegs(scene); regValue=zero; displayRegs[13]=zero; }
+{ u16 *displayRegs; displayRegs=SceneContext_GetDisplayRegs(scene); regValue=zero; displayRegs[14]=zero; }
+{ u16 *displayRegs; displayRegs=SceneContext_GetDisplayRegs(scene); regValue=zero; displayRegs[15]=zero; }
 }

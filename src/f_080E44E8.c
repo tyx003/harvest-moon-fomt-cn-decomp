@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_Destroy func_080086C4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,7 +8,7 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 i32 func_08000608(i32);                          /* extern */
-i32 func_080086C4(void *, i32);                  /* extern */
+i32 SceneContext_Destroy(void *, i32);                  /* extern */
 void func_080098B4(void *, i32);                     /* extern */
 i32 func_08050A98(i32, i32);                     /* extern */
 i32 func_080D30CC(void **, i32, i32);            /* extern */
@@ -82,5 +84,5 @@ void func_080E44E8(void *self, i32 flags) {
     if (ownedWindow != 0) {
         func_08050A98(ownedWindow, 3);
     }
-    func_080086C4(self, flags);
+    SceneContext_Destroy(self, flags);
 }

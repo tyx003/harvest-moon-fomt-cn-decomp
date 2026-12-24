@@ -1,13 +1,22 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
-void func_080087D0(void*);
-void func_080088C0(void*);
-u16 *func_08008920(void*);
-void *func_080088E4(void*);
-void *func_08008928(void*);
-u8 *func_08008948(void*);
-void *func_08008954(void*);
+void SceneContext_UpdateFrame(void*);
+void SceneContext_InputUpdateKeys(void*);
+u16 *SceneContext_GetDisplayRegs(void*);
+void *SceneContext_GetInput(void*);
+void *SceneContext_GetResourceQueue(void*);
+u8 *SceneContext_GetTaskQueue(void*);
+void *SceneContext_GetEvents(void*);
 i32 func_08050AC0(void*);
 u32 func_08050AC8(void*,void*,void*,void*,void*,void*,void*);
 void func_08050AE8(void*);
@@ -20,7 +29,7 @@ i32 func_080C7588(void*);
 void func_080C364C(void*);
 void func_080C2780(void*);
 void func_080C75A0(u32*,void*,u8);
-void func_08008B74(void*,i32);
+void SoundManager_PlaySongById(void*,i32);
 void func_08009354(void*,i16,i32,i32);
 void func_08009380(void*,i16,i32,i32);
 void func_080D30CC(void*,void*,void*);
@@ -30,14 +39,14 @@ void func_0805E5A4(void*,i32);
 static inline void mAttach(u8*t,u8**slot){void *a=*(void**)(t+8);void *b=*slot;func_080D30CC(t,b,*(void**)((u8*)a+16));}
 #define CLEAR {u8 z0=0;u8 *c=p+0x904;i32 n=24;do{c[0]=z0;c[1]=z0;c+=4;n--;}while(n>=0);}
 #define CELL(n) {u32 c1,c2;func_080C75A0(&c1,p,n);{u8 v=c1+8;p[0x97D]=v;}func_080C75A0(&c2,p,n);{u8 v=(c2>>8)+24;p[0x97E]=v;}}
-#define HIDE {u8 **slot=(u8**)(p+0x544);u8 *q=*slot;i32 busy=*(i32*)q;if(((-busy)|busy)>=0){{i32 k=0x889;func_08009380(q+12,k,1,1);}mAttach(func_08008948(p),slot);}{i32 x=*(i32*)*slot;bz=-x;bz|=x;}}
-#define SHOW(TAIL) {u8 **slot=(u8**)(p+0x544);{u8 *q=*slot;i32 k=0x889;func_08009354(q+12,k,1,1);}mAttach(func_08008948(p),slot);TAIL}
-#define WAIT1 if((u32)bz>>31){do{func_080087D0(p);{i32 x=**(i32**)(p+0x544);bz=-x;bz|=x;}}while((u32)bz>>31);}
+#define HIDE {u8 **slot=(u8**)(p+0x544);u8 *q=*slot;i32 busy=*(i32*)q;if(((-busy)|busy)>=0){{i32 k=0x889;func_08009380(q+12,k,1,1);}mAttach(SceneContext_GetTaskQueue(p),slot);}{i32 x=*(i32*)*slot;bz=-x;bz|=x;}}
+#define SHOW(TAIL) {u8 **slot=(u8**)(p+0x544);{u8 *q=*slot;i32 k=0x889;func_08009354(q+12,k,1,1);}mAttach(SceneContext_GetTaskQueue(p),slot);TAIL}
+#define WAIT1 if((u32)bz>>31){do{SceneContext_UpdateFrame(p);{i32 x=**(i32**)(p+0x544);bz=-x;bz|=x;}}while((u32)bz>>31);}
 static inline i32 BusyV(u8*p){return **(i32**)(p+0x544);}
-#define WAIT2(L) if((u32)bz>>31){L: do{func_080087D0(p);func_080C2780(p);{i32 x=**(i32**)(p+0x544);bz=-x;bz|=x;}}while(0);if((u32)bz>>31)goto L;}
-#define WAIT3(L) {i32 x=*(i32*)*slot;i32 b2=-x;b2|=x;if((u32)b2>>31){L: do{func_080087D0(p);func_080C2780(p);{i32 x=**(i32**)(p+0x544);b2=-x;b2|=x;}}while(0);if((u32)b2>>31)goto L;}}
+#define WAIT2(L) if((u32)bz>>31){L: do{SceneContext_UpdateFrame(p);func_080C2780(p);{i32 x=**(i32**)(p+0x544);bz=-x;bz|=x;}}while(0);if((u32)bz>>31)goto L;}
+#define WAIT3(L) {i32 x=*(i32*)*slot;i32 b2=-x;b2|=x;if((u32)b2>>31){L: do{SceneContext_UpdateFrame(p);func_080C2780(p);{i32 x=**(i32**)(p+0x544);b2=-x;b2|=x;}}while(0);if((u32)b2>>31)goto L;}}
 #define FADE(N,S) HIDE next=N; WAIT2(wa##S) SHOW(p[0x8B4]=120;p[0x8B5]=81;WAIT3(wb##S))
-#define MUS(o,id) func_08008B74(p+(o),id)
+#define MUS(o,id) SoundManager_PlaySongById(p+(o),id)
 #define NX next=timer+1
 #define MOVEZ(o,op,val,BODY) {u8 t;u32 z;if(op==1)t=++p[o];else{u8 *a=p+o;u32 d=*a-1;z=0;*a=d;t=d;}NX;if(t==val){W(0x8BC)=z;BODY}}
 #define MOVE(o,op,val,BODY) {u8 t;if(op==1)t=++p[o];else t=--p[o];NX;if(t==val){BODY}}
@@ -50,14 +59,14 @@ i32 state,timer,wait,f3a,f3b,f4a,f4b,f5a,f5b;
 i32 next,old,bz;u8 *f;
 state=0;timer=0;wait=0;f3a=0;f3b=0;f4a=0;f4b=0;f5a=0;f5b=0;
 CLEAR
-{u16 *r=func_08008920(p);u16 *t=&temp;*t=0x1740;*r=*t;}
-{void *m,*a,*b,*c,*d,*e;m=ROOT;a=func_080088E4(p);b=func_08008928(p);c=func_08008920(p);d=func_08008948(p);e=func_08008954(p);f=p+0x814;func_08050AC8(m,a,b,c,d,e,f);}
+{u16 *r=SceneContext_GetDisplayRegs(p);u16 *t=&temp;*t=0x1740;*r=*t;}
+{void *m,*a,*b,*c,*d,*e;m=ROOT;a=SceneContext_GetInput(p);b=SceneContext_GetResourceQueue(p);c=SceneContext_GetDisplayRegs(p);d=SceneContext_GetTaskQueue(p);e=SceneContext_GetEvents(p);f=p+0x814;func_08050AC8(m,a,b,c,d,e,f);}
 {void *m=ROOT;func_08050BDC(m,func_080C7588(p));}
 while(W(0x89C)==0){
-func_080087D0(p);
-func_080088C0(p);
+SceneContext_UpdateFrame(p);
+SceneContext_InputUpdateKeys(p);
 {void **root=(void**)(p+0x51c);old=func_08050AC0(*root);
-{void *m,*a,*b,*c,*d,*e;u32 v;m=*root;a=func_080088E4(p);b=func_08008928(p);c=func_08008920(p);d=func_08008948(p);e=func_08008954(p);f=p+0x814;v=func_08050AC8(m,a,b,c,d,e,f);
+{void *m,*a,*b,*c,*d,*e;u32 v;m=*root;a=SceneContext_GetInput(p);b=SceneContext_GetResourceQueue(p);c=SceneContext_GetDisplayRegs(p);d=SceneContext_GetTaskQueue(p);e=SceneContext_GetEvents(p);f=p+0x814;v=func_08050AC8(m,a,b,c,d,e,f);
 switch(v){
 case 0:
  if(state==8){W(0x89C)=1;}

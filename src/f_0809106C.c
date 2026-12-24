@@ -1,3 +1,17 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Release func_0800718C
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_InputGetRepeatKeys func_080088DC
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 void func_08090EF0();
@@ -21,11 +35,11 @@ typedef i32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_080088DC(void *);                            /* extern */
-i32 func_080088D4(void *);                    /* extern */
-M2C_UNK func_080088C0(void *);                    /* extern */
+u32 SceneContext_InputGetRepeatKeys(void *);                            /* extern */
+i32 SceneContext_InputGetNewKeys(void *);                    /* extern */
+M2C_UNK SceneContext_InputUpdateKeys(void *);                    /* extern */
 i32 func_0800DC14(i32);                          /* extern */
-M2C_UNK func_08008B74(void *, i32);             /* extern */
+M2C_UNK SoundManager_PlaySongById(void *, i32);             /* extern */
 M2C_UNK func_0800FCBC(i32, i32);                /* extern */
 i32 func_0800FDF8(i32, i32);                    /* extern */
 u32 func_080D3330(M2C_UNK *);                        /* extern */
@@ -36,15 +50,15 @@ M2C_UNK func_0804E98C(u32, M2C_UNK *, i32); /* extern */
 M2C_UNK func_080D314C(void *, M2C_UNK *, u32);             /* extern */
 void *func_080005D4(i32);                            /* extern */
 M2C_UNK func_08000608(void *);                       /* extern */
-M2C_UNK func_0800718C(void *, i32);                  /* extern */
-M2C_UNK func_080073E8(void *, i32);                  /* extern */
-M2C_UNK func_080079F0(void *, i32);                  /* extern */
-M2C_UNK func_08007C30(void *, i32);                  /* extern */
-M2C_UNK func_0800872C(void *);                       /* extern */
-M2C_UNK func_080087D0(void *);                       /* extern */
-i32 func_08008918(void *);                           /* extern */
-void *func_08008920(void *);                         /* extern */
-void *func_08008948(void *);                         /* extern */
+M2C_UNK TilePaletteManager_PalettePool_Release(void *, i32);                  /* extern */
+M2C_UNK TilePaletteManager_PalettePool_ReleaseHandle(void *, i32);                  /* extern */
+M2C_UNK TilePaletteManager_Unresolved_080079F0(void *, i32);                  /* extern */
+M2C_UNK TilePaletteManager_TilePool_ReleaseHandle(void *, i32);                  /* extern */
+M2C_UNK SceneContext_SetDisplayFlagAndWait(void *);                       /* extern */
+M2C_UNK SceneContext_UpdateFrame(void *);                       /* extern */
+i32 SceneContext_GetTransferQueue(void *);                           /* extern */
+void *SceneContext_GetDisplayRegs(void *);                         /* extern */
+void *SceneContext_GetTaskQueue(void *);                         /* extern */
 M2C_UNK func_08009308(void *, void *);               /* extern */
 M2C_UNK func_08009354(void *, i32, i32, i32);        /* extern */
 void func_08009380(void *, i32, i32, i32);           /* extern */
@@ -126,8 +140,8 @@ static inline u8 *StrAppendX(u8 *dst, const u8 *lensrc, const u8 *src) {
 #define F92(p,o) (*(u32*)((u8*)(p)+(o)))
 void func_080D30CC(void *,i32,void *);
 static inline void Own92(u8 **slot,u8 *value){u8 *old=*slot;if(value!=old){if(old)func_080D30CC(old,3,(void*)F92(F92(old,0x210),8));}*slot=value;}
-static inline void OwnA(u8 **s,u8 *n){u8 *old=*s;if(n!=old&&old){u8 *m;F92(old,0x24)=0x080E4E68;m=old+0x1C;func_080073E8(m,F92(m,4));func_0800718C(m,2);m-=8;func_08007C30(m,F92(m,4));func_080079F0(m,2);func_08000608(old);}*s=n;}
-static inline void OwnB(u8 **s,u8 *n){u8 *old=*s;if(n!=old&&old){u8 *m=old+0x74;func_080073E8(m,F92(m,4));func_0800718C(m,2);m-=8;func_08007C30(m,F92(m,4));func_080079F0(m,2);F92(old,4)=0x080E4E68;func_08000608(old);}*s=n;}
+static inline void OwnA(u8 **s,u8 *n){u8 *old=*s;if(n!=old&&old){u8 *m;F92(old,0x24)=0x080E4E68;m=old+0x1C;TilePaletteManager_PalettePool_ReleaseHandle(m,F92(m,4));TilePaletteManager_PalettePool_Release(m,2);m-=8;TilePaletteManager_TilePool_ReleaseHandle(m,F92(m,4));TilePaletteManager_Unresolved_080079F0(m,2);func_08000608(old);}*s=n;}
+static inline void OwnB(u8 **s,u8 *n){u8 *old=*s;if(n!=old&&old){u8 *m=old+0x74;TilePaletteManager_PalettePool_ReleaseHandle(m,F92(m,4));TilePaletteManager_PalettePool_Release(m,2);m-=8;TilePaletteManager_TilePool_ReleaseHandle(m,F92(m,4));TilePaletteManager_Unresolved_080079F0(m,2);F92(old,4)=0x080E4E68;func_08000608(old);}*s=n;}
 void **func_0809106C(void **arg0, void *arg1);
 
 #define sp60 ((void ***)((u8 *)arg1 + 0x8C))
@@ -293,21 +307,21 @@ void **func_0809106C(void **arg0, void *arg1) {
     void *var_r1_3;
     void *var_r4_3;
 
-    func_0800872C(arg1);
+    SceneContext_SetDisplayFlagAndWait(arg1);
     func_080CDAA4(arg1);
     temp_r8 = func_0800F5D8(M2C_FIELD(arg1, i32 *, 0x104));
     {
         void *m = func_080005D4(0x29C);
-        i32 a = func_08008918(arg1);
-        void *c = func_08008948(arg1);
+        i32 a = SceneContext_GetTransferQueue(arg1);
+        void *c = SceneContext_GetTaskQueue(arg1);
         Own92((u8 **)((u8 *)arg1 + 0x78), func_080CA7D4(m, a, c, temp_r8, 0x080FFAE4, (Flag92){1}));
     }
     func_080CA8A0(M2C_FIELD(arg1, void **, 0x78));
     func_08090B0C(arg1, temp_r8);
     {
         void *m = func_080005D4(0x32C);
-        i32 a = func_08008918(arg1);
-        void *c = func_08008948(arg1);
+        i32 a = SceneContext_GetTransferQueue(arg1);
+        void *c = SceneContext_GetTaskQueue(arg1);
         Own92((u8 **)((u8 *)arg1 + 0x7C), func_080CB96C(m, a, c, temp_r8, 0x080FFAEC, (Flag92){1}));
     }
     func_080CBB20(M2C_FIELD(arg1, void **, 0x7C));
@@ -316,11 +330,11 @@ void **func_0809106C(void **arg0, void *arg1) {
     OwnB((u8 **)((u8 *)arg1 + 0x90), func_080CE410(func_080005D4(0x88), arg1));
     OwnB((u8 **)((u8 *)arg1 + 0x10C), func_080CE410(func_080005D4(0x88), arg1));
     func_08090DC0(arg1, M2C_FIELD(M2C_FIELD(sp60, void **, 0), i32 *, 4));
-    temp_r0_4 = func_08008920(arg1);
+    temp_r0_4 = SceneContext_GetDisplayRegs(arg1);
     M2C_FIELD(&sp10, i16 *, 0) = 0x3F;
     M2C_FIELD(temp_r0_4, i16 *, 0x50) = 0x3F;
     temp_r4_8 = func_080005D4(0x10);
-    temp_r1_3 = func_08008920(arg1);
+    temp_r1_3 = SceneContext_GetDisplayRegs(arg1);
     M2C_FIELD(temp_r4_8, i32 *, 0) = 0;
     M2C_FIELD(temp_r4_8, i32 *, 4) = 0;
     M2C_FIELD(temp_r4_8, i32 *, 8) = 0x080E4FC0;
@@ -328,7 +342,7 @@ void **func_0809106C(void **arg0, void *arg1) {
     func_08009308(temp_r5_6, temp_r1_3);
     sp14 = temp_r4_8;
     func_08009354(temp_r5_6, 0x889, 1, 1);
-    temp_r0_5 = func_08008948(arg1);
+    temp_r0_5 = SceneContext_GetTaskQueue(arg1);
     M2C_FIELD(M2C_FIELD(temp_r0_5, void **, 8), M2C_UNK (**)(void *, void *), 0x10)(temp_r0_5, sp14);
     sp44 = 0;
     sp48 = 0;
@@ -338,8 +352,8 @@ void **func_0809106C(void **arg0, void *arg1) {
     sp58 = 0;
     sp5C = 0;
 loop_16:
-    func_080087D0(arg1);
-    func_080088C0(arg1);
+    SceneContext_UpdateFrame(arg1);
+    SceneContext_InputUpdateKeys(arg1);
     func_080CDAD4(arg1);
     temp_r1_4 = M2C_FIELD(sp14, i32 *, 0);
     var_r5 = (u32) ((0 - temp_r1_4) | temp_r1_4) >> 0x1F;
@@ -363,25 +377,25 @@ block_21:
     }
     switch (temp_r0_6) {case 0:goto switch_1_case_0;case 1:goto switch_1_case_1;case 2:goto switch_1_case_2;case 3:goto switch_1_case_3;case 4:goto switch_1_case_4;case 5:goto switch_1_case_5;case 6:goto switch_1_case_6;case 7:goto switch_1_case_7;default:goto loop_16;}
 switch_1_case_0:
-    if (!(u16)(func_080088DC(arg1) & 0x40)) {
+    if (!(u16)(SceneContext_InputGetRepeatKeys(arg1) & 0x40)) {
         goto block_25;
     }
     func_080CD254(M2C_FIELD(sp60, void **, 0));
     goto block_36;
 block_25:
-    if (!(u16)(func_080088DC(arg1) & 0x80)) {
+    if (!(u16)(SceneContext_InputGetRepeatKeys(arg1) & 0x80)) {
         goto block_27;
     }
     func_080CD318(M2C_FIELD(sp60, void **, 0));
     goto block_36;
 block_27:
-    if (!(u16)(func_080088DC(arg1) & 0x10)) {
+    if (!(u16)(SceneContext_InputGetRepeatKeys(arg1) & 0x10)) {
         goto block_29;
     }
     func_080CD4E0(M2C_FIELD(sp60, void **, 0));
     goto block_36;
 block_29:
-    if (!(u16)(func_080088DC(arg1) & 0x20)) {
+    if (!(u16)(SceneContext_InputGetRepeatKeys(arg1) & 0x20)) {
         goto block_31;
     }
     func_080CD410(M2C_FIELD(sp60, void **, 0));
@@ -390,17 +404,17 @@ block_31:
     var_r4 = 0;
     {
         u32 k, m;
-        if ((k = func_080088DC(arg1) >> 8, m = 1, m &= k) || (k = func_080088DC(arg1) >> 8, m = 2, m &= k)) var_r4 = 1;
+        if ((k = SceneContext_InputGetRepeatKeys(arg1) >> 8, m = 1, m &= k) || (k = SceneContext_InputGetRepeatKeys(arg1) >> 8, m = 2, m &= k)) var_r4 = 1;
     }
     if (var_r4 == 0) {
         goto block_37;
     }
     func_080CD58C(M2C_FIELD(sp60, void **, 0));
 block_36:
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xCB);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xCB);
     goto block_103;
 block_37:
-    if ((u16)(func_080088D4(arg1) & 1)) {
+    if ((u16)(SceneContext_InputGetNewKeys(arg1) & 1)) {
         goto block_39;
     }
     goto block_96;
@@ -438,7 +452,7 @@ block_48:
     temp_r4_10 = (void *)(((u32)(arg1)) + 0x80);
     func_08050B18(temp_r4_10, (void *)0x080FFAF4);
     func_08050BDC(temp_r4_10, 0xA8);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC7);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC7);
     M2C_FIELD(arg1, i32 *, 0x108) = 5;
     goto block_103;
 block_49:
@@ -462,7 +476,7 @@ block_53:
     temp_r4_11 = (void *)(((u32)(arg1)) + 0x80);
     func_08050B18(temp_r4_11, (void *)0x080FFB1C);
     func_08050BDC(temp_r4_11, 0xAA);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC7);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC7);
     M2C_FIELD(arg1, i32 *, 0x108) = 5;
     goto block_103;
 block_56:
@@ -483,14 +497,14 @@ block_59:
     temp_r4_13 = (void *)(((u32)(arg1)) + 0x80);
     func_08050B18(temp_r4_13, (void *)0x080FFB54);
     func_08050BDC(temp_r4_13, 0xA8);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC5);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC5);
     M2C_FIELD(arg1, i32 *, 0x108) = 5;
     goto block_103;
 block_60:
     temp_r4_14 = (void *)(((u32)(arg1)) + 0x80);
     func_08050B18(temp_r4_14, (void *)0x080FFB80);
     func_08050BDC(temp_r4_14, 0xA8);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC7);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC7);
     M2C_FIELD(arg1, i32 *, 0x108) = 5;
     goto block_103;
 block_61:
@@ -515,7 +529,7 @@ block_65:
     temp_r4_18 = (void *)(((u32)(arg1)) + 0x80);
     func_08050B18(temp_r4_18, (void *)0x080FFB1C);
     func_08050BDC(temp_r4_18, 0xA8);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC7);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC7);
     M2C_FIELD(arg1, i32 *, 0x108) = 5;
     goto block_103;
 block_67:
@@ -539,14 +553,14 @@ block_70:
     temp_r4_22 = (void *)(((u32)(arg1)) + 0x80);
     func_08050B18(temp_r4_22, (void *)0x080FFB54);
     func_08050BDC(temp_r4_22, 0xA8);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC5);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC5);
     M2C_FIELD(arg1, i32 *, 0x108) = 5;
     goto block_103;
 block_71:
     temp_r4_23 = (void *)(((u32)(arg1)) + 0x80);
     func_08050B18(temp_r4_23, (void *)0x080FFB80);
     func_08050BDC(temp_r4_23, 0xA8);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC7);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC7);
     M2C_FIELD(arg1, i32 *, 0x108) = 5;
     goto block_103;
 block_72:
@@ -583,7 +597,7 @@ block_82:
     temp_r4_26 = (void *)(((u32)(arg1)) + 0x80);
     func_08050B18(temp_r4_26, (void *)0x080FFB98);
     func_08050BDC(temp_r4_26, 0xA8);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC7);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC7);
     M2C_FIELD(arg1, i32 *, 0x108) = 5;
     goto block_103;
 block_83:
@@ -606,14 +620,14 @@ block_86:
     func_080CE494(M2C_FIELD(arg1, void **, 0x10C), M2C_FIELD(M2C_FIELD(sp60, void **, 0), i32 *, 4), 0);
     ((Tool *)&sp3C)->v = func_0800F238(M2C_FIELD(arg1, i32 *, 0x100)).v;
     sp50 = func_0800DF34((Tool *)&sp3C);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC5);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC5);
     M2C_FIELD(arg1, u32 *, 0x108) = temp_r0_8;
     goto block_103;
 block_89:
     temp_r4_27 = (void *)(((u32)(arg1)) + 0x80);
     func_08050B18(temp_r4_27, (void *)0x080FFB98);
     func_08050BDC(temp_r4_27, 0xA8);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC7);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC7);
     M2C_FIELD(arg1, i32 *, 0x108) = 5;
     goto block_103;
 block_90:
@@ -642,18 +656,18 @@ block_92:
     func_0800FCBC(temp_r5_8, func_080CD994(arg1, func_080CE860(M2C_FIELD(arg1, void **, 0x10C)), 0));
     ((Tool *)(frame.bytes + 0x2D))->v = func_0800F0C8().v;
     sp50 = func_0800DF34((Tool *)(frame.bytes + 0x2D));
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC5);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC5);
     M2C_FIELD(arg1, u32 *, 0x108) = temp_r0_9;
     goto block_103;
 block_95:
     temp_r4_31 = (void *)(((u32)(arg1)) + 0x80);
     func_08050B18(temp_r4_31, (void *)0x080FFB98);
     func_08050BDC(temp_r4_31, 0xA8);
-    func_08008B74((void *)(((u32)(arg1)) + 0xC), 0xC7);
+    SoundManager_PlaySongById((void *)(((u32)(arg1)) + 0xC), 0xC7);
     M2C_FIELD(arg1, i32 *, 0x108) = 5;
     goto block_103;
 block_96:
-    if (!((u16)(func_080088D4(arg1) & 2))) {
+    if (!((u16)(SceneContext_InputGetNewKeys(arg1) & 2))) {
         goto block_103;
     }
     temp_r1_8 = M2C_FIELD(arg1, void **, 0x10C);
@@ -864,7 +878,7 @@ block_193:
     sp4C = ((u32) sp4C >> 3) * 8;
 block_195:
     { u8 *o = sp14; i32 id = 0x889; func_08009380(o + 0xC, id, 1, 1); }
-    temp_r0_25 = func_08008948(arg1);
+    temp_r0_25 = SceneContext_GetTaskQueue(arg1);
     M2C_FIELD(M2C_FIELD(temp_r0_25, void **, 8), M2C_UNK (**)(void *, void *), 0x10)(temp_r0_25, sp14);
     M2C_FIELD(arg1, u32 *, 0x108) = 6U;
     goto loop_16;
@@ -904,7 +918,7 @@ block_205:
     }
     sp5C = 1;
     { i32 id = 0x889; func_08009380((u8 *)sp14 + 0xC, id, 1, 1); }
-    temp_r0_26 = func_08008948(arg1);
+    temp_r0_26 = SceneContext_GetTaskQueue(arg1);
     M2C_FIELD(M2C_FIELD(temp_r0_26, void **, 8), M2C_UNK (**)(void *, void *), 0x10)(temp_r0_26, sp14);
     goto loop_16;
 ret_:

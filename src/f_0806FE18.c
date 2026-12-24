@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_Construct func_0800844C
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -10,7 +12,7 @@ typedef struct {Loc loc;u8 rest[18];} Actor;
 typedef struct {u32 a;u32 b;i16 x;i16 y;} Pt12;
 extern u8 D_080E6F1C[],D_080E6F10[],D_082AD1F0[],D_084D977C[];
 void *func_080005D4(i32 arg0);
-void *func_0800844C(void * arg0);
+void *SceneContext_Construct(void * arg0);
 void func_0807530C(void * arg0);
 void *func_0805E410(void * arg0,void * arg1);
 void *func_0805E568(void * arg0,void * arg1,i32 arg2,i32 arg3);
@@ -76,7 +78,7 @@ void *func_0806FE18(u32 *out,u8 *base,void **owned)
  {void *mem=func_080005D4(0x1a0);
  {void *x=*owned;*owned=0;own.p=x;}
  o=mem;}
- func_0800844C(o);
+ SceneContext_Construct(o);
  o->vt=D_080E6F10;
  do{do{o->base=base;}while(0);}while(0);
  {void *t=own.p;own.p=0;o->owner=t;}

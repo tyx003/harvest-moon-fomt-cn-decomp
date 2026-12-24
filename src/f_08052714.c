@@ -1,3 +1,13 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -5,23 +15,23 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void func_0800872C(void *);
-u16 *func_08008920(void *);
+void SceneContext_SetDisplayFlagAndWait(void *);
+u16 *SceneContext_GetDisplayRegs(void *);
 void *func_080005D4(u32);
 void *func_08009308(void **, void *);
 void func_08009354(void *, i16, i32, i32);
 void func_08009380(void *, i16, i32, i32);
 void func_08054CD0(void *);
 void func_08054FF4(void *);
-void func_08008B74(void *, i32);
-void func_080087D0(void *);
-void func_080088C0(void *);
-u32 func_080088D4(void *);
+void SoundManager_PlaySongById(void *, i32);
+void SceneContext_UpdateFrame(void *);
+void SceneContext_InputUpdateKeys(void *);
+u32 SceneContext_InputGetNewKeys(void *);
 void func_08054E3C(void *, i32);
 void func_08055654(void *);
-i32 func_08008918(void *);
-i32 func_08008948(void *);
-void *func_08008F14(void *, i32, i32, i32);
+i32 SceneContext_GetTransferQueue(void *);
+i32 SceneContext_GetTaskQueue(void *);
+void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
 void func_08052068(i32, void *, i32);
 void func_08052078(i32, void *, i32);
 void func_0809ACA4(void *);
@@ -152,7 +162,7 @@ static inline void Dealloc(Elem *p) {
 }
 
 static inline Elem *MakeUpload(Elem *e, i32 s, i32 d, i32 n) {
-    func_08008F14(e, s, d, n);
+    DmaTransfer_BuildCopyDescriptor(e, s, d, n);
     return e;
 }
 
@@ -174,14 +184,14 @@ void **func_08052714(void **arg0, UI *ui) {
     u16 *scr0;
 
     sp30 = 0;
-    func_0800872C(ui);
+    SceneContext_SetDisplayFlagAndWait(ui);
     {
-        u16 *scr = func_08008920(ui);
+        u16 *scr = SceneContext_GetDisplayRegs(ui);
         fr.h = 0xBF;
         scr[0x28] = fr.h;
     }
     {
-        u16 *scr = func_08008920(ui);
+        u16 *scr = SceneContext_GetDisplayRegs(ui);
         fr.h = 0x10;
         scr[0x2A] = fr.h;
     }
@@ -189,7 +199,7 @@ void **func_08052714(void **arg0, UI *ui) {
         Rec *tmp;
         u16 *scr;
         tmp = func_080005D4(0x10);
-        scr = func_08008920(ui);
+        scr = SceneContext_GetDisplayRegs(ui);
         tmp->a = sp30;
         tmp->b = sp30;
         tmp->vt = (RecFn *)D_080E4FC0;
@@ -199,20 +209,20 @@ void **func_08052714(void **arg0, UI *ui) {
     func_08054CD0(ui);
     func_08054FF4(ui);
     ui->f228A = 0x33B;
-    func_08008B74((u8 *)ui + 0x18, 0x21);
+    SoundManager_PlaySongById((u8 *)ui + 0x18, 0x21);
     ui->f2328 = sp30;
     flag34 = 0;
     flag38 = 0;
     pd = &fr.v;
     pw = &fr.w;
     do {
-        func_080087D0(ui);
-        func_080088C0(ui);
+        SceneContext_UpdateFrame(ui);
+        SceneContext_InputUpdateKeys(ui);
         func_080D099C();
         if (ui->f2321 & 2) {
-            if ((u16)(func_080088D4(ui) & 8)) {
+            if ((u16)(SceneContext_InputGetNewKeys(ui) & 8)) {
                 ui->f2321 = ui->f2321 ^ 1;
-                func_08008B74((u8 *)ui + 0x1c, 0xb8);
+                SoundManager_PlaySongById((u8 *)ui + 0x1c, 0xb8);
             }
             if (ui->f2321 & 1) {
                 func_08055654(ui);
@@ -243,7 +253,7 @@ void **func_08052714(void **arg0, UI *ui) {
             ui->f232A = 0;
             ui->f22C0 = 0;
             ui->f2292 = 0;
-            { Rec *r = fr.rec; i32 id = 0x889; func_08009354(&r->sub, id, 1, 1); }            dlg = (Dlg *)func_08008948(ui);
+            { Rec *r = fr.rec; i32 id = 0x889; func_08009354(&r->sub, id, 1, 1); }            dlg = (Dlg *)SceneContext_GetTaskQueue(ui);
             dlg->vt[4](dlg, fr.rec);
             break;
         }
@@ -322,7 +332,7 @@ void **func_08052714(void **arg0, UI *ui) {
         case 12:
             ui->f2322 = ui->f2322 - 1;
             if ((i16)ui->f2322 < 0) {
-                func_08008B74((u8 *)ui + 0x1c, 0xBB);
+                SoundManager_PlaySongById((u8 *)ui + 0x1c, 0xBB);
                 ui->f22D8 = 0x8F;
                 ui->f2322 = 0x3C;
                 ui->f225C = 1;
@@ -338,7 +348,7 @@ void **func_08052714(void **arg0, UI *ui) {
             }
             break;
         case 14:
-            if ((u16)(func_080088D4(ui) & 1)) {
+            if ((u16)(SceneContext_InputGetNewKeys(ui) & 1)) {
                 ui->f2328 = 0x10;
                 ui->f2321 = 2;
             }
@@ -358,7 +368,7 @@ void **func_08052714(void **arg0, UI *ui) {
                     ui->f2264 = ui->f2264 + 1;
                 }
                 if ((i16)ui->f2264 > 0xFA) ui->f2264 = 0xFA;
-                func_08008B74((u8 *)ui + 0x1c, 0xBC);
+                SoundManager_PlaySongById((u8 *)ui + 0x1c, 0xBC);
                 ui->f2322 = 0x3C;
                 ui->f225C = 3;
                 ui->f2328 = 0x11;
@@ -370,7 +380,7 @@ void **func_08052714(void **arg0, UI *ui) {
                 if ((i16)ui->f22D8 < (i32)ui->f22DC + 0x10) {
                     ui->f2266 = (i16)ui->f2266 > 0 ? ui->f2266 - 1 : 0;
                 }
-                func_08008B74((u8 *)ui + 0x1c, 0xB7);
+                SoundManager_PlaySongById((u8 *)ui + 0x1c, 0xB7);
                 ui->f2322 = 0x3C;
                 ui->f225C = 2;
                 ui->f2328 = 0x13;
@@ -380,12 +390,12 @@ void **func_08052714(void **arg0, UI *ui) {
                 ui->f2328 = 0x1A;
                 break;
             case 7:
-                func_08008B74((u8 *)ui + 0x1c, 0xBC);
+                SoundManager_PlaySongById((u8 *)ui + 0x1c, 0xBC);
                 ui->f232C = 0;
                 ui->f2328 = 0x14;
                 break;
             case 8:
-                func_08008B74((u8 *)ui + 0x1c, 0xB7);
+                SoundManager_PlaySongById((u8 *)ui + 0x1c, 0xB7);
                 ui->f232C = 0;
                 ui->f2328 = 0x15;
                 break;
@@ -476,7 +486,7 @@ void **func_08052714(void **arg0, UI *ui) {
         case 27: {
             Dlg *dlg;
             { Rec *r = fr.rec; i32 id = 0x889; func_08009380(&r->sub, id, 1, 1); }
-            dlg = (Dlg *)func_08008948(ui);
+            dlg = (Dlg *)SceneContext_GetTaskQueue(ui);
             dlg->vt[4](dlg, fr.rec);
             ui->f2328 = ui->f2328 + 1;
             break;
@@ -528,14 +538,14 @@ do { SortRec *p = &fr.sel; p->a = 0; } while (0);
         }
         }
         sp30 = (u16)func_080536F0(ui);
-        func_08008920(ui)[0xE] = fr.h = ui->f2330;
+        SceneContext_GetDisplayRegs(ui)[0xE] = fr.h = ui->f2330;
         if (ui->cnt1D59 <= 0x13) {
             ui->cnt1D59++;
         } else {
             ui->cnt1D59 = (u32)ui >> 16 >> 16;
             ui->idx1D58 = (ui->idx1D58 + 1) & 3;
             {
-                Vec *t = (Vec *)func_08008918(ui);
+                Vec *t = (Vec *)SceneContext_GetTransferQueue(ui);
                 u8 idx = ui->idx1D58;
                 v = t;
                 MakeUpload(&fr.v, idx * 0x600 + (i32)ui + 0x558, MEM_VRAM, 0x600);

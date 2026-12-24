@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -18,8 +21,8 @@ extern u8 D_084D7AF8[],D_084D7B78[],D_084D91B8[],D_084D9238[],D_084D7918[],D_084
 void *func_080CFA7C(i32);
 void func_080CFAE4(void *);
 void *func_080D3378(i32);
-void *func_08008F14(void *, i32, i32, i32);
-void *func_08008918(void*);
+void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
+void *SceneContext_GetTransferQueue(void*);
 void func_0804E5C8(u32,void*,u32);
 void func_0804E780(void *, ...);
 void func_0804E81C(void *,u32,i32,i32,i32,i32);
@@ -42,7 +45,7 @@ static inline void PushBack(Vec *v, const UploadRec *x) { if (v->end != v->cap) 
 static inline void FillInsert2(Vec *v, UploadRec *pos, u32 n, const UploadRec *x) { u32 old_size = v->end - v->begin; u32 len = old_size + *Max(&old_size, &n); UploadRec *new_start = AllocElems(len); UploadRec *new_finish; new_finish = new_start; new_finish = UCopy(v->begin, pos, new_finish); if (n == 1) { if (new_finish != 0) { *new_finish = *x; } new_finish++; } else { new_finish = UFillN(n, new_finish, x); } { UploadRec *l = v->end; UploadRec *bg=v->begin; Destroy(bg, l); Deallocate(bg); } { UploadRec *ec = new_start + len; v->begin = new_start; v->end = new_finish; v->cap = ec; } }
 static inline void PushBack2(Vec *v, const UploadRec *x) { if (v->end != v->cap) { if (v->end != 0) { *v->end = *x; } v->end++; } else { FillInsert2(v, v->end, 1, x); } }
 static inline Size *mkSize(Size *p,u16 x,u16 y){p->x=x;p->y=y;return p;}
-static inline UploadRec *MakeUpload(UploadRec *e, i32 src, i32 dst, i32 size) { func_08008F14(e, src, dst, size); return e; }
+static inline UploadRec *MakeUpload(UploadRec *e, i32 src, i32 dst, i32 size) { DmaTransfer_BuildCopyDescriptor(e, src, dst, size); return e; }
 static inline void push16(u32 *q,UploadRec *e){UploadRec *d;if(*q<=39){d=(UploadRec*)((u8*)q+(*q*16+4));if(d)*d=*e;(*q)++;}}
 static inline void clear16(RecList *m) { UploadRec *b=m->data; UploadRec *e=(UploadRec*)((u8*)m+(m->count*16+4)); Destroy(b,e); m->count-=e-b; }
 static inline void ClearRow(u8 *o,u32 i,u32 ro){ Size s; u8 *b=(u8*)(i*0x304+(u32)o); b+=ro; func_0804E5C8(*(u32*)mkSize(&s,12,2),b+4,0); }
@@ -61,12 +64,12 @@ i32 func_080853E4(u8 *o,i32 mode) {
   else{if(func_0809AC50(item2)){r.b=32;r.c=(i32)D_084D7918;r.d=(i32)D_084D7998;push16((u32*)(o+32),&r);}}
   ClearRow(o,i,0x770);
   if(mode==30)PrintRow(o,i,func_0809AC2C(item1),0x770);else PrintRow(o,i,func_0809AC2C(item2),0x770);
-  { i32 tile=(i+9)*24+0xD0; Vec *t=func_08008918(o); u8 *src=(u8*)(i*0x304+(u32)o)+0x774; v=t;
+  { i32 tile=(i+9)*24+0xD0; Vec *t=SceneContext_GetTransferQueue(o); u8 *src=(u8*)(i*0x304+(u32)o)+0x774; v=t;
   {UploadRec *x=MakeUpload(&rec,(i32)src,MEM_VRAM+(tile<<5),0x300); PushBack2(v,x);}
   func_0804E81C(*(u8**)(W(o,28)+24)+(row<<6)+12,(u16)tile,12,2,0,32); }
   t2=808;
-  { v=func_08008918(o); {UploadRec *x=MakeUpload(&rec,(i32)D_084D84F8,MEM_VRAM+(t2<<5),128); PushBack(v,x);} }
-  v=func_08008918(o); {UploadRec *x=MakeUpload(&rec,(i32)D_084D8578,(MEM_PALETTE + 0x20),32); PushBack(v,x);}
+  { v=SceneContext_GetTransferQueue(o); {UploadRec *x=MakeUpload(&rec,(i32)D_084D84F8,MEM_VRAM+(t2<<5),128); PushBack(v,x);} }
+  v=SceneContext_GetTransferQueue(o); {UploadRec *x=MakeUpload(&rec,(i32)D_084D8578,(MEM_PALETTE + 0x20),32); PushBack(v,x);}
   if(mode==30){for(j=0;j<func_08085A3C(o,func_0809AC60(item1));j++)func_0804E81C(*(u8**)(W(o,28)+24)+((row+1)<<6)+38+j*2,(u16)t2,1,1,1,32);}
   else{for(k=0;k<func_08085A3C(o,func_0809AC60(item2));k++)func_0804E81C(*(u8**)(W(o,28)+24)+((row+1)<<6)+38+k*2,(u16)t2,1,1,1,32);}
   row+=2;i++;bb=B(o);

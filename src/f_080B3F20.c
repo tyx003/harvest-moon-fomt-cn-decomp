@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_GetDisplayRegs func_08008920
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
@@ -7,9 +11,9 @@ static inline int busy(void *p)
   return r;
 }
 
-void func_080087D0(void *);
-i32 func_08008920(void *);
-void func_08008B74(void *, i32);
+void SceneContext_UpdateFrame(void *);
+i32 SceneContext_GetDisplayRegs(void *);
+void SoundManager_PlaySongById(void *, i32);
 void func_080B4018(void *);
 void func_080B4024(void *);
 void func_080B40D0(void *);
@@ -41,14 +45,14 @@ void **func_080B3F20(void **dest, u8 *obj)
   void **vt;
   u32 p;
   func_080B4018(obj);
-  p = func_08008920(obj);
+  p = SceneContext_GetDisplayRegs(obj);
   lim[0] = 0x3F;
   *((u16 *) (p + 0x50)) = lim[0];
   func_080B4024(obj);
-  func_08008B74(obj + 0x704, 0x21);
+  SoundManager_PlaySongById(obj + 0x704, 0x21);
   while ((*(obj + 0xB32)) == 0)
   {
-    func_080087D0(obj);
+    SceneContext_UpdateFrame(obj);
     switch (*((i32 *) (obj + 0xB14)))
     {
       case 1: func_080B40D0(obj); break;
@@ -58,7 +62,7 @@ void **func_080B3F20(void **dest, u8 *obj)
     }
   }
   while (busy(*((void **) (obj + 0x7A0))))
-    func_080087D0(obj);
+    SceneContext_UpdateFrame(obj);
   tmp = NULL;
   Transfer_init(&tmp, &t);
   *dest = take(&t);

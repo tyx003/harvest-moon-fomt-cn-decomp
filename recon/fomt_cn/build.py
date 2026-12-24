@@ -239,7 +239,7 @@ PROGBITS_RE = re.compile(rb'^\t\.section ([A-Za-z0-9_.]+),"ax",%progbits\r?$', r
 
 OLD_AGBCC = {
     "src/m4a.c",
-    "src/f_08007580.c",
+    "src/TilePaletteManager/TilePaletteManager_PaletteHandleSet_Construct.c",
     "src/f_08032770.c",
     "src/f_08020034.c",
     "src/f_08021390.c",
@@ -306,12 +306,12 @@ def source_for_object(obj: str) -> tuple[str, str]:
         return repo_rel, f"../../{repo_rel}"
     if obj.startswith("build/src/"):
         candidates = []
-        for source_root in ("src", "src/intro_scene"):
-            candidates.extend(
-                f"{source_root}/{stem}{ext}"
-                for ext in (".c", ".cc", ".cpp", ".s")
-                if (REPO / f"{source_root}/{stem}{ext}").is_file()
-            )
+        source_stem = obj.removeprefix("build/").removesuffix(".o")
+        candidates.extend(
+            f"{source_stem}{ext}"
+            for ext in (".c", ".cc", ".cpp", ".s")
+            if (REPO / f"{source_stem}{ext}").is_file()
+        )
         if len(candidates) != 1:
             raise BuildError(f"expected exactly one source for {obj}, got {candidates}")
         repo_rel = candidates[0]
@@ -330,7 +330,7 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
         )
 
     is_cpp = repo_source.endswith((".cc", ".cpp"))
-    is_f = Path(repo_source).name.startswith("f_")
+    is_f = Path(repo_source).name.startswith("f_") or repo_source.startswith(("src/DiaryMenu/", "src/EntryName/", "src/TilePaletteManager/", "src/SceneContext/", "src/SoundManager/", "src/DmaTransfer/", "src/InputManager/"))
     if is_cpp:
         compiler = CC1PLUS
         cflags = CXXFLAGS_LENIENT if is_f else CXXFLAGS

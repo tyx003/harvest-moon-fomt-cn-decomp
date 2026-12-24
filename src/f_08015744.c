@@ -1,5 +1,5 @@
 #include "prelude.h"
-
+//建议名Mine_EnterFloor（脚本 call 0x134），用 3 组矩形（74/43/75）收集排除点→调生成函数生成该层
 typedef struct { i8 x, y; i16 pad; struct { u8 q[3]; } e[0]; } Tile159;
 typedef struct { u32 count; Tile159 data[12]; } Vec159;
 typedef struct { i16 x, y, x2, y2; struct { u8 q[3]; } e[0]; } Rect159;

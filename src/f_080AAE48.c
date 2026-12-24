@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -10,8 +13,8 @@ typedef struct { SceneDmaTransfer *begin; SceneDmaTransfer *end; i32 pad; SceneD
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
-extern i32 func_08007D54(void *, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
+extern i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
 
 static inline const u32 *MaxValue(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
 static inline void *AllocateBlock(u32 bytes) {
@@ -84,9 +87,9 @@ if(active&&entry[1]){
 for(j=0;j<2;j++){
 part=(u8*)(j*32)+(u32)entry;src=*(u32*)(part+12);
 part=entry+j*8+68;
-destTile=func_08007D54(part,*(i32*)(part+4));
+destTile=TilePaletteManager_TilePool_ResolveHandle(part,*(i32*)(part+4));
 {u8 *t;u32 n;u16 c;t=(u8*)(j*32);t+=(u32)entry;t+=12;n=*(u32*)t;c=0;if(n)c=*(u16*)(t+4);count=c;}
-func_08008F14(&transfer,src,(destTile<<5)+(MEM_VRAM + 0x10000),count);
+DmaTransfer_BuildCopyDescriptor(&transfer,src,(destTile<<5)+(MEM_VRAM + 0x10000),count);
 pTransfer=&transfer;PushTransfer(v,pTransfer);
 }
 entry[1]=0;
@@ -108,8 +111,8 @@ y=*(i16*)(effect+2);depth=32768-y;
 x=*(i16*)effect-camX;
 y-=camY;
 spriteList=effectEntry+(which*32+4);part=effectEntry+(which*8+68);
-frame=func_08007D54(part,*(i32*)(part+4));
+frame=TilePaletteManager_TilePool_ResolveHandle(part,*(i32*)(part+4));
 drawFn(draw,x,y,170,depth,spriteList,object,frame,tileBase);
-if(((u32)(u16)(u32)effect)>>16){u32 t=*(u32*)effect;func_08007D54(effect,*(i32*)drawFn);func_08007D54(effect,*(i32*)draw);func_08007D54(effect,*(i32*)object);func_08007D54(effect,*(i32*)scene);*(u32*)effect=t;}}
+if(((u32)(u16)(u32)effect)>>16){u32 t=*(u32*)effect;TilePaletteManager_TilePool_ResolveHandle(effect,*(i32*)drawFn);TilePaletteManager_TilePool_ResolveHandle(effect,*(i32*)draw);TilePaletteManager_TilePool_ResolveHandle(effect,*(i32*)object);TilePaletteManager_TilePool_ResolveHandle(effect,*(i32*)scene);*(u32*)effect=t;}}
 effect+=8;k++;}while(0);if(k<16)goto top;
 }

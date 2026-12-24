@@ -1,6 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 
-void func_08008B74(void *, u16);
+void SoundManager_PlaySongById(void *, u16);
 void D_08008B90(void *, u16);
 void D_08008BB8(void *, u16);
 void D_08008C30(void *, u16);
@@ -24,7 +26,7 @@ void func_0801229C(u8 *obj, i32 type, u32 color, Data080123E0 *data) {
     n = color;
     p = base + 0xBC;
     switch (type) {
-    case 0: func_08008B74(p, n); break;
+    case 0: SoundManager_PlaySongById(p, n); break;
     case 1: D_08008B90(p, n); break;
     case 2: D_08008BB8(p, n); break;
     }

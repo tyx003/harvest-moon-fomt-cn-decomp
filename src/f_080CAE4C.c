@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -47,7 +49,7 @@ static inline void insertCS(VecCS *v,EntryCS *val){
 void func_080CA5B0(void*,i32,i32,u32);
 /* MakeUploadEntry: fills a 16-byte upload entry {0, src, dst, size} (the
  * size word carries a 16- or 32-bit-copy flag in its top bits). */
-void *func_08008F14(void *,i32,i32,i32);
+void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 /* UiAddTileBlock: creates a w*h-tile BG map object at map address a1
  * showing tile `tile` in palette `pal`, links it into the panel's object
  * list and notifies the panel. */
@@ -72,10 +74,10 @@ void func_080CAE4C(u8 *panel,i32 slot,i32 gfx,i32 pal,u32 count){
  EntryCS entry;u32 pos;
  func_080CA5B0((void*)(slot*12+(u32)panel+0x218),gfx,pal,count);
  {VecCS *queue=CF(panel,VecCS*,0x278);
- func_08008F14(&entry,gfx,(slot<<7)+(MEM_VRAM + 0x680),0x80);
+ DmaTransfer_BuildCopyDescriptor(&entry,gfx,(slot<<7)+(MEM_VRAM + 0x680),0x80);
  insertCS(queue,&entry);}
  {VecCS *queue=CF(panel,VecCS*,0x278);
- func_08008F14(&entry,pal,(slot<<5)+(MEM_PALETTE + 0x60),0x20);
+ DmaTransfer_BuildCopyDescriptor(&entry,pal,(slot<<5)+(MEM_PALETTE + 0x60),0x20);
  insertCS(queue,&entry);}
 
  pos=D_08118A48[slot];

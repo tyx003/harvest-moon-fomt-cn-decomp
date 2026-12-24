@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -12,9 +16,9 @@ typedef struct { Part p0, p1, p2, p3; } Bundle;
 typedef struct { void *owner; u8 *seq; u32 x8; u16 index; } Anim;
 typedef struct { u32 y:8, affine:2, mode:2, mosaic:1, color:1, shape:2, x:9, matrix:5, size:2; u32 tile:10, priority:2, palette:4, unused:16; } Oam;
 typedef union { Oam f; u64 all; } Spr;
-i32 func_080074C8(void *, i32);
-i32 func_08007D54(void *, i32);
-void func_08008B74(i32,i32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void *, i32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
+void SoundManager_PlaySongById(i32,i32);
 i32 func_0803BC44(void *,i32,void *,i32);
 void func_0804E5C8(u32,void *,i32);
 void func_0804E718(u32,void *,i32,i32,i32);
@@ -28,14 +32,14 @@ static inline void Submit(void *dma, Xfer *x) { ((void (*)(void *, Xfer *))(*(vo
 static inline void SetXfer(Xfer *x, u32 src, u32 dst, u32 size) { x->src = src; x->dst = dst; x->size = size; }
 static inline void Append(u8 *out, void *sprite) { u32 n; u8 *dst; n = *out; if (n <= 127) { dst = out + (n * 8 + 4); *(u32 *)dst = *(u32 *)sprite; *(u16 *)(dst + 4) = *(u16 *)((u8 *)sprite + 4); *out = n + 1; } }
 static inline Bundle GetFrame(Anim *a, u8 *pa) { void *owner; void **vt; u16 id; owner = *(void **)(pa + 0x20); vt = *(void ***)owner; { u32 off = a->index * 4; id = *(u16 *)(*(u8 **)(pa + 0x24) + off); } return ((Bundle (*)(void *, u16))vt[4])(owner, id); }
-#define PAL(b) ({ u8 *r_ = (b) + 48; func_080074C8(r_, W(r_, 4)); })
+#define PAL(b) ({ u8 *r_ = (b) + 48; TilePaletteManager_PalettePool_HandleToIndex(r_, W(r_, 4)); })
 static inline u32 PartSize(Part *pt) { u32 n; if (pt->addr) n = pt->n; else n = 0; return n; }
 static inline void DrawPart(u8 *p, u32 x, i32 pal, u8 *out, void *queue) {
     Bundle b; Spr o; u32 dirty; Anim *a = (Anim *)(p + 0x20);
     dirty = (u32)(func_0805E634(a) << 30) >> 31;
     b = GetFrame(a, p);
     if (dirty) {
-        u32 src = b.p1.addr; i32 tile = func_08007D54(p, W(p, 4)); u32 size = PartSize(&b.p1);
+        u32 src = b.p1.addr; i32 tile = TilePaletteManager_TilePool_ResolveHandle(p, W(p, 4)); u32 size = PartSize(&b.p1);
         {Xfer *xx = (Xfer *)(p + 8); SetXfer(xx, src, (tile << 5) + (MEM_VRAM + 0x10000), size);
         Submit(queue, xx);}
     }
@@ -43,7 +47,7 @@ static inline void DrawPart(u8 *p, u32 x, i32 pal, u8 *out, void *queue) {
     o.f.x += x;
     o.f.y += 150;
     o.f.palette = (u16)pal;
-    o.f.tile = (u16)func_08007D54(p, W(p, 4));
+    o.f.tile = (u16)TilePaletteManager_TilePool_ResolveHandle(p, W(p, 4));
     o.f.mosaic = 1;
     Append(out, &o.f);
 }
@@ -67,9 +71,9 @@ i32 func_0803BDBC(u8 *obj, u8 *input, u8 *out, i32 arg3, void *queue, i32 arg5, 
             if (((u32)(k << 26) >> 31) | ((u32)(k << 27) >> 31)) {
                 if (k & 32) { if (B(obj, 12) == 0) B(obj, 12) = 6; else B(obj, 12)--; }
                 else if (k & 16) { if (B(obj, 12) == 6) B(obj, 12) = changed; else B(obj, 12)++; }
-                if (sound) func_08008B74(sound, 203);
+                if (sound) SoundManager_PlaySongById(sound, 203);
                 changed = D_080F1290[B(obj, 12)]; B(obj, 14) = 20;
-            } else if ((keys & 1) && sound) func_08008B74(sound, 197);}
+            } else if ((keys & 1) && sound) SoundManager_PlaySongById(sound, 197);}
         }
         if (B(obj, 13)) {
             UploadPal(P(obj, 8), queue);
@@ -97,7 +101,7 @@ i32 func_0803BDBC(u8 *obj, u8 *input, u8 *out, i32 arg3, void *queue, i32 arg5, 
         text.f.y = 142; text.f.mosaic = 1;
         {u8 *b116; for (i = 0; i <= 2; i++) {
             u32 tile; u8 *pp = (u8 *)((u32)(i * 8) + (u32)q) + 0x304;
-            tile = func_08007D54(pp, W(pp, 4));
+            tile = TilePaletteManager_TilePool_ResolveHandle(pp, W(pp, 4));
             if (flags) {
                 u32 j, k, k4;
                 b116 = base + 116;

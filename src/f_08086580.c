@@ -1,3 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 /* ABI: func_0800D21C is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
@@ -30,7 +39,7 @@ extern i32 func_0809B8CC();
 extern i32 func_080C7FC4();
 /* ABI: func_080088D4's C definition returns u16, but the original callers used
    implicit int ABI without truncating r0; keep i32 to preserve codegen. */
-i32 func_080088D4(void *);
+i32 SceneContext_InputGetNewKeys(void *);
 void func_08009380(void *, i16, i32, i32);
 void func_08009354(void *, i16, i32, i32);
 void * func_08009308(void *, void *);
@@ -42,9 +51,9 @@ void func_080CA0A4(void *, i32, u32, i32);
 void func_080C7F74(void *);
 i32 func_0809A6F8(void *, u32);
 void func_080C8A2C(void *, u32);
-void func_080088C0(void *);
-void func_080087D0(void *);
-void func_0800872C(void *);
+void SceneContext_InputUpdateKeys(void *);
+void SceneContext_UpdateFrame(void *);
+void SceneContext_SetDisplayFlagAndWait(void *);
 void func_080C90D0(void *);
 void func_080CA3FC(i32 a, i32 b);
 #undef EC
@@ -84,11 +93,11 @@ i32 func_080CA3B0();
 void *func_080CFA7C(i32);
 void func_080CFAE4(void *);
 void *func_080D3378(i32);
-void *func_08008F14(void *, i32, i32, i32);
-void *func_08008918(void*);
+void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
+void *SceneContext_GetTransferQueue(void*);
 void *func_080005D4(u32);
-u8 *func_08008920(void *);
-u8 *func_08008948(void *);
+u8 *SceneContext_GetDisplayRegs(void *);
+u8 *SceneContext_GetTaskQueue(void *);
 u32 func_080D3330(void *);
 void func_080D314C(void *,void *,u32);
 void func_0804E780(u32,void*,i32,i32,void*,i32,i32);
@@ -229,14 +238,14 @@ typedef struct { u32 x; u8 tiles[0x300]; } Row86T;
 typedef struct { u8 pad[0x770]; Row86T rows[9]; } Obj86;
 static inline void ClearRow(u8 *o,u32 i,u32 ro){ Size s; u8 *b=(u8*)(i*0x304+(u32)o); b+=ro; lblC: func_0804E5C8(*(u32*)mkSize(&s,12,2),b+4,0); }
 static inline void PrintRow(u8 *o,u32 i,Entry86 *e,u32 ro){ Size s; u32 one=1; u8 *b=(u8*)(i*0x304+(u32)o); u8 *name; b+=ro; name=e->name; lblP: func_0804E780(*(u32*)mkSize(&s,12,2),b+4,0,0,name,0,one); }
-static inline UploadRec *MakeUpload(UploadRec *e, i32 src, i32 dst, i32 size) { func_08008F14(e, src, dst, size); return e; }
+static inline UploadRec *MakeUpload(UploadRec *e, i32 src, i32 dst, i32 size) { DmaTransfer_BuildCopyDescriptor(e, src, dst, size); return e; }
 static inline Row86T *RowAt(u8 *o,u32 i){ return &((Obj86*)o)->rows[i]; }
 static inline void InitRow(u8 *o,u32 i,u32 ro) {
  Entry86 entry; UploadRec rec; Vec *v; UploadRec *x;
  copyEntry(&entry,&D_080FF53C[i]);
  ClearRow(o,i,ro);
  if(entry.kind!=0 && entry.kind!=2) PrintRow(o,i,&entry,ro);
- { i32 tile=i*24+0xD0; Vec *t=func_08008918(o); u8 *src=((Obj86*)o)->rows[i].tiles; v=t;
+ { i32 tile=i*24+0xD0; Vec *t=SceneContext_GetTransferQueue(o); u8 *src=((Obj86*)o)->rows[i].tiles; v=t;
  x=MakeUpload(&rec,(i32)src,MEM_VRAM+(tile<<5),0x300); PushBack(v,x); }
 }
 #define TAIL99 cat99(buf,D_081189FC); func_080CA3FC((i32)o,(i32)(o+0x3B34)); func_080CA0A4(o+0x684,entry.price,amount,5); STATE=2;
@@ -264,7 +273,7 @@ static inline u8 *MkAnim1(u32 *zp) { Anim86 anim; Desc86 desc; setdesc(&desc.d,3
 i32 func_08086580(u8 *o) {
  u32 roff; i32 x;
  roff=0x770;
- func_0800872C(o);
+ SceneContext_SetDisplayFlagAndWait(o);
  func_080C7FC4(o);
  append86(0,LIST);append86(1,LIST);append86(2,LIST);append86(3,LIST);append86(4,LIST);append86(5,LIST);
  {
@@ -284,21 +293,21 @@ i32 func_08086580(u8 *o) {
  func_080758E4((void*)W(o,0x1C),*(i16*)(o+12));
  func_08075A80((void*)W(o,0x1C),(i16)((x+8)<<3)); }
  func_08085A80(o,ITEM);
- { u8 *d=func_08008920(o); set63(d);}
+ { u8 *d=SceneContext_GetDisplayRegs(o); set63(d);}
  {
  Local86 local; MenuHandle *h; u32 done; u32 amount;
  h=func_080005D4(16);
- { u8 *d=func_08008920(o);
+ { u8 *d=SceneContext_GetDisplayRegs(o);
  h->a=0;h->b=0;h->vt=D_080E4FC0;
  func_08009308(&h->payload,d);}
  local.h=h;
  func_08009354(&h->payload,0x889,1,1);
- owncall(func_08008948(o),local.h);
+ owncall(SceneContext_GetTaskQueue(o),local.h);
  done=0;
  for(;;){
  MenuList *m;
 #define entry local.e
- func_080087D0(o);func_080088C0(o);
+ SceneContext_UpdateFrame(o);SceneContext_InputUpdateKeys(o);
  if(BUSY(local.h)) goto tick;
  if(done) { ((void (*)(void *,i32))W(local.h->vt,12))(local.h,3);return -1; }
  switch(STATE) {
@@ -403,7 +412,7 @@ i32 func_08086580(u8 *o) {
  }
  break; }
  }
- } else if((u16)(func_080088D4(o)&2)) {
+ } else if((u16)(SceneContext_InputGetNewKeys(o)&2)) {
  if(o[0x6A8]) MSG(D_080FF7C0); else MSG(D_080FF7FC);
  SHOW(0xB4);STATE=11;
  }
@@ -424,7 +433,7 @@ i32 func_08086580(u8 *o) {
  } }
  break;
  case 2: {
- u32 a=func_080088D4(o); a&=1;
+ u32 a=SceneContext_InputGetNewKeys(o); a&=1;
  if(a) {
  u32 qty,k;
  { u8 *q=o+0x684; qty=W(q,20); func_080CA304(q); }
@@ -454,7 +463,7 @@ i32 func_08086580(u8 *o) {
  MSGV(D_080FF900); shown2:;
  } }
  o[0x6A8]=1;SHOW(0xB4);
- } else if((u16)(func_080088D4(o)&2)) {
+ } else if((u16)(SceneContext_InputGetNewKeys(o)&2)) {
  func_080CA304(o+0x684);STATE=a;W(o,0x14)=-1;
  } else { u8 *q=o+0x684; if(q[8]) func_080CA19C(q); }
  break; }
@@ -488,7 +497,7 @@ i32 func_08086580(u8 *o) {
  if(r==-1) {STATE=7;break;}
  W(o,0x43D8)=z;
  {MenuHandle *hh=local.h;i32 id=0x889;func_08009380(&hh->payload,id,1,1);}
- owncall(func_08008948(o),local.h);
+ owncall(SceneContext_GetTaskQueue(o),local.h);
  STATE=12;W(o,0x43DC)=r;
  } else if(entry.id==2) {
  u32 z;
@@ -496,7 +505,7 @@ i32 func_08086580(u8 *o) {
  if(r==-1) {STATE=7;break;}
  W(o,0x43D8)=1;
  {MenuHandle *hh=local.h;i32 id=0x889;func_08009380(&hh->payload,id,1,1);}
- owncall(func_08008948(o),local.h);
+ owncall(SceneContext_GetTaskQueue(o),local.h);
  STATE=12;W(o,0x43DC)=r;
  }
  }
@@ -540,7 +549,7 @@ i32 func_08086580(u8 *o) {
  case 11:
  if(W(o,0x350)==3 && !BUSY(local.h)) {
  done=1;{i32 id=0x889;func_08009380(&local.h->payload,id,1,1);}
- owncall(func_08008948(o),local.h);
+ owncall(SceneContext_GetTaskQueue(o),local.h);
  }
  break;
  case 12:

@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -21,11 +27,11 @@ typedef struct {u8 bytes[3];u8 last;} __attribute__((aligned(4))) TargetFn;
 i32 func_080D30D0(void*,void*,u16,TargetFn);
 void *func_080D314C(void*,const void*,u32);
 void func_0805E6E0(void*,void*,u16,void*);
-i32 func_080074C8(void*,u32);
-u32 func_08007D54(void*,u32);
-u8 *func_08008928(void*);
-void *func_08008918(void*);
-void *func_08008F14(void*,i32,i32,i32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void*,u32);
+u32 TilePaletteManager_TilePool_ResolveHandle(void*,u32);
+u8 *SceneContext_GetResourceQueue(void*);
+void *SceneContext_GetTransferQueue(void*);
+void *DmaTransfer_BuildCopyDescriptor(void*,i32,i32,i32);
 void *func_080CFA7C(u32);
 void *func_080D3378(u32);
 void func_080CFAE4(void*);
@@ -33,16 +39,16 @@ u8 func_0800F04C(void*);
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
 typedef struct {u8 pad[0x369]; u8 v[3];} Bits369;
 typedef struct {u8 pad[0x2ba7]; u8 v[9];} Bits7;
-static inline u32 tileget2(u8 *a,u32 z){return func_08007D54(a,*(u32*)(a+4)+z);}
+static inline u32 tileget2(u8 *a,u32 z){return TilePaletteManager_TilePool_ResolveHandle(a,*(u32*)(a+4)+z);}
 #define CF(p,t,o) (*(t *)((u8 *)(p)+(o)))
 #define PAL(o) palget(p+(o))
 #define TILE(o) tileget(p+(o))
-static inline i32 palget(u8 *a){return func_080074C8(a,*(u32*)(a+4));}
-static inline u32 tileget(u8 *a){return func_08007D54(a,*(u32*)(a+4));}
+static inline i32 palget(u8 *a){return TilePaletteManager_PalettePool_HandleToIndex(a,*(u32*)(a+4));}
+static inline u32 tileget(u8 *a){return TilePaletteManager_TilePool_ResolveHandle(a,*(u32*)(a+4));}
 static inline void initpiece(Piece *q){ q->w=0; q->h=0; }
 static inline void *pieceptr(Piece *q){return (void*)q->w;}
 static inline u16 piecesize(Piece *q){u32 a=q->w;u16 b=0;if(a)b=q->h;return b;}
-static inline void draw(u8*p,DrawAll*d){u8 *o=func_08008928(p);func_0805E6E0(o,pieceptr(&d->parts[0]),piecesize(&d->parts[0]),d);}
+static inline void draw(u8*p,DrawAll*d){u8 *o=SceneContext_GetResourceQueue(p);func_0805E6E0(o,pieceptr(&d->parts[0]),piecesize(&d->parts[0]),d);}
 static inline void Tick(i32 *dst,void *a){*dst=func_0805E634(a);}
 static inline void getframe(TmpE *f,u8 *a,u8 *root,i32 off){void *v;void **vt;u32 idx;u8 *data;v=*(void**)a;vt=*(void***)v;idx=*(u16*)(a+12);{u8 **slot;slot=(u8**)(root+off);idx*=4;data=*slot;}func_080D30D0(f,v,*(u16*)(data+idx),*(TargetFn*)(vt+4));}
 static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
@@ -53,10 +59,10 @@ static inline EntryCS *UFillN(u32 n, EntryCS *first, const EntryCS *x) { for (; 
 static inline void Destroy(EntryCS *first, EntryCS *last) { for (; first != last; first++) { } }
 static inline void Deallocate(EntryCS *q) { if (q != 0) { func_080CFAE4(q); } }
 static inline void FillInsert(VecCS *v, EntryCS *pos, u32 n, const EntryCS *x) { u32 old_size = v->end - v->begin; u32 len = old_size + *Max(&old_size, &n); EntryCS *new_start = AllocElems(len); EntryCS *new_finish; new_finish = new_start; new_finish = UCopy(v->begin, pos, new_finish); if (n == 1) { if (new_finish != 0) { *new_finish = *x; } new_finish++; } else { new_finish = UFillN(n, new_finish, x); } { EntryCS *l = v->end; Destroy(v->begin, l); } Deallocate(v->begin); { EntryCS *ec = (EntryCS *)(len * sizeof(EntryCS) + (u32)new_start); v->begin = new_start; v->end = new_finish; v->cap = ec; } }
-static inline EntryCS *MakeUp(EntryCS *e,i32 a,i32 b,i32 c){func_08008F14(e,a,b,c);return e;}
+static inline EntryCS *MakeUp(EntryCS *e,i32 a,i32 b,i32 c){DmaTransfer_BuildCopyDescriptor(e,a,b,c);return e;}
 static inline void PushBack(VecCS *v, const EntryCS *x) { if (v->end != v->cap) { if (v->end != 0) { *v->end = *x; } v->end++; } else { FillInsert(v, v->end, 1, x); } }
 static inline void PushC(EntryCS*r,VecCS*v0,i32 a,u32 val,u32 n,i32 base){VecCS*v=v0;PushBack(v,MakeUp(r,a,(val<<5)+base,n));}
-static inline void emit(u8 *p,Oam *o){u8 *q=func_08008928(p);u32 n=*q;if(n<=127){Piece *dst=(Piece*)(q+(n*8+4));dst->w=*(u32*)o;dst->h=*((u16*)o+2);*q=n+1;}}
+static inline void emit(u8 *p,Oam *o){u8 *q=SceneContext_GetResourceQueue(p);u32 n=*q;if(n<=127){Piece *dst=(Piece*)(q+(n*8+4));dst->w=*(u32*)o;dst->h=*((u16*)o+2);*q=n+1;}}
 
 void func_080995B0(u8 *p) {
  DrawAll s;
@@ -82,7 +88,7 @@ void func_080995B0(u8 *p) {
  s.d.tile=TILE(0x318); s.d.pal=PAL(0x320); s.d.prio=2; s.d.e=1;
  if((i32)(CF(p,u8,0x2a0)<<30)<0) {
   if(piecesize(&s.parts[1])) {
-   VecCS*v1=func_08008918(p); i32 p1=s.parts[1].w; u32 val=TILE(0x318);
+   VecCS*v1=SceneContext_GetTransferQueue(p); i32 p1=s.parts[1].w; u32 val=TILE(0x318);
    PushC(&tmp.ent,v1,p1,val,piecesize(&s.parts[1]),(MEM_VRAM + 0x10000));
   }
  }
@@ -96,7 +102,7 @@ void func_080995B0(u8 *p) {
  getframe(&tmp,p+0x1c8,p,0x1cc); func_080D314C(&tmp,&tmp,32); *(TmpE*)s.parts=tmp; s.d=*(Draw*)(p+0x1dc);
  s.d.x=232; s.d.y=40; s.d.tile=TILE(0x2e0); s.d.pal=PAL(0x2e8); s.d.prio=1; s.d.e=1;
  if((i32)(CF(p,u8,0x1f8)<<30)<0) {
-  VecCS*v1=func_08008918(p); i32 p1=s.parts[1].w; u32 val=TILE(0x2e0);
+  VecCS*v1=SceneContext_GetTransferQueue(p); i32 p1=s.parts[1].w; u32 val=TILE(0x2e0);
   PushC(&tmp.ent,v1,p1,val,piecesize(&s.parts[1]),(MEM_VRAM + 0x10000));
  }
  draw(p,&s);
@@ -104,7 +110,7 @@ void func_080995B0(u8 *p) {
  getframe(&tmp,p+0x200,p,0x204); func_080D314C(&tmp,&tmp,32); *(TmpE*)s.parts=tmp; s.d=*(Draw*)(p+0x214);
  s.d.x=232; s.d.y=80; s.d.tile=TILE(0x2e0)+2; s.d.pal=PAL(0x2e8); s.d.prio=1; s.d.e=1;
  if((i32)(CF(p,u8,0x230)<<30)<0) {
-  VecCS*v1=func_08008918(p); i32 p1=s.parts[1].w; u32 val=TILE(0x2e0);
+  VecCS*v1=SceneContext_GetTransferQueue(p); i32 p1=s.parts[1].w; u32 val=TILE(0x2e0);
   PushC(&tmp.ent,v1,p1,val,piecesize(&s.parts[1]),(MEM_VRAM + 0x10040));
  }
  draw(p,&s);

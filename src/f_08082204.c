@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -19,8 +22,8 @@ void func_08075A80(void *,i16);
 void func_0804EB50(i32,void *,i32,i32,i32);
 void func_0804E81C(void *,u32,i32,i32,i32,i32);
 void func_0804E780(Size826,void *,i32,i32,i32,i32,i32);
-Vec826 *func_08008918(void *);
-void func_08008F14(Upload826 *,void *,i32,i32);
+Vec826 *SceneContext_GetTransferQueue(void *);
+void DmaTransfer_BuildCopyDescriptor(Upload826 *,void *,i32,i32);
 void *func_080CFA7C(u32);
 void *func_080D3378(u32);
 void func_080CFAE4(void *);
@@ -94,7 +97,7 @@ static inline i32 *Slot826(u8 *p,u32 i) {u8 *q=p+i*4;return (i32 *)(q+0x2a8);}
 static inline Size826 *SizeW826(Size826 *s,u16 w){s->x=w;s->y=2;return s;}
 static inline void ClearRow826(u8 *o,i32 *slot,u32 off){ Size826 s; u8 *b=(u8*)(*slot*0x604+(u32)o); b+=off; func_0804E5C8(*(u32*)SizeInitWH(&s,24,2),b+4,0); }
 static inline void PrintRow826(u8 *o,i32 *slot,Row826 *en,u32 off){ Size826 s; u8 *b=(u8*)(*slot*0x604+(u32)o); i32 name; i32 one; b+=off; name=en->text; one=1; func_0804E780(*SizeInitWH(&s,24,2),b+4,0,0,name,0,one); }
-static inline Upload826 *MakeUpload826(Upload826 *e,void *src,i32 dst,i32 size){ func_08008F14(e,src,dst,size); return e; }
+static inline Upload826 *MakeUpload826(Upload826 *e,void *src,i32 dst,i32 size){ DmaTransfer_BuildCopyDescriptor(e,src,dst,size); return e; }
 void func_08082204(u8 *obj)
 {
  Row826 row; Upload826 upload; Upload826 *up;
@@ -125,7 +128,7 @@ void func_08082204(u8 *obj)
  } else {
  ClearRow826(obj,slot,off);d1=tile^y;d2=d1^i;d1=d2^tile;d2=d1^y;d1=d2^i;d2=d1^tile;d1=d2^y;d2=d1^i;d1=d2^tile;d2=d1^y;d1=d2^i;d2=d1^tile;
  PrintRow826(obj,slot,&row,off);
- { Vec826 *t=func_08008918(obj); u8 *src; { u8 *b=(u8*)(*slot*0x604+(u32)obj); b+=off; src=b+4; } v=t;
+ { Vec826 *t=SceneContext_GetTransferQueue(obj); u8 *src; { u8 *b=(u8*)(*slot*0x604+(u32)obj); b+=off; src=b+4; } v=t;
  do{up=MakeUpload826(&upload,src,(tile<<5)+MEM_VRAM,0x600);}while(0); PushBack(v,up,1); }
  if(row.kind==0) func_0804E81C(*(u8 **)(*(u8 **)(obj+28)+24)+(y<<6)+4,(u16)tile,24,2,0,32);
  else func_0804E81C(*(u8 **)(*(u8 **)(obj+28)+24)+(y<<6)+8,(u16)tile,24,2,0,32);

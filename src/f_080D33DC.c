@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DiaryMenu_SceneCtor func_08004B70
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,7 +8,7 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern void *func_080005D4(u32);
-extern void *func_08004B70(void *);
+extern void *DiaryMenu_SceneCtor(void *);
 extern void func_080D30CC(void *, i32, void *);
 
 typedef struct TransferD3C70 { void **from; void *value; } TransferD3C70;
@@ -23,7 +25,7 @@ void **func_080D33DC(void **dest) {
     TransferD3C70 t;
     void **vt;
 
-    v = func_08004B70(func_080005D4(8));
+    v = DiaryMenu_SceneCtor(func_080005D4(8));
     tmp = v;
     t.from = &tmp;
     t.value = v;

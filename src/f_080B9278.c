@@ -1,9 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
 typedef struct WordSlot {u32 value;u8 pad[60];} WordSlot;
 typedef union ActorSlots {struct {u8 pad[108];WordSlot a[2];} state;struct {u8 pad[116];WordSlot a[2];} pos;struct {u8 pad[128];WordSlot a[2];} mode;} ActorSlots;
-void func_08008B74(void*,i32);
+void SoundManager_PlaySongById(void*,i32);
 static inline void SetFrame(u8 *q, u16 v) { q[143] = v; }
 #define SetState(p, slot, v) (((ActorSlots*)(p))->state.a[slot].value = (v))
 static inline void ShowFrame(u8 *p, u8 slot, u32 field) { SetFrame(p + slot * 64, *(u16*)(p + field)); SetState(p, slot, 1); }
@@ -39,7 +41,7 @@ void func_080B9278(u8 *scene, u8 slot)
         actor[136]++;
         if (actor[136] > 59) {
             actor[136] = 0;
-            func_08008B74(scene + 0x710, 181);
+            SoundManager_PlaySongById(scene + 0x710, 181);
         }
         return;
     }

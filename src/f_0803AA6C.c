@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -22,8 +25,8 @@ typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
-extern i32 func_08007D54(void *, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
+extern i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
 
 static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
 static inline void *Allocate(u32 bytes) {
@@ -89,9 +92,9 @@ void func_0803AA6C(u8 *self, Vec *queue) {
         tiles = entry + 8;
         src = *(u32 *)tiles;
         handle = self + i * 44 + 36;
-        tileSlot = func_08007D54(handle, *(i32 *)(handle + 4));
+        tileSlot = TilePaletteManager_TilePool_ResolveHandle(handle, *(i32 *)(handle + 4));
         if (*(u32 *)tiles) count = *(u16 *)(tiles + 4); else count = 0;
-        func_08008F14(&request, src, (tileSlot << 5) + (MEM_VRAM + 0x10000), count);
+        DmaTransfer_BuildCopyDescriptor(&request, src, (tileSlot << 5) + (MEM_VRAM + 0x10000), count);
         PushBack(queue, &request);
     }
     owner = *(void ***)self;

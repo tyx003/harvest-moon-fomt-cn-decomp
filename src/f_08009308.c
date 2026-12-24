@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define InputManager_SetRepeatDelay func_080092D0
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -25,6 +27,6 @@ void *func_08009308(void **obj, void *a) {
     return obj;
 }
 
-void func_080092D0(u8 *obj, u16 value);
+void InputManager_SetRepeatDelay(u8 *obj, u16 value);
 
 void func_0800983C(u8 *obj);

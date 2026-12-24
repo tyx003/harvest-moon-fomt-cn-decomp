@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_Unresolved_08008B5C func_08008B5C
 #include "prelude.h"
 #include "gbaio.h"
 typedef volatile u16 vu16;
@@ -9,7 +11,7 @@ typedef struct { Rec r; u32 pad[2]; } Buf;
 void *__builtin_new(i32 size);
 void sub_080096C4(void *p);
 void sub_08008994(void *p);
-void func_08008B5C(void *p, i32 n);
+void SoundManager_Unresolved_08008B5C(void *p, i32 n);
 void sub_0803F8B4(void *a, void *b);
 
 extern u8 D_080E52A4[], D_080E5048[], D_080E5C00[], D_080E5C24[];
@@ -53,11 +55,11 @@ void *func_08011DA4(void *obj, i32 arg1, Rec *arg2)
     *(u32 *)(p + 0xB0) = 0;
     *(u32 *)(p + 0xB4) = 0;
     *(u32 *)(p + 0xB8) = 0;
-    func_08008B5C(p + 0xBC, 0);
-    func_08008B5C(p + 0xC0, 1);
-    func_08008B5C(p + 0xC4, 2);
-    func_08008B5C(p + 0xC8, 3);
-    func_08008B5C(p + 0xCC, 4);
+    SoundManager_Unresolved_08008B5C(p + 0xBC, 0);
+    SoundManager_Unresolved_08008B5C(p + 0xC0, 1);
+    SoundManager_Unresolved_08008B5C(p + 0xC4, 2);
+    SoundManager_Unresolved_08008B5C(p + 0xC8, 3);
+    SoundManager_Unresolved_08008B5C(p + 0xCC, 4);
     t = p + 0xD0;
     *(u32 *)t = 0;
     *(u32 *)(t + 4) = 0;

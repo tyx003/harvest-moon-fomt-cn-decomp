@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 // 0x080024E0 —— RunSegment（intro_scene 每帧动画推进+绘制+DMA 上传），中文版
 //
 // 来源：移植自美版工程 harvest-moon-fomt-decomp 的 src/sub_080024F4.cpp
@@ -17,9 +23,9 @@
 inline void *operator new(unsigned long, void *ptr) { return ptr; }
 
 extern "C" {
-extern void *func_08008F14(void *, i32, i32, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
 struct Elem {
- Elem(i32 source, i32 destination, i32 size) { func_08008F14(this, source, destination, size); }
+ Elem(i32 source, i32 destination, i32 size) { DmaTransfer_BuildCopyDescriptor(this, source, destination, size); }
  i32 a, b, c, d;
 };
 typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
@@ -85,10 +91,10 @@ namespace R24 {
 extern "C" {
 void *memcpy(void *, const void *, u32);
 i32 func_0805E634(void *);
-u32 func_08007D54(void *, u32);
-i16 func_080074C8(void *, u32);
-Vec *func_08008918(void *);
-void *func_08008928(void *);
+u32 TilePaletteManager_TilePool_ResolveHandle(void *, u32);
+i16 TilePaletteManager_PalettePool_HandleToIndex(void *, u32);
+Vec *SceneContext_GetTransferQueue(void *);
+void *SceneContext_GetResourceQueue(void *);
 void func_0805E6E0(void *, const void *, u16, void *);
 void IntroScene_DrawPart(void *, i16, i16, i32) asm("func_080035E0");
 }
@@ -123,9 +129,9 @@ typedef char DrawSize24[sizeof(Draw24) == 28 ? 1 : -1];
 typedef char BundleSize24[sizeof(Bundle24) == 32 ? 1 : -1];
 typedef char ControllerSize24[sizeof(Controller24) == 20 ? 1 : -1];
 static inline void Tick24(i32 *dst, void *a) { *dst = R24::func_0805E634(a); }
-static inline u32 TileP24(u8 *p) { return R24::func_08007D54(p, AT(p, u32, 4)); }
+static inline u32 TileP24(u8 *p) { return R24::TilePaletteManager_TilePool_ResolveHandle(p, AT(p, u32, 4)); }
 #define Tile24(s, h) TileP24((s) + (h))
-static inline i16 PalP24(u8 *p) { return R24::func_080074C8(p, AT(p, u32, 4)); }
+static inline i16 PalP24(u8 *p) { return R24::TilePaletteManager_PalettePool_HandleToIndex(p, AT(p, u32, 4)); }
 #define Palette24(s, h) PalP24((s) + (h))
 static inline i16 GX24(u8 *a) { return ((Animated24 *)a)->GetX(); }
 static inline i16 GY24(u8 *a) { return ((Animated24 *)a)->GetY(); }
@@ -137,13 +143,13 @@ static inline Bundle24 FrameP24(u8 *self, u8 *a, u32 k) {
 }
 #define Frame24(s, c) FrameP24((s), (s) + (c), (c) + 4)
 static inline void Render24(u8 *self, Bundle24 &bundle, Draw24 &params) {
- void *renderer = R24::func_08008928(self); const void *q0 = bundle.sprites.data; const void *qq = q0; u16 m = 0; if (qq) m = bundle.sprites.count; R24::func_0805E6E0(renderer, qq, m, &params);
+ void *renderer = R24::SceneContext_GetResourceQueue(self); const void *q0 = bundle.sprites.data; const void *qq = q0; u16 m = 0; if (qq) m = bundle.sprites.count; R24::func_0805E6E0(renderer, qq, m, &params);
 }
-static inline Elem *MakeUp24(Elem *e, const void *p, i32 d, i32 z) { func_08008F14(e, (i32)p, d, z); return e; }
+static inline Elem *MakeUp24(Elem *e, const void *p, i32 d, i32 z) { DmaTransfer_BuildCopyDescriptor(e, (i32)p, d, z); return e; }
 static inline void PushC24(Elem *r, Vec *v0, const void *p, u32 val, u32 n, i32 base) { Vec *v = v0; PushBack(v, MakeUp24(r, p, (val << 5) + base, n)); }
 static inline void Upload24(u8 *self, Bundle24 &bundle, u8 *q) {
  Elem *r; i32 tr[4]; r = (Elem *)tr;
- Vec *v = R24::func_08008918(self); const void *p1 = bundle.tiles.data; u32 val = TileP24(q); PushC24(r, v, p1, val, bundle.tiles.Count(), (MEM_VRAM + 0x10000));
+ Vec *v = R24::SceneContext_GetTransferQueue(self); const void *p1 = bundle.tiles.data; u32 val = TileP24(q); PushC24(r, v, p1, val, bundle.tiles.Count(), (MEM_VRAM + 0x10000));
 }
 extern "C" void IntroScene_RunSegment(u8 *self) asm("func_080024E0");
 extern "C" void IntroScene_RunSegment(u8 *self);
@@ -173,7 +179,7 @@ extern "C" void IntroScene_RunSegment(u8 *self) {
  bundle = Frame24(self, 0x6BA0); Position24(self, 0x6BA0, params);
  params.priority = 0; params.tile = 0; params.palette = 0; params.mosaic = true; Render24(self, bundle, params);
  if (AT(self, i16, 0x6D32) > 9) {
-  void *rr = R24::func_08008928(self); u16 *src = &AT(self, u16, 0x6C64); u8 *m = (u8 *)rr + 4;
+  void *rr = R24::SceneContext_GetResourceQueue(self); u16 *src = &AT(self, u16, 0x6C64); u8 *m = (u8 *)rr + 4;
   AT(m, u16, 6) = src[0]; AT(m, u16, 14) = src[1]; AT(m, u16, 22) = src[2]; AT(m, u16, 30) = src[3];
   bundle = Frame24(self, 0x6BC0); Position24(self, 0x6BC0, params);
   params.priority = 0; params.tile = AT(self, u16, 0x6C60); params.palette = 0; params.matrix = 0;

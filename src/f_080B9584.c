@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
@@ -10,7 +12,7 @@ inline static i32 ScaleRandom(u32 n)
 
 u8 func_080B9998(void *, i32, u32);
 i32 func_080B90E0(void *, u16, u16, i32, i32, i32, i32, i32);
-void func_08008B74(void *, i32);
+void SoundManager_PlaySongById(void *, i32);
 inline static u8 *Base(u8 *p, u32 k)
 {
   return p + k;
@@ -223,7 +225,7 @@ void func_080B9584(u8 *p, u32 id)
             p[0xD9] = ids_self;
             *((u32 *) (p + 0xAC)) = 5;
             sound:
-            func_08008B74(p + 0x70C, 204);
+            SoundManager_PlaySongById(p + 0x70C, 204);
 
           }
         }

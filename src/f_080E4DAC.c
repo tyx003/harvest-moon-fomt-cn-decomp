@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_Destroy func_080086C4
 #include "prelude.h"
 #undef EC
 extern u8 D_080E4E68[];
@@ -20,7 +22,7 @@ typedef i32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_080086C4(void *, i32);                  /* extern */
+M2C_UNK SceneContext_Destroy(void *, i32);                  /* extern */
 M2C_UNK func_08050A98(i32, i32);                     /* extern */
 M2C_UNK func_080D30CC(void *, i32, i32);             /* extern */
 
@@ -38,5 +40,5 @@ void func_080E4DAC(void *arg0, i32 arg1) {
         func_080D30CC(temp_r1_2, 3, M2C_FIELD(M2C_FIELD(temp_r1_2, void **, 0x210), i32 *, 8));
     }
     M2C_FIELD(arg0, i32 *, 0x10) = (i32)(D_080E4E68);
-    func_080086C4(arg0, arg1);
+    SceneContext_Destroy(arg0, arg1);
 }

@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_AuxiliaryContainerConstruct func_08008988
+#define SceneContext_AuxiliaryContainerDestroy func_08008A70
 // 0x801002c + 0xA4  —— 场景对象创建/销毁（美版 0x08010060）
 // 移植自美版 harvest-moon-fomt-decomp: sub_08010060.c（美版地址 = CN + 0x34）
 // 改动：common.h -> prelude.h、s32/s16/s8 -> i32/i16/i8、
@@ -21,8 +24,8 @@ typedef struct {
     u32 flag;
 } Rec10060;
 
-void func_08008988(Own10060 *);
-void func_08008A70(Own10060 *, i32);
+void SceneContext_AuxiliaryContainerConstruct(Own10060 *);
+void SceneContext_AuxiliaryContainerDestroy(Own10060 *, i32);
 void *func_080005D4(u32);
 void *func_08011DA4(void *, void *, Pl10060 *);
 void func_0800082C(void * volatile *);
@@ -41,7 +44,7 @@ void **sub_08010060(void **out, u8 *arg1)
     void *tmp3;
     void *tmp4;
 
-    func_08008988(&own);
+    SceneContext_AuxiliaryContainerConstruct(&own);
     own.p = 0;
     if (arg1[0x364] != 0) {
         tp = &own.pl;
@@ -72,6 +75,6 @@ void **sub_08010060(void **out, u8 *arg1)
     tmp4 = own.p;
     if (tmp4 != 0)
         func_080D30CC(tmp4, 3, (*(void ***)tmp4)[2]);
-    func_08008A70(&own, 2);
+    SceneContext_AuxiliaryContainerDestroy(&own, 2);
     return out;
 }

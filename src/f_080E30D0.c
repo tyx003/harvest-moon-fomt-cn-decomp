@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetHeldKeys func_080088CC
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,7 +7,7 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-i32 func_080088CC(i32);
+i32 SceneContext_InputGetHeldKeys(i32);
 u32 func_080D30C8(void *, u32);
 i32 func_080CFF54(void);
 #define F(p,t,o) (*(t *)((u8 *)(p)+(o)))

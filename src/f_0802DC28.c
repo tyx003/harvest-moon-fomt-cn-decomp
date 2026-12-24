@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 #undef EC
 i32 func_0800F170();
@@ -7,12 +10,12 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 static inline u8 *keyBytes(void *p){return p;}
-u8 func_08008CD8(void*); void func_08008B74(void*,i32);
+u8 SoundManager_Unresolved_08008CD8(void*); void SoundManager_PlaySongById(void*,i32);
 i32 func_0800DCE8(void*); i32 func_0800DD1C(void*); i32 func_0800DD8C(void*);
 i32 func_0800F1E4(void*); void func_0800F1EC(void*,void*); u8 func_0800F368(void*); void func_0800F370(void*);
 void func_08025564(void*,i32); void func_080255CC(void*,i32); void func_080257D4(void*,i32); void func_0802A56C(void*);
 typedef struct {void **first, **last;} MusicPlayerRange;
-static inline void *findMusicPlayer(u8 *player) { MusicPlayerRange *range; void **it, **end; void *root; root=*(void**)player; range=((MusicPlayerRange *(*)(void*))(*(void **)(*(u8**)root+0x14c)))(root); it=range->first; end=range->last; while(it!=end) {if(!func_08008CD8(*it)) return *it; it++;} return end[-1]; }
+static inline void *findMusicPlayer(u8 *player) { MusicPlayerRange *range; void **it, **end; void *root; root=*(void**)player; range=((MusicPlayerRange *(*)(void*))(*(void **)(*(u8**)root+0x14c)))(root); it=range->first; end=range->last; while(it!=end) {if(!SoundManager_Unresolved_08008CD8(*it)) return *it; it++;} return end[-1]; }
 
 void func_0802C69C(void*);void func_08031F2C(void*,i32);void func_08025634(void*);void func_0802C5F4(void*);void func_0802C074(void*);
 static inline void *initEvent(u32 *event){u32 *out=event;out[0]=0x3ce;out[1]=0;return out;}
@@ -40,7 +43,7 @@ if((u8)func_0800F170(*(u8**)(player+0x38)+0x54))func_080257D4(player,0);
 else if(!func_0800F368(*(u8**)(player+0x38)+0x54)&&!func_0800F1E4(*(u8**)(player+0x38)+0x54)) {
  u8 *callbacks; i32 foodEffectX,foodEffectY; func_0800F1EC(&scratch.food,*(u8**)(player+0x38)+0x54); callbacks=*(u8**)(player+0x14); foodEffectX=func_0800DCE8(&scratch.food); foodEffectY=func_0800DD1C(&scratch.food);
  ((void(*)(void*,i32,i32))(*(void**)(callbacks+0x64)))(player,foodEffectX,foodEffectY);
- if(!func_0800DD8C(&scratch.food)){player[0x3c]=0xf;func_08008B74(findMusicPlayer(player),0x65);} else {player[0x3c]=0x10;func_08008B74(findMusicPlayer(player),0x66);}
+ if(!func_0800DD8C(&scratch.food)){player[0x3c]=0xf;SoundManager_PlaySongById(findMusicPlayer(player),0x65);} else {player[0x3c]=0x10;SoundManager_PlaySongById(findMusicPlayer(player),0x66);}
  func_0802A56C(player); func_0800F370(*(u8**)(player+0x38)+0x54);
  } else {clear:player[0x3c]=0;}
 }

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
 // WCINC: D:/HMcnDecom/DSHworkspace/Toolkit/workbench/work/fill041/tc/stlport
 // 0x0803AEBC = US sub_0803B13C.  The original US build's agbcp toolchain
 // (Cyphco/decompdecomp gba-1.0.9, toolchain "agbcp") uses STLport 4.1b4 and
@@ -60,7 +62,7 @@ typedef char checkVecSize[(sizeof(Vec)==16)?1:-1];
 static inline void PushBack(Vec*v,const Elem*p){v->push_back(*p);}
 
 extern "C" void *BuildDmaTransfer(void*,i32,i32,i32);
-extern "C" i32 func_08007D54(void*,i32);
+extern "C" i32 TilePaletteManager_TilePool_ResolveHandle(void*,i32);
 
 extern "C" {
 
@@ -73,7 +75,7 @@ static inline void QueueFrameEntry(u8 *entry, Vec *queue) {
     if (src) count = *(u16*)(q + 4);
     if (!count) return;
     q = entry + 32;
-    dest = (func_08007D54(q, *(i32*)(q + 4)) << 5) + (MEM_VRAM + 0x10000);
+    dest = (TilePaletteManager_TilePool_ResolveHandle(q, *(i32*)(q + 4)) << 5) + (MEM_VRAM + 0x10000);
     BuildDmaTransfer(&request, src, dest, count);
     PushBack(queue, &request);
 }

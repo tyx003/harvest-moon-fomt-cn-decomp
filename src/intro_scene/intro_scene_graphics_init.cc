@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetDisplayRegs func_08008920
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 // ===========================================================================
 // IntroScene_InitGraphics @ 0x08000F5C —— 156 字节 / 67 条指令   [MATCH 逐字节]
 //
@@ -26,10 +30,10 @@
 #include "gbaio.h"
 
 // --- 被调函数 ---------------------------------------------------------------
-EC void func_08008EC0(u32 value, void * dst, u32 len);   // 0x08008EC0 DMA 填充
-EC void func_08008E6C(void * src, void * dst, u32 len);  // 0x08008E6C DMA 拷贝
+EC void DmaTransfer_FillMemoryDma3(u32 value, void * dst, u32 len);   // 0x08008EC0 DMA 填充
+EC void DmaTransfer_CopyMemoryDma3(void * src, void * dst, u32 len);  // 0x08008E6C DMA 拷贝
 EC void Unpack(void * src, void * dst);                  // 0x080D07E4 LZ 解压
-EC u16 * func_08008920(void * ctx);                      // 0x08008920 = *(u32 *)ctx + 0x34
+EC u16 * SceneContext_GetDisplayRegs(void * ctx);                      // 0x08008920 = *(u32 *)ctx + 0x34
 
 #define GFX_TILES   ((void *)0x084D4DDC)
 #define GFX_PALETTE ((void *)0x084D529C)
@@ -41,17 +45,17 @@ EC void IntroScene_InitGraphics(void * ctx)
     u16 v;      // 只作写寄存器的中转值，必须落栈（ROM 里是 sp+0 的 strh）
     u16 zero;   // ROM 的 `movs r4,#0` 出现在第 1 组两条 strh 之间
 
-    func_08008EC0(0, (void *)(MEM_VRAM + 0x7FE0), 0x20);
-    func_08008EC0(0xFFFFFFFF, (void *)(MEM_VRAM + 0xF800), 0x800);
+    DmaTransfer_FillMemoryDma3(0, (void *)(MEM_VRAM + 0x7FE0), 0x20);
+    DmaTransfer_FillMemoryDma3(0xFFFFFFFF, (void *)(MEM_VRAM + 0xF800), 0x800);
     Unpack(GFX_TILES, (void *)MEM_VRAM);
-    func_08008E6C(GFX_PALETTE, (void *)MEM_PALETTE, 0x20);
+    DmaTransfer_CopyMemoryDma3(GFX_PALETTE, (void *)MEM_PALETTE, 0x20);
     Unpack(GFX_MAP, (void *)(MEM_VRAM + 0xF800));
 
     {
         u16 * pv;
         u16 * lcd;
 
-        lcd = func_08008920(ctx);
+        lcd = SceneContext_GetDisplayRegs(ctx);
         pv = &v;
         *pv = 0x840;
         zero = 0;
@@ -61,7 +65,7 @@ EC void IntroScene_InitGraphics(void * ctx)
         u16 * pv;
         u16 * lcd;
 
-        lcd = func_08008920(ctx);
+        lcd = SceneContext_GetDisplayRegs(ctx);
         pv = &v;
         *pv = 0x1F43;
         lcd[7] = *pv;
@@ -70,7 +74,7 @@ EC void IntroScene_InitGraphics(void * ctx)
         u16 * pv;
         u16 * lcd;
 
-        lcd = func_08008920(ctx);
+        lcd = SceneContext_GetDisplayRegs(ctx);
         pv = &v;
         *pv = zero;
         lcd[14] = *pv;
@@ -79,7 +83,7 @@ EC void IntroScene_InitGraphics(void * ctx)
         u16 * pv;
         u16 * lcd;
 
-        lcd = func_08008920(ctx);
+        lcd = SceneContext_GetDisplayRegs(ctx);
         pv = &v;
         *pv = zero;
         lcd[15] = *pv;

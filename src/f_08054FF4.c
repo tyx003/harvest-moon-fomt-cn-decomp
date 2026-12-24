@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -14,13 +20,13 @@ void func_080D30D0(void*,void*,u32,TargetFn);
 static inline void callF(void*out,void*m,u32 k,TargetFn*fn){func_080D30D0(out,m,k,*fn);}
 
 void *func_080D314C(void*,const void*,u32);
-i32 func_080074C8(void*,u32);
-i32 func_08007D54(void*,u32);
-void func_08008E6C(void*,void*,u32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void*,u32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void*,u32);
+void DmaTransfer_CopyMemoryDma3(void*,void*,u32);
 void func_0805E5A4(void*,i32);
 void func_0805E4D4(Frame*,void*,i32);
-void func_080073E8(void*,u32);
-u32 func_08007374(void*);
+void TilePaletteManager_PalettePool_ReleaseHandle(void*,u32);
+u32 TilePaletteManager_PalettePool_AllocHandle(void*);
 i32 func_080D099C(void);
 i32 func_080D0688(i32,i32);
 extern u16 D_080F9BA4[];
@@ -36,11 +42,11 @@ static inline void GetFrame(Frame *out,u8 *anim) {
 static inline void InitChunk(Chunk *p){p->p=0;p->n=0;}
 static inline u32 ChunkSize(Chunk *p){return p->p?p->n:0;}
 static inline void *ChunkPtr(Chunk *q){return q->p;}
-static inline i32 palget(u8 *a){return func_080074C8(a,Handle(a));}
-static inline i32 tileget(u8 *a){return func_08007D54(a,Handle(a));}
-#define PAL(ch,a) func_08008E6C(ChunkPtr(ch),(void*)((MEM_PALETTE + 0x200)+(palget(a)<<5)),ChunkSize(ch))
-#define TILE(ch,a,b,n) func_08008E6C(ChunkPtr(ch),(void*)((b)+((tileget(a)+(n))<<5)),ChunkSize(ch))
-#define TILE0(ch,a,b) func_08008E6C(ChunkPtr(ch),(void*)((b)+(tileget(a)<<5)),ChunkSize(ch))
+static inline i32 palget(u8 *a){return TilePaletteManager_PalettePool_HandleToIndex(a,Handle(a));}
+static inline i32 tileget(u8 *a){return TilePaletteManager_TilePool_ResolveHandle(a,Handle(a));}
+#define PAL(ch,a) DmaTransfer_CopyMemoryDma3(ChunkPtr(ch),(void*)((MEM_PALETTE + 0x200)+(palget(a)<<5)),ChunkSize(ch))
+#define TILE(ch,a,b,n) DmaTransfer_CopyMemoryDma3(ChunkPtr(ch),(void*)((b)+((tileget(a)+(n))<<5)),ChunkSize(ch))
+#define TILE0(ch,a,b) DmaTransfer_CopyMemoryDma3(ChunkPtr(ch),(void*)((b)+(tileget(a)<<5)),ChunkSize(ch))
 #define FRAME(a) GetFrame(&temp,(a)); func_080D314C(&temp,&temp,32); frame=temp;
 
 void func_08054FF4(u8 *o)
@@ -83,7 +89,7 @@ void func_08054FF4(u8 *o)
   for(i=0;i<=2;i++){
    u8 *b = o + i * 16;
    u8 *h = b + 0x508;
-   func_080073E8(h, *(u32*)(h+4)); *(u32*)(h+4)=func_08007374(h);
+   TilePaletteManager_PalettePool_ReleaseHandle(h, *(u32*)(h+4)); *(u32*)(h+4)=TilePaletteManager_PalettePool_AllocHandle(h);
    func_0805E5A4(o+0x3C0,D_080F9BA4[i+HZ(i)]);
    FRAME(o+0x3C0) PAL(&frame.c[2],h); TILE0(&frame.c[1],b+0x500,(MEM_VRAM + 0x10000));
   }}
@@ -98,11 +104,11 @@ void func_08054FF4(u8 *o)
   }
  } else {
   u8 *q=o+0x4E8;
-  func_080073E8(q,*(u32*)(q+4)); *(u32*)(q+4)=func_08007374(q);
+  TilePaletteManager_PalettePool_ReleaseHandle(q,*(u32*)(q+4)); *(u32*)(q+4)=TilePaletteManager_PalettePool_AllocHandle(q);
   FRAME(o+0x3F8) PAL(&frame.c[2],q); TILE0(&frame.c[1],o+0x4E0,(MEM_VRAM + 0x10000));
   o[0x42C]=0;
   q=o+0x4F8;
-  func_080073E8(q,*(u32*)(q+4)); *(u32*)(q+4)=func_08007374(q);
+  TilePaletteManager_PalettePool_ReleaseHandle(q,*(u32*)(q+4)); *(u32*)(q+4)=TilePaletteManager_PalettePool_AllocHandle(q);
   o[0x464]=0;
  }
  o=(void *)100; o=(void *)101; o=(void *)102;

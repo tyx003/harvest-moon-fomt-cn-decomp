@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,8 +9,8 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 typedef struct {u32 words[8];} Result;
-i32 func_08008928(void *);
-i32 func_08008948(void *);
+i32 SceneContext_GetResourceQueue(void *);
+i32 SceneContext_GetTaskQueue(void *);
 void func_08077960(void *);
 void func_08075744(void *,i32,void *,i32,i32);
 void *func_080D314C(void *,const void *,u32);
@@ -21,7 +24,7 @@ bounds=(void **)(p+0x1cc);
 cur=bounds[0]; end=bounds[1];
 while(cur!=end) {
 i32 value; void **entry; void *vt; u32 idx; u8 *base; u16 val; u8 *bp;
-value=func_08008928(p);
+value=SceneContext_GetResourceQueue(p);
 entry=*(void ***)((u8*)cur+8);
 vt=*entry;
 idx=*(u16*)((u8*)cur+20);
@@ -37,8 +40,8 @@ cur=(void**)((u8*)cur+28);
 }
 if ((i32)(*(u8*)(*(u8**)(p+8)+0x2210)<<30)<0) {
 i32 value; i32 v; void *q;
-value=func_08008928(p);
-v=func_08008948(p);
+value=SceneContext_GetResourceQueue(p);
+v=SceneContext_GetTaskQueue(p);
 q=p+28;
 func_0803C58C(q,152,80,value,v);
 }

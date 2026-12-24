@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -13,7 +15,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 extern "C" {
 void *sub_080D39E0(void*,const void*,u32);
 void *func_0805E410(void*,const void*);
-void func_08008E6C(const void*,void*,u32);
+void DmaTransfer_CopyMemoryDma3(const void*,void*,u32);
 void func_080D07E4(const void*,void*);
 u32 func_0800E304(void*);
 u8 *func_080A40D0(u32);
@@ -44,16 +46,16 @@ typedef char PartSize95[sizeof(Part95)==8?1:-1];
 typedef char BlendSize95[sizeof(Blend95)==4?1:-1];
 struct Dst95{u8 pad[0x1C];u8*dst[4];};
 #define Destination95(self,index) (((Dst95*)(self))->dst[index])
-#define Upload95(source,self,index,offset,size) ({const void*s_=(source);func_08008E6C(s_,Destination95(self,index)+(offset),size);})
+#define Upload95(source,self,index,offset,size) ({const void*s_=(source);DmaTransfer_CopyMemoryDma3(s_,Destination95(self,index)+(offset),size);})
 static inline Bundle95*GetInto95(Bundle95*result,Archive95&a,u16 id){ArchiveV95*table=a.v;Part95 entry=table->Entry(&a,id);((void(*)(Bundle95*,Archive95*,u16))table->Bundle)(result,&a,*(const u16*)entry.data);return result;}
-static inline void Put95(Bundle95&bundle,u8*self,i32 index,u32 offset){func_08008E6C(bundle.c.data,Destination95(self,index)+offset,bundle.c.Size());}
+static inline void Put95(Bundle95&bundle,u8*self,i32 index,u32 offset){DmaTransfer_CopyMemoryDma3(bundle.c.data,Destination95(self,index)+offset,bundle.c.Size());}
 #define Graphic95(archive,bundle,id,self,index,offset) ({bundle=archive.Get(id);Put95(bundle,self,index,offset);})
-static inline void PutL95(Bundle95&bundle,u8*self,i32 index,const u8*info){func_08008E6C(bundle.c.data,Destination95(self,index)+(info[2]<<5),bundle.c.Size());}
-static inline void PutH95(Bundle95&bundle,u8*self,i32 index,u32 offset){const u8*d=bundle.c.data+HZ95(index);func_08008E6C(d,Destination95(self,index)+offset,d?bundle.c.size:0);}
-static inline void PutG95(Bundle95&bundle,u8*self,i32 index,u32 offset){const u8*d=bundle.c.data+HZ95(index);func_08008E6C(d,Destination95(self,index)+offset,bundle.c.Size());}
+static inline void PutL95(Bundle95&bundle,u8*self,i32 index,const u8*info){DmaTransfer_CopyMemoryDma3(bundle.c.data,Destination95(self,index)+(info[2]<<5),bundle.c.Size());}
+static inline void PutH95(Bundle95&bundle,u8*self,i32 index,u32 offset){const u8*d=bundle.c.data+HZ95(index);DmaTransfer_CopyMemoryDma3(d,Destination95(self,index)+offset,d?bundle.c.size:0);}
+static inline void PutG95(Bundle95&bundle,u8*self,i32 index,u32 offset){const u8*d=bundle.c.data+HZ95(index);DmaTransfer_CopyMemoryDma3(d,Destination95(self,index)+offset,bundle.c.Size());}
 struct Desc95{u8 pad[0x20];const void*src[2];u8 first;u8 count;};
-#define OverlayV95(self,index,mode,raw) ({const Desc95*d_=(const Desc95*)(raw);if(d_->src[mode==3?1:0]){u32 n_=d_->count<<8;func_08008E6C(d_->src[mode==3?1:0],Destination95(self,index)+((d_->first-1)<<5),n_>>3);}})
-#define OverlayN95(self,index,raw) ({const Desc95*d_=(raw);if(d_->src[0]){u8 c_=d_->count;func_08008E6C(d_->src[0],Destination95(self,index)+((d_->first-1)<<5),c_<<5);}})
+#define OverlayV95(self,index,mode,raw) ({const Desc95*d_=(const Desc95*)(raw);if(d_->src[mode==3?1:0]){u32 n_=d_->count<<8;DmaTransfer_CopyMemoryDma3(d_->src[mode==3?1:0],Destination95(self,index)+((d_->first-1)<<5),n_>>3);}})
+#define OverlayN95(self,index,raw) ({const Desc95*d_=(raw);if(d_->src[0]){u8 c_=d_->count;DmaTransfer_CopyMemoryDma3(d_->src[0],Destination95(self,index)+((d_->first-1)<<5),c_<<5);}})
 extern "C" void func_080A8FDC(u8*self,i32 mode,i32 index){
  u8*flags=AT95(self,u8*,0x94)+0x214C;
  u8*definition=func_080A40D0(AT95(self,u32,4));

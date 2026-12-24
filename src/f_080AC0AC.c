@@ -1,9 +1,13 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Construct func_08007130
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
 #include "prelude.h"
 #undef EC
 
-i32 func_08007130(void *);
-u32 func_08007374(void *);
-u8 func_080074C8(void *, u32);
+i32 TilePaletteManager_PalettePool_Construct(void *);
+u32 TilePaletteManager_PalettePool_AllocHandle(void *);
+u8 TilePaletteManager_PalettePool_HandleToIndex(void *, u32);
 void *func_0805E410(void *, void *);
 void func_080D30CC(void *, i32, void *);
 
@@ -86,9 +90,9 @@ u8 *func_080AC0AC(u8 *bank, void **ownerSlot)
   slotsEnd = (u32 *) (bank + 0x194);
   do
   {
-    func_08007130(entry);
-    entry->handle = func_08007374(entry);
-    entry->index = func_080074C8(entry, entry->handle);
+    TilePaletteManager_PalettePool_Construct(entry);
+    entry->handle = TilePaletteManager_PalettePool_AllocHandle(entry);
+    entry->index = TilePaletteManager_PalettePool_HandleToIndex(entry, entry->handle);
     entry->flag = 0xFF;
     entry->state = 0;
     entry++;

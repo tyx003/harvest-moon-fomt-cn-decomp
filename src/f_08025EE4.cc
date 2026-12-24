@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
@@ -30,8 +33,8 @@ void func_0800B234(void *, i32);
 void func_0800F3F8(void *, i32);
 void func_0800F508(void *);
 void func_0802A31C(void *);
-u8 func_08008CD8(i32);
-void func_08008B74(i32, i32);
+u8 SoundManager_Unresolved_08008CD8(i32);
+void SoundManager_PlaySongById(i32, i32);
 
 typedef struct IdList261 { i32 *begin, *end; } IdList261;
 
@@ -99,7 +102,7 @@ void func_08025EE4(u8 *obj, i32 *item, u8 playSound)
 	it = list->begin;
 	end = list->end;
 	while (it != end) {
-		if (!func_08008CD8(*it)) {
+		if (!SoundManager_Unresolved_08008CD8(*it)) {
 			found = *it;
 			goto play;
 		}
@@ -107,6 +110,6 @@ void func_08025EE4(u8 *obj, i32 *item, u8 playSound)
 	}
 	found = end[-1];
 play:
-	func_08008B74(found, 0x6a);
+	SoundManager_PlaySongById(found, 0x6a);
 }
 }

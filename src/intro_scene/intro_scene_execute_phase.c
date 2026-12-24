@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetDisplayRegs func_08008920
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 // 0x080019D8 —— ExecutePhase（intro_scene 演出阶段执行器），中文版
 //
 // 来源：移植自美版反编译工程 harvest-moon-fomt-decomp 的 src/sub_080019EC.c
@@ -33,13 +39,13 @@
 typedef struct {void *data; u16 size; u16 pad;} Slice19;
 typedef struct {Slice19 a,b,c,d;} Result19;
 extern void * const gUnk_080E7AA4[4];
-EC void func_08008EC0(i32 fill, void * dst, u32 len);
-EC void func_08008E6C(void * src, void * dst, u32 len);
+EC void DmaTransfer_FillMemoryDma3(i32 fill, void * dst, u32 len);
+EC void DmaTransfer_CopyMemoryDma3(void * src, void * dst, u32 len);
 EC void Unpack(void * src, void * dst);
-EC u16 * func_08008920(void * ctx);
+EC u16 * SceneContext_GetDisplayRegs(void * ctx);
 EC void func_0805E5A4(void * mgr, u32 id);
-EC i32 func_080074C8(void * a, u32 b);
-EC i32 func_08007D54(void * a, u32 b);
+EC i32 TilePaletteManager_PalettePool_HandleToIndex(void * a, u32 b);
+EC i32 TilePaletteManager_TilePool_ResolveHandle(void * a, u32 b);
 EC void func_0805E4D4(void * out, void * array, u32 idx);
 void memcpy_(void *, void *, i32) asm("memcpy");
 typedef struct {u8 *data;} Frames19;
@@ -48,8 +54,8 @@ typedef struct {Obj19 *obj; Frames19 frames; u32 x8; u16 idx;} Anim19;
 static inline u16 frameid19(Frames19 *f,u32 off){return *(u16*)(f->data+off);}
 typedef Result19 (*Get19)(void*,u32);
 #define fetch19(t,a) ({Anim19 *_a=(a);t=((Get19)(_a->obj->vt[4]))(_a->obj,frameid19(&_a->frames,_a->idx*4));memcpy_(&t,&t,32);})
-static inline i32 pal19(u8 *q){return func_080074C8(q,*(i32*)(q+4));}
-static inline i32 obj19(u8 *q){return func_08007D54(q,*(i32*)(q+4));}
+static inline i32 pal19(u8 *q){return TilePaletteManager_PalettePool_HandleToIndex(q,*(i32*)(q+4));}
+static inline i32 obj19(u8 *q){return TilePaletteManager_TilePool_ResolveHandle(q,*(i32*)(q+4));}
 #define clear19z(s,z) ({Slice19 *_s=(s);_s->data=(void*)z;_s->size=z;})
 static inline u16 size19(Slice19 *p){return p->data?p->size:0;}
 typedef void (*Get19p)(Result19*,void*,u32);
@@ -67,13 +73,13 @@ i16 *cnt;
 u32 base;
 u32 z;
 i32 jn;
-func_08008EC0(0,(void*)(MEM_VRAM + 0x7FE0),32);
-func_08008EC0(-1,(void*)(MEM_VRAM + 0xC000),4096);
-func_08008EC0(-1,(void*)(MEM_VRAM + 0xD000),4096);
-func_08008EC0(-1,(void*)(MEM_VRAM + 0xE000),4096);
-func_08008EC0(-1,(void*)(MEM_VRAM + 0xF000),4096);
+DmaTransfer_FillMemoryDma3(0,(void*)(MEM_VRAM + 0x7FE0),32);
+DmaTransfer_FillMemoryDma3(-1,(void*)(MEM_VRAM + 0xC000),4096);
+DmaTransfer_FillMemoryDma3(-1,(void*)(MEM_VRAM + 0xD000),4096);
+DmaTransfer_FillMemoryDma3(-1,(void*)(MEM_VRAM + 0xE000),4096);
+DmaTransfer_FillMemoryDma3(-1,(void*)(MEM_VRAM + 0xF000),4096);
 Unpack((void*)0x084D1154,(void*)MEM_VRAM);
-func_08008E6C((void*)0x084D4AC4,(void*)MEM_PALETTE,512);
+DmaTransfer_CopyMemoryDma3((void*)0x084D4AC4,(void*)MEM_PALETTE,512);
 ({u16 tiles[2048];
 for(i=0;i<4;i++){
 Unpack(gUnk_080E7AA4[i],tiles);
@@ -89,48 +95,48 @@ k--;
 if(k>=0)goto loop;
 }}
 0;});
-({u16 *_d=(&func_08008920(p)[0]);u16 _v[2];*_v=(8000);z=0;*_d=*_v;});
-WR16(&func_08008920(p)[4],22595);
-WR16(&func_08008920(p)[5],23106);
-WR16(&func_08008920(p)[6],23617);
-WR16(&func_08008920(p)[7],24128);
-WR16(&func_08008920(p)[8],z);
-WR16(&func_08008920(p)[9],z);
-WR16(&func_08008920(p)[10],z);
-WR16(&func_08008920(p)[11],z);
-WR16(&func_08008920(p)[12],z);
-WR16(&func_08008920(p)[13],z);
-WR16(&func_08008920(p)[14],z);
-WR16(&func_08008920(p)[15],z);
+({u16 *_d=(&SceneContext_GetDisplayRegs(p)[0]);u16 _v[2];*_v=(8000);z=0;*_d=*_v;});
+WR16(&SceneContext_GetDisplayRegs(p)[4],22595);
+WR16(&SceneContext_GetDisplayRegs(p)[5],23106);
+WR16(&SceneContext_GetDisplayRegs(p)[6],23617);
+WR16(&SceneContext_GetDisplayRegs(p)[7],24128);
+WR16(&SceneContext_GetDisplayRegs(p)[8],z);
+WR16(&SceneContext_GetDisplayRegs(p)[9],z);
+WR16(&SceneContext_GetDisplayRegs(p)[10],z);
+WR16(&SceneContext_GetDisplayRegs(p)[11],z);
+WR16(&SceneContext_GetDisplayRegs(p)[12],z);
+WR16(&SceneContext_GetDisplayRegs(p)[13],z);
+WR16(&SceneContext_GetDisplayRegs(p)[14],z);
+WR16(&SceneContext_GetDisplayRegs(p)[15],z);
 ({Result19 r,tmp;
 clear19z(&r.a,z);clear19z(&r.b,z);clear19z(&r.c,z);clear19z(&r.d,z);
 fetch19p(tmp,(Anim19*)(p+0x6ba0));r=tmp;
-func_08008E6C((u8*)r.c.data+0x120,(void*)(MEM_PALETTE + 0x320),0xE0);
-func_08008E6C(r.b.data,(void*)(MEM_VRAM + 0x10000),size19(&r.b));
+DmaTransfer_CopyMemoryDma3((u8*)r.c.data+0x120,(void*)(MEM_PALETTE + 0x320),0xE0);
+DmaTransfer_CopyMemoryDma3(r.b.data,(void*)(MEM_VRAM + 0x10000),size19(&r.b));
 {i16 n=size19(&r.b)>>5;*(i16*)(p+0x6c60)=n;}
 *(i32*)(p+0x6bb8)=0x780000;
 *(i32*)(p+0x6bbc)=0xffc80000;
 fetch19(tmp,(Anim19*)(p+0x6bc0));r=tmp;
-func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(*(i16*)(p+0x6c60)<<5)),size19(&r.b));
+DmaTransfer_CopyMemoryDma3(r.b.data,(void*)((MEM_VRAM + 0x10000)+(*(i16*)(p+0x6c60)<<5)),size19(&r.b));
 *(i32*)(p+0x6bd8)=0x780000;
 *(i32*)(p+0x6bdc)=0x580000;
 func_0805E5A4(p+0x6aa0,352);
 fetch19(tmp,(Anim19*)(p+0x6aa0));r=tmp;
-func_08008E6C(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6c80)<<5)),size19(&r.c));
+DmaTransfer_CopyMemoryDma3(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6c80)<<5)),size19(&r.c));
 *(i32*)(p+0x6ab8)=0x1080000;
 *(i32*)(p+0x6abc)=0x940000;
 func_0805E5A4(p+0x6ac0,834);
 fetch19(tmp,(Anim19*)(p+0x6ac0));r=tmp;
-func_08008E6C(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6cb8)<<5)),size19(&r.c));
+DmaTransfer_CopyMemoryDma3(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6cb8)<<5)),size19(&r.c));
 *(i32*)(p+0x6ad8)=0x1080000;
 *(i32*)(p+0x6adc)=0x940000;
 fetch19(tmp,(Anim19*)(p+0x6ae0));r=tmp;
-func_08008E6C(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6c90)<<5)),size19(&r.c));
+DmaTransfer_CopyMemoryDma3(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6c90)<<5)),size19(&r.c));
 *(i32*)(p+0x6af8)=0x280000;
 *(i32*)(p+0x6afc)=0x540000;
 func_0805E5A4(p+0x6b00,690);
 fetch19(tmp,(Anim19*)(p+0x6b00));r=tmp;
-func_08008E6C(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6ca0)<<5)),size19(&r.c));
+DmaTransfer_CopyMemoryDma3(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6ca0)<<5)),size19(&r.c));
 *(i32*)(p+0x6b18)=0x1100000;
 *(i32*)(p+0x6b1c)=0x940000;
 func_0805E5A4(p+0x6b20,2340);
@@ -140,38 +146,38 @@ fetch19(tmp,(Anim19*)(p+0x6b20));r=tmp;
 func_0805E5A4(p+0x6b40,1840);
 func_0805E5A4(p+0x6b60,1840);
 fetch19(tmp,(Anim19*)(p+0x6b40));r=tmp;
-func_08008E6C(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6cc8)<<5)),size19(&r.c));
+DmaTransfer_CopyMemoryDma3(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6cc8)<<5)),size19(&r.c));
 *(i32*)(p+0x6b58)=0x280000;
 *(i32*)(p+0x6b5c)=0x200000;
 *(i32*)(p+0x6b78)=0xc80000;
 *(i32*)(p+0x6b7c)=0x200000;
 func_0805E5A4(p+0x6b80,2330);
 fetch19(tmp,(Anim19*)(p+0x6b80));r=tmp;
-func_08008E6C(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6ce8)<<5)),size19(&r.c));
-func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cd0)<<5)),size19(&r.b));
+DmaTransfer_CopyMemoryDma3(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6ce8)<<5)),size19(&r.c));
+DmaTransfer_CopyMemoryDma3(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cd0)<<5)),size19(&r.b));
 func_0805E5A4(p+0x6b80,2331);
 fetch19(tmp,(Anim19*)(p+0x6b80));r=tmp;
-func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cd8)<<5)),size19(&r.b));
+DmaTransfer_CopyMemoryDma3(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cd8)<<5)),size19(&r.b));
 func_0805E5A4(p+0x6b80,2332);
 fetch19(tmp,(Anim19*)(p+0x6b80));r=tmp;
-func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6ce0)<<5)),size19(&r.b));
+DmaTransfer_CopyMemoryDma3(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6ce0)<<5)),size19(&r.b));
 func_0805E5A4(p+0x6be0,2);
 fetch19(tmp,(Anim19*)(p+0x6be0));r=tmp;
-func_08008E6C(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6d00)<<5)),size19(&r.c));
-func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cf0)<<5)),size19(&r.b));
+DmaTransfer_CopyMemoryDma3(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6d00)<<5)),size19(&r.c));
+DmaTransfer_CopyMemoryDma3(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cf0)<<5)),size19(&r.b));
 *(i32*)(p+0x6bfc)=0x700000;
 func_0805E5A4(p+0x6c00,5);
 fetch19(tmp,(Anim19*)(p+0x6c00));r=tmp;
-func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cf8)<<5)),size19(&r.b));
+DmaTransfer_CopyMemoryDma3(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6cf8)<<5)),size19(&r.b));
 *(i32*)(p+0x6c1c)=0x700000;
 fetch19(tmp,(Anim19*)(p+0x6c20));r=tmp;
-func_08008E6C(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6d10)<<5)),size19(&r.c));
-func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6d08)<<5)),size19(&r.b));
+DmaTransfer_CopyMemoryDma3(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6d10)<<5)),size19(&r.c));
+DmaTransfer_CopyMemoryDma3(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6d08)<<5)),size19(&r.b));
 *(i32*)(p+0x6c38)=0x780000;
 *(i32*)(p+0x6c3c)=0x900000;
 func_0805E4D4(&tmp,p+0x6a40,0);r=tmp;
-func_08008E6C(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6d20)<<5)),size19(&r.c));
-func_08008E6C(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6d18)<<5)),size19(&r.b));
+DmaTransfer_CopyMemoryDma3(r.c.data,(void*)((MEM_PALETTE + 0x200)+(pal19(p+0x6d20)<<5)),size19(&r.c));
+DmaTransfer_CopyMemoryDma3(r.b.data,(void*)((MEM_VRAM + 0x10000)+(obj19(p+0x6d18)<<5)),size19(&r.b));
 *(i32*)(p+0x6c5c)=0x780000;
  k=100; k=101; k=102; k=103; k=104; k=105; k=106; k=107; k=108; k=109; k=110; k=111;
     0;});

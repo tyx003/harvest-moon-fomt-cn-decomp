@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -11,8 +15,8 @@ typedef struct {u32 ptr;u16 n,pad;} AnimPart32;
 typedef struct {AnimPart32 part[4];} AnimBlock32;
 typedef struct {i8 id;u8 a;u8 kind:4,x:4;u8 y:4,z:4;} __attribute__((packed)) GridItem32;
 void func_0805E634(void*);void func_0805E5A4(void*,u32);
-i32 func_08007D54(void*,i32);i32 func_080074C8(void*,i32);
-i32 func_08008928(void*);void func_0805E6E0(i32,u32,u16,DrawParams32*);
+i32 TilePaletteManager_TilePool_ResolveHandle(void*,i32);i32 TilePaletteManager_PalettePool_HandleToIndex(void*,i32);
+i32 SceneContext_GetResourceQueue(void*);void func_0805E6E0(i32,u32,u16,DrawParams32*);
 void func_080D314C(void*,void*,i32);
 void func_080A2FC0(void*,i32,i32,i16,i32,i32);
 void func_080A3050(void*,i32,i32,i32,i32);
@@ -37,19 +41,19 @@ InitPart32(&block.part[0]);InitPart32(&block.part[1]);InitPart32(&block.part[2])
 anim_base=obj+0x110;func_0805E634(anim_base);GetBlock32(&tmp,anim_base,obj,0x114);func_080D314C(&tmp,&tmp,32);block=tmp;
 draw=*(DrawParams32*)(obj+0x124);
 draw.x=obj[0x1E4]*34+16;draw.y=obj[0x1E5]*20+48;
-{u8*src=obj+0x1A4;draw.tile=func_08007D54(src,*(i32*)(src+4));}
-{u8*src=obj+0x1AC;draw.pal=func_080074C8(src,*(i32*)(src+4));}
+{u8*src=obj+0x1A4;draw.tile=TilePaletteManager_TilePool_ResolveHandle(src,*(i32*)(src+4));}
+{u8*src=obj+0x1AC;draw.pal=TilePaletteManager_PalettePool_HandleToIndex(src,*(i32*)(src+4));}
 draw.one=1;draw.e=1;
-{i32 sheet=func_08008928(obj);u32 part_ptr=rd(&block.part[0].ptr);u16 part_n=0;if(part_ptr)part_n=block.part[0].n;func_0805E6E0(sheet,part_ptr,part_n,&draw);}
+{i32 sheet=SceneContext_GetResourceQueue(obj);u32 part_ptr=rd(&block.part[0].ptr);u16 part_n=0;if(part_ptr)part_n=block.part[0].n;func_0805E6E0(sheet,part_ptr,part_n,&draw);}
 anim=obj+0xE0;dp=&draw;item=(GridItem32*)(obj+0x1EC);item_count=9;
 do{
 if(item->id!=-1){
 func_0805E5A4(anim,item->kind);GetBlock32(&tmp,anim,obj,0xE4);func_080D314C(&tmp,&tmp,32);block=tmp;
 draw=*(DrawParams32*)(obj+0xF4);
 dp->x=item->x*34+10;dp->y=item->y*20+42;
-{u8*src=obj+0x194;u32 off=HIGH_HALF(item_count)+0x16C;dp->tile=({u32 kk=item->kind*2;*(u16*)(obj+off+kk);})+func_08007D54(src,*(i32*)(src+4));}
-{u8*src=obj+0x19C;dp->pal=func_080074C8(src,*(i32*)(src+4));}
-dp->one=1;dp->e=1;{i32 sheet=func_08008928(obj);u32 part_ptr=rd(&block.part[0].ptr);u16 part_n=0;if(part_ptr)part_n=block.part[0].n;func_0805E6E0(sheet,part_ptr,part_n,&draw);}
+{u8*src=obj+0x194;u32 off=HIGH_HALF(item_count)+0x16C;dp->tile=({u32 kk=item->kind*2;*(u16*)(obj+off+kk);})+TilePaletteManager_TilePool_ResolveHandle(src,*(i32*)(src+4));}
+{u8*src=obj+0x19C;dp->pal=TilePaletteManager_PalettePool_HandleToIndex(src,*(i32*)(src+4));}
+dp->one=1;dp->e=1;{i32 sheet=SceneContext_GetResourceQueue(obj);u32 part_ptr=rd(&block.part[0].ptr);u16 part_n=0;if(part_ptr)part_n=block.part[0].n;func_0805E6E0(sheet,part_ptr,part_n,&draw);}
 }item++;item_count--;
 }while(item_count>=0);
 bar_value=*(u16*)(obj+0x1E0)+1;if((i16)bar_value>200)bar_value=200;

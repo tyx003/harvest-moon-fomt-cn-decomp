@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,12 +8,12 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-i32 func_0800DC14(void*); u32 func_0800DBF0(void*); u32 sub_0800E564(void*,u32); u32 func_0800DB10(void*); i32 func_0800E92C(void*); i32 func_080258A4(void*); i32 func_08008CD8(void*); void func_08008B74(void*,i32);
+i32 func_0800DC14(void*); u32 func_0800DBF0(void*); u32 sub_0800E564(void*,u32); u32 func_0800DB10(void*); i32 func_0800E92C(void*); i32 func_080258A4(void*); i32 SoundManager_Unresolved_08008CD8(void*); void SoundManager_PlaySongById(void*,i32);
 typedef struct {u32 *tiles; u8 *indices; u16 width,height;} MapC99;
 typedef MapC99 (*GetMapC99)(void*,u32);
 static inline i32 Dir99(u8*p){return p[32];}
 static inline u32 *LookupC99(MapC99 *m,i32 *xp,i32 *yp){u32 *out;u32 *base;u32 w;u8 *ix;i32 n,x,y;x=*xp>>3;y=*yp>>3;base=m->tiles;w=m->width;if(base && (u32)x<=w && (u32)y<=m->height){ix=m->indices;n=y*w+x;if(ix)out=base+ix[n];else out=base+n;}else out=0;return out;}
-static inline void *Find99(void **it,void **end){while(it!=end){if(!(u8)func_08008CD8(*it))return *it;it++;}return *(end-1);}
+static inline void *Find99(void **it,void **end){while(it!=end){if(!(u8)SoundManager_Unresolved_08008CD8(*it))return *it;it++;}return *(end-1);}
 void func_0802C718(u8*p){
 u8 id,id2; i32 x,y; void *world; MapC99 map; u32 *tile; void **it,**end; void **list; void *owner; i32 value;
 p[0x40]=0;p[0x42]=0;
@@ -33,7 +36,7 @@ p[0x3c]=27;p[0x3f]=15;
 ((void(*)(void*,i32,i32))(*(void**)(*(u32*)(p+20)+0x64)))(p,-2,func_080258A4(p));
 list=((void**(*)(void*))(*(void**)(*(u32*)world+0x14c)))(world);
 it=(void**)list[0];end=(void**)list[1];
-func_08008B74(Find99((void**)list[0],(void**)list[1]),0x92);return;
+SoundManager_PlaySongById(Find99((void**)list[0],(void**)list[1]),0x92);return;
 }
 if(func_0800E92C(*(void**)(p+0x38)))p[0x3f]=2;else{p[0x3f]=15;return;}break;
 case 40:case 41:case 42:case 43:case 44:case 45:case 46:case 47:p[0x3f]=5;break;

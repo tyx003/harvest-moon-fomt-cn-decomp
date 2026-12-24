@@ -1,3 +1,15 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
+#define DmaTransfer_BuildFillDescriptor func_08008F68
+#define InputManager_ConstructDefault func_080091F0
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -7,14 +19,14 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern u16 D_080F120A[];
 extern void *D_080F8230[];
-void func_0800872C(void*); void func_080087D0(void*); void func_080088C0(void*);
-void *func_080088E4(void*); void *func_08008918(void*); u16 *func_08008920(void*); void *func_08008928(void*); void *func_08008948(void*); void *func_08008954(void*);
+void SceneContext_SetDisplayFlagAndWait(void*); void SceneContext_UpdateFrame(void*); void SceneContext_InputUpdateKeys(void*);
+void *SceneContext_GetInput(void*); void *SceneContext_GetTransferQueue(void*); u16 *SceneContext_GetDisplayRegs(void*); void *SceneContext_GetResourceQueue(void*); void *SceneContext_GetTaskQueue(void*); void *SceneContext_GetEvents(void*);
 void *func_080005D4(u32); void *func_08009308(void*,void*); void func_0800932C(void*,i32); i16 func_080094AC(void*); void func_08009380(void*,i32,i32,i32); void func_080093B4(void*);
 void func_0803EB60(void*,void*); void func_080AD15C(void*);
 void func_08050A98(void*,i32); i32 func_08050AC0(void*); void *func_08050B7C(void*);
 i32 func_08050AC8(void*,void*,void*,void*,void*,void*,void*);
 u8 func_08032104(void*); void func_080E0184(void*,void*);
-void func_080091F0(void*,u32); void func_08008F68(void*,u16,i32,i32);
+void InputManager_ConstructDefault(void*,u32); void DmaTransfer_BuildFillDescriptor(void*,u16,i32,i32);
 void *func_080CFA7C(u32); void *func_080D3378(u32); void func_080CFAE4(void*); void *func_080D31B0(void*,const void*,u32);
 
 typedef struct { void **begin, **end; i32 pad; void **cap; } PVec;
@@ -73,7 +85,7 @@ static inline void FillInsertR(RVec *v, Rec16 *pos, u32 n, const Rec16 *x) {
 static inline void *Id(void *p) { return p; }
 static inline void PushRecR(RVec *v0, u32 *t, u16 h, i32 k) {
     RVec *v = v0; const Rec16 *x;
-    func_08008F68(t, h, k, 2);
+    DmaTransfer_BuildFillDescriptor(t, h, k, 2);
     x = (const Rec16 *)Id(t);
     if (v0->end != v0->cap) { if (v0->end != 0) { *v0->end = *x; } v0->end++; } else { FillInsertR(v, v0->end, 1, x); }
 }
@@ -97,9 +109,9 @@ void **func_080DF848(void **out, u8 *p)
     union { u16 h; Rec16 r; struct { u32 pad; void *t; } o; struct { u32 pad[2]; u16 rec[18]; } in; } s;
     u32 blocked;
 
-    func_0800872C(io);
-    { u16 *q = func_08008920(io); *(volatile u16 *)&s.h = 0x1040; *q = 0x1040; }
-    { u16 *q = func_08008920(io); *(volatile u16 *)&s.h = 63; q[40] = 63; }
+    SceneContext_SetDisplayFlagAndWait(io);
+    { u16 *q = SceneContext_GetDisplayRegs(io); *(volatile u16 *)&s.h = 0x1040; *q = 0x1040; }
+    { u16 *q = SceneContext_GetDisplayRegs(io); *(volatile u16 *)&s.h = 63; q[40] = 63; }
     { PVec *v = (PVec *)(p + 0x388); void *e = p + 0x378; PushBackP(v, &e); }
     { PVec *v = (PVec *)(p + 0x388); void *e = p + 0x37C; PushBackP(v, &e); }
     { PVec *v = (PVec *)(p + 0x388); void *e = p + 0x380; PushBackP(v, &e); }
@@ -114,20 +126,20 @@ void **func_080DF848(void **out, u8 *p)
         ResetV0d(dst, &OBJ, q);
         DelV0(s.o.t);
     }
-    { void *a = func_08009308(func_080005D4(4), func_08008920(io)); ResetA(&FADER, a); }
+    { void *a = func_08009308(func_080005D4(4), SceneContext_GetDisplayRegs(io)); ResetA(&FADER, a); }
     for (;;) {
-        func_080088C0(io);
-        if ((({ u32 kk = H(func_080088E4(io), 8); kk & 8; })) && !Fading(FADER)) {
+        SceneContext_InputUpdateKeys(io);
+        if ((({ u32 kk = H(SceneContext_GetInput(io), 8); kk & 8; })) && !Fading(FADER)) {
             if (!DLG || (func_08050AC0(DLG) != 1 && func_08050AC0(DLG) != 2)) {
                 func_08009380(FADER, 0x889, 1, 1); STATE = 1;
             }
         }
         if (DLG) {
             u32 flags; void *d; void *a, *b, *c, *e;
-            { u32 f = H(func_080088E4(io), 8); u32 m = ~8; u32 lo = (u8)(f & m); flags = f & ~0xff; flags |= lo; }
+            { u32 f = H(SceneContext_GetInput(io), 8); u32 m = ~8; u32 lo = (u8)(f & m); flags = f & ~0xff; flags |= lo; }
 
-            d = DLG; func_080091F0(&s.in.rec, flags);
-            a = func_08008928(io); b = func_08008920(io); c = func_08008948(io); e = func_08008954(io);
+            d = DLG; InputManager_ConstructDefault(&s.in.rec, flags);
+            a = SceneContext_GetResourceQueue(io); b = SceneContext_GetDisplayRegs(io); c = SceneContext_GetTaskQueue(io); e = SceneContext_GetEvents(io);
             DlgUpdate(d, &s.in.rec, a, b, c, e, p + 0x380);
         }
         blocked = 0;
@@ -157,7 +169,7 @@ void **func_080DF848(void **out, u8 *p)
             if (func_08050AC0(DLG) != 6) { func_080E0184(p, func_08050B7C(DLG)); STATE = 0; }
             break;
         case 5:
-            { u32 z = Fading(FADER); if (!z) { B(p, 0x3A0) = 1; *func_08008920(io) &= 0xf0ff; func_08008920(io)[40] &= 0xff3f; func_08008920(io)[38] = z; STATE = z; } }
+            { u32 z = Fading(FADER); if (!z) { B(p, 0x3A0) = 1; *SceneContext_GetDisplayRegs(io) &= 0xf0ff; SceneContext_GetDisplayRegs(io)[40] &= 0xff3f; SceneContext_GetDisplayRegs(io)[38] = z; STATE = z; } }
             break;
         case 6:
             { u32 z = Fading(FADER); if (!z) STATE = z; }
@@ -175,18 +187,18 @@ void **func_080DF848(void **out, u8 *p)
             { void *n = VC0(OBJ, 64, FnG)(OBJ, 94); if (!(*(FnB *)(*(u8 **)((u8 *)n + 20) + 60))(n)) STATE = 0; }
             break;
         }
-        if (!blocked) { void *input; SetP(&input, func_080088E4(io)); VC0(OBJ, 12, FnP)(OBJ, &input); }
+        if (!blocked) { void *input; SetP(&input, SceneContext_GetInput(io)); VC0(OBJ, 12, FnP)(OBJ, &input); }
         if (B(p, 0x3A0)) {
-            RVec *v = func_08008918(io);
+            RVec *v = SceneContext_GetTransferQueue(io);
             { u8 cc = B(p, 0x3A1); u32 h = 0xffff; if (cc) h = 0; PushRecR(v, s.r.w, h, MEM_PALETTE); }
         } else {
             void *v0, *v1, *v2, *v3;
-            v0 = func_08008918(io); v1 = func_08008920(io); v2 = func_08008928(io); v3 = func_08008948(io);
+            v0 = SceneContext_GetTransferQueue(io); v1 = SceneContext_GetDisplayRegs(io); v2 = SceneContext_GetResourceQueue(io); v3 = SceneContext_GetTaskQueue(io);
             s.r.w[0] = (u32)v0; s.r.w[1] = (u32)v1; s.r.w[2] = (u32)v2; s.r.w[3] = (u32)v3;
             VC0(OBJ, 16, FnP)(OBJ, &s.r);
         }
         func_080093B4(FADER);
-        func_080087D0(io);
+        SceneContext_UpdateFrame(io);
     }
 ret:
     return out;

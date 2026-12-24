@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_Destroy func_080086C4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,7 +8,7 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern void func_08076A44(void*,i32);
-extern void func_080086C4(void*,i32);
+extern void SceneContext_Destroy(void*,i32);
 extern void func_080D30CC(void*,i32,i32);
 #define F(p,o) (*(u32*)((u8*)(p)+(o)))
 static inline void walk(void *p,u32 off,u32 stride) {

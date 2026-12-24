@@ -1,3 +1,14 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Construct func_08007130
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define TilePaletteManager_PaletteHandleSet_Init func_08007714
+#define TilePaletteManager_PaletteHandleSet_Destroy func_0800771C
+#define TilePaletteManager_TileHandleSet_Init func_08008364
+#define TilePaletteManager_TileHandleSet_Destroy func_0800836C
+#define SceneContext_Construct func_0800844C
+#define SceneContext_GetDisplayRegs func_08008920
+#define SoundManager_Unresolved_08008B5C func_08008B5C
 #include "prelude.h"
 #undef EC
 
@@ -16,16 +27,16 @@ typedef i32 M2C_UNK32;
 #endif
 
 void *func_080005D4(i32);                            /* extern */
-M2C_UNK func_08007130(void *);                       /* extern */
-i32 func_08007374(void *);                           /* extern */
-M2C_UNK func_080073E8(void *, i32);                  /* extern */
-M2C_UNK func_08007714(M2C_UNK *);                    /* extern */
-M2C_UNK func_0800771C(M2C_UNK *, i32);               /* extern */
-M2C_UNK func_08008364(M2C_UNK *);                    /* extern */
-M2C_UNK func_0800836C(M2C_UNK *, i32);               /* extern */
-M2C_UNK func_0800844C(void *);                             /* extern */
-i32 func_08008920(void *);                           /* extern */
-M2C_UNK func_08008B5C(void *, i32);                  /* extern */
+M2C_UNK TilePaletteManager_PalettePool_Construct(void *);                       /* extern */
+i32 TilePaletteManager_PalettePool_AllocHandle(void *);                           /* extern */
+M2C_UNK TilePaletteManager_PalettePool_ReleaseHandle(void *, i32);                  /* extern */
+M2C_UNK TilePaletteManager_PaletteHandleSet_Init(M2C_UNK *);                    /* extern */
+M2C_UNK TilePaletteManager_PaletteHandleSet_Destroy(M2C_UNK *, i32);               /* extern */
+M2C_UNK TilePaletteManager_TileHandleSet_Init(M2C_UNK *);                    /* extern */
+M2C_UNK TilePaletteManager_TileHandleSet_Destroy(M2C_UNK *, i32);               /* extern */
+M2C_UNK SceneContext_Construct(void *);                             /* extern */
+i32 SceneContext_GetDisplayRegs(void *);                           /* extern */
+M2C_UNK SoundManager_Unresolved_08008B5C(void *, i32);                  /* extern */
 M2C_UNK func_08009308(void *, i32);                  /* extern */
 i32 func_08050A4C(void *, i32, i32, i32, i32, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_08050BDC(i32, i32);                     /* extern */
@@ -117,29 +128,29 @@ void *func_080B36FC(void *arg0, void *arg1) {
     void *var_r4;
     void *var_r4_2;
 
-    func_0800844C(arg0);
+    SceneContext_Construct(arg0);
     M2C_FIELD(arg0, i32 *, 4) = 0x080E794C;
     M2C_FIELD(arg0, i8 *, 8) = 0;
     var_r0 = 5;
     do {
         var_r0 -= 1;
     } while (var_r0 != -1);
-    func_08008B5C(arg0 + 0x704, 0);
-    func_08008B5C(arg0 + 0x708, 1);
-    func_08008B5C(arg0 + 0x70C, 2);
-    func_08008B5C(arg0 + 0x710, 3);
-    func_08008B5C(arg0 + 0x714, 4);
+    SoundManager_Unresolved_08008B5C(arg0 + 0x704, 0);
+    SoundManager_Unresolved_08008B5C(arg0 + 0x708, 1);
+    SoundManager_Unresolved_08008B5C(arg0 + 0x70C, 2);
+    SoundManager_Unresolved_08008B5C(arg0 + 0x710, 3);
+    SoundManager_Unresolved_08008B5C(arg0 + 0x714, 4);
     temp_r4 = func_080005D4(4);
-    func_08008364(&spC);
-    func_08007714(&sp10);
+    TilePaletteManager_TileHandleSet_Init(&spC);
+    TilePaletteManager_PaletteHandleSet_Init(&sp10);
     M2C_FIELD(arg0, i32 *, 0x718) = func_08050A4C(temp_r4, 0, 0xF, 0, 0, &spC, &sp10);
-    func_0800771C(&sp10, 2);
-    func_0800836C(&spC, 2);
+    TilePaletteManager_PaletteHandleSet_Destroy(&sp10, 2);
+    TilePaletteManager_TileHandleSet_Destroy(&spC, 2);
     temp_r4_2 = arg0 + 0x71C;
-    func_08007130(temp_r4_2);
+    TilePaletteManager_PalettePool_Construct(temp_r4_2);
     M2C_FIELD(temp_r4_2, i32 *, 4) = 0;
     temp_r4_3 = arg0 + 0x724;
-    func_08007130(temp_r4_3);
+    TilePaletteManager_PalettePool_Construct(temp_r4_3);
     M2C_FIELD(temp_r4_3, i32 *, 4) = 0;
     var_r4 = arg0 + 0x72C;
     var_r5 = 1;
@@ -168,7 +179,7 @@ void *func_080B36FC(void *arg0, void *arg1) {
     sp44 = arg0 + 0xADC;
     sp48 = arg0 + 0xAE4;
     do {
-        func_08007130(var_r4);
+        TilePaletteManager_PalettePool_Construct(var_r4);
         M2C_FIELD(var_r4, i32 *, 4) = 0;
         var_r4 += 8;
         var_r5 -= 1;
@@ -176,7 +187,7 @@ void *func_080B36FC(void *arg0, void *arg1) {
     var_r4_2 = arg0 + 0x73C;
     var_r5 = 7;
     do {
-        func_08007130(var_r4_2);
+        TilePaletteManager_PalettePool_Construct(var_r4_2);
         M2C_FIELD(var_r4_2, i32 *, 4) = 0;
         var_r4_2 += 8;
         var_r5 -= 1;
@@ -191,7 +202,7 @@ void *func_080B36FC(void *arg0, void *arg1) {
     M2C_FIELD(arg0, i32 *, 0x798) = func_0805E410(func_080005D4(0x30), 0x084AF5C8);
     M2C_FIELD(arg0, i32 *, 0x79C) = func_0805E410(func_080005D4(0x30), 0x084C6B4C);
     temp_r4_4 = func_080005D4(0x10);
-    temp_r1 = func_08008920(arg0);
+    temp_r1 = SceneContext_GetDisplayRegs(arg0);
     M2C_FIELD(temp_r4_4, i32 *, 0) = 0;
     M2C_FIELD(temp_r4_4, i32 *, 4) = 0;
     M2C_FIELD(temp_r4_4, i32 *, 8) = 0x080E4FC0;
@@ -429,18 +440,18 @@ void *func_080B36FC(void *arg0, void *arg1) {
     { u8 t = M2C_FIELD(arg1, u8 *, 0x11); M2C_FIELD(arg0, u8 *, 0xB2D) = t; }
     M2C_FIELD(arg0, u16 *, 0xB72) = func_080D0680(M2C_FIELD(arg0, u16 *, 0xB72) << 0x10, 0x168);
     temp_r4_5 = arg0 + 0x71C;
-    func_080073E8(temp_r4_5, M2C_FIELD(temp_r4_5, i32 *, 4));
-    M2C_FIELD(temp_r4_5, i32 *, 4) = func_08007374(temp_r4_5);
+    TilePaletteManager_PalettePool_ReleaseHandle(temp_r4_5, M2C_FIELD(temp_r4_5, i32 *, 4));
+    M2C_FIELD(temp_r4_5, i32 *, 4) = TilePaletteManager_PalettePool_AllocHandle(temp_r4_5);
     temp_r4_6 = arg0 + 0x724;
-    func_080073E8(temp_r4_6, M2C_FIELD(temp_r4_6, i32 *, 4));
-    M2C_FIELD(temp_r4_6, i32 *, 4) = func_08007374(temp_r4_6);
+    TilePaletteManager_PalettePool_ReleaseHandle(temp_r4_6, M2C_FIELD(temp_r4_6, i32 *, 4));
+    M2C_FIELD(temp_r4_6, i32 *, 4) = TilePaletteManager_PalettePool_AllocHandle(temp_r4_6);
     var_r7 = 0;
     do {
         u8 *e = (u8 *)(var_r7 * 8 + (u32)arg0);
         i32 *pv = &((CellB3 *)((u8 *)arg0 + 0x730))[var_r7].object;
         e += 0x72C;
-        func_080073E8(e, *pv);
-        *pv = func_08007374(e);
+        TilePaletteManager_PalettePool_ReleaseHandle(e, *pv);
+        *pv = TilePaletteManager_PalettePool_AllocHandle(e);
         var_r7++;
     } while (var_r7 <= 1);
     var_r7_2 = 0;
@@ -448,8 +459,8 @@ void *func_080B36FC(void *arg0, void *arg1) {
         u8 *e = (u8 *)(var_r7_2 * 8 + (u32)arg0);
         i32 *pv = &((CellB3 *)((u8 *)arg0 + 0x740))[var_r7_2].object;
         e += 0x73C;
-        func_080073E8(e, *pv);
-        *pv = func_08007374(e);
+        TilePaletteManager_PalettePool_ReleaseHandle(e, *pv);
+        *pv = TilePaletteManager_PalettePool_AllocHandle(e);
         var_r7_2++;
     } while (var_r7_2 <= 7);
     func_08050BDC(M2C_FIELD(arg0, i32 *, 0x718), 0);

@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -11,7 +14,7 @@ typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, i32, i32, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
 extern i32 ResolveTileSlot(void *, i32);
 
 static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
@@ -66,7 +69,7 @@ static inline void PushBack(Vec *v, const Elem *x) {
 }
 
 
-extern void *func_08008918(void*);
+extern void *SceneContext_GetTransferQueue(void*);
 extern void func_0804E5C8(u32,void*,i32);
 extern void func_0804E780(u32,void*,i32,i32,void*,i32,i32);
 extern void func_0807A2B0(void*,i32,void*);
@@ -74,7 +77,7 @@ extern i32 *D_08107DAC[];
 typedef struct {u16 x,y;} Size;
 typedef struct {u8 pad[0x858];i16 ids[256];} Obj;
 static inline Size *mkSize(Size *p,u16 x,u16 y){p->x=x;p->y=y;return p;}
-static inline void Transfer(Elem *e,void *src,i32 dest){func_08008F14(e,(i32)src,dest,0x700);}
+static inline void Transfer(Elem *e,void *src,i32 dest){DmaTransfer_BuildCopyDescriptor(e,(i32)src,dest,0x700);}
 /* Render the newly exposed text row and queue its tile upload. */
 void func_0807995C(u8 *screen) {
 Elem command;
@@ -102,7 +105,7 @@ func_0807A2B0(screen,*data,&command);one=1;
 
 func_0804E780(*(u32*)mkSize(&size2,28,2),tiles,0,0,&command,0,one);
 }}
-queue=func_08008918(screen);
+queue=SceneContext_GetTransferQueue(screen);
 Transfer(&command,tiles,(MEM_VRAM + 0xC00)+slot*0x700);
 PushBack(queue,&command);
 }

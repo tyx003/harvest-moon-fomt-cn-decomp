@@ -1,3 +1,10 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Construct func_08007130
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
 #include "prelude.h"
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -9,12 +16,12 @@ extern u8 D_084A4910[], D_080E6C10[];
 extern i32 D_080F1228[];
 void *func_080005D4(i32);
 void func_08000608(void*);
-void func_08007130(void*);
-i32 func_08007374(void*);
-void func_0800787C(void*);
-void func_080079F0(void*,i32);
-i32 func_08007B5C(void*,i32);
-void func_08007C30(void*,i32);
+void TilePaletteManager_PalettePool_Construct(void*);
+i32 TilePaletteManager_PalettePool_AllocHandle(void*);
+void TilePaletteManager_TilePool_Construct(void*);
+void TilePaletteManager_Unresolved_080079F0(void*,i32);
+i32 TilePaletteManager_TilePool_AllocHandle(void*,i32);
+void TilePaletteManager_TilePool_ReleaseHandle(void*,i32);
 void func_080098B4(void*,i32);
 void func_0805E410(void*,void*);
 void func_0805E568(void*,void*,i32,i32);
@@ -24,7 +31,7 @@ void func_0805E568(void*,void*,i32,i32);
 struct TaskNode { i32 link0, link1; void *vt; i32 w3, w4, w5; TaskNode() : link0(0), link1(0), vt(D_080E6C10), w3(0), w4(0), w5(0) {} ~TaskNode() { func_080098B4(this, 2); } };
 /* Tile-pool reference: func_0800787C initializes the shared pool, func_08007B5C
  * acquires a handle, func_08007C30 releases it, func_080079F0 shuts the pool down. */
-struct TilePoolRef { i32 pool, id; TilePoolRef() { func_0800787C(this); id = func_08007B5C(this, 2); } ~TilePoolRef() { func_08007C30(this, id); func_080079F0(this, 2); } };
+struct TilePoolRef { i32 pool, id; TilePoolRef() { TilePaletteManager_TilePool_Construct(this); id = TilePaletteManager_TilePool_AllocHandle(this, 2); } ~TilePoolRef() { TilePaletteManager_TilePool_ReleaseHandle(this, id); TilePaletteManager_Unresolved_080079F0(this, 2); } };
 /* 0x14-byte animation state, initialized from the parent's resource data
  * (func_0805E568: parent +0, anim data via vtable, index 0, speed arg). */
 struct AnimState { u8 d[0x14]; AnimState(void *parent, i32 id) { func_0805E568(this, parent, id, 0x100); } };
@@ -38,9 +45,9 @@ struct SpriteResource {
 /* Owning slot: replaces (and destroys) any previous resource. */
 struct SpriteSlot { SpriteResource *res; SpriteSlot() : res(0) {} void set(SpriteResource *n) { if (n != res && res) delete res; res = n; } };
 /* Tile-pool reference whose handle is (re)acquired with a chosen count. */
-struct PoolRefN { i32 pool, id; PoolRefN() { func_0800787C(this); id = 0; } void reset(i32 n) { func_08007C30(this, id); id = func_08007B5C(this, n); } };
+struct PoolRefN { i32 pool, id; PoolRefN() { TilePaletteManager_TilePool_Construct(this); id = 0; } void reset(i32 n) { TilePaletteManager_TilePool_ReleaseHandle(this, id); id = TilePaletteManager_TilePool_AllocHandle(this, n); } };
 /* Handle from the shared handle pool. */
-struct PoolHandle { i32 a, b; PoolHandle() { func_08007130(this); b = func_08007374(this); } };
+struct PoolHandle { i32 a, b; PoolHandle() { TilePaletteManager_PalettePool_Construct(this); b = TilePaletteManager_PalettePool_AllocHandle(this); } };
 /* 0x30-byte 7-section archive index (func_0805E410). */
 struct ArchiveIndex { u8 d[0x30]; ArchiveIndex(void *k) { func_0805E410(this, k); } };
 /* Tail block at +0x70: 0x304 bytes, three pool refs (reset 3), six task nodes. */

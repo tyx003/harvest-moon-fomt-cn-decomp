@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_Bitmap_FreeAligned func_0800784C
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,7 +7,7 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void func_0800784C(void *word, u32 bit, u32 mode);
+void TilePaletteManager_Bitmap_FreeAligned(void *word, u32 bit, u32 mode);
 void func_080D66C4(void *p);
 
 void func_080D6D98(u8 *p, u32 flags, u32 mode) {
@@ -14,7 +16,7 @@ void func_080D6D98(u8 *p, u32 flags, u32 mode) {
         u8 *sub = p + 4;
         u8 *tgt = sub;
         if (m) tgt = sub + 4;
-        func_0800784C(tgt, flags, mode);
+        TilePaletteManager_Bitmap_FreeAligned(tgt, flags, mode);
         p[0] = 0;
         {
             i32 res = 0;

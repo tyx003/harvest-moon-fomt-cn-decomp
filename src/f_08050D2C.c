@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,8 +8,8 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-i32 func_080074C8(void *, i32);
-u32 func_08007D54(void *);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void *, i32);
+u32 TilePaletteManager_TilePool_ResolveHandle(void *);
 typedef struct 
 {
   u32 a;
@@ -49,7 +52,7 @@ void func_08050D2C(u8 *obj, u8 *list)
   u32 count;
   u32 flag;
   i32 i2; u8 *sptr;
-  idx = func_080074C8(*((void **) (obj + 4)), *((i32 *) ((*((u8 **) (obj + 4))) + 4)));
+  idx = TilePaletteManager_PalettePool_HandleToIndex(*((void **) (obj + 4)), *((i32 *) ((*((u8 **) (obj + 4))) + 4)));
   if (idx < 0)
   {
     return;
@@ -85,7 +88,7 @@ void func_08050D2C(u8 *obj, u8 *list)
           v = ppe->value;
           if (((0 - v) | v) < 0)
           {
-            u32 tile = (func_08007D54(pp4) << 22) >> 22;
+            u32 tile = (TilePaletteManager_TilePool_ResolveHandle(pp4) << 22) >> 22;
             u32 m = 0xfffffc00;
             base.b = (base.b & m) | tile;
           }

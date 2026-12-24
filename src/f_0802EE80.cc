@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
@@ -39,7 +42,7 @@ namespace S9API {extern "C" {
  u8 func_0809BEEC(void*,u32);void func_0800DC6C(S9ToolStack*,u32);
  void*func_0800EB0C(void*,i32);void func_0800EF68(void*,i32);
  void func_080258F8(void*,u32);
- u8 func_08008CD8(void*);void func_08008B74(void*,i32);
+ u8 SoundManager_Unresolved_08008CD8(void*);void SoundManager_PlaySongById(void*,i32);
  S9Effect func_080A38C8(const S9Position*,const void*);
  void func_0800EFCC(S9Item*);
  i32 func_080D099C();
@@ -149,7 +152,7 @@ static inline void*EarlyHeld(u8*self){return (u8*)S9F(self,void*,0x38)+0x54;}
 static inline void*EarlySound(void*game){
  void*list=((void*(*)(void*))(*(void***)game)[0x14c/4])(game);
  void**current=S9F(list,void**,0);void**last=S9F(list,void**,4);
- for(;current!=last;++current)if(!S9API::func_08008CD8(*current))return *current;
+ for(;current!=last;++current)if(!S9API::SoundManager_Unresolved_08008CD8(*current))return *current;
  return last[-1];
 }
 static inline void*EarlyCreateActor(void*game,u32 id){
@@ -194,8 +197,8 @@ static inline void MidPlaySequence(u8*self,i32 id){
  void*game=S9Game(self);
  void**sequence=((void**(*)(void*))(*(void***)game)[0x14c/4])(game);
  void**it=(void**)sequence[0],**end=(void**)sequence[1];
- while(it!=end&&S9API::func_08008CD8(*it))++it;
- S9API::func_08008B74(it==end?end[-1]:*it,id);
+ while(it!=end&&S9API::SoundManager_Unresolved_08008CD8(*it))++it;
+ S9API::SoundManager_PlaySongById(it==end?end[-1]:*it,id);
 }
 
 namespace Grid26API {extern "C" {i32 func_0800E92C(void*);void func_0800ED34(void*,i32);}}
@@ -223,7 +226,7 @@ static inline void*RootGetActor(void*game,u32 id){return ((void*(*)(void*,u32))(
 static inline void RootCallSelf(u8*self,u32 slot){((void(*)(void*))S9F(S9F(self,void*,0x14),void*,slot))(self);}
 static inline void RootSequence(u8*self,i32 sequence){
  void*game=S9Game(self);
- S9API::func_08008B74(EarlySound(game),sequence);
+ S9API::SoundManager_PlaySongById(EarlySound(game),sequence);
 }
 static inline void RootResetMotion(u8*self){S9Launch(self,0,0,0x150000);}
 static inline bool S9MotionIs1(const u8*m){return m[0]==1;}
@@ -425,7 +428,7 @@ case 13:
    else{
     EarlyActorTimer(early_actor,60);
     if(early_first)EarlyAPI::func_08032118(early_actor,1,0);
-    S9API::func_08008B74(EarlySound(early_game),0xd2);
+    S9API::SoundManager_PlaySongById(EarlySound(early_game),0xd2);
    }
   }
   break;
@@ -451,7 +454,7 @@ case 13:
      if(early_first)EarlyAPI::func_08032118(early_actor,1,0);
      void*early_sound=EarlySound(early_game);
      i32 early_song=EarlyAPI::func_0809B6E4(early_animal)==1?0xcc:0xa5;
-     S9API::func_08008B74(early_sound,early_song);
+     S9API::SoundManager_PlaySongById(early_sound,early_song);
     }
    }
   }
@@ -692,7 +695,7 @@ case 4:{
   const S9Map&s9_map=((S9Map(*)(void*,u32))(*(void***)s9_game)[0x34/4])(s9_game,s9_mapId);
   S9Tile*s9_tile=S9MapTile(s9_map,s9_front_x>>3,s9_front_y>>3);
   if(s9_tile&&S9TileB(*s9_tile)){
-   S9API::func_08008B74(EarlySound(s9_game),0x6d);
+   S9API::SoundManager_PlaySongById(EarlySound(s9_game),0x6d);
 u32 z5=0;   S9F(self,u16,0x54)=0;
    S9Position s9_pos(s9_mapId,s9_front_x,s9_front_y);
    void*s9_mapObject=((void*(*)(void*))(*(void***)s9_game)[0x144/4])(s9_game);
@@ -832,13 +835,13 @@ case 32:
   case 0x3a:MidAPI::func_0800F4F0((u8*)S9F(self,void*,0x38)+0x54,0xff);break;
   }
   MidAPI::func_0802A31C(self);{i32 mid_zero=0;self[0x3c]=0x21;
-  MidThrow(self,mid_zero);}S9API::func_08008B74(EarlySound(S9Game(self)),0x6a);goto L_08031F22;
+  MidThrow(self,mid_zero);}S9API::SoundManager_PlaySongById(EarlySound(S9Game(self)),0x6a);goto L_08031F22;
  }
  if(!MidAPI::func_0800F04C((S9Item*)(self+0x68))){
   ((void(*)(void*,RucksackItem))MidAPI::func_0800F3F8)((u8*)S9F(self,void*,0x38)+0x54,S9F(self,RucksackItem,0x68));
 
   MidAPI::func_0802A31C(self);self[0x3c]=0x21;
-  MidThrow(self,0);S9API::func_08008B74(EarlySound(S9Game(self)),0x6a);goto L_08031F22;
+  MidThrow(self,0);S9API::SoundManager_PlaySongById(EarlySound(S9Game(self)),0x6a);goto L_08031F22;
  }
  self[0x3c]=0;goto L_08031F22;
  }

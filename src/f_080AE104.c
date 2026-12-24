@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
 #include "prelude.h"
 #undef EC
 
@@ -15,8 +18,8 @@ typedef i32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-i32 func_08007B5C(void *, i32);                      /* extern */
-M2C_UNK func_08007C30(void *, i32);                  /* extern */
+i32 TilePaletteManager_TilePool_AllocHandle(void *, i32);                      /* extern */
+M2C_UNK TilePaletteManager_TilePool_ReleaseHandle(void *, i32);                  /* extern */
 
 void func_080AE104(i32 arg0) {
     void *temp_r4;
@@ -31,33 +34,33 @@ void func_080AE104(i32 arg0) {
     void *temp_r5;
 
     temp_r4 = (void *)(arg0 + 0x888);
-    func_08007C30(temp_r4, M2C_FIELD(temp_r4, i32 *, 4));
-    M2C_FIELD(temp_r4, i32 *, 4) = func_08007B5C(temp_r4, 3);
+    TilePaletteManager_TilePool_ReleaseHandle(temp_r4, M2C_FIELD(temp_r4, i32 *, 4));
+    M2C_FIELD(temp_r4, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(temp_r4, 3);
     temp_r4_2 = (void *)(arg0 + 0x890);
-    func_08007C30(temp_r4_2, M2C_FIELD(temp_r4_2, i32 *, 4));
-    M2C_FIELD(temp_r4_2, i32 *, 4) = func_08007B5C(temp_r4_2, 6);
+    TilePaletteManager_TilePool_ReleaseHandle(temp_r4_2, M2C_FIELD(temp_r4_2, i32 *, 4));
+    M2C_FIELD(temp_r4_2, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(temp_r4_2, 6);
     temp_r4_3 = (void *)(arg0 + 0x8A0);
-    func_08007C30(temp_r4_3, M2C_FIELD(temp_r4_3, i32 *, 4));
-    M2C_FIELD(temp_r4_3, i32 *, 4) = func_08007B5C(temp_r4_3, 5);
+    TilePaletteManager_TilePool_ReleaseHandle(temp_r4_3, M2C_FIELD(temp_r4_3, i32 *, 4));
+    M2C_FIELD(temp_r4_3, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(temp_r4_3, 5);
     temp_r4_4 = (void *)(arg0 + 0x8A8);
-    func_08007C30(temp_r4_4, M2C_FIELD(temp_r4_4, i32 *, 4));
-    M2C_FIELD(temp_r4_4, i32 *, 4) = func_08007B5C(temp_r4_4, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(temp_r4_4, M2C_FIELD(temp_r4_4, i32 *, 4));
+    M2C_FIELD(temp_r4_4, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(temp_r4_4, 2);
     temp_r4_5 = (void *)(arg0 + 0x8B0);
-    func_08007C30(temp_r4_5, M2C_FIELD(temp_r4_5, i32 *, 4));
-    M2C_FIELD(temp_r4_5, i32 *, 4) = func_08007B5C(temp_r4_5, 4);
+    TilePaletteManager_TilePool_ReleaseHandle(temp_r4_5, M2C_FIELD(temp_r4_5, i32 *, 4));
+    M2C_FIELD(temp_r4_5, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(temp_r4_5, 4);
     temp_r4_6 = (void *)(arg0 + 0x8B8);
-    func_08007C30(temp_r4_6, M2C_FIELD(temp_r4_6, i32 *, 4));
-    M2C_FIELD(temp_r4_6, i32 *, 4) = func_08007B5C(temp_r4_6, 5);
+    TilePaletteManager_TilePool_ReleaseHandle(temp_r4_6, M2C_FIELD(temp_r4_6, i32 *, 4));
+    M2C_FIELD(temp_r4_6, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(temp_r4_6, 5);
     temp_r4_7 = (void *)(arg0 + 0x8C0);
-    func_08007C30(temp_r4_7, M2C_FIELD(temp_r4_7, i32 *, 4));
-    M2C_FIELD(temp_r4_7, i32 *, 4) = func_08007B5C(temp_r4_7, 5);
+    TilePaletteManager_TilePool_ReleaseHandle(temp_r4_7, M2C_FIELD(temp_r4_7, i32 *, 4));
+    M2C_FIELD(temp_r4_7, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(temp_r4_7, 5);
     temp_r4_8 = (void *)(arg0 + 0x8C8);
-    func_08007C30(temp_r4_8, M2C_FIELD(temp_r4_8, i32 *, 4));
-    M2C_FIELD(temp_r4_8, i32 *, 4) = func_08007B5C(temp_r4_8, 5);
+    TilePaletteManager_TilePool_ReleaseHandle(temp_r4_8, M2C_FIELD(temp_r4_8, i32 *, 4));
+    M2C_FIELD(temp_r4_8, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(temp_r4_8, 5);
     temp_r4_9 = (void *)(arg0 + 0x8D0);
-    func_08007C30(temp_r4_9, M2C_FIELD(temp_r4_9, i32 *, 4));
-    M2C_FIELD(temp_r4_9, i32 *, 4) = func_08007B5C(temp_r4_9, 6);
+    TilePaletteManager_TilePool_ReleaseHandle(temp_r4_9, M2C_FIELD(temp_r4_9, i32 *, 4));
+    M2C_FIELD(temp_r4_9, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(temp_r4_9, 6);
     temp_r5 = (void *)(arg0 + 0x8D8);
-    func_08007C30(temp_r5, M2C_FIELD(temp_r5, i32 *, 4));
-    M2C_FIELD(temp_r5, i32 *, 4) = func_08007B5C(temp_r5, 6);
+    TilePaletteManager_TilePool_ReleaseHandle(temp_r5, M2C_FIELD(temp_r5, i32 *, 4));
+    M2C_FIELD(temp_r5, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(temp_r5, 6);
 }

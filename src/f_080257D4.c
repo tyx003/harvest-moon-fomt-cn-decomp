@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -7,8 +10,8 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 i32 func_080256D8(u8 *arg0);
 void *func_080D30C8(void *obj, void *fn);
-i32 func_08008CD8(i32 elem);
-void func_08008B74(i32 val, i32 code);
+i32 SoundManager_Unresolved_08008CD8(i32 elem);
+void SoundManager_PlaySongById(i32 val, i32 code);
 i32 func_0800EC2C(i32 x);
 i32 func_0800EC90(i32 x);
 void func_0802A2A4(u8 *arg0);
@@ -29,13 +32,13 @@ void func_080257D4(u8 *arg0, u8 arg1) {
         end = vec->end;
         if (p != end) {
             do {
-                if ((func_08008CD8(*p) << 24) == 0) { v = *p; goto done; }
+                if ((SoundManager_Unresolved_08008CD8(*p) << 24) == 0) { v = *p; goto done; }
                 p++;
             } while (p != end);
         }
         v = end[-1];
     done:
-        func_08008B74(v, 0xC7);
+        SoundManager_PlaySongById(v, 0xC7);
         arg0[0x3C] = 0;
         return;
     }
@@ -56,11 +59,11 @@ void func_080257D4(u8 *arg0, u8 arg1) {
     end2 = vec->end;
     if (p != end2) {
         do {
-            if ((func_08008CD8(*p) << 24) == 0) { v = *p; goto done2; }
+            if ((SoundManager_Unresolved_08008CD8(*p) << 24) == 0) { v = *p; goto done2; }
             p++;
         } while (p != end2);
     }
     v = end2[-1];
 done2:
-    func_08008B74(v, 0xBC);
+    SoundManager_PlaySongById(v, 0xBC);
 }

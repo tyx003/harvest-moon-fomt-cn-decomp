@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Release func_0800718C
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
 #include "prelude.h"
 #undef EC
 extern u8 D_080E4E68[];
@@ -7,8 +10,8 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 void func_08000608(void *);
-void func_0800718C(void *, i32);
-void func_080073E8(void *, i32);
+void TilePaletteManager_PalettePool_Release(void *, i32);
+void TilePaletteManager_PalettePool_ReleaseHandle(void *, i32);
 void func_0803AA0C(i32, i32);
 void func_080AAD1C(i32, i32);
 void func_080D30CC(void *, i32, void *);
@@ -44,8 +47,8 @@ begin=arg0+0xd10;
  end=arg0+0xdac;
  if(begin!=end) do {
  end-=12;
- func_080073E8(end,*(i32 *)(end+4));
- func_0800718C(end,2);
+ TilePaletteManager_PalettePool_ReleaseHandle(end,*(i32 *)(end+4));
+ TilePaletteManager_PalettePool_Release(end,2);
  } while(begin!=end);
  }
  p=*(void **)arg0;

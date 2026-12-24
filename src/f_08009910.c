@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define InputManager_UpdateNewKeys func_08009198
+#define InputManager_UpdateRepeatKeys func_08009270
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -54,7 +57,7 @@ i32 func_08009910(List991C *self) {
     return 1;
 }
 
-extern u32 func_08009198(void *);
+extern u32 InputManager_UpdateNewKeys(void *);
 
 typedef struct {
     u16 mask;
@@ -66,4 +69,4 @@ typedef struct {
     i16 slots[10];
 } Obj927C;
 
-u32 func_08009270(Obj927C *obj);
+u32 InputManager_UpdateRepeatKeys(Obj927C *obj);

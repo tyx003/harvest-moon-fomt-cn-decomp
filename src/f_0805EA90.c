@@ -1,3 +1,10 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PaletteHandleSet_Init func_08007714
+#define TilePaletteManager_PaletteHandleSet_Destroy func_0800771C
+#define TilePaletteManager_TileHandleSet_Init func_08008364
+#define TilePaletteManager_TileHandleSet_Destroy func_0800836C
+#define SceneContext_ConstructWithInputConfig func_080084E4
+#define SoundManager_Unresolved_08008B5C func_08008B5C
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -9,12 +16,12 @@ extern u32 D_080E6E0C[];
 extern u32 D_080E6E18[];
 
 i32 func_080005D4(i32);
-i32 func_08007714(void *);
-i32 func_0800771C(void *, i32);
-i32 func_08008364(void *);
-i32 func_0800836C(void *, i32);
-i32 func_080084E4(void *, void *);
-i32 func_08008B5C(void *, i32);
+i32 TilePaletteManager_PaletteHandleSet_Init(void *);
+i32 TilePaletteManager_PaletteHandleSet_Destroy(void *, i32);
+i32 TilePaletteManager_TileHandleSet_Init(void *);
+i32 TilePaletteManager_TileHandleSet_Destroy(void *, i32);
+i32 SceneContext_ConstructWithInputConfig(void *, void *);
+i32 SoundManager_Unresolved_08008B5C(void *, i32);
 i32 func_0800E4C0(i32);
 i32 func_08050A4C(i32, i32, i32, i32, i32, void *, void *);
 i32 func_08050C24(i32, i32);
@@ -36,19 +43,19 @@ void *func_0805EA90(u8 *object, i32 arg1) {
     zero = 0;
     cfg[0] = c0;
     cfg[1] = c1;
-    func_080084E4(object, sp14);
+    SceneContext_ConstructWithInputConfig(object, sp14);
     *(u32 *)(object + 4) = (u32)D_080E6E0C;
     *(u32 *)(object + 8) = arg1;
     *(u32 *)(object + 0xC) = zero;
     alloc = func_080005D4(4);
-    func_08008364(spC);
-    func_08007714(sp10);
+    TilePaletteManager_TileHandleSet_Init(spC);
+    TilePaletteManager_PaletteHandleSet_Init(sp10);
     *(u32 *)(object + 0x10) = func_08050A4C(alloc, 0, 0x1F, 0xF, *(u32 *)(object + 0xC), spC, sp10);
-    func_0800771C(sp10, 2);
-    func_0800836C(spC, 2);
-    func_08008B5C(object + 0x14, 1);
-    func_08008B5C(object + 0x18, 0);
-    func_08008B5C(object + 0x1C, 2);
+    TilePaletteManager_PaletteHandleSet_Destroy(sp10, 2);
+    TilePaletteManager_TileHandleSet_Destroy(spC, 2);
+    SoundManager_Unresolved_08008B5C(object + 0x14, 1);
+    SoundManager_Unresolved_08008B5C(object + 0x18, 0);
+    SoundManager_Unresolved_08008B5C(object + 0x1C, 2);
     p = object + 0x6428;
     *(u32 *)p = (u32)D_080E6E18;
     *(u32 *)(p + 4) = zero;

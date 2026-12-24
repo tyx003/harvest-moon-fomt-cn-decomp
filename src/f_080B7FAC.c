@@ -1,7 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetDisplayRegs func_08008920
 #include "prelude.h"
 #undef EC
 
-i16 *func_08008920(void*);
+i16 *SceneContext_GetDisplayRegs(void*);
 void func_080B8828(void*,i32);
 u32 func_080D099C(void);
 #define WordAt(p,o) (*(u32*)((p)+(o)))
@@ -22,10 +24,10 @@ void func_080B7FAC(u8 *o) {
  u32 entryOff;
  u32 roll,scale;
  u32 *state;
- func_08008920(o)[0]=(regValue=0x1e40);
- func_08008920(o)[5]=(regValue=0x1f45);
- func_08008920(o)[6]=(regValue=0x1e43);
- func_08008920(o)[7]=(regValue=0x1d46); slot=0;zero=0;
+ SceneContext_GetDisplayRegs(o)[0]=(regValue=0x1e40);
+ SceneContext_GetDisplayRegs(o)[5]=(regValue=0x1f45);
+ SceneContext_GetDisplayRegs(o)[6]=(regValue=0x1e43);
+ SceneContext_GetDisplayRegs(o)[7]=(regValue=0x1d46); slot=0;zero=0;
  do {
   entryOff=slot<<6;entry=o+entryOff;
   entry[0x98]=zero;entry[0x88]=zero;entry[0x89]=zero;entry[0x99]=zero;entry[0x9a]=zero;

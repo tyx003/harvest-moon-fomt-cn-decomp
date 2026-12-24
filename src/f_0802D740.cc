@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -9,7 +12,7 @@ static inline u16 *heldHalf(void *p){return (u16 *)p;}
 /* u8 view of a key word (byte-wise key tests). */
 static inline u8 *keysBytesDC(void *p){return (u8 *)p;}
 extern "C" {
-u8 func_08008CD8(void*); void func_08008B74(void*,i32);
+u8 SoundManager_Unresolved_08008CD8(void*); void SoundManager_PlaySongById(void*,i32);
 /* Item-table stat: D_080EDD24[id] byte 5 + (i8)rec[1], -100 if id > 0xAA. */
 i32 func_0800DCE8(void*);
 /* Item-table stat: byte 6 + (i8)rec[2], 100 if invalid. */
@@ -26,7 +29,7 @@ i32 IsRecordEmpty(void*);
 typedef struct {void **first, **last;} RangeDC;
 /* Picks a music player: the first idle one in the root's player list
  * (vtable slot +0x14c returns the list), or the last entry. */
-static inline void *findDC(u8 *p) { RangeDC *r; void **i, **end; void *root; root=*(void**)p; r=((RangeDC *(*)(void*))(*(void **)(*(u8**)root+0x14c)))(root); i=r->first; end=r->last; while(i!=end) {if(!func_08008CD8(*i)) return *i; i++;} return end[-1]; }
+static inline void *findDC(u8 *p) { RangeDC *r; void **i, **end; void *root; root=*(void**)p; r=((RangeDC *(*)(void*))(*(void **)(*(u8**)root+0x14c)))(root); i=r->first; end=r->last; while(i!=end) {if(!SoundManager_Unresolved_08008CD8(*i)) return *i; i++;} return end[-1]; }
 
 
 /* Fills a 2-word event record {0x3ce, 0} for the root's event slot +0x140. */
@@ -65,7 +68,7 @@ if(!(u8)IsRecordEmpty(*(u8**)(scene+0x38)+0x54)){
 if(!func_0800F368(*(u8**)(scene+0x38)+0x54)&&!func_0800F1E4(*(u8**)(scene+0x38)+0x54)) {
  u8 *rec; i32 stat1,stat2; func_0800F1EC(&locals.record,*(u8**)(scene+0x38)+0x54); rec=*(u8**)(scene+0x14); stat1=func_0800DCE8(&locals.record); stat2=func_0800DD1C(&locals.record);
  ((void(*)(void*,i32,i32))(*(void**)(rec+0x64)))(scene,stat1,stat2);
- if(!func_0800DD8C(&locals.record)){scene[0x3c]=0xf;func_08008B74(findDC(scene),0x65);} else {scene[0x3c]=0x10;func_08008B74(findDC(scene),0x66);}
+ if(!func_0800DD8C(&locals.record)){scene[0x3c]=0xf;SoundManager_PlaySongById(findDC(scene),0x65);} else {scene[0x3c]=0x10;SoundManager_PlaySongById(findDC(scene),0x66);}
  func_0802A56C(scene); func_0800F370(*(u8**)(scene+0x38)+0x54);
  } else {scene[0x3c]=0;}
 }else func_080257D4(scene,0);

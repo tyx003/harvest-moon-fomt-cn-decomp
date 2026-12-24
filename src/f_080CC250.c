@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -18,9 +22,9 @@ typedef struct
 } TransferQueue;
 extern u32 D_08118A48[];
 void func_080CA5B0(void *, i32, i32, u32);
-i32 func_08007D54(void *, i32);
-i32 func_080074C8(void *, i32);
-void func_08008F14(DmaTransfer *, i32, i32, i32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void *, i32);
+void DmaTransfer_BuildCopyDescriptor(DmaTransfer *, i32, i32, i32);
 void *func_080CFA7C(i32);
 void *func_080D3378(i32);
 void func_080CFAE4(void *);
@@ -153,20 +157,20 @@ void func_080CC250(u8 *renderer, i32 entryIndex, i32 tileSource, i32 paletteSour
   slotOffset = entryIndex * 8;
   handleSlot = (u8 *) (slotOffset + ((i32) renderer));
   handleSlot += 0x2AC;
-  tileSlot = func_08007D54(handleSlot, *((i32 *) (handleSlot + 4)));
+  tileSlot = TilePaletteManager_TilePool_ResolveHandle(handleSlot, *((i32 *) (handleSlot + 4)));
   slotOffset += (i32) renderer;
   slotOffset += 0x2EC;
   handleSlot = (u8 *) slotOffset;
-  paletteSlot = func_080074C8(handleSlot, *((i32 *) (handleSlot + 4)));
+  paletteSlot = TilePaletteManager_PalettePool_HandleToIndex(handleSlot, *((i32 *) (handleSlot + 4)));
   tableValue = *((u32 *) (((u8 *) D_08118A48) + (entryIndex << 2)));
   lowByte = (u8) (tableValue + 15);
   tilePosition = (tableValue & 0xFFFFFF00) | lowByte;
   queue = *((TransferQueue **) (renderer + 0x278));
-  func_08008F14(&transfer, tileSource, (tileSlot << 5) + (MEM_VRAM + 0x10000), 128);
+  DmaTransfer_BuildCopyDescriptor(&transfer, tileSource, (tileSlot << 5) + (MEM_VRAM + 0x10000), 128);
   QueueTransfer(queue, &transfer);
   queue = *((TransferQueue **) (renderer + 0x278));
   queueCopy = queue;
-  func_08008F14(&transfer, paletteSource, (paletteSlot << 5) + (MEM_PALETTE + 0x200), 32);
+  DmaTransfer_BuildCopyDescriptor(&transfer, paletteSource, (paletteSlot << 5) + (MEM_PALETTE + 0x200), 32);
   QueueTransfer(queueCopy, &transfer);
   positionBytes = (u8 *) (&tilePosition);
   func_080CA670(renderer, TilemapAddress(positionBytes, (MEM_VRAM + 0xF080)), 84, 2, 1, 0, 32);

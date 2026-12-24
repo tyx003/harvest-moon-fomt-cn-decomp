@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
 #include "prelude.h"
 #undef EC
 
@@ -8,9 +12,9 @@ typedef struct { u8 a,b; EntryRow rows[2]; EntryHandle own[2]; } ObjEntry;
 typedef struct { void *base; u8 flag,a,b; ObjEntry entries[10]; u32 count; u8 bytes[20]; struct {u32 a;u8 b;u8 pad[3];} tail[16]; } Object;
 struct EntryScratch { ObjEntry temp; EntryRow row; struct { u16 *p; u32 a; } ids; };
 void *func_080005D4(u32);
-void func_0800787C(void*);
-void func_080079F0(void*,i32);
-void func_08007C30(void*,u32);
+void TilePaletteManager_TilePool_Construct(void*);
+void TilePaletteManager_Unresolved_080079F0(void*,i32);
+void TilePaletteManager_TilePool_ReleaseHandle(void*,u32);
 void *sub_080D395C(void*,void*);
 void func_080D30D0(void*,void*,u32,void*);
 u32 func_080D30CC(void*,i32,void*);
@@ -24,13 +28,13 @@ static inline ObjEntry *InitEntry(ObjEntry *entry)
     entry->a=0;entry->b=0;i=1;
     for(;i!=-1;--i){ row=&entry->rows[1-i];{row->p[0].p=0;row->p[0].n=0;row->p[1].p=0;row->p[1].n=0;row->p[2].p=0;row->p[2].n=0;row->p[3].p=0;row->p[3].n=0;}}
     handle=(void *)entry->own; k=1; zero=0;
-    for(;k!=-1;k--){func_0800787C(handle);*((u32*)handle+1)=zero;handle=(u8*)handle+8;}
+    for(;k!=-1;k--){TilePaletteManager_TilePool_Construct(handle);*((u32*)handle+1)=zero;handle=(u8*)handle+8;}
 return entry;
 }
 /* Trick: evaluates to 0, but hides the zero from the optimizer so the compiler keeps the same code. */
 #define OPAQUE_ZERO(x) (((u32)(u16)(u32)(x))>>16)
 /* Releases the entry's owned handles, last first. */
-static inline void DestroyEntry(ObjEntry *entry){EntryHandle *finish=entry->own+2;while(entry->own!=finish){--finish;func_08007C30(finish,finish->handle);func_080079F0(finish,2);}}
+static inline void DestroyEntry(ObjEntry *entry){EntryHandle *finish=entry->own+2;while(entry->own!=finish){--finish;TilePaletteManager_TilePool_ReleaseHandle(finish,finish->handle);TilePaletteManager_Unresolved_080079F0(finish,2);}}
 
 /* Creates an Object for `base` (kind picks the id table: 1, 13 and 15 use the alternate one), fills its 10 entries
    from the resource's rows, stores the tail count and returns the object through *out. */

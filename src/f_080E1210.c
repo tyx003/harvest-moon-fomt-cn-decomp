@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,7 +7,7 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-u8 *func_08008928(i32);
+u8 *SceneContext_GetResourceQueue(i32);
 typedef struct { u32 a; u16 b; } OutU;
 typedef struct { u32 w[2]; } RetU;
 RetU func_0804E8BC(i32, i32, i32, i32, i32, i32, i32);
@@ -40,7 +42,7 @@ i32 func_080E1210(u8 *o) {
     if (i < c1) {
         do { countPtr = (u32 *)(o + 0x0DE8);
             if (*(i16 *)(o + 0x0DEC + i * 0x10) <= *(i16 *)(o + 0x590) + 0xA0) {
-                list = func_08008928(*(i32 *)o);
+                list = SceneContext_GetResourceQueue(*(i32 *)o);
                 { i32 y = *(i16 *)(o + 0x0DEC + i * 0x10) - *(i16 *)(o + 0x590); appendSpriteRecord(list, (OutU *)({ func_0804E8BC(*(i32 *)(o + 0x0DEC + i * 0x10 + 4), y, 0x10, 2, 1, 1, 0).w; })); }
             }
             i++;
@@ -56,7 +58,7 @@ i32 func_080E1210(u8 *o) {
     if (i < *count2) {
         do { countPtr = (u32 *)(o + 0x11BC);
             if (*(i16 *)(o + 0x11C0 + i * 0x10) <= *(i16 *)(o + 0x590) + 0xA0) {
-                list = func_08008928(*(i32 *)o);
+                list = SceneContext_GetResourceQueue(*(i32 *)o);
                 { i32 y = *(i16 *)(o + 0x11C0 + i * 0x10) - *(i16 *)(o + 0x590); appendSpriteRecord(list, (OutU *)({ func_0804E8BC(*(i32 *)(o + 0x11C0 + i * 0x10 + 4), y, 5, 1, 1, 0, 0).w; })); }
             }
             i++;

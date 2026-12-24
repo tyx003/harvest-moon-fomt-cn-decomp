@@ -1,9 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 #undef EC
 
 i32 func_080005D4(i32);
 i32 func_0804EC10(i32, i32, i32, i32, i32, i32);
-i32 *func_08008948(i32);
+i32 *SceneContext_GetTaskQueue(i32);
 i32 *func_080CFA7C(i32);
 i32 *func_080D3378(i32);
 void func_080D30CC(i32 *, i32, i32);
@@ -35,6 +37,6 @@ void func_080CDD20(i32 *obj, i32 a1, i32 a2, u16 a3, u16 a4, i32 a5) {
     next[0] = (i32)node;
     list[1] = (i32)node;
     sp8 = node;
-    v = func_08008948(obj[0]);
+    v = SceneContext_GetTaskQueue(obj[0]);
     func_080D30CC(v, temp, *(i32 *)(*(i32 *)((u8 *)v + 8) + 0x10));
 }

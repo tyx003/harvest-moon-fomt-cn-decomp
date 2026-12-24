@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_ClearDisplayFlagAndWait func_0800877C
+#define SceneContext_Unresolved_08008AE8 func_08008AE8
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -20,13 +23,13 @@ void func_08009718(u8 *arg0) {
     REG_BG1HOFS = *(u16 *)(arg0 + 0x14);
 }
 
-void *func_08008AE8(void *);
+void *SceneContext_Unresolved_08008AE8(void *);
 void WaitForVBlank(void *);
 void func_080098B4(void *, i32);
 void func_080D30CC(void *, void *, void *);
 extern u8 D_080E5B3C[];
 
-void func_0800877C(u8 **p);
+void SceneContext_ClearDisplayFlagAndWait(u8 **p);
 
 i32 sub_080006B8(i32 arg0, i32 arg1, i32 arg2, i32 arg3);
 

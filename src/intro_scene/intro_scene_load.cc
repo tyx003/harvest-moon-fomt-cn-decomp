@@ -1,3 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
 // ===========================================================================
 // func_08000E1C @ 0x08000E1C —— IntroScene 装载阶段（Step case 0）
 // 320 字节 / 143 条指令  [MATCH 逐字节，seqdiff 0 / shape 0]
@@ -12,14 +20,14 @@
 #include "prelude.h"
 
 // --- 被调函数 ---------------------------------------------------------------
-EC void func_0800872C(void * ctx);
+EC void SceneContext_SetDisplayFlagAndWait(void * ctx);
 EC void IntroScene_InitGraphics(void * ctx) asm("func_08000F5C");
-EC void * func_08008920(void * ctx);     // = *(u32 *)ctx + 0x34
-EC void * func_08008948(void * ctx);
-EC void func_080087D0(void * ctx);
-EC void func_080088C0(void * ctx);
-EC u32 func_080088D4(void * ctx);
-EC void func_08008B74(void * handle, u32 index);
+EC void * SceneContext_GetDisplayRegs(void * ctx);     // = *(u32 *)ctx + 0x34
+EC void * SceneContext_GetTaskQueue(void * ctx);
+EC void SceneContext_UpdateFrame(void * ctx);
+EC void SceneContext_InputUpdateKeys(void * ctx);
+EC u32 SceneContext_InputGetNewKeys(void * ctx);
+EC void SoundManager_PlaySongById(void * handle, u32 index);
 EC void func_08009308(void ** slot, void * owner);
 EC void func_08009354(void * slot, u32 v, u32 a, u32 b);
 EC void func_08009380(void * slot, u32 v, u32 a, u32 b);
@@ -78,10 +86,10 @@ EC void IntroScene_LoadFrame(IntroSceneContext * ctx)
     u16 w;
     u32 done;
 
-    func_0800872C(ctx);
+    SceneContext_SetDisplayFlagAndWait(ctx);
     IntroScene_InitGraphics(ctx);
 
-    sub = (DisplayRegisters *)func_08008920(ctx);
+    sub = (DisplayRegisters *)SceneContext_GetDisplayRegs(ctx);
     pv = &v;
     w = 0x3F;
     *pv = w;
@@ -89,7 +97,7 @@ EC void IntroScene_LoadFrame(IntroSceneContext * ctx)
     *(volatile u16 *)&sub->unk_50 = w;
 
     p = new IntroResourceNode;
-    owner = func_08008920(ctx);
+    owner = SceneContext_GetDisplayRegs(ctx);
 
     p->unk_00 = 0;
     p->unk_04 = 0;
@@ -99,16 +107,16 @@ EC void IntroScene_LoadFrame(IntroSceneContext * ctx)
     obj = p;
     func_08009354(ch, 0x889, 1, 0);
 
-    ((IntroResourceOwner *)func_08008948(ctx))->v1(obj);
+    ((IntroResourceOwner *)SceneContext_GetTaskQueue(ctx))->v1(obj);
 
     ctx->state = 0;
-    func_08008B74(&ctx->songA, 0);
+    SoundManager_PlaySongById(&ctx->songA, 0);
 
     done = 0;
     do
     {
-        func_080087D0(ctx);
-        func_080088C0(ctx);
+        SceneContext_UpdateFrame(ctx);
+        SceneContext_InputUpdateKeys(ctx);
         switch (ctx->state)
         {
         case 0:
@@ -125,14 +133,14 @@ EC void IntroScene_LoadFrame(IntroSceneContext * ctx)
         case 1:
         {
             ctx->frame_timer--;
-            if (((u16)func_080088D4(ctx)) & 8)
+            if (((u16)SceneContext_InputGetNewKeys(ctx)) & 8)
             {
                 ctx->frame_timer = 0;
             }
             if (ctx->frame_timer <= 0)
             {
                 func_08009380(&obj->child, 0x889, 1, 0);
-                ((IntroResourceOwner *)func_08008948(ctx))->v1(obj);
+                ((IntroResourceOwner *)SceneContext_GetTaskQueue(ctx))->v1(obj);
                 ctx->state = 2;
             }
             break;

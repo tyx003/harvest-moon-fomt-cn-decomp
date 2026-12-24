@@ -1,3 +1,17 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Release func_0800718C
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_InputGetRepeatKeys func_080088DC
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,9 +19,9 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-#define KP(m) ({u32 kk=func_080088D4(arg0); u32 mm=(m); do{kk&=mm;}while(0); kk;})
-#define KA(m) ({u32 kk=func_080088DC(arg0); u32 mm=(m); do{kk&=mm;}while(0); kk;})
-#define KB(m) ({u32 kk=func_080088DC(arg0)>>8; u32 rr=(m); do{rr&=kk;}while(0); rr;})
+#define KP(m) ({u32 kk=SceneContext_InputGetNewKeys(arg0); u32 mm=(m); do{kk&=mm;}while(0); kk;})
+#define KA(m) ({u32 kk=SceneContext_InputGetRepeatKeys(arg0); u32 mm=(m); do{kk&=mm;}while(0); kk;})
+#define KB(m) ({u32 kk=SceneContext_InputGetRepeatKeys(arg0)>>8; u32 rr=(m); do{rr&=kk;}while(0); rr;})
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
 typedef struct __attribute__((packed)) { u8 flag; u8 empty[0]; } FlagC;
 #define FW(p,n) (*(i32 *)((u8 *)(p)+(n)))
@@ -17,19 +31,19 @@ typedef struct __attribute__((packed)) { u8 flag; u8 empty[0]; } FlagC;
 void func_0808B8E0(void *, i32);                           /* extern */
 void *func_080005D4(i32);                            /* extern */
 void func_08000608(void *);                             /* extern */
-void func_0800718C(void *, i32);                        /* extern */
-void func_080073E8(void *, i32);                        /* extern */
-void func_080079F0(void *, i32);                        /* extern */
-void func_08007C30(void *, i32);                        /* extern */
-void func_0800872C();                                   /* extern */
-void func_080087D0(void *);                             /* extern */
-void func_080088C0(void *);                             /* extern */
-i32 func_080088D4(void *);                           /* extern */
-u32 func_080088DC(void *);                           /* extern */
-i32 func_08008918(void *);                           /* extern */
-void *func_08008920(void *);                         /* extern */
-void *func_08008948(void *);                         /* extern */
-void func_08008B74(void *, i32);                        /* extern */
+void TilePaletteManager_PalettePool_Release(void *, i32);                        /* extern */
+void TilePaletteManager_PalettePool_ReleaseHandle(void *, i32);                        /* extern */
+void TilePaletteManager_Unresolved_080079F0(void *, i32);                        /* extern */
+void TilePaletteManager_TilePool_ReleaseHandle(void *, i32);                        /* extern */
+void SceneContext_SetDisplayFlagAndWait();                                   /* extern */
+void SceneContext_UpdateFrame(void *);                             /* extern */
+void SceneContext_InputUpdateKeys(void *);                             /* extern */
+i32 SceneContext_InputGetNewKeys(void *);                           /* extern */
+u32 SceneContext_InputGetRepeatKeys(void *);                           /* extern */
+i32 SceneContext_GetTransferQueue(void *);                           /* extern */
+void *SceneContext_GetDisplayRegs(void *);                         /* extern */
+void *SceneContext_GetTaskQueue(void *);                         /* extern */
+void SoundManager_PlaySongById(void *, i32);                        /* extern */
 void func_08009308(void *, void *);                     /* extern */
 void func_08009354(void *, i32, i32, i32);              /* extern */
 void func_08009380(void *, i32, i32, i32);              /* extern */
@@ -69,8 +83,8 @@ static inline void **replacePanelC(void **slot, void *value, i32 offset, i32 vtO
 u8 *old; u8 *p; old=*slot;
 if(value!=old && old) {
 if(vtOffset==0x24) FW(old,0x24)=0x080E4E68;
-p=old+offset; func_080073E8(p,FW(p,4)); func_0800718C(p,2);
-p-=8; func_08007C30(p,FW(p,4)); func_080079F0(p,2);
+p=old+offset; TilePaletteManager_PalettePool_ReleaseHandle(p,FW(p,4)); TilePaletteManager_PalettePool_Release(p,2);
+p-=8; TilePaletteManager_TilePool_ReleaseHandle(p,FW(p,4)); TilePaletteManager_Unresolved_080079F0(p,2);
 if(vtOffset==4) FW(old,4)=0x080E4E68;
 func_08000608(old);
 }
@@ -118,19 +132,19 @@ void func_0808BBFC(void *arg0) {
     void *temp_r5_5;
     void *temp_r6;
 
-    func_0800872C();
+    SceneContext_SetDisplayFlagAndWait();
     func_080CDAA4(arg0);
     temp_r8 = func_0800F5D8(FW(arg0,0x104));
     temp_r6 = func_080005D4(0x29C);
-    temp_r5 = func_08008918(arg0);
-    temp_r2 = func_08008948(arg0);
+    temp_r5 = SceneContext_GetTransferQueue(arg0);
+    temp_r2 = SceneContext_GetTaskQueue(arg0);
     
     replaceC((void **)((u8 *)arg0 + 0x78), func_080CA7D4(temp_r6, temp_r5, (i32)temp_r2, temp_r8, 0x080FFA34, (FlagC){1}));
     func_080CA8A0((void *)FW(arg0,0x78));
     func_0808B810(arg0, temp_r8);
     temp_r5_2 = func_080005D4(0x32C);
-    temp_r4 = func_08008918(arg0);
-    temp_r2_2 = func_08008948(arg0);
+    temp_r4 = SceneContext_GetTransferQueue(arg0);
+    temp_r2_2 = SceneContext_GetTaskQueue(arg0);
     
     replaceC((void **)((u8 *)arg0 + 0x7C), func_080CB96C(temp_r5_2, temp_r4, (i32)temp_r2_2, temp_r8, 0x080FFA3C, (FlagC){1}));
     func_080CBB20((void *)FW(arg0,0x7C));
@@ -138,10 +152,10 @@ void func_0808BBFC(void *arg0) {
     replacePanelC((void**)((u8*)arg0+0x8C),func_080CD1C0(func_080005D4(0x8C), arg0, 1),0x1C,0x24);
     replacePanelC((void**)((u8*)arg0+0x90),func_080CE410(func_080005D4(0x88), arg0),0x74,0x4);
     func_0808BACC(arg0, FW((*(void**)((u8*)arg0+0x8C)),0x4));
-    temp_r0_5 = func_08008920(arg0);
+    temp_r0_5 = SceneContext_GetDisplayRegs(arg0);
     {i16 *q=(i16*)&sp8; *q=0x3F; FH(temp_r0_5,0x50)=*q;}
     temp_r4_6 = func_080005D4(0x10);
-    temp_r1_3 = func_08008920(arg0);
+    temp_r1_3 = SceneContext_GetDisplayRegs(arg0);
     FW(temp_r4_6,0x0) = 0;
     FW(temp_r4_6,0x4) = 0;
     FW(temp_r4_6,0x8) = 0x080E4FC0;
@@ -149,12 +163,12 @@ void func_0808BBFC(void *arg0) {
     func_08009308(temp_r5_5, temp_r1_3);
     spC = temp_r4_6;
     func_08009354(temp_r5_5, 0x889, 1, 1);
-    temp_r0_6 = func_08008948(arg0);
+    temp_r0_6 = SceneContext_GetTaskQueue(arg0);
     ((void(*)(void*,void*))FW(FW(temp_r0_6,0x8),0x10))(temp_r0_6, *(void*volatile*)&spC);
     do{do{var_r10 = 0;}while(0);}while(0);
 loop_13:
-    func_080087D0(arg0);
-    func_080088C0(arg0);
+    SceneContext_UpdateFrame(arg0);
+    SceneContext_InputUpdateKeys(arg0);
     func_080CDAD4(arg0);
     tt = (void*)((u32)spC+HZ(var_r10)); temp_r1_4 = FW(tt,0x0);
     if ((i32) ((0 - temp_r1_4) | temp_r1_4) < 0) {
@@ -188,7 +202,7 @@ loop_13:
             if (var_r4 != 0) {
                 func_080CD58C((*(void**)((u8*)arg0+0x8C)));
 block_37:
-                func_08008B74(arg0 + 0xC, 0xCB);
+                SoundManager_PlaySongById(arg0 + 0xC, 0xCB);
             } else if (KP(1)) {
                 do{do{do{temp_r2_3 = (*(void**)((u8*)arg0+0x90));}while(0);}while(0);}while(0);
                 if (FB(temp_r2_3,0x84) == 0) {
@@ -198,7 +212,7 @@ block_37:
                     if (temp_r4_7 == func_080CE860(temp_r2_3)) {
                         if ((func_0808A768(arg0, FW((*(void**)((u8*)arg0+0x8C)),0x4)) << 0x18) != 0) {
                             func_0808BACC(arg0, FW((*(void**)((u8*)arg0+0x8C)),0x4));
-                            func_08008B74(arg0 + 0xC, 0xC5);
+                            SoundManager_PlaySongById(arg0 + 0xC, 0xC5);
                             goto block_50;
                         }
                         goto block_51;
@@ -217,7 +231,7 @@ block_47:
                     if (func_080CE860((*(void**)((u8*)arg0+0x90))) > 8) {
 block_48:
                         if ((func_0808ACAC(arg0, func_080CE860((*(void**)((u8*)arg0+0x90))), FW((*(void**)((u8*)arg0+0x8C)),0x4)) << 0x18) != 0) {
-                            func_08008B74(arg0 + 0xC, 0xC5);
+                            SoundManager_PlaySongById(arg0 + 0xC, 0xC5);
                             func_0808BACC(arg0, FW((*(void**)((u8*)arg0+0x8C)),0x4));
 block_50:
                             func_080CE4E0((*(void**)((u8*)arg0+0x90)));
@@ -226,7 +240,7 @@ block_50:
                         }
                     } else {
 block_51:
-                        func_08008B74(arg0 + 0xC, 0xC7);
+                        SoundManager_PlaySongById(arg0 + 0xC, 0xC7);
                     }
                 }
             } else if (KP(2)) {
@@ -238,7 +252,7 @@ block_51:
                     if ((i32) ((0 - temp_r1_6) | temp_r1_6) >= 0) {
                         do{do{var_r10 = 1;}while(0);}while(0);
                         func_08009380(spC + 0xC, 0x889, 1, 1);
-                        temp_r0_8 = func_08008948(arg0);
+                        temp_r0_8 = SceneContext_GetTaskQueue(arg0);
                         ((void(*)(void*,void*))FW(FW(temp_r0_8,0x8),0x10))(temp_r0_8, spC);
                     }
                 }

@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_InputGetRepeatKeys func_080088DC
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -18,8 +21,8 @@ typedef struct {
     i8 cursorRow;         /* +0x39 */
 } KeyboardScene;
 
-i32 func_080088DC();
-void func_08008B74(void *object, i32 id);
+i32 SceneContext_InputGetRepeatKeys();
+void SoundManager_PlaySongById(void *object, i32 id);
 
 /* func_0806DCB8 "MoveKeyboardCursor": dpad handler for a naming-screen
  * keyboard cursor (scene+0x38/+0x39 = col/row), playing song 0xCB on each
@@ -30,12 +33,12 @@ void func_08008B74(void *object, i32 id);
  * right off the bottom rows -> row 1 col 1). */
 void func_0806DCB8(KeyboardScene *p)
 {
-    i32 keys = func_080088DC();
+    i32 keys = SceneContext_InputGetRepeatKeys();
 
     if (keys & KEY_UP) {
         if (p->cursorRow == 0)
             return;
-        func_08008B74(p->soundPlayer, SONG_CURSOR);
+        SoundManager_PlaySongById(p->soundPlayer, SONG_CURSOR);
         if (p->cursorRow > 1) {
             p->cursorRow--;
         } else if (p->cursorRow == 1) {
@@ -46,13 +49,13 @@ void func_0806DCB8(KeyboardScene *p)
         }
     } else if (keys & KEY_DOWN) {
         if (p->cursorRow != 0) {
-            func_08008B74(p->soundPlayer, SONG_CURSOR);
+            SoundManager_PlaySongById(p->soundPlayer, SONG_CURSOR);
             p->cursorRow++;
             if (p->cursorRow == 6 || (p->cursorRow == 5 && p->cursorCol > 1))
                 p->cursorRow = 1;
         }
     } else if ((u32)((keys & KEY_LEFT) << 24) >> 24) {
-        func_08008B74(p->soundPlayer, SONG_CURSOR);
+        SoundManager_PlaySongById(p->soundPlayer, SONG_CURSOR);
         p->cursorCol--;
         if (p->cursorRow == 0) {
             if (p->cursorCol < 0)
@@ -67,7 +70,7 @@ void func_0806DCB8(KeyboardScene *p)
             }
         }
     } else if (keys & KEY_RIGHT) {
-        func_08008B74(p->soundPlayer, SONG_CURSOR);
+        SoundManager_PlaySongById(p->soundPlayer, SONG_CURSOR);
         p->cursorCol++;
         if (p->cursorRow == 0) {
             if (p->cursorCol > 3)

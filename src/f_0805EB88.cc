@@ -1,3 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -21,12 +30,12 @@ struct IntroUpload {u32 a,b,c,d;~IntroUpload(){}};
 struct IntroVector{IntroUpload*begin,*end;u32 unused;IntroUpload*limit;};
 struct IntroController{u32 busy,other;void**vtable;u32 handle;};
 namespace IntroCalls{extern "C"{
- void func_0800872C(void*);void func_080087D0(void*);void func_080088C0(void*);
- u8*func_08008920(void*);u8*func_08008948(void*);IntroVector*func_08008918(void*);
+ void SceneContext_SetDisplayFlagAndWait(void*);void SceneContext_UpdateFrame(void*);void SceneContext_InputUpdateKeys(void*);
+ u8*SceneContext_GetDisplayRegs(void*);u8*SceneContext_GetTaskQueue(void*);IntroVector*SceneContext_GetTransferQueue(void*);
  void*func_080005D4(u32);void func_08009308(void*,void*);
  void func_08009354(void*,i16,i32,i32);void func_08009380(void*,i16,i32,i32);
- void func_0805F8FC(void*);void func_08008B74(void*,i32);void func_0805F338(void*);
- void func_08008F14(IntroUpload*,void*,void*,u32);
+ void func_0805F8FC(void*);void SoundManager_PlaySongById(void*,i32);void func_0805F338(void*);
+ void DmaTransfer_BuildCopyDescriptor(IntroUpload*,void*,void*,u32);
  void*func_080CFA7C(u32);void func_080CFAE4(void*);void*func_080D3378(u32);
  extern void*D_080E4FC0[];
 }}
@@ -58,26 +67,26 @@ static inline void introPush(IntroVector*v,const IntroUpload&xr){
 struct IntroScreen{u8 padding[0x6420];i16 index,state,selection,phase;};
 struct IntroW{IntroUpload*x;i32 y;};
 struct IntroFrame{IntroMask h;IntroController*rec;IntroUpload v;u32 count,one,count2,one2;IntroW w;};
-static inline IntroUpload*introMk(IntroUpload*e,void*s,void*d,u32 n){IntroCalls::func_08008F14(e,s,d,n);return e;}
+static inline IntroUpload*introMk(IntroUpload*e,void*s,void*d,u32 n){IntroCalls::DmaTransfer_BuildCopyDescriptor(e,s,d,n);return e;}
 #define PUSHC(V,X,CNT,ONE) { if((V)->end!=(V)->limit){introCon((V)->end,X);++(V)->end;} else{ IntroUpload*pos=(V)->end;u32 len;IntroUpload*ns;IntroUpload*nf; ONE=1;CNT=(V)->end-(V)->begin; len=CNT+*introMaxP(&CNT,&ONE); ns=introAlloc(len);nf=ns; nf=introCopy((V)->begin,pos,nf); if(ONE==1){introCon(nf,X);++nf;}else nf=introFillN(nf,ONE,X); {IntroUpload*e=(V)->end;IntroUpload*f=(V)->begin;for(;f!=e;++f);} if((V)->begin!=0)IntroCalls::func_080CFAE4((V)->begin); introSet(V,ns,nf,ns+len); } }
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
 extern "C" void**func_0805EB88(void**arg0,u8*p){
  using namespace IntroCalls;
  IntroFrame fr;u32 timer;u32 done;IntroUpload*x1;IntroUpload*pd;IntroW*pw;
  timer=0;done=0;
- func_0800872C(p);*(IntroMask*)(func_08008920(p)+0x50)=(fr.h.value=63,fr.h);
- {IntroController*c=(IntroController*)func_080005D4(16);void*display=func_08008920(p);
+ SceneContext_SetDisplayFlagAndWait(p);*(IntroMask*)(SceneContext_GetDisplayRegs(p)+0x50)=(fr.h.value=63,fr.h);
+ {IntroController*c=(IntroController*)func_080005D4(16);void*display=SceneContext_GetDisplayRegs(p);
  c->busy=done;c->other=done;c->vtable=D_080E4FC0;func_08009308(&c->handle,display);fr.rec=c;}
- func_0805F8FC(p);func_08008B74(p+0x18,37);
- {IntroController*r_=fr.rec;i32 id_=0x889;func_08009354(&r_->handle,id_,1,0);}{u8*q_=func_08008948(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);}
+ func_0805F8FC(p);SoundManager_PlaySongById(p+0x18,37);
+ {IntroController*r_=fr.rec;i32 id_=0x889;func_08009354(&r_->handle,id_,1,0);}{u8*q_=SceneContext_GetTaskQueue(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);}
  ((IntroScreen*)p)->state=4;
  pd=&fr.v;pw=&fr.w;
  do{
- func_080087D0(p);func_080088C0(p);
+ SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
  switch(((IntroScreen*)p)->state){
- case 1:{IntroController*r_=fr.rec;i32 id_=0x889;func_08009354(&r_->handle,id_,2,0);}{u8*q_=func_08008948(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);} ((IntroScreen*)p)->state=4;break;
+ case 1:{IntroController*r_=fr.rec;i32 id_=0x889;func_08009354(&r_->handle,id_,2,0);}{u8*q_=SceneContext_GetTaskQueue(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);} ((IntroScreen*)p)->state=4;break;
  case 2:{i32 t_=(i32)(timer<<16)-0x10000;timer=(u32)t_>>16;if(t_<0) ((IntroScreen*)p)->state=3;}break;
- case 3:{IntroController*r_=fr.rec;i32 id_=0x889;func_08009354(&r_->handle,id_,1,0);}{u8*q_=func_08008948(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);} ((IntroScreen*)p)->state=4;break;
+ case 3:{IntroController*r_=fr.rec;i32 id_=0x889;func_08009354(&r_->handle,id_,1,0);}{u8*q_=SceneContext_GetTaskQueue(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);} ((IntroScreen*)p)->state=4;break;
  case 4:{u8 t_=fr.rec->busy!=0;if(t_==0){((IntroScreen*)p)->state=5;switch(((IntroScreen*)p)->index){case 1:case 11:case 12:timer=60;break;default:timer=0;}}}break;
  case 5:{i32 t_=(i32)(timer<<16)-0x10000;timer=(u32)t_>>16;if(t_<0){((IntroScreen*)p)->state=6;((IntroScreen*)p)->phase=0;switch(((IntroScreen*)p)->index){
  case 0:((IntroScreen*)p)->selection=0;break;case 1:((IntroScreen*)p)->selection=4;break;case 2:((IntroScreen*)p)->selection=5;break;
@@ -88,25 +97,25 @@ extern "C" void**func_0805EB88(void**arg0,u8*p){
  case 7:{i32 t_=(i32)(timer<<16)-0x10000;timer=(u32)t_>>16;if(t_<0) ((IntroScreen*)p)->state=8;}break;
  case 8:{
  u32 previous=*(u16*)&((IntroScreen*)p)->index;((IntroScreen*)p)->index=previous+1;
- if(((IntroScreen*)p)->index<=13){if((u16)(previous-8)<=2){{IntroController*r_=fr.rec;i32 id_=0x889;func_08009380(&r_->handle,id_,1,0);}{u8*q_=func_08008948(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);}}else{{IntroController*r_=fr.rec;i32 id_=0x889;func_08009380(&r_->handle,id_,2,0);}{u8*q_=func_08008948(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);}}((IntroScreen*)p)->state=9;}
- else{{IntroController*r_=fr.rec;i32 id_=0x889;func_08009380(&r_->handle,id_,1,1);}{u8*q_=func_08008948(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);} ((IntroScreen*)p)->state=10;}
+ if(((IntroScreen*)p)->index<=13){if((u16)(previous-8)<=2){{IntroController*r_=fr.rec;i32 id_=0x889;func_08009380(&r_->handle,id_,1,0);}{u8*q_=SceneContext_GetTaskQueue(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);}}else{{IntroController*r_=fr.rec;i32 id_=0x889;func_08009380(&r_->handle,id_,2,0);}{u8*q_=SceneContext_GetTaskQueue(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);}}((IntroScreen*)p)->state=9;}
+ else{{IntroController*r_=fr.rec;i32 id_=0x889;func_08009380(&r_->handle,id_,1,1);}{u8*q_=SceneContext_GetTaskQueue(p);void(**v_)(void*,void*)=*(void(***)(void*,void*))(q_+8);v_[4](q_,fr.rec);} ((IntroScreen*)p)->state=10;}
  }
  case 9:{u8 t_=fr.rec->busy!=0;if(t_==0){
  i32 image=-1;
  switch(((IntroScreen*)p)->index){
  case 1:image=0;((IntroScreen*)p)->state=1;break;
- case 2:case 13:{u16*d_=(u16*)func_08008920(p);u16*t_=&fr.h.value;*t_=0x1240;*d_=*t_;}((IntroScreen*)p)->state=1;break;
- case 9:{u16*d_=(u16*)func_08008920(p);u16*t_=&fr.h.value;*t_=0x1040;*d_=*t_;}((IntroScreen*)p)->state=3;break;
+ case 2:case 13:{u16*d_=(u16*)SceneContext_GetDisplayRegs(p);u16*t_=&fr.h.value;*t_=0x1240;*d_=*t_;}((IntroScreen*)p)->state=1;break;
+ case 9:{u16*d_=(u16*)SceneContext_GetDisplayRegs(p);u16*t_=&fr.h.value;*t_=0x1040;*d_=*t_;}((IntroScreen*)p)->state=3;break;
  case 3:case 4:case 5:case 6:case 7:case 8:image=(((IntroScreen*)p)->index-2)*2;((IntroScreen*)p)->state=1;break;
  case 10:((IntroScreen*)p)->state=3;image=(((IntroScreen*)p)->index-3)*2;break;
  case 11:timer=120;((IntroScreen*)p)->state=2;image=(((IntroScreen*)p)->index-3)*2;break;
  case 12:((IntroScreen*)p)->state=1;image=(((IntroScreen*)p)->index-3)*2;break;
  }
  if(image!=-1){
- {IntroVector*v=func_08008918(p);
+ {IntroVector*v=SceneContext_GetTransferQueue(p);
  introMk(&fr.v,image*1280+p+0x20,(void*)(MEM_VRAM + 0xF000),1280);{x1=pd;PUSHC(v,x1,fr.count,fr.one)}}
- {IntroVector*v=func_08008918(p);introMk(&fr.v,image*1280+p+0x520,(void*)(MEM_VRAM + 0xE800),1280);{IntroUpload*x=pd;PUSHC(v,x,fr.count2,fr.one2)}}
- {u16*d_=(u16*)func_08008920(p);u16*t_=&fr.h.value;*t_=0x1c40;*d_=*t_;}
+ {IntroVector*v=SceneContext_GetTransferQueue(p);introMk(&fr.v,image*1280+p+0x520,(void*)(MEM_VRAM + 0xE800),1280);{IntroUpload*x=pd;PUSHC(v,x,fr.count2,fr.one2)}}
+ {u16*d_=(u16*)SceneContext_GetDisplayRegs(p);u16*t_=&fr.h.value;*t_=0x1c40;*d_=*t_;}
  }
  }}break;
  case 10:{u8 t_=fr.rec->busy!=0;if(t_==0)done=1;}break;

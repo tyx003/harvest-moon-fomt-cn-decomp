@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -5,7 +7,7 @@
 typedef struct { i16 a; i32 b,c,d; } Elem;
 typedef struct { Elem *begin,*end; i32 pad; Elem *cap; } Vec;
 extern void *func_080CFA7C(i32); extern void func_080CFAE4(void*); extern void *func_080D3378(i32);
-extern void *func_08008F14(void*,i32,i32,i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void*,i32,i32,i32);
 extern void func_080CA528(void*,i32,u16,i32);
 extern void func_080CA670(void*,i32,u16,i32,i32,i32,i32);
 extern void func_080CA6FC(void*,u32,i32,i32,i32,i32);
@@ -28,7 +30,7 @@ if(n==1){if(new_finish!=0)*new_finish=*x;new_finish++;}else new_finish=UFillN(n,
 static inline void PushBack(Vec *v,const Elem *x){if(v->end!=v->cap){if(v->end!=0)*v->end=*x;v->end++;}else FillInsert(v,v->end,1,x);}
 static inline i32 GetSrc(u8 *q){return *(i32*)(q+8);}
 static inline i32 TileDest(u8 *pairp,i32 base){i32 row,col;row=pairp[1]*64;col=pairp[0]*2;col+=base;return row+col;}
-static inline void Build(Elem *e,i32 src,i32 dest,i32 n){func_08008F14(e,src,dest,n);}
+static inline void Build(Elem *e,i32 src,i32 dest,i32 n){DmaTransfer_BuildCopyDescriptor(e,src,dest,n);}
 void func_080CAB14(u8 *p,i32 index,i32 tiles,u16 pal,u32 count){
 Elem e;Vec *v;u8 *state;u32 pair;u8 *pairp;i32 dest,src;
 state=(u8*)(index*12+(u32)p);state+=0x218;func_080CA528(state,tiles,pal,count);

@@ -1,0 +1,47 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DiaryMenu_LoadFadeOutEffect func_08003BCC
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+//和上个函数类似，这次是淡出
+//LoadFadeOutEffect，做一个从白屏马赛克淡出的过渡效果，持续 30 帧。
+#include "prelude.h"
+#undef EC
+#define EC
+
+typedef struct Obj { i32 a; i32 b; void *vptr; void *m; } Obj;
+
+extern void * SceneContext_GetDisplayRegs(void *);
+extern void * SceneContext_GetTaskQueue(void *);
+EC void func_08009308(void *, void *);
+EC void func_08009380(void *, i32, i32, i32);
+EC void SceneContext_UpdateFrame(void *);
+EC void func_080094C0(void *, i32);
+extern void *vtable_unk_080E5B80[];
+
+static inline void Obj_ctor(Obj *this_, void *p) {
+    this_->a = 0;
+    this_->b = 0;
+    this_->vptr = vtable_unk_080E5B80;
+    func_08009308(&this_->m, p);
+}
+
+EC void DiaryMenu_LoadFadeOutEffect(void *obj) {
+    u16 v;
+    u16 *pv = &v;
+    Obj o;
+    i32 *q;
+    u8 *w;
+    i32 x;
+    w = SceneContext_GetDisplayRegs(obj);
+    v = 0x3F;
+    *(u16 *)(w + 0x50) = 0x3F;
+    Obj_ctor(&o, SceneContext_GetDisplayRegs(obj));
+    { i32 id = 0x889; func_08009380(&o.m, id, 1, 1); }
+    q = SceneContext_GetTaskQueue(obj);
+    ((void (*)(void *, void *))(*(void **)((u8 *)q[2] + 0x10)))(q, &o);
+    while ((x = o.a, (-x | x) < 0)) {
+        SceneContext_UpdateFrame(obj);
+    }
+    func_080094C0(&o, 2);
+}

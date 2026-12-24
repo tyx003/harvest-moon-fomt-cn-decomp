@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_Destroy func_080086C4
 #include "prelude.h"
 #undef EC
 extern u8 D_080E4E68[];
@@ -9,7 +11,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 extern void func_080E1860(void *object, i32 flags);
 extern void func_080CFAE4(void *ptr);
 extern void func_0807532C(void *object, i32 flags);
-extern void func_080086C4(void *object, i32 flags);
+extern void SceneContext_Destroy(void *object, i32 flags);
 extern void func_080D30CC(void *object, i32 flags, void *callback);
 static inline void freeVector(void *v) { void *allocation; allocation=*(void **)v; if(allocation) func_080CFAE4(allocation); }
 void func_080E17B8(void *p,i32 flags) {
@@ -23,5 +25,5 @@ freeVector(vec);
 *(u32*)a=(u32)D_080E4E68;*(u32*)((u8*)p+32)=(u32)D_080E4E68;
 func_0807532C(b,2);q=*(void**)((u8*)p+12);
 if(q)func_080D30CC(q,3,*(void**)(*(u8**)q+8));
-func_080086C4(p,flags);
+SceneContext_Destroy(p,flags);
 }

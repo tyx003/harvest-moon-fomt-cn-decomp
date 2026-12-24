@@ -1,3 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Release func_0800718C
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,10 +11,10 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 i32 func_08000608(void *);
-i32 func_0800718C(void *,i32);
-i32 func_080073E8(void *,i32);
-i32 func_080079F0(void *,i32);
-i32 func_08007C30(void *,i32);
+i32 TilePaletteManager_PalettePool_Release(void *,i32);
+i32 TilePaletteManager_PalettePool_ReleaseHandle(void *,i32);
+i32 TilePaletteManager_Unresolved_080079F0(void *,i32);
+i32 TilePaletteManager_TilePool_ReleaseHandle(void *,i32);
 i32 func_080098B4(void *,i32);
 i32 func_080098E4(void *,i32);
 i32 func_080AD6BC(void *,i32);
@@ -25,16 +30,16 @@ void func_0804F428(u8 *p, i32 arg1) {
     u8 *lcur;
 
     t1 = p + 0x548;
-    func_080073E8(t1, *(i32 *)(t1 + 4));
-    func_0800718C(t1, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(t1, *(i32 *)(t1 + 4));
+    TilePaletteManager_PalettePool_Release(t1, 2);
     *(i32 *)(p + 0x504) = 0x080E4E68;
     t2 = p + 0x1E8;
-    func_080073E8(t2, *(i32 *)(t2 + 4));
-    func_0800718C(t2, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(t2, *(i32 *)(t2 + 4));
+    TilePaletteManager_PalettePool_Release(t2, 2);
     func_080AD6BC(p + 0x1E4, 2);
     t3 = p + 0x1D4;
-    func_08007C30(t3, *(i32 *)(t3 + 4));
-    func_080079F0(t3, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(t3, *(i32 *)(t3 + 4));
+    TilePaletteManager_Unresolved_080079F0(t3, 2);
     *(i32 *)(p + 0x190) = 0x080E4E68;
     *(i32 *)(p + 0x160) = 0x080E4E68;
     func_080098B4(p + 0x148, 2);
@@ -52,11 +57,11 @@ void func_0804F428(u8 *p, i32 arg1) {
     }
     func_080098E4(p + 0x20, 2);
     t4 = p + 0x18;
-    func_08007C30(t4, *(i32 *)(t4 + 4));
-    func_080079F0(t4, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(t4, *(i32 *)(t4 + 4));
+    TilePaletteManager_Unresolved_080079F0(t4, 2);
     t4 -= 8;
-    func_080073E8(t4, *(i32 *)(t4 + 4));
-    func_0800718C(t4, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(t4, *(i32 *)(t4 + 4));
+    TilePaletteManager_PalettePool_Release(t4, 2);
     if (1 & arg1) {
         func_08000608(p);
     }

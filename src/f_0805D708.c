@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetDisplayRegs func_08008920
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -7,16 +13,16 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void *func_08008920(void*);
-void func_08008EC0(i32,u32,u32);
-void func_08008E6C(const void*,u32,u32);
-i32 func_080074C8(void*,i32);
-i32 func_08007D54(void*,i32);
+void *SceneContext_GetDisplayRegs(void*);
+void DmaTransfer_FillMemoryDma3(i32,u32,u32);
+void DmaTransfer_CopyMemoryDma3(const void*,u32,u32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void*,i32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void*,i32);
 void func_080510AC(u32,i32,i32,i32,i32,i32,i32);
 void func_0804E3D4(u32,void*,i32,i32,i32,i32,i32);
 extern u32 D_080F97CC,D_080F97D0,D_080F97D4;
 extern u16 D_080FAA38[];
-#define SETR(off,val) {u16 *r=func_08008920(scene); u16 *t=&l.value; *t=(val); r[(off)/2]=*t;}
+#define SETR(off,val) {u16 *r=SceneContext_GetDisplayRegs(scene); u16 *t=&l.value; *t=(val); r[(off)/2]=*t;}
 static inline u32 PrepGlyph(u16 *hp,u16 w,u16 h,i32 i){u32 c=D_080FAA38[i]; hp[0]=w; hp[1]=h; return c;}
 static inline void DrawGlyph(u32 sz,u8 *b,u32 color,i32 one){func_0804E3D4(sz,b,0,0,color,0,one);}
 static inline void DrawGlyphZ(u32 sz,u8 *b,u32 color,i32 z,i32 one){func_0804E3D4(sz,b,0,0,color,z,one);}
@@ -38,21 +44,21 @@ void func_0805D708(u8 *scene){
  i32 z;
  i32 glyphIndex, one, two; u16 colorA[1],colorB[1]; i32 zero;
  SETR(20,0)
- {u16 *r=func_08008920(scene); u16 *t=&l.value; *t=*(u16*)(scene+332); r[22/2]=*t;}
+ {u16 *r=SceneContext_GetDisplayRegs(scene); u16 *t=&l.value; *t=*(u16*)(scene+332); r[22/2]=*t;}
  SETR(24,0)
  SETR(26,0)
  SETR(28,0)
  SETR(30,0)
- func_08008EC0(0,(MEM_VRAM + 0x7FE0),32);
- func_08008EC0(-1,(MEM_VRAM + 0xE000),2048);
- func_08008EC0(-1,(MEM_VRAM + 0xE800),2048);
- func_08008EC0(-1,(MEM_VRAM + 0xF000),2048);
- {u16 *r=func_08008920(scene); u16 *t=&l.value; *t=0x1e40; zero=0; r[0]=*t;}
+ DmaTransfer_FillMemoryDma3(0,(MEM_VRAM + 0x7FE0),32);
+ DmaTransfer_FillMemoryDma3(-1,(MEM_VRAM + 0xE000),2048);
+ DmaTransfer_FillMemoryDma3(-1,(MEM_VRAM + 0xE800),2048);
+ DmaTransfer_FillMemoryDma3(-1,(MEM_VRAM + 0xF000),2048);
+ {u16 *r=SceneContext_GetDisplayRegs(scene); u16 *t=&l.value; *t=0x1e40; zero=0; r[0]=*t;}
  SETR(14,0x5c43)
  SETR(12,0x1d41)
  SETR(10,0x5e42)
- func_08008E6C((void*)D_080F97CC,MEM_VRAM,D_080F97D0);
- func_08008EC0(0x30003,(MEM_VRAM + 0xE000),2048);
+ DmaTransfer_CopyMemoryDma3((void*)D_080F97CC,MEM_VRAM,D_080F97D0);
+ DmaTransfer_FillMemoryDma3(0x30003,(MEM_VRAM + 0xE000),2048);
  SETR(28,zero)
  SETR(30,zero)
  func_080510AC((MEM_VRAM + 0xE800),0,0,32,3,zero,zero);
@@ -60,19 +66,19 @@ void func_0805D708(u8 *scene){
  SETR(26,zero)
  SETR(20,zero)
  SETR(22,zero)
- func_08008E6C((void*)D_080F97D4,MEM_PALETTE,32);
+ DmaTransfer_CopyMemoryDma3((void*)D_080F97D4,MEM_PALETTE,32);
  {vu16 *pp=(vu16*)(MEM_PALETTE + 0x40); colorA[0]=0x3e0; *pp++=colorA[0]; *pp++=zero; colorB[0]=0x4218; *pp++=colorB[0];}
  {u8 *q=scene+292;
- *(u16*)((func_080074C8(q,*(i32*)(q+4))<<5)+(MEM_PALETTE + 0x200))=colorA[0];
- *(u16*)((func_080074C8(q,*(i32*)(q+4))<<5)+(MEM_PALETTE + 0x202))=zero;
- *(u16*)((func_080074C8(q,*(i32*)(q+4))<<5)+(MEM_PALETTE + 0x204))=colorB[0];}
+ *(u16*)((TilePaletteManager_PalettePool_HandleToIndex(q,*(i32*)(q+4))<<5)+(MEM_PALETTE + 0x200))=colorA[0];
+ *(u16*)((TilePaletteManager_PalettePool_HandleToIndex(q,*(i32*)(q+4))<<5)+(MEM_PALETTE + 0x202))=zero;
+ *(u16*)((TilePaletteManager_PalettePool_HandleToIndex(q,*(i32*)(q+4))<<5)+(MEM_PALETTE + 0x204))=colorB[0];}
  glyphIndex=0;
  {i32 z; z=0;
  do {
   u32 charId; one=1; two=2;
   charId=PrepGlyph(glyphSize.half,two,two,glyphIndex);
   DrawGlyphZ(glyphSize.word,tileBuf,charId,z,one);
-  {u8 *q=scene+284;func_08008E6C(tileBuf,((func_08007D54(q,*(i32*)(q+4))+glyphIndex*4)<<5)+(MEM_VRAM + 0x10000),128);}
+  {u8 *q=scene+284;DmaTransfer_CopyMemoryDma3(tileBuf,((TilePaletteManager_TilePool_ResolveHandle(q,*(i32*)(q+4))+glyphIndex*4)<<5)+(MEM_VRAM + 0x10000),128);}
   glyphIndex++;
  }while(glyphIndex<=19);
  }

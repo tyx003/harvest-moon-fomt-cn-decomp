@@ -1,3 +1,10 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -8,10 +15,10 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern "C" {
-extern void *func_08008F14(void *,i32,i32,i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 struct Elem {
  Elem(){}
- Elem(i32 source,i32 destination,i32 size) { func_08008F14(this,source,destination,size); }
+ Elem(i32 source,i32 destination,i32 size) { DmaTransfer_BuildCopyDescriptor(this,source,destination,size); }
  i32 a,b,c,d;
 };
 typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
@@ -78,8 +85,8 @@ static inline void PushBack(Vec *v, const Elem *x) {
 #define F(p,T,o) (*(T*)((u8*)(p)+(o)))
 namespace C17 {extern "C" {
  void *sub_080005E8(u32);void sub_0800061C(void*);
- u32 func_08007D54(void*,u32);Vec*func_08008918(void*);
- void func_08008E6C(const void*,u32,u32);void func_08008EC0(u32,void*,u32);
+ u32 TilePaletteManager_TilePool_ResolveHandle(void*,u32);Vec*SceneContext_GetTransferQueue(void*);
+ void DmaTransfer_CopyMemoryDma3(const void*,u32,u32);void DmaTransfer_FillMemoryDma3(u32,void*,u32);
  void func_080C0EF4(void*);
  void func_0804E5C8(u32,void*,u32);
  void func_0804E98C(u32,u8*,u32);
@@ -118,7 +125,7 @@ static inline Panel17*NewPanel17(u8*self,u32 slot){Panel17*value=new(C17::sub_08
 static inline void Upload17(Vec*queue,const Elem&value){PushBack(queue,&value);}
 struct TileHandle17 {
  void *owner;u32 id;
- u32 Value(){return C17::func_08007D54(this,id);}
+ u32 Value(){return C17::TilePaletteManager_TilePool_ResolveHandle(this,id);}
 };
 typedef char TileHandleSize17[sizeof(TileHandle17)==8?1:-1];
 static inline u32 Tile17(u8*self,u32 handle){return F(self,TileHandle17,handle).Value();}
@@ -127,20 +134,20 @@ typedef char AnimatedPanelSize84[sizeof(AnimatedPanel84)==40?1:-1];
 static inline void Refresh17(u8*self,u32 controller,u32 bundle){F(self,AnimatedPanel84,controller).Refresh();}
 
 
-namespace C84 {extern "C" {u8*func_08008928(void*);u32 func_0805E634(void*);u16 func_080C755C(void*);void func_0805E6E0(void*,const void*,u16,Panel17*);}}
+namespace C84 {extern "C" {u8*SceneContext_GetResourceQueue(void*);u32 func_0805E634(void*);u16 func_080C755C(void*);void func_0805E6E0(void*,const void*,u16,Panel17*);}}
 #define WORD(o,n) F(o,u32,n)
 #define PTR(o,n) F(o,void*,n)
 #define REF(o,n) ((Part17*)((u8*)(o)+(n)))
 static inline u32 refSize(const Part17*r){return r->Size();}
-#define DRAWX(PO,PAN) {void*renderer=C84::func_08008928(o);const void*q0=REF(o,PO)->address;const void*qq=q0;u16 m=0;if(qq)m=REF(o,PO)->count;C84::func_0805E6E0(renderer,qq,m,PAN);}
+#define DRAWX(PO,PAN) {void*renderer=C84::SceneContext_GetResourceQueue(o);const void*q0=REF(o,PO)->address;const void*qq=q0;u16 m=0;if(qq)m=REF(o,PO)->count;C84::func_0805E6E0(renderer,qq,m,PAN);}
 #define DRAWP(PO,PP) DRAWX(PO,(Panel17*)*(PP))
 #define DRAW(PO,SO) DRAWX(PO,F(o,Panel17*,SO))
 struct Sprite84 {u32 first;u16 second;};
-#define TILE(sl) C17::func_08007D54((sl),F(sl,u32,4))
-static inline Elem *MakeUp(Elem *e,i32 a,i32 b,i32 c){func_08008F14(e,a,b,c);return e;}
+#define TILE(sl) C17::TilePaletteManager_TilePool_ResolveHandle((sl),F(sl,u32,4))
+static inline Elem *MakeUp(Elem *e,i32 a,i32 b,i32 c){DmaTransfer_BuildCopyDescriptor(e,a,b,c);return e;}
 static inline void PushC(Vec*v0,i32 p,u32 val,u32 n,i32 base){Elem e;Vec*v=v0;PushBack(v,MakeUp(&e,p,(val<<5)+base,n));}
 static inline void PushE(Vec*v0,u8*t,i32 d){Elem r;Vec*v;i32 data=F(t,i32,0);i32 a;lblE:a=data;{u32 count=0;if(a)count=F(t,u16,4);v=v0;{Elem*e=MakeUp(&r,a,d,count);PushBack(v,e);}}}
-#define PUSHES(F1,SL,F2,PAL) {Vec*v1=C17::func_08008918(o);u8*f1=o+F1;i32 p1=F(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC(v1,p1,val,F(f1,i32,0)?F(f1,u16,4):0,(MEM_VRAM + 0x10000));} PushE(C17::func_08008918(o),o+F2,PAL);
+#define PUSHES(F1,SL,F2,PAL) {Vec*v1=C17::SceneContext_GetTransferQueue(o);u8*f1=o+F1;i32 p1=F(f1,i32,0);u8*sl=SL;u32 val=TILE(sl);PushC(v1,p1,val,F(f1,i32,0)?F(f1,u16,4):0,(MEM_VRAM + 0x10000));} PushE(C17::SceneContext_GetTransferQueue(o),o+F2,PAL);
 #define FRAME(an,OUT) {Bundle17 *out=(Bundle17*)(o+OUT);*out=(*an)->GetFrame();}
 static inline void AppendSprite84(u8*q,const Part17*r){u32 n=*q;if(n<=127){u8*p=q+4+n*8;F(p,u32,0)=(u32)r->address;F(p,u16,4)=r->count;*q=n+1;}}
 extern "C" void func_080C2780(u8 *o) {
@@ -156,9 +163,9 @@ extern "C" void func_080C2780(u8 *o) {
  if(o[0x96B]) {
   DRAW(0x7A0,0x79C)DRAW(0x7C8,0x7C4)DRAW(0x7F0,0x7EC)
   r=REF(o,0x778);i=3;
-  do { AppendSprite84(C84::func_08008928(o),r);r++;i--; }while(i>=0);
+  do { AppendSprite84(C84::SceneContext_GetResourceQueue(o),r);r++;i--; }while(i>=0);
  }
- {u8*q=C84::func_08008928(o);const Part17*r=REF(o,0x548);u32 n=*q;if(n<=127){u8*p=q+4+n*8;F(p,u32,0)=(u32)r->address;F(p,u16,4)=F(o,u16,0x54C);*q=n+1;}}
+ {u8*q=C84::SceneContext_GetResourceQueue(o);const Part17*r=REF(o,0x548);u32 n=*q;if(n<=127){u8*p=q+4+n*8;F(p,u32,0)=(u32)r->address;F(p,u16,4)=F(o,u16,0x54C);*q=n+1;}}
  state=WORD(o,0x89C);
  if((state==4 && WORD(o,0x8A4)==1)||(state==3 && WORD(o,0x8A0)!=2))
   DRAW(0x558,0x554)

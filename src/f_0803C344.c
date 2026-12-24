@@ -1,3 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Construct func_08007130
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -20,10 +25,10 @@ typedef i32 M2C_UNK32;
 #endif
 
 void *func_080005D4(i32);                            /* operator new */
-i32 func_08007130();                       /* init embedded node */
-u32 func_08007374();                           /* node id query */
-i32 func_0800787C();                       /* pool singleton init */
-u32 func_08007B5C();                      /* allocate n pool nodes */
+i32 TilePaletteManager_PalettePool_Construct();                       /* init embedded node */
+u32 TilePaletteManager_PalettePool_AllocHandle();                           /* node id query */
+i32 TilePaletteManager_TilePool_Construct();                       /* pool singleton init */
+u32 TilePaletteManager_TilePool_AllocHandle();                      /* allocate n pool nodes */
 M2C_UNK func_0805E410(void *, i32);                  /* init graphic resource holder */
 void *func_080D314C();       /* memcpy */
 u8 *func_080D323C();          /* memset */
@@ -61,8 +66,8 @@ void **func_0803C344(void **const out) {
     func_0805E410(obj, 0x084E07CC);
     func_0805E410(obj + 0x30, 0x083ED9FC);
     node60 = obj + 0x60;
-    func_08007130(node60);
-    M2C_FIELD(node60, i32 *, 4) = func_08007374(node60);
+    TilePaletteManager_PalettePool_Construct(node60);
+    M2C_FIELD(node60, i32 *, 4) = TilePaletteManager_PalettePool_AllocHandle(node60);
     cfg68 = obj + 0x68;
     M2C_FIELD(obj, i32 *, 0x68) = 0;
     M2C_FIELD(cfg68, i32 *, 4) = 0;
@@ -73,8 +78,8 @@ void **func_0803C344(void **const out) {
     cfg68 += 0x18;
     *(u8 *)cfg68 = 1;
     pool184 = obj + 0x184;
-    func_0800787C(pool184);
-    M2C_FIELD(pool184, i32 *, 4) = func_08007B5C(pool184, 3);
+    TilePaletteManager_TilePool_Construct(pool184);
+    M2C_FIELD(pool184, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(pool184, 3);
     M2C_FIELD(obj, i8 *, 0x18C) = 1;
     cfg190 = obj + 0x190;
     M2C_FIELD(obj, i32 *, 0x190) = 0;
@@ -85,8 +90,8 @@ void **func_0803C344(void **const out) {
     M2C_FIELD(cfg190, i32 *, 0x14) = 0;
     record1A8 = obj + 0x1A8;
     pool2A8 = obj + 0x2A8;
-    func_0800787C(pool2A8);
-    M2C_FIELD(pool2A8, i32 *, 4) = func_08007B5C(pool2A8, 3);
+    TilePaletteManager_TilePool_Construct(pool2A8);
+    M2C_FIELD(pool2A8, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(pool2A8, 3);
     M2C_FIELD(obj, i8 *, 0x2B0) = 1;
     off = 0x2B4; cfg2B4 = obj + off;
     M2C_FIELD(obj, i32 *, 0x2B4) = 0;
@@ -97,8 +102,8 @@ void **func_0803C344(void **const out) {
     M2C_FIELD(cfg2B4, i32 *, 0x14) = 0;
     *(i8 *)(obj + (off + 0x18)) = 0;
     pool2D0 = obj + 0x2D0;
-    func_0800787C(pool2D0);
-    M2C_FIELD(pool2D0, i32 *, 4) = func_08007B5C(pool2D0, 2);
+    TilePaletteManager_TilePool_Construct(pool2D0);
+    M2C_FIELD(pool2D0, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(pool2D0, 2);
     off = 0x2D8; cfg2D8 = obj + off;
     M2C_FIELD(obj, i32 *, 0x2D8) = 0;
     M2C_FIELD(cfg2D8, i32 *, 4) = 0;
@@ -109,8 +114,8 @@ void **func_0803C344(void **const out) {
     *(i8 *)(obj + (off + 0x18)) = 1;
     M2C_FIELD(obj, i8 *, 0x2F1) = 0;
     node2F4 = obj + 0x2F4;
-    func_08007130(node2F4);
-    M2C_FIELD(node2F4, i32 *, 4) = func_08007374(node2F4);
+    TilePaletteManager_PalettePool_Construct(node2F4);
+    M2C_FIELD(node2F4, i32 *, 4) = TilePaletteManager_PalettePool_AllocHandle(node2F4);
     cfg2FC = obj + 0x2FC;
     M2C_FIELD(obj, i32 *, 0x2FC) = 0;
     M2C_FIELD(cfg2FC, i32 *, 4) = 0;
@@ -119,8 +124,8 @@ void **func_0803C344(void **const out) {
     M2C_FIELD(cfg2FC, i32 *, 0x10) = 0;
     M2C_FIELD(cfg2FC, i32 *, 0x14) = 0;
     pool314 = obj + 0x314;
-    func_0800787C(pool314);
-    M2C_FIELD(pool314, i32 *, 4) = func_08007B5C(pool314, 2);
+    TilePaletteManager_TilePool_Construct(pool314);
+    M2C_FIELD(pool314, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(pool314, 2);
     off = 0x31C; cfg31C = obj + off;
     M2C_FIELD(obj, i32 *, 0x31C) = 0;
     M2C_FIELD(cfg31C, i32 *, 4) = 0;
@@ -130,8 +135,8 @@ void **func_0803C344(void **const out) {
     M2C_FIELD(cfg31C, i32 *, 0x14) = 0;
     *(i8 *)(obj + (off + 0x18)) = 1;
     pool338 = obj + 0x338;
-    func_0800787C(pool338);
-    M2C_FIELD(pool338, i32 *, 4) = func_08007B5C(pool338, 2);
+    TilePaletteManager_TilePool_Construct(pool338);
+    M2C_FIELD(pool338, i32 *, 4) = TilePaletteManager_TilePool_AllocHandle(pool338, 2);
     off = 0x340; cfg340 = obj + off;
     M2C_FIELD(obj, i32 *, 0x340) = 0;
     M2C_FIELD(cfg340, i32 *, 4) = 0;

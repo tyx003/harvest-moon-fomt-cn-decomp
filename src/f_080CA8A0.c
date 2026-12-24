@@ -1,9 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
 #undef EC
 
-void *func_08008F14(void *,i32,i32,i32);
+void *DmaTransfer_BuildCopyDescriptor(void *,i32,i32,i32);
 /* Heap used by the upload-queue vector: func_080CFA7C = allocate (NULL when
  * full), func_080D3378 = blocking allocate (runs the out-of-memory callback
  * and polls until it succeeds), func_080CFAE4 = func_080CFAE4. */
@@ -40,7 +43,7 @@ static inline void PushEntry(VecCS *v,EntryCS *val){
  else GrowAndInsertEntries(v,v->end,1,val);
 }
 
-void func_08008EC0(u32,u32,u32);
+void DmaTransfer_FillMemoryDma3(u32,u32,u32);
 void func_080CA670(void*,i32,u16,i32,i32,i32,i32);
 void func_0804E780(u32,void*,i32,i32,void*,i32,i32);
 u32 func_080D3330(void*);
@@ -48,7 +51,7 @@ extern u32 D_08118A44,D_08118A48[];
 static inline u8 MessageIsEmpty(u8 *p){i32 empty;empty=0;if(*p==0)empty=1;return empty;}
 static inline i32 TilemapAddressB(u32 *p){u8 *xy;i32 x,y;xy=(u8*)p;y=xy[1]*64;x=xy[0]*2;x+=(MEM_VRAM + 0xF800);return y+x;}
 static inline u32 PackSize8x2(u16 *p) {u16 x,y;x=8;y=2;p[0]=x;p[1]=y;return *(u32*)p;}
-static inline i32 TilemapAddressA(u32 *p){u8 *xy;i32 x,y;xy=(u8*)p;y=xy[1]*64;x=xy[0]*2;{u32 k;do{k=(MEM_VRAM + 0xF800);}while(0);x+=k;}return y+x;} static inline void MakeBgUpload(EntryCS *out,void *buf,u32 bytes){func_08008F14(out,(i32)buf,(MEM_VRAM + 0xB00),bytes);}
+static inline i32 TilemapAddressA(u32 *p){u8 *xy;i32 x,y;xy=(u8*)p;y=xy[1]*64;x=xy[0]*2;{u32 k;do{k=(MEM_VRAM + 0xF800);}while(0);x+=k;}return y+x;} static inline void MakeBgUpload(EntryCS *out,void *buf,u32 bytes){DmaTransfer_BuildCopyDescriptor(out,(i32)buf,(MEM_VRAM + 0xB00),bytes);}
 /* Item-grid UI frame and message bar. Fills a 16-tile-wide strip over 20 rows:
  * tile 0x3FF border runs (32 bytes) on screen 30 (0x0600F000+) and tile-3 panel
  * runs (28 bytes) on screen 31 (0x0600F800+), 64 bytes per row step. Highlights
@@ -66,7 +69,7 @@ void func_080CA8A0(u8*ui){
  struct {EntryCS transfer;u32 packedPos;union{u32 word;u16 h[2];} boxSize,textSize;} local;
  u32 fillAddrA,fillAddrB,i,copyBytes,word; i32 rows,isEmpty,x,one;u8*message,*fontBuf;VecCS*queue;
  fillAddrA=(MEM_VRAM + 0xF000);fillAddrB=(MEM_VRAM + 0xF800);rows=19;
- do{func_08008EC0(0x30003,fillAddrB,28);func_08008EC0(0x3ff03ff,fillAddrA,32);fillAddrA+=64;fillAddrB+=64;rows--;}while(rows>=0);
+ do{DmaTransfer_FillMemoryDma3(0x30003,fillAddrB,28);DmaTransfer_FillMemoryDma3(0x3ff03ff,fillAddrA,32);fillAddrA+=64;fillAddrB+=64;rows--;}while(rows>=0);
  local.packedPos=D_08118A44;
  if(ui[636])func_080CA670(ui,TilemapAddressA(&local.packedPos),28,2,2,1,32);
  for(i=0;i<CF(ui,u32,532);i++){

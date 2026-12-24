@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -14,7 +16,7 @@ extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
 /* MakeUploadEntry: fills a 16-byte upload entry {0, src, dst, size}. */
-extern void *func_08008F14(void *, i32, i32, i32);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, i32, i32, i32);
 
 static inline const u32 *Max(const u32 *a, const u32 *b) { if (*a < *b) { return b; } return a; }
 static inline void *Allocate(u32 bytes) {
@@ -81,7 +83,7 @@ extern void func_080CA6FC(void*,i32,i32,u16,i32,i32);
 /* D_08118A44: {x, y} = (2, 1) tilemap position of the held-item box. */
 extern u32 D_08118A44;
 static inline i32 getPal(u8 *q){return *(i32*)(q+8);}
-static inline void BuildUpload(Elem *e,i32 src,i32 dest,i32 n){func_08008F14(e,src,dest,n);}
+static inline void BuildUpload(Elem *e,i32 src,i32 dest,i32 n){DmaTransfer_BuildCopyDescriptor(e,src,dest,n);}
 
 /* Slot-panel held-item redraw. Refreshes the held record at panel+0x280 for
  * `mode`, then queues its uploads: 0x80 bytes of icon tiles to VRAM tile

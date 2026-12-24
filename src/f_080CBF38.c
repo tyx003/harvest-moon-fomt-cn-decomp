@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -19,9 +23,9 @@ typedef struct
   DmaTransfer *cap;
 } TransferQueue;
 extern u32 D_08118A48[];
-i32 func_08007D54(void *, i32);
-i32 func_080074C8(void *, i32);
-void func_08008F14(DmaTransfer *, i32, i32, i32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void *, i32);
+void DmaTransfer_BuildCopyDescriptor(DmaTransfer *, i32, i32, i32);
 void *func_080CFA7C(i32);
 void *func_080D3378(i32);
 void func_080CFAE4(void *);
@@ -136,7 +140,7 @@ inline static i32 TilemapAddress(u8 *pairp, i32 base)
   return row + col;
 }
 
-static inline void Make(DmaTransfer *c, i32 s, i32 d, i32 n){ func_08008F14(c, s, d, n); }
+static inline void Make(DmaTransfer *c, i32 s, i32 d, i32 n){ DmaTransfer_BuildCopyDescriptor(c, s, d, n); }
 /* DrawItemSlotEntry: draws one slot of the item-grid UI. Resolves the item's
  * graphics from the resource table into a {count, tiles, palette} record (also
  * cached per entry at renderer+0x218+entryIndex*12), looks up where the icon is
@@ -165,11 +169,11 @@ void func_080CBF38(u8 *renderer, i32 entryIndex, i32 resourceTable, u16 itemId, 
   entryOffset = entryIndex * 8;
   handleEntry = (u8 *) (entryOffset + ((i32) renderer));
   handleEntry += 0x2AC;
-  tileSlot = func_08007D54(handleEntry, *((i32 *) (handleEntry + 4)));
+  tileSlot = TilePaletteManager_TilePool_ResolveHandle(handleEntry, *((i32 *) (handleEntry + 4)));
   entryOffset += (i32) renderer;
   entryOffset += 0x2EC;
   handleEntry = (u8 *) entryOffset;
-  paletteSlot = func_080074C8(handleEntry, *((i32 *) (handleEntry + 4)));
+  paletteSlot = TilePaletteManager_PalettePool_HandleToIndex(handleEntry, *((i32 *) (handleEntry + 4)));
   packedPosition = *((u32 *) (((u8 *) D_08118A48) + (entryIndex << 2)));
   column = (u8) (packedPosition + 15);
   slotPosition = (packedPosition & 0xFFFFFF00) | column;

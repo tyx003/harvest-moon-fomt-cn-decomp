@@ -1,5 +1,6 @@
 #include "prelude.h"
 #undef EC
+//建议名：Mine_ScatterLakeFloor（mode 1，湖之矿）
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
 typedef struct __attribute__((packed,aligned(2))) { u32 kind:4; u32 item:6; u32 feature:6; } FieldCell;

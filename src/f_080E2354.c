@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -49,8 +52,8 @@ typedef struct
   u32 palette;
 } SpriteSourceList;
 extern u8 D_080FB8FA[];
-i32 func_08007D54(void *, u32);
-i32 func_080074C8(void *, u32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *, u32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void *, u32);
 inline static int KeyLess(u32 *a, u32 *b)
 {
   int v = 0;
@@ -152,7 +155,7 @@ void func_080E2354(u8 *obj, u8 *out, SpriteSourceList *source, i32 dx, i32 dy)
       node = FindSlot((SlotTree *) (obj + 4), &tileKey);
       if (NodesDiffer(((volatile SlotTree *) TileTreeBase(obj))->header, node))
       {
-        slot = func_08007D54(obj, node->value);
+        slot = TilePaletteManager_TilePool_ResolveHandle(obj, node->value);
       }
       else
       {
@@ -170,7 +173,7 @@ void func_080E2354(u8 *obj, u8 *out, SpriteSourceList *source, i32 dx, i32 dy)
       node = FindSlot((SlotTree *) (obj + 24), &palKey);
       if (NodesDiffer(((volatile SlotTree *) PaletteTreeBase(obj))->header, node))
       {
-        palSlot = func_080074C8(obj + 20, node->value);
+        palSlot = TilePaletteManager_PalettePool_HandleToIndex(obj + 20, node->value);
       }
       else
       {

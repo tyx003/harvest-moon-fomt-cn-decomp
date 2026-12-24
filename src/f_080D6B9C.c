@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_Bitmap_AllocateAligned func_080077E4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,7 +7,7 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-extern u32 func_080077E4(i32 *, u32);
+extern u32 TilePaletteManager_Bitmap_AllocateAligned(i32 *, u32);
 extern void func_080D6650(void *);
 i32 func_080D6B9C(u8 *p, u32 arg) {
     i32 *slot;
@@ -22,7 +24,7 @@ i32 func_080D6B9C(u8 *p, u32 arg) {
             if (*slot + 1 == 0) test = 1;
             empty = test;
             if (test == 0) {
-                r = func_080077E4(slot,arg);
+                r = TilePaletteManager_Bitmap_AllocateAligned(slot,arg);
                 check = 0;
                 if (r <= 31) check = 1;
                 if (check != 0) {

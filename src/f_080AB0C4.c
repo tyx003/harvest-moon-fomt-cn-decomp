@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_AllocHandle func_08007B5C
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
 #include "prelude.h"
 #undef EC
 
@@ -39,8 +42,8 @@ static inline i32 SelectSize(u32 c){i32 size;
         }
 
 return size;}
-void func_08007C30(void *slot, i32 handle);
-i32 func_08007B5C(void *slot, u32 size);
+void TilePaletteManager_TilePool_ReleaseHandle(void *slot, i32 handle);
+i32 TilePaletteManager_TilePool_AllocHandle(void *slot, u32 size);
 void func_080AB0C4(void *arg0, u32 a, u32 b, u32 c)
 {
   u8 *base;
@@ -80,8 +83,8 @@ v = SelectSize(c);
         q = p + 0x44;
         do
         {
-          func_08007C30(q, *((i32 *) (q + 4)));
-          h = func_08007B5C(q, size);
+          TilePaletteManager_TilePool_ReleaseHandle(q, *((i32 *) (q + 4)));
+          h = TilePaletteManager_TilePool_AllocHandle(q, size);
           *((i32 *) (q + 4)) = h;
           if (((-h) | h) >= 0)
           {

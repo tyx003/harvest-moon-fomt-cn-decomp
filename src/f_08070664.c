@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetHeldKeys func_080088CC
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetDisplayRegs func_08008920
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,11 +11,11 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void func_080087D0(void *);   /* vblank wait */
-void func_080088C0(void *);
-i32 func_080088CC(void *);
-i32 func_080088D4(void *);
-u8 *func_08008920(void *);
+void SceneContext_UpdateFrame(void *);   /* vblank wait */
+void SceneContext_InputUpdateKeys(void *);
+i32 SceneContext_InputGetHeldKeys(void *);
+i32 SceneContext_InputGetNewKeys(void *);
+u8 *SceneContext_GetDisplayRegs(void *);
 void func_0805E634(void *);
 void func_0806E6D4(void *);       /* map setup */
 void func_0806E750(void *);       /* map teardown */
@@ -41,7 +47,7 @@ void **func_08070664(void **outSlot, u8 *ctx)
  u32 shiftedA, shiftedB;
  f.out=outSlot;
  actor=*(u8 **)(ctx+4);
- dispRegs=func_08008920(actor);
+ dispRegs=SceneContext_GetDisplayRegs(actor);
  halfp=(u16 *)&f.half;
  *(u16 *)(dispRegs+0)=(*halfp=0x1E40);
  *(u16 *)(dispRegs+14)=(*halfp=0xDC40);
@@ -51,9 +57,9 @@ void **func_08070664(void **outSlot, u8 *ctx)
  func_0806E6D4(actor);
  do{framep=(void **)&f.ref;}while(0);
  while (1) {
-   func_080088C0(actor);
-   if (((u8)func_080088D4(actor) & 2)) break; /* B exits */
-   heldKeys=func_080088CC(actor);
+   SceneContext_InputUpdateKeys(actor);
+   if (((u8)SceneContext_InputGetNewKeys(actor) & 2)) break; /* B exits */
+   heldKeys=SceneContext_InputGetHeldKeys(actor);
    f.flags=heldKeys;
    dx=0; dy=0; diagonal=0;
    shiftedA=heldKeys<<24; shiftedB=heldKeys<<25;
@@ -76,7 +82,7 @@ void **func_08070664(void **outSlot, u8 *ctx)
    {u8 **list=(u8 **)(actor+0xD0); anim=list[0]; animEnd=list[1];}
    while (anim!=animEnd) {func_0805E634(anim+8); anim+=0x1C;}
    if (!(fp2[0]&1)) func_0806FD9C(actor); /* skip arrow redraw while A held */
-   func_080087D0(actor);
+   SceneContext_UpdateFrame(actor);
  }
  func_0806E750(actor);
  do{do{do{do{owned=*(void **)(actor+12);}while(0);}while(0);}while(0);}while(0);

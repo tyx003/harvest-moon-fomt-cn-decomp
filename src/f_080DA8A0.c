@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_AuxiliaryContainerDestroy func_08008A70
 #include "prelude.h"
 #undef EC
 extern u8 D_080E5048[];
@@ -21,7 +23,7 @@ typedef i32 M2C_UNK32;
 #endif
 
 M2C_UNK func_08000608(void *);                       /* extern */
-M2C_UNK func_08008A70(void *, i32);                  /* extern */
+M2C_UNK SceneContext_AuxiliaryContainerDestroy(void *, i32);                  /* extern */
 M2C_UNK func_0800932C(i32, i32);                     /* extern */
 M2C_UNK func_080098E4(void *, i32);                  /* extern */
 M2C_UNK func_08050A98(i32, i32);                     /* extern */
@@ -73,7 +75,7 @@ void func_080DA8A0(void *arg0, i32 arg1) {
         func_0800932C(temp_r0_2, 3);
     }
     func_080098E4(arg0 + 0x6C, 2);
-    func_08008A70(arg0 + 0x68, 2);
+    SceneContext_AuxiliaryContainerDestroy(arg0 + 0x68, 2);
     temp_r1_6 = M2C_FIELD(arg0, i32 *, 4);
     var_r0 = M2C_FIELD(arg0, i32 *, 0);
     if (var_r0 != temp_r1_6) {

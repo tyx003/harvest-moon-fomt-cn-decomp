@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
 #include "prelude.h"
 #undef EC
 
@@ -16,8 +18,8 @@ typedef i32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_0800872C();                             /* extern */
+M2C_UNK SceneContext_SetDisplayFlagAndWait();                             /* extern */
 
 void func_080BC8F0(void) {
-    func_0800872C();
+    SceneContext_SetDisplayFlagAndWait();
 }

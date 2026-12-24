@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 #undef EC
 typedef struct { u8 season:2; u8 day:5; u8 rest:1; } SaveBirthday;
@@ -8,11 +14,11 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern u8 D_080E4FC0[];
 void *func_080005D4(u32);
-void func_0800872C(void *);
-void func_080087D0(void *);
-void func_080088C0(void *);
-u8 *func_08008920(void *);
-u32 *func_08008948(void *);
+void SceneContext_SetDisplayFlagAndWait(void *);
+void SceneContext_UpdateFrame(void *);
+void SceneContext_InputUpdateKeys(void *);
+u8 *SceneContext_GetDisplayRegs(void *);
+u32 *SceneContext_GetTaskQueue(void *);
 void func_08009308(void *, void *);
 void func_08009354(void *, i32, i32, i32);
 void func_08009380(void *, i32, i32, i32);
@@ -104,15 +110,15 @@ void *func_0806D934(void **out, u8 *scene)
   i32 season;
   i32 day;
   i32 d;
-  func_0800872C(scene);
-  MaskDisplayRegs(func_08008920(scene), &mask);
+  SceneContext_SetDisplayFlagAndWait(scene);
+  MaskDisplayRegs(SceneContext_GetDisplayRegs(scene), &mask);
   obj = func_080005D4(16);
-  handle.p = InitFxObj(obj, func_08008920(scene));
+  handle.p = InitFxObj(obj, SceneContext_GetDisplayRegs(scene));
   func_0806DFAC(scene);
   func_0806E1B0(scene);
   func_0806E2F4(scene);
   {FxObj *h=handle.p;i32 id=0x889;func_08009354(&h->record, id, 1, 1);}
-  AttachFx(func_08008948(scene), &handle.p);
+  AttachFx(SceneContext_GetTaskQueue(scene), &handle.p);
   do
   {
     do
@@ -130,8 +136,8 @@ void *func_0806D934(void **out, u8 *scene)
   sptr = (FxObj **) (&own.slot);
   do
   {
-    func_080087D0(scene);
-    func_080088C0(scene);
+    SceneContext_UpdateFrame(scene);
+    SceneContext_InputUpdateKeys(scene);
     switch (*((i16 *) (scene + 0x27c)))
     {
       case 0:
@@ -205,7 +211,7 @@ void *func_0806D934(void **out, u8 *scene)
 
       case 3:
         {FxObj *h=handle.p;i32 id=0x889;func_08009380(&h->record, id, 1, 1);}
-        AttachFx(func_08008948(scene), &handle.p);
+        AttachFx(SceneContext_GetTaskQueue(scene), &handle.p);
         advance:
       (*((u16 *) (scene + 0x27c)))++;
 

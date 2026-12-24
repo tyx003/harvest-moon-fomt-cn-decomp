@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetDisplayRegs func_08008920
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -7,11 +13,11 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void *func_08008920(void * );
-void func_08008EC0(i32, void *, i32);
-void func_08008E6C(void *, void *, i32);
-i32 func_080074C8(void *, u32);
-i32 func_08007D54(void *, u32);
+void *SceneContext_GetDisplayRegs(void * );
+void DmaTransfer_FillMemoryDma3(i32, void *, i32);
+void DmaTransfer_CopyMemoryDma3(void *, void *, i32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void *, u32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *, u32);
 void func_080510AC(void *, i32, i32, i32, i32, i32, i32);
 void func_0804E3D4(u32, void *, i32, i32, i32, i32, i32);
 extern void *D_080F97CC, *D_080F97D4;
@@ -40,28 +46,28 @@ void func_0806DFAC(u8 *obj)
     void *bufp;
     i32 dummy;
 
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[12]=*t;}}
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[13]=*t;}}
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[14]=*t;}}
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[15]=*t;}}
-    func_08008EC0(0, (void *)(MEM_VRAM + 0x7FE0), 32);
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[12]=*t;}}
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[13]=*t;}}
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[14]=*t;}}
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=0;regs[15]=*t;}}
+    DmaTransfer_FillMemoryDma3(0, (void *)(MEM_VRAM + 0x7FE0), 32);
     {i32 m1; m1=-1;  bg1 = (void *)(MEM_VRAM + 0xE000);
     amount = 0x800;
-    func_08008EC0(m1, bg1, amount);
+    DmaTransfer_FillMemoryDma3(m1, bg1, amount);
     bg2 = (void *)(MEM_VRAM + 0xE800);
-    func_08008EC0(m1, bg2, amount);}
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0x1840;zero=HZ((u32)f.buf);regs[0]=*t;}}
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=0x1C03;regs[7]=*t;}}
-    func_08008E6C(D_080F97CC, (void *)MEM_VRAM, D_080F97D0);
-    func_08008EC0(0x30003, bg1, amount);
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[14]=*t;}}
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[15]=*t;}}
+    DmaTransfer_FillMemoryDma3(m1, bg2, amount);}
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=0x1840;zero=HZ((u32)f.buf);regs[0]=*t;}}
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=0x1C03;regs[7]=*t;}}
+    DmaTransfer_CopyMemoryDma3(D_080F97CC, (void *)MEM_VRAM, D_080F97D0);
+    DmaTransfer_FillMemoryDma3(0x30003, bg1, amount);
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[14]=*t;}}
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[15]=*t;}}
     func_080510AC(bg2, 0, 0, 32, 3, zero, zero);
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[12]=*t;}}
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[13]=*t;}}
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[10]=*t;}}
-    {u16 *regs=func_08008920(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[11]=*t;}}
-    func_08008E6C(D_080F97D4, (void *)MEM_PALETTE, 32);
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[12]=*t;}}
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[13]=*t;}}
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[10]=*t;}}
+    {u16 *regs=SceneContext_GetDisplayRegs(obj);{u16 *t=(u16*)f.tmp;*t=zero;regs[11]=*t;}}
+    DmaTransfer_CopyMemoryDma3(D_080F97D4, (void *)MEM_PALETTE, 32);
     {
         vu16 *p = (vu16 *)(MEM_PALETTE + 0x40);
         *p = 0x3E0;
@@ -71,9 +77,9 @@ void func_0806DFAC(u8 *obj)
         *p = 0x4218;
     }
     handle = obj + 32;
-    *(vu16 *)((MEM_PALETTE + 0x200) + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = 0x3E0;
-    *(vu16 *)((MEM_PALETTE + 0x202) + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = zero;
-    *(vu16 *)((MEM_PALETTE + 0x204) + (func_080074C8(handle, *(u32 *)(handle + 4)) << 5)) = 0x4218;
+    *(vu16 *)((MEM_PALETTE + 0x200) + (TilePaletteManager_PalettePool_HandleToIndex(handle, *(u32 *)(handle + 4)) << 5)) = 0x3E0;
+    *(vu16 *)((MEM_PALETTE + 0x202) + (TilePaletteManager_PalettePool_HandleToIndex(handle, *(u32 *)(handle + 4)) << 5)) = zero;
+    *(vu16 *)((MEM_PALETTE + 0x204) + (TilePaletteManager_PalettePool_HandleToIndex(handle, *(u32 *)(handle + 4)) << 5)) = 0x4218;
     i=0;
     ps = (void *)&f.size;
     bufp = (void *)((u8 *)f.buf + HZ((u32)dummy));
@@ -85,7 +91,7 @@ void func_0806DFAC(u8 *obj)
         SetW(&f, two);
         ps->h = two;
         DGT3Z(&f, color, z, one);
-        {u8 *q=obj+24+HZ(i)+HZ(two+i); func_08008E6C(bufp, (void *)((MEM_VRAM + 0x10000) + ((func_08007D54(q, *(u32 *)(q + 4)) + i * 4) << 5)), 128);}
+        {u8 *q=obj+24+HZ(i)+HZ(two+i); DmaTransfer_CopyMemoryDma3(bufp, (void *)((MEM_VRAM + 0x10000) + ((TilePaletteManager_TilePool_ResolveHandle(q, *(u32 *)(q + 4)) + i * 4) << 5)), 128);}
         i++;
     } while (i <= 20);
     }

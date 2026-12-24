@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,11 +11,11 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void *func_080088E4(void*);
-void *func_08008928(void*);
-void *func_08008920(void*);
-void *func_08008948(void*);
-void *func_08008954(void*);
+void *SceneContext_GetInput(void*);
+void *SceneContext_GetResourceQueue(void*);
+void *SceneContext_GetDisplayRegs(void*);
+void *SceneContext_GetTaskQueue(void*);
+void *SceneContext_GetEvents(void*);
 u32 func_08050AC8(void*,void*,void*,void*,void*,void*,void*);
 void func_08050AE8(void*);
 void func_08050B00(void*);
@@ -23,7 +29,7 @@ static inline void openChoiceDialog(void*controller,void*world,void*menuState,vo
 /* Updates a choice dialog and opens the text for the selected branch. */
 void func_0805D4A8(u8 *menu){
  void *controller,*world,*menuState,*inputState,*viewState,*clockState,*selection; i32 state,choice,zeroValue;
- controller=MENU_PTR(menu,16);world=func_080088E4(menu);menuState=func_08008928(menu);inputState=func_08008920(menu);viewState=func_08008948(menu);clockState=func_08008954(menu);selection=menu+20;
+ controller=MENU_PTR(menu,16);world=SceneContext_GetInput(menu);menuState=SceneContext_GetResourceQueue(menu);inputState=SceneContext_GetDisplayRegs(menu);viewState=SceneContext_GetTaskQueue(menu);clockState=SceneContext_GetEvents(menu);selection=menu+20;
  switch(func_08050AC8(controller,world,menuState,inputState,viewState,clockState,selection)){
  case 0:
  if(MENU_HALF(menu,2780)==0){func_08050AE8(MENU_PTR(menu,16));MENU_HALF(menu,2780)=3;}else MENU_HALF(menu,2780)=2;

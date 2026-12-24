@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 void func_08021C74(void *);
 #undef EC
@@ -32,8 +35,8 @@ i32 func_080D0680(i32,i32);
 u8 func_08026058(void *);
 i32 func_0800E178(void *);
 void func_08032118(void *,i32,i32);
-u8 func_08008CD8(void *);
-void func_08008B74(void *,i32);
+u8 SoundManager_Unresolved_08008CD8(void *);
+void SoundManager_PlaySongById(void *,i32);
 void func_08025BCC(void *);
 void func_08025D58(void *);
 i32 func_0800FFB0(void *);
@@ -80,12 +83,12 @@ static inline void notifyE110(void *root,i32 id) {
  list=(ListE110 *)func_080D30C8(root,EV(root,0x14c));
  it=list->begin;end=list->end;
  while(it!=end) {
-  if(!func_08008CD8(*it)) {selected=*it;goto found;}
+  if(!SoundManager_Unresolved_08008CD8(*it)) {selected=*it;goto found;}
   it++;
  }
  selected=*(end-1);
 found:
- func_08008B74(selected,id);
+ SoundManager_PlaySongById(selected,id);
 }
 typedef struct {
   PosE110 pos; u32 itemWords[3]; MapE110 map;

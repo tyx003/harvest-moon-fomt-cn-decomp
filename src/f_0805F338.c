@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,7 +11,7 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void *func_080088E4(void*); void *func_08008928(void*); void *func_08008920(void*); void *func_08008948(void*); void *func_08008954(void*);
+void *SceneContext_GetInput(void*); void *SceneContext_GetResourceQueue(void*); void *SceneContext_GetDisplayRegs(void*); void *SceneContext_GetTaskQueue(void*); void *SceneContext_GetEvents(void*);
 i32 func_08050AC8(void*,void*,void*,void*,void*,void*,void*);
 void func_08050C00(void*); void func_08050AE8(void*); void func_08050B00(void*);
 void func_08050BF4(void*,void*); void func_08050B2C(void*,void*,void*);
@@ -39,7 +45,7 @@ extern u8 D_080FB0B0[];
 extern u8 D_080FB0F4[];
 void func_0805F338(u8 *p) {
 void *a,*b,*c,*d,*e,*f,*g;
-a=*(void**)(p+16); b=func_080088E4(p); c=func_08008928(p); d=func_08008920(p); e=func_08008948(p); f=func_08008954(p);g=p+20;
+a=*(void**)(p+16); b=SceneContext_GetInput(p); c=SceneContext_GetResourceQueue(p); d=SceneContext_GetDisplayRegs(p); e=SceneContext_GetTaskQueue(p); f=SceneContext_GetEvents(p);g=p+20;
 switch(func_08050AC8(a,b,c,d,e,f,g)) {
 case 0: {i16 *s=(i16*)(p+0x6426); if(*s==0){func_08050C00(*(void**)(p+16));func_08050AE8(*(void**)(p+16));*s=3;}else if(*s==6){*s=0;}else{*s=2;} break;}
 case 1: case 2: case 4: case 5: case 6: break;

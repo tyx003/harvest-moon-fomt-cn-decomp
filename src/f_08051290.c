@@ -1,3 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetHeldKeys func_080088CC
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,10 +15,10 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern void *func_080005D4(i32);
-extern void func_0800872C(void*),func_080087D0(void*),func_080088C0(void*),func_0805147C(void*),func_08051B00(void*);
-extern void func_08009308(void*,void*),func_08009354(void*,i32,i32,i32),func_08009380(void*,i32,i32,i32),func_08008B74(void*,i32);
-extern void *func_08008920(),*func_08008948();
-extern int func_080088CC(),func_080088D4();
+extern void SceneContext_SetDisplayFlagAndWait(void*),SceneContext_UpdateFrame(void*),SceneContext_InputUpdateKeys(void*),func_0805147C(void*),func_08051B00(void*);
+extern void func_08009308(void*,void*),func_08009354(void*,i32,i32,i32),func_08009380(void*,i32,i32,i32),SoundManager_PlaySongById(void*,i32);
+extern void *SceneContext_GetDisplayRegs(),*SceneContext_GetTaskQueue();
+extern int SceneContext_InputGetHeldKeys(),SceneContext_InputGetNewKeys();
 extern u8 D_080E4FC0[];
 typedef struct Obj515 {i32 a,b;u8 *vt;u32 member;} Obj515;
 static inline void set515(u8 *q,u16 *tmp,u16 v,int off){*(volatile u16*)tmp=v;*(u16*)(q+off)=v;}
@@ -32,23 +41,23 @@ static inline void dispatch515(u8 *q,void *p){((void(*)(void*,void*))(*(void***)
 void *func_08051290(void **out,u8 *scene){
  struct {u16 value;Obj515 *obj;void *tmp;void **ptr;void *aux;} t;
  Obj515 *o;Obj515 *ownedAnim;struct {void **ptr;void *aux;} *moveRef;void **savedPtr;u16 *regTile;u8 *dtorObj;u8 heldBits;int finished,confirmPressed;
- func_0800872C(scene);{u8 *regs;regs=func_08008920(scene);set515(regs,&t.value,63,80);}
- o=func_080005D4(16);{u8 *regs;regs=func_08008920(scene);o->a=0;o->b=0;o->vt=D_080E4FC0;func_08009308(&o->member,regs);}t.obj=o;
+ SceneContext_SetDisplayFlagAndWait(scene);{u8 *regs;regs=SceneContext_GetDisplayRegs(scene);set515(regs,&t.value,63,80);}
+ o=func_080005D4(16);{u8 *regs;regs=SceneContext_GetDisplayRegs(scene);o->a=0;o->b=0;o->vt=D_080E4FC0;func_08009308(&o->member,regs);}t.obj=o;
  func_0805147C(scene);{u32 id;Obj515 *cur;cur=t.obj;id=2185;func_08009354(&cur->member,id,1,1);}
- {u8 *v;void **vt;v=func_08008948(scene);vt=*(void***)(v+8);((void(*)(void*,void*))vt[4])(v,t.obj);}
+ {u8 *v;void **vt;v=SceneContext_GetTaskQueue(scene);vt=*(void***)(v+8);((void(*)(void*,void*))vt[4])(v,t.obj);}
  *(i32*)(scene+2236)=0;do{do{finished=0;}while(0);}while(0);do{savedPtr=&t.tmp;}while(0);moveRef=(void*)&t.ptr;
  do{
- func_080087D0(scene);func_080088C0(scene);
+ SceneContext_UpdateFrame(scene);SceneContext_InputUpdateKeys(scene);
  switch(*(i32*)(scene+2236)){
  case 0:if((i32)(-t.obj->a|t.obj->a)>=0)*(i32*)(scene+2236)=1;break;
  case 1:
- heldBits=(u8)func_080088CC(scene)&128;
+ heldBits=(u8)SceneContext_InputGetHeldKeys(scene)&128;
  if(heldBits){*(i16*)(scene+2232)+=4;if(*(i16*)(scene+2232)>32)*(i16*)(scene+2232)=32;}
- else if((u8)(func_080088CC(scene)&64)){*(i16*)(scene+2232)-=4;if(*(i16*)(scene+2232)<0)*(i16*)(scene+2232)=heldBits;}
- confirmPressed=0;if((u8)(func_080088D4(scene)&2)||(u8)(func_080088D4(scene)&8))confirmPressed=1;
- if(confirmPressed){func_08008B74(scene+12,198);*(i32*)(scene+2236)=2;}
- {u8 *regs;regs=func_08008920(scene);regTile=&t.value;*regTile=*(u16*)(scene+2232);*(u16*)(regs+22)=*regTile;}break;
- case 2:func_08009380(&t.obj->member,2185,1,1);{u8 *v;void **vt;v=func_08008948(scene);vt=*(void***)(v+8);((void(*)(void*,void*))vt[4])(v,t.obj);}*(i32*)(scene+2236)=3;break;
+ else if((u8)(SceneContext_InputGetHeldKeys(scene)&64)){*(i16*)(scene+2232)-=4;if(*(i16*)(scene+2232)<0)*(i16*)(scene+2232)=heldBits;}
+ confirmPressed=0;if((u8)(SceneContext_InputGetNewKeys(scene)&2)||(u8)(SceneContext_InputGetNewKeys(scene)&8))confirmPressed=1;
+ if(confirmPressed){SoundManager_PlaySongById(scene+12,198);*(i32*)(scene+2236)=2;}
+ {u8 *regs;regs=SceneContext_GetDisplayRegs(scene);regTile=&t.value;*regTile=*(u16*)(scene+2232);*(u16*)(regs+22)=*regTile;}break;
+ case 2:func_08009380(&t.obj->member,2185,1,1);{u8 *v;void **vt;v=SceneContext_GetTaskQueue(scene);vt=*(void***)(v+8);((void(*)(void*,void*))vt[4])(v,t.obj);}*(i32*)(scene+2236)=3;break;
  case 3:if((i32)(-t.obj->a|t.obj->a)>=0)do{finished=1;}while(0);break;
  }
  func_08051B00(scene);

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -6,7 +8,7 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-u32 func_08007D54(i32 unused, u32 arg1);
+u32 TilePaletteManager_TilePool_ResolveHandle(i32 unused, u32 arg1);
 void func_080D2F04(u32 *dst, void *src, u32 size);
 
 typedef struct {
@@ -45,7 +47,7 @@ void func_08050E74(Obj510FC *object)
 
                 if ((i32)((0 - handle) | handle) < 0) {
                     func_080D2F04(entry->dest + 1,
-                                 (u8 *)(MEM_VRAM + 0x10000) + (func_08007D54((i32)p, handle) << 5),
+                                 (u8 *)(MEM_VRAM + 0x10000) + (TilePaletteManager_TilePool_ResolveHandle((i32)p, handle) << 5),
                                  0x40);
                 }
                 entry->flagC = 0;

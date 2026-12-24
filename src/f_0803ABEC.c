@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 // WCFLAGS: -mlong-calls
 #include "prelude.h"
 #undef EC
@@ -17,7 +19,7 @@ void func_0803ABEC(u8 *p,i32 a,i32 b,i32 c,i32 i){
 u8 *q=p+(44*i+4); i32 v=*(u16*)(q+40);
 draw(a,b,c,170,32768,q,*(i32*)p,v,p+136);
 }
-void func_08008B74(void *,u16);
+void SoundManager_PlaySongById(void *,u16);
 i32 func_08008A64(void **);
 typedef struct {void **begin,**end;} Vec;
 Vec *func_080D35BC(void*,void*);

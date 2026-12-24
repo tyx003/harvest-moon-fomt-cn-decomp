@@ -1,3 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define EntryName_InputSceneCtor func_08007080
+#define EntryName_InputSceneDtor func_080070AC
+#define EntryName_InputSceneRun func_080070DC
+#define EntryName_GetName func_08007118
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -22,8 +27,8 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
  * (TakeOwnedOut) and the title object is destroyed (func_080070AC, flags 2). */
 typedef struct { u32 vtable; void *owned; u8 *base; u32 type; u8 index; } Obj3D;
 extern u8 D_08104958[], D_08104960[], D_08104968[], D_08104970[], D_08104978[], D_08104980[];
-void *func_08007080(void*,i32,i32); void **func_080070DC(void**,void**); void func_080070AC(void*,i32);
-void *func_08007118(void*); void *func_08009C44(void*); void *func_0800D3B0(void*,i32); void *func_0800D3D8(void*,i32); void *func_0800C874(void*,i32); void *func_080A043C(void*);
+void *EntryName_InputSceneCtor(void*,i32,i32); void **EntryName_InputSceneRun(void**,void**); void EntryName_InputSceneDtor(void*,i32);
+void *EntryName_GetName(void*); void *func_08009C44(void*); void *func_0800D3B0(void*,i32); void *func_0800D3D8(void*,i32); void *func_0800C874(void*,i32); void *func_080A043C(void*);
 void func_0809AC78(void*,void*); void func_0809E558(void*,void*); void func_0800E988(void*,void*);
 void sub_080D3960(void*,i32,void*);
 static inline void TakeOwnedOut(void **out, Obj3D *p) { void *v = p->owned; p->owned = 0; *out = v; }
@@ -42,19 +47,19 @@ void **func_080A372C(void **out, Obj3D *self) {
     case 5: titleText = (i32)D_08104980; break;
     default: TakeOwnedOut(out, self); return out;
     }
-    func_08007080(title, titleText, 0);
-    func_080070DC(&moved, title);
+    EntryName_InputSceneCtor(title, titleText, 0);
+    EntryName_InputSceneRun(&moved, title);
     if (moved) ((void (*)(void *, i32))((*(void ***)moved)[2]))(moved, 3);
     switch (self->type) {
     case 0: named = func_08009C44(self->base + 20); goto status;
     case 1: named = func_0800D3B0(self->base + 1520, self->index); goto status;
     case 2: named = func_0800D3D8(self->base + 1520, self->index); goto status;
     case 3: named = func_0800C874(self->base + 1040, self->index);
-    status: if (named) func_0809AC78(named, func_08007118(title)); break;
-    case 4: named = func_080A043C(self->base + 7380); if (named) func_0809E558(named, func_08007118(title)); break;
-    case 5: named = self->base; named = (u8*)named + 7128; func_0800E988(named, func_08007118(title)); break;
-    default: { void *v; v = self->owned; self->owned = 0; *out = v; ((i32 (*)(void*,i32))func_080070AC)(title, 2); return out; }
+    status: if (named) func_0809AC78(named, EntryName_GetName(title)); break;
+    case 4: named = func_080A043C(self->base + 7380); if (named) func_0809E558(named, EntryName_GetName(title)); break;
+    case 5: named = self->base; named = (u8*)named + 7128; func_0800E988(named, EntryName_GetName(title)); break;
+    default: { void *v; v = self->owned; self->owned = 0; *out = v; ((i32 (*)(void*,i32))EntryName_InputSceneDtor)(title, 2); return out; }
     }
-    TakeOwnedOut(out, self); func_080070AC(title, 2);
+    TakeOwnedOut(out, self); EntryName_InputSceneDtor(title, 2);
     return out;
 }

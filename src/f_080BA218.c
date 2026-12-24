@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -5,11 +9,11 @@
 typedef struct {u32 a,b,c,d;} Rec;
 typedef struct {Rec *begin,*end,*unused,*cap;} Vec;
 typedef struct {void *p;u16 n,pad;} Res;
-Vec *func_08008918(void*); void *func_08008928(void*);
-void func_08008F14(Rec*,void*,i32,u32);
+Vec *SceneContext_GetTransferQueue(void*); void *SceneContext_GetResourceQueue(void*);
+void DmaTransfer_BuildCopyDescriptor(Rec*,void*,i32,u32);
 void func_0805E6E0(void*,void*,u32,void*);
 void *func_080CFA7C(i32); void func_080CFAE4(void*); void *func_080D3378(i32);
-static inline Rec *MakeUpload(Rec *e,void *s,i32 d,i32 z){func_08008F14(e,s,d,z);return e;}
+static inline Rec *MakeUpload(Rec *e,void *s,i32 d,i32 z){DmaTransfer_BuildCopyDescriptor(e,s,d,z);return e;}
 static inline void *ResData(Res *r){return r->p;}
 static inline u32 ResSize(Res *r){return r->p?r->n:0;}
 static inline const u32 *Max(const u32 *a,const u32 *b){if(*a<*b)return b;return a;}
@@ -35,16 +39,16 @@ void func_080BA218(u8 *p,i32 start){
  {u32 j; j=0; lastTile=start+105;  do { i32 q2=j*15+start+75; TILE(((void**)(p+0x884))[j+HZ(q2)])=q2; j++; } while(j<=1);}
  TILE(P(p,0x8d0))=lastTile;
  i=0; do {
-  {Vec *v=func_08008918(p); void *d; u32 val; u32 ci; u32 o=i*32; u8 *b; b=(u8*)(o+(u32)p); ci=0x7e4; d=ResData((Res*)(b+ci)); b=0; val=i*15+start; PushC(&r,v,d,val,ResSize((Res*)(p+i*32+ci)),(MEM_VRAM + 0x10000)); ci=0;}
-  {void *q=func_08008928(p); void *d=ResData((Res*)(p+i*32+0x7dc)); func_0805E6E0(q,d,ResSize((Res*)(p+i*32+0x7dc)),((void**)(p+0x7c8))[i]);}
+  {Vec *v=SceneContext_GetTransferQueue(p); void *d; u32 val; u32 ci; u32 o=i*32; u8 *b; b=(u8*)(o+(u32)p); ci=0x7e4; d=ResData((Res*)(b+ci)); b=0; val=i*15+start; PushC(&r,v,d,val,ResSize((Res*)(p+i*32+ci)),(MEM_VRAM + 0x10000)); ci=0;}
+  {void *q=SceneContext_GetResourceQueue(p); void *d=ResData((Res*)(p+i*32+0x7dc)); func_0805E6E0(q,d,ResSize((Res*)(p+i*32+0x7dc)),((void**)(p+0x7c8))[i]);}
   i++;
  } while(i<=4);
  k=0; do {
-  {Vec *v=func_08008918(p); void *d; d=ResData((Res*)(p+k*32+0x894)); {u32 n=ResSize((Res*)(p+k*32+0x894)); u32 dv=k*15+start; dv=(dv<<5)+(MEM_VRAM + 0x10960); PushDK(&r,v,d,n,dv);}}
-  {void *q=func_08008928(p); void *d=ResData((Res*)(p+k*32+0x88c)); func_0805E6E0(q,d,ResSize((Res*)(p+k*32+0x88c)),((void**)(p+0x884))[k]);}
+  {Vec *v=SceneContext_GetTransferQueue(p); void *d; d=ResData((Res*)(p+k*32+0x894)); {u32 n=ResSize((Res*)(p+k*32+0x894)); u32 dv=k*15+start; dv=(dv<<5)+(MEM_VRAM + 0x10960); PushDK(&r,v,d,n,dv);}}
+  {void *q=SceneContext_GetResourceQueue(p); void *d=ResData((Res*)(p+k*32+0x88c)); func_0805E6E0(q,d,ResSize((Res*)(p+k*32+0x88c)),((void**)(p+0x884))[k]);}
   k++;
  } while(k<=1);
- PushC(&r,func_08008918(p),ResData((Res*)(p+0x8dc)),start,ResSize((Res*)(p+0x8dc)),(MEM_VRAM + 0x10D20));
- {void *q=func_08008928(p); void *d=ResData((Res*)(p+0x8d4)); func_0805E6E0(q,d,ResSize((Res*)(p+0x8d4)),P(p,0x8d0));}
+ PushC(&r,SceneContext_GetTransferQueue(p),ResData((Res*)(p+0x8dc)),start,ResSize((Res*)(p+0x8dc)),(MEM_VRAM + 0x10D20));
+ {void *q=SceneContext_GetResourceQueue(p); void *d=ResData((Res*)(p+0x8d4)); func_0805E6E0(q,d,ResSize((Res*)(p+0x8d4)),P(p,0x8d0));}
  lastTile=100; lastTile=101; lastTile=102; lastTile=103; lastTile=104; lastTile=105; lastTile=106; lastTile=107;
     }

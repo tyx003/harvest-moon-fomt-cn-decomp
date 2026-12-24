@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetDisplayRegs func_08008920
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define DmaTransfer_FillMemoryDma3 func_08008EC0
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -24,9 +28,9 @@ enum DisplayRegIndex {
 #define VRAM_BASE    MEM_VRAM
 #define PALETTE_BASE MEM_PALETTE
 
-extern u16 *func_08008920(void *);
-extern void func_08008EC0(i32,void*,u32);
-extern void func_08008E6C(const void*,void*,u32);
+extern u16 *SceneContext_GetDisplayRegs(void *);
+extern void DmaTransfer_FillMemoryDma3(i32,void*,u32);
+extern void DmaTransfer_CopyMemoryDma3(const void*,void*,u32);
 extern void func_080D07E4(const void*,void*);
 extern u8 D_084D4DDC[],D_084D529C[],D_084D52BC[];
 
@@ -42,25 +46,25 @@ u16 *scratch;
 u16 tile;
 i32 x,y;
 u16 zero;
-reg=func_08008920(state)+DISP_REG_BG1HOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
-reg=func_08008920(state)+DISP_REG_BG1VOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
-reg=func_08008920(state)+DISP_REG_BG2HOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
-reg=func_08008920(state)+DISP_REG_BG2VOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
-reg=func_08008920(state)+DISP_REG_BG3HOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
-reg=func_08008920(state)+DISP_REG_BG3VOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
-func_08008EC0(0,(void*)(VRAM_BASE+0x7FE0),32);
-func_08008EC0(-1,(void*)(VRAM_BASE+0xE800),2048);
-func_08008EC0(-1,(void*)(VRAM_BASE+0xF000),2048);
-reg=func_08008920(state)+DISP_REG_DISPCNT; {u16 *t=&tilemap.scratch;*t=0x640;zero=0;*reg=*t;}
-reg=func_08008920(state)+DISP_REG_BG2CNT; scratch=&tilemap.scratch; *scratch=0x1D42; *reg=*scratch;
-reg=func_08008920(state)+DISP_REG_BG1CNT; scratch=&tilemap.scratch; *scratch=0x1E42; *reg=*scratch;
+reg=SceneContext_GetDisplayRegs(state)+DISP_REG_BG1HOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
+reg=SceneContext_GetDisplayRegs(state)+DISP_REG_BG1VOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
+reg=SceneContext_GetDisplayRegs(state)+DISP_REG_BG2HOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
+reg=SceneContext_GetDisplayRegs(state)+DISP_REG_BG2VOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
+reg=SceneContext_GetDisplayRegs(state)+DISP_REG_BG3HOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
+reg=SceneContext_GetDisplayRegs(state)+DISP_REG_BG3VOFS; {u16 *t=&tilemap.scratch;*t=0;*reg=*t;}
+DmaTransfer_FillMemoryDma3(0,(void*)(VRAM_BASE+0x7FE0),32);
+DmaTransfer_FillMemoryDma3(-1,(void*)(VRAM_BASE+0xE800),2048);
+DmaTransfer_FillMemoryDma3(-1,(void*)(VRAM_BASE+0xF000),2048);
+reg=SceneContext_GetDisplayRegs(state)+DISP_REG_DISPCNT; {u16 *t=&tilemap.scratch;*t=0x640;zero=0;*reg=*t;}
+reg=SceneContext_GetDisplayRegs(state)+DISP_REG_BG2CNT; scratch=&tilemap.scratch; *scratch=0x1D42; *reg=*scratch;
+reg=SceneContext_GetDisplayRegs(state)+DISP_REG_BG1CNT; scratch=&tilemap.scratch; *scratch=0x1E42; *reg=*scratch;
 func_080D07E4(D_084D4DDC,(void*)VRAM_BASE);
-func_08008E6C(D_084D529C,(void*)PALETTE_BASE,32);
+DmaTransfer_CopyMemoryDma3(D_084D529C,(void*)PALETTE_BASE,32);
 func_080D07E4(D_084D52BC,(void*)(VRAM_BASE+0xE800));
 *(u16*)PALETTE_BASE=zero;
 *(u16*)(PALETTE_BASE+0x42)=0x7BDE;
 *(u16*)(PALETTE_BASE+0x44)=0x3DEF;
-func_08008EC0(-1,tilemap.map,2048);
+DmaTransfer_FillMemoryDma3(-1,tilemap.map,2048);
 tile=0x2060;
 for(y=0;y<16;y++){
 for(x=0;x<28;x++){
@@ -69,5 +73,5 @@ tilemap.map[y*2+1][1+x]=tile+28+x;
 }
 tile+=56;
 }
-func_08008E6C(tilemap.map,(void*)(VRAM_BASE+0xF000),2048);
+DmaTransfer_CopyMemoryDma3(tilemap.map,(void*)(VRAM_BASE+0xF000),2048);
 }

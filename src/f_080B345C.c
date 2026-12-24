@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
@@ -14,7 +16,7 @@
  * func_080B2F10 first, then enters state 3 (post-action delay) and sets the
  * redraw flag +0x929. */
 void func_080B2F10(void *);
-void func_08008B74(void *, i32);
+void SoundManager_PlaySongById(void *, i32);
 typedef union HalfB3
 {
   u16 h;
@@ -95,7 +97,7 @@ void func_080B345C(u8 *screen)
       q = screen + 0x906;
       q[*((i32 *) (screen + 0x884))] = zb[0];
     }}
-    func_08008B74(screen + 0x814, 199);
+    SoundManager_PlaySongById(screen + 0x814, 199);
     return;
   }
   if (slotValue == 1)
@@ -126,10 +128,10 @@ void func_080B345C(u8 *screen)
       q = screen + 0x91f;
       q[*((i32 *) (screen + 0x884))] = one;
     }
-    func_08008B74(screen + 0x814, 108);
+    SoundManager_PlaySongById(screen + 0x814, 108);
     return;
   }
-  func_08008B74(screen + 0x814, 108);
+  SoundManager_PlaySongById(screen + 0x814, 108);
   {i32 i3 = *((i32 *) (screen + 0x884));
   o3 = i3 * 4;
   *((i32 *) (slotArray + o3)) = 0;

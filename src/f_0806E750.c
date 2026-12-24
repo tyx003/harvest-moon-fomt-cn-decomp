@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,12 +9,12 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-extern void *func_08008920(void *);
-extern int *func_08008948(void *);
+extern void *SceneContext_GetDisplayRegs(void *);
+extern int *SceneContext_GetTaskQueue(void *);
 extern void func_08009308(void *, void *);
 extern void func_08009380(void *, int, int, int);
 extern void func_0806FD9C(void *);
-extern void func_080087D0(void *);
+extern void SceneContext_UpdateFrame(void *);
 extern void func_080094C0(void *, int);
 extern int D_080E4FC0[];
 
@@ -30,16 +34,16 @@ void func_0806E750(void *obj) {
     int *q;
     char *w;
     int x;
-    w = func_08008920(obj);
+    w = SceneContext_GetDisplayRegs(obj);
     v = 0x3F;
     *(u16 *)(w + 0x50) = 0x3F;
-    Obj_ctor(&o, func_08008920(obj));
+    Obj_ctor(&o, SceneContext_GetDisplayRegs(obj));
     { int id = 0x889; func_08009380(&o.m, id, 1, 1); }
-    q = func_08008948(obj);
+    q = SceneContext_GetTaskQueue(obj);
     ((void (*)(int *, void *))(*(int *)(q[2] + 0x10)))(q, &o);
     while ((x = o.a, (-x | x) < 0)) {
         func_0806FD9C(obj);
-        func_080087D0(obj);
+        SceneContext_UpdateFrame(obj);
     }
     func_080094C0(&o, 2);
 }

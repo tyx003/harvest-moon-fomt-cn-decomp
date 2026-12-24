@@ -1,3 +1,10 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_InputGetNewKeys func_080088D4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
 #include "prelude.h"
 void func_080C90D0(void *);
 #undef EC
@@ -20,14 +27,14 @@ typedef struct {u8 b[32];} ShopBuf;
 extern u8 D_083ED9FC[],D_080E4FC0[],D_080FDFAC[],D_080FDFFC[],D_080FE004[],D_080FE034[],D_080FE058[],D_080FE088[],D_080FE0EC[],D_080FE14C[],D_080FE15C[];
 extern ShopItem D_080FDF9C[];
 extern u8 *D_08118A10,*D_081189FC;
-void func_0800872C(void*);void func_080C7FC4(void*);void func_0805E410(void*,void*);void func_0805E568(void*,void*,u32,u32);
+void SceneContext_SetDisplayFlagAndWait(void*);void func_080C7FC4(void*);void func_0805E410(void*,void*);void func_0805E568(void*,void*,u32,u32);
 void func_0805E5A4(void*,u16);void func_080D314C(void*,void*,u32);
 void func_0804EB50(u32,void*,u32,u32,u32);
 void func_0804E81C(void*,u32,u32,u32,u32,u32);void func_080758E4(void*,i16);void func_08075A80(void*,i16);
 void *func_0800DC88(void*,u32);u32 func_0800DCC0(void*);void *func_0800DDB4(void*);void func_080CA3FC(void*,void*);
-void *func_08008920(void*);void *func_080005D4(u32);void func_08009308(void*,void*);void func_08009354(void*,u32,u32,u32);void func_08009380(void*,u32,u32,u32);
-void *func_08008948(void*);void func_080087D0(void*);void func_080088C0(void*);
-u32 func_080088D4(void*);u32 func_0800F75C(void*);void *func_0800C028(void*);u32 func_0800B66C(void*,u32);u32 func_0800F78C(void*,u32);u32 func_0800B6C8(void*,u32);
+void *SceneContext_GetDisplayRegs(void*);void *func_080005D4(u32);void func_08009308(void*,void*);void func_08009354(void*,u32,u32,u32);void func_08009380(void*,u32,u32,u32);
+void *SceneContext_GetTaskQueue(void*);void SceneContext_UpdateFrame(void*);void SceneContext_InputUpdateKeys(void*);
+u32 SceneContext_InputGetNewKeys(void*);u32 func_0800F75C(void*);void *func_0800C028(void*);u32 func_0800B66C(void*,u32);u32 func_0800F78C(void*,u32);u32 func_0800B6C8(void*,u32);
 u32 func_0800F1E4(void*);void func_0800F1EC(void*,void*);u32 func_0800DC94(void*);void func_0804E98C(u32,void*,u32);void *func_0800DC98(void*);
 u32 func_080D3330(void*);void func_080CA3B0(void*,void*);void func_08050BDC(void*,u32);void func_08050BE8(void*);void func_080CA0A4(void*,u32,u32,u32);
 void func_080CA304(void*);void func_0809A6F8(void*,u32);void func_080C7F74(void*);void func_0800F390(void*,u32);u32 func_0800FD30(void*,u32,u32);void func_0800B7F4(void*,u32,u32);
@@ -57,7 +64,7 @@ static inline void initflag(u8 *a){*a=0;}
 void func_080800A8(u8 *p) {
  ShopEntry entry;ShopAsset asset;u16 point[2];ShopAnim anim;ShopDraw draw;struct{u8 v;struct{u8 q[3];}e[0];}flag;ShopRes res;struct{ShopOwner *o;struct{u8 q[3];}e[0];}own;ShopItem item;ShopItem *it;
  u32 *cnt,*ents;u32 done,price,total,extra,occupied,row,i,bags,count,bought;u8 *s;ShopOwner *o;ShopAnim *a;
- func_0800872C(p);func_080C7FC4(p);shopadd((u32*)(p+0x2a4),0);shopadd((u32*)(p+0x2a4),1);
+ SceneContext_SetDisplayFlagAndWait(p);func_080C7FC4(p);shopadd((u32*)(p+0x2a4),0);shopadd((u32*)(p+0x2a4),1);
  entry.n=16;row=4;func_0805E410(&asset,D_083ED9FC);point[0]=0;point[1]=0;animinit(&anim,&asset);
  initdraw(&draw);initflag(&flag.v);
  initpart(&res.parts[0]);initpart(&res.parts[1]);initpart(&res.parts[2]);initpart(&res.parts[3]);
@@ -74,11 +81,11 @@ void func_080800A8(u8 *p) {
  }while(i<*cnt);
  func_080758E4(SP(0x1c),*(i16*)(p+12));func_08075A80(SP(0x1c),(row+8)*8);
  func_0800DC88(&own,D_080FDF9C[SW(0x2a8+SW(16)*4)].id);func_080CA3FC(p,func_0800DDB4(&own));
- {u8 *r=func_08008920(p);*(u16*)&own=63;*(u16*)(r+80)=63;}
- o=func_080005D4(16);{void *r=func_08008920(p);o->a=0;o->b=0;o->vt=D_080E4FC0;func_08009308(&o->guard,r);}own.o=o;
- func_08009354(&o->guard,0x889,1,1);owncall(func_08008948(p),own.o);done=0;
+ {u8 *r=SceneContext_GetDisplayRegs(p);*(u16*)&own=63;*(u16*)(r+80)=63;}
+ o=func_080005D4(16);{void *r=SceneContext_GetDisplayRegs(p);o->a=0;o->b=0;o->vt=D_080E4FC0;func_08009308(&o->guard,r);}own.o=o;
+ func_08009354(&o->guard,0x889,1,1);owncall(SceneContext_GetTaskQueue(p),own.o);done=0;
  loop:
- func_080087D0(p);func_080088C0(p);
+ SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
  {ShopOwner *lo=own.o;
  if((i32)(-lo->a|lo->a)>=0){
  if(done)goto out;
@@ -104,11 +111,11 @@ void func_080800A8(u8 *p) {
  }func_080CA3FC(p,p+0x6ac);func_080CA0A4(p+0x684,price,total,5);SW(0x6a4)=3;
  }
  }else{func_080CA3B0(p,D_080FE004);func_08050BDC(p+0x348,138);SW(0x6a4)=1;}
- }else if((u16)func_080088D4(p)&2){if(p[0x6a8])func_080CA3B0(p,D_080FE034);else func_080CA3B0(p,D_080FE058);func_08050BDC(p+0x348,138);SW(0x6a4)=4;}
+ }else if((u16)SceneContext_InputGetNewKeys(p)&2){if(p[0x6a8])func_080CA3B0(p,D_080FE034);else func_080CA3B0(p,D_080FE058);func_08050BDC(p+0x348,138);SW(0x6a4)=4;}
  SW(20)=SW(16);func_080C8A2C(p,SW(0x2a4));break;
  case 1:if(SW(0x350)==3){func_08050BE8(p+0x348);SW(0x6a4)=0;SW(20)=-1;}break;
  case 3:
- if(func_080088D4(p)&1){ShopRes t;
+ if(SceneContext_InputGetNewKeys(p)&1){ShopRes t;
  
  {u8 *m=p+0x684;count=*(u32*)(m+20);func_080CA304(m);}item=CUR(p);func_0809A6F8((u8*)SP(8)+0x1aa8,item.price*count);func_080C7F74(p);bought=0;
  if((u8)func_0800F170((u8*)SP(8)+0x1c2c)){count--;{u8 *q=(u8*)SP(8)+0x1c2c;u8 *b=(u8*)&t;func_0800DC88(b,item.id);func_0800F390(q,({u32 w0=b[0];u32 w=b[1]<<8;u32 x;do{w|=w0;}while(0);x=b[2]<<16;do{x|=w;}while(0);x;}));}bought=1;}
@@ -116,10 +123,10 @@ void func_080800A8(u8 *p) {
  func_080CA3B0(p,D_080FE14C);
  msgdone:
  func_08050BDC(p+0x348,138);SW(0x6a4)=2;p[0x6a8]=1+HZ(bought);
- }else if((u16)func_080088D4(p)&2){func_080CA304(p+0x684);SW(0x6a4)=0;SW(20)=-1;}
+ }else if((u16)SceneContext_InputGetNewKeys(p)&2){func_080CA304(p+0x684);SW(0x6a4)=0;SW(20)=-1;}
  else tick(p+0x684);break;
  case 2:if(SW(0x350)==3){func_080CA3B0(p,D_080FE15C);func_08050BDC(p+0x348,138);SW(0x6a4)=1;}break;
- case 4:if(SW(0x350)==3){ShopOwner *w=own.o;if((i32)(-w->a|w->a)>=0){done=1;{u32 k=0x889;func_08009380(&w->guard,k,1,1);}owncall(func_08008948(p),own.o);}}break;
+ case 4:if(SW(0x350)==3){ShopOwner *w=own.o;if((i32)(-w->a|w->a)>=0){done=1;{u32 k=0x889;func_08009380(&w->guard,k,1,1);}owncall(SceneContext_GetTaskQueue(p),own.o);}}break;
  }
  }}
  func_080C90D0(p);

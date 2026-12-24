@@ -1,8 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
 #include "prelude.h"
 #undef EC
 
-i32 func_08007C30(void *, i32);
-i32 func_080079F0(void *, i32);
+i32 TilePaletteManager_TilePool_ReleaseHandle(void *, i32);
+i32 TilePaletteManager_Unresolved_080079F0(void *, i32);
 i32 func_08000608(void *);
 void func_080D30CC(void *, i32, void *);
 
@@ -30,8 +33,8 @@ void func_080AAD1C(u8 *p, i32 flags) {
                     for (;;) {
                         if (it + 0x44 == cur) break;
                         cur -= 8;
-                        func_08007C30(cur, *(i32 *)(cur + 4));
-                        func_080079F0(cur, 2);
+                        TilePaletteManager_TilePool_ReleaseHandle(cur, *(i32 *)(cur + 4));
+                        TilePaletteManager_Unresolved_080079F0(cur, 2);
                     }
                 }
             }

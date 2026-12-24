@@ -1,3 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_AllocHandle func_08007374
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define SceneContext_SetDisplayFlagAndWait func_0800872C
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetTaskQueue func_08008948
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -8,10 +17,10 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern u8 D_080E4FC0[], D_08100B18[];
-void *func_080005D4(i32); i32 func_08007374(void *); void func_080073E8(void *, i32);
-void func_0800872C(void *); void func_080087D0(void *); void func_080088C0(void *);
-u8 *func_08008920(void *); u32 *func_08008948(void *);
-void func_08008B74(void *, i32); void func_08009308(void *, void *);
+void *func_080005D4(i32); i32 TilePaletteManager_PalettePool_AllocHandle(void *); void TilePaletteManager_PalettePool_ReleaseHandle(void *, i32);
+void SceneContext_SetDisplayFlagAndWait(void *); void SceneContext_UpdateFrame(void *); void SceneContext_InputUpdateKeys(void *);
+u8 *SceneContext_GetDisplayRegs(void *); u32 *SceneContext_GetTaskQueue(void *);
+void SoundManager_PlaySongById(void *, i32); void func_08009308(void *, void *);
 void func_08009354(void *, i32, i32, i32); void func_08009380(void *, i32, i32, i32);
 void func_0800EFCC(void *); void func_08050B18(void *, void *);
 void func_080970B0(void *); void func_080977F4(void *); void func_080984A4(void *, void *);
@@ -24,7 +33,7 @@ typedef struct {u8 pad[0x2bb0]; u32 v[8];} Slots;
 typedef struct { u32 v; struct { u8 q[3]; } e[0]; } Item958;
 typedef union { u32 v; u16 h; struct Task958 *t; struct { u8 q[3]; } e[0]; } U958;
 typedef struct Task958 { u32 state; u32 b; void **vt; u8 anim[4]; } Task958;
-static inline void Dispatch958x(u8 *p, U958 *b) { u32 *r = func_08008948(p); void **vt = (void **)r[2]; func_080D30CC(r, (i32)b->t, vt[4]); }
+static inline void Dispatch958x(u8 *p, U958 *b) { u32 *r = SceneContext_GetTaskQueue(p); void **vt = (void **)r[2]; func_080D30CC(r, (i32)b->t, vt[4]); }
 #define Dispatch958(p, t) Dispatch958x(p, &buf)
 static inline void Clear958(void **slot) {
     void *zero = 0; void *o = *slot;
@@ -38,17 +47,17 @@ static inline u16 SetH958(u16 *t, u16 v) { *t = v; return v; }
 i32 func_080953A0(u8 *p) {
     U958 buf; i32 result, state, sw; u32 active; i16 timer; u32 done;
     result = 0; state = 0; active = 1; timer = 0;
-    func_0800872C(p);
-    { u32 *slot = (u32 *)(p + 0x320); func_080073E8(slot, slot[1]); slot[1] = func_08007374(slot); }
+    SceneContext_SetDisplayFlagAndWait(p);
+    { u32 *slot = (u32 *)(p + 0x320); TilePaletteManager_PalettePool_ReleaseHandle(slot, slot[1]); slot[1] = TilePaletteManager_PalettePool_AllocHandle(slot); }
     { u32 *dst = (u32 *)(p + 0x2bb0); i32 i = 7; do { func_0800EFCC(&buf); *dst++ = buf.v; i--; } while (i >= 0); }
     { u8 z = 0; i32 i = 8; u8 *c = p + 0x2baf; do { *c-- = z; i--; } while (i >= 0); }
     func_080984A4(p, p + 0x334);
-    { u16 *regs = (u16 *)func_08008920(p); *&buf.h = 63; regs[40] = buf.h; }
+    { u16 *regs = (u16 *)SceneContext_GetDisplayRegs(p); *&buf.h = 63; regs[40] = buf.h; }
     {
 #define task buf.t
     {
         Task958 *t = func_080005D4(16);
-        u8 *b = func_08008920(p);
+        u8 *b = SceneContext_GetDisplayRegs(p);
         t->state = 0; t->b = 0; t->vt = (void **)D_080E4FC0;
         func_08009308(t->anim, b);
         task = t;
@@ -59,8 +68,8 @@ i32 func_080953A0(u8 *p) {
     done = 0;
     do {
         U958 t4;
-        func_080087D0(p);
-        func_080088C0(p);
+        SceneContext_UpdateFrame(p);
+        SceneContext_InputUpdateKeys(p);
         sw = state + HZ(state);
         switch (sw) {
         case 0:
@@ -82,11 +91,11 @@ i32 func_080953A0(u8 *p) {
         case 2:
             { u8 *base = (u8 *)task; i32 key = 0x889; Fade958(base, key, 2); } Dispatch958(p, task); state = 3; break;
         case 3:
-            if (Busy958(task) >= 0) { func_08008B74(p + 148, 173); timer = 120; state = 4; }
+            if (Busy958(task) >= 0) { SoundManager_PlaySongById(p + 148, 173); timer = 120; state = 4; }
             break;
         case 4:
             timer--; if ((i16)timer < 0) {
-                { u16 *temp; u8 *b = func_08008920(p); temp = &t4.h; *temp = 0x1040; *(u16 *)b = *temp; }
+                { u16 *temp; u8 *b = SceneContext_GetDisplayRegs(p); temp = &t4.h; *temp = 0x1040; *(u16 *)b = *temp; }
                 Clear958((void **)(p + 124)); Clear958((void **)(p + 120));
                 *(vu16 *)MEM_PALETTE = 0;
                 active = 0;
@@ -138,7 +147,7 @@ i32 func_080953A0(u8 *p) {
         func_080CD0B0(p);
         func_080977F4(p);
     } while (!done);
-    { u32 *slot = (u32 *)(p + 0x320); func_080073E8(slot, slot[1]); slot[1] = 0; }
+    { u32 *slot = (u32 *)(p + 0x320); TilePaletteManager_PalettePool_ReleaseHandle(slot, slot[1]); slot[1] = 0; }
     {
         i32 ret = result + HZ(result);
         if (task) func_080D30CC(task, 3, task->vt[3]);

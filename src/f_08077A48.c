@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -20,14 +22,14 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 static inline u8 isThree(i32 v){u8 r=0;if(v==3)r=1;return r;}
 extern u8 D_087558A4[],D_08758288[],D_08757B3C[],D_0875A3B4[],D_084DB1DC[],D_084DDBC0[],D_084DB4E8[],D_084DDECC[],D_08757C34[],D_08757C08[],D_08757C28[],D_0875A474[],D_08757BFC[],D_0875A494[],D_08757C68[],D_0875A480[],D_08757C54[];
 i32 func_0800E304(void*);i32 func_08010E28(void*);i32 func_08010E30(void*);i32 func_08010E38(void*);
-void func_080D07E4(void*,void*);void func_08008E6C(void*,void*,i32);
+void func_080D07E4(void*,void*);void DmaTransfer_CopyMemoryDma3(void*,void*,i32);
 void func_080779BC(void*,i32,void*);void func_080779EC(void*,i32,i32,i32,i32,i32,i32);
 void func_08077A48(u8 *scene){
 i32 season,winter;void *tiles,*palette,*tilemapBank30,*tilemapBank29;
 season=func_0800E304(*(u8**)(scene+8)+16);
 winter=isThree(season);
 tiles=(u8*)0x084DB7F4;if(winter)tiles=(u8*)0x084DE1D8;func_080D07E4(tiles,(void*)MEM_VRAM);
-palette=(u8*)0x084DDA8C;if(winter)palette=(u8*)0x084E0304;func_08008E6C(palette,(void*)(MEM_PALETTE + 0x20),192);
+palette=(u8*)0x084DDA8C;if(winter)palette=(u8*)0x084E0304;DmaTransfer_CopyMemoryDma3(palette,(void*)(MEM_PALETTE + 0x20),192);
 tilemapBank30=D_084DB1DC;if(winter)tilemapBank30=D_084DDBC0;func_080779BC(scene,30,tilemapBank30);
 tilemapBank29=D_084DB4E8;if(winter)tilemapBank29=D_084DDECC;func_080779BC(scene,29,tilemapBank29);
 if(season==0)func_080779EC(scene,30,10,10,5,3,(i32)(u8*)0x084DDB84); /* spring patch */

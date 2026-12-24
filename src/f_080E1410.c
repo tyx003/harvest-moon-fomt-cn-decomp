@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -11,7 +13,7 @@ typedef struct
   u16 unk4;
   u16 unk6;
 } Out;
-u8 *func_08008928(i32);
+u8 *SceneContext_GetResourceQueue(i32);
 typedef struct{u32 w[2];} RetCC; RetCC func_0804E8BC(u32, i32, i32, i32, i32, i32, i32);
 typedef struct{u32 a;u16 b;} OutCC;
 inline static void appendCC(u8 *p, OutCC *v)
@@ -68,7 +70,7 @@ i32 func_080E1410(u8 *obj)
         {
           if ((*e) <= ((*y) + 0xA0))
           {
-            rec = func_08008928(*((i32 *) obj));
+            rec = SceneContext_GetResourceQueue(*((i32 *) obj));
             dx = (*e) - (*y);
             appendCC(rec, (OutCC*)({ func_0804E8BC(*((i32 *) (e + 2)), dx, 5, 1, 1, 0, 0).w; }));
           }

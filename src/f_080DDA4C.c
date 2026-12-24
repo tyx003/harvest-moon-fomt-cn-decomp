@@ -1,3 +1,15 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PaletteHandleSet_Init func_08007714
+#define TilePaletteManager_PaletteHandleSet_Destroy func_0800771C
+#define TilePaletteManager_TileHandleSet_Init func_08008364
+#define TilePaletteManager_TileHandleSet_Destroy func_0800836C
+#define SceneContext_GetDisplayRegs func_08008920
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008B90 func_08008B90
+#define SoundManager_Unresolved_08008BB8 func_08008BB8
+#define SoundManager_PlayerStop func_08008BE8
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
+#define SoundManager_StopAllPlayers func_08008DF0
 #include "prelude.h"
 #undef EC
 extern u8 D_080F11FC[];
@@ -7,10 +19,10 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern void *func_080005D4(u32);
-extern void func_08008364(i32 *);
-extern void func_0800836C(i32 *, i32);
-extern void func_08007714(i32 *);
-extern void func_0800771C(i32 *, i32);
+extern void TilePaletteManager_TileHandleSet_Init(i32 *);
+extern void TilePaletteManager_TileHandleSet_Destroy(i32 *, i32);
+extern void TilePaletteManager_PaletteHandleSet_Init(i32 *);
+extern void TilePaletteManager_PaletteHandleSet_Destroy(i32 *, i32);
 extern void *func_08050A4C(void *, i32, i32, i32, i32, i32 *, i32 *);
 extern void func_08050A98(void *, i32);
 extern i32 func_08050AC0(void *);
@@ -43,8 +55,8 @@ static inline u8 *Str(StrTab *t, u32 i)
     return EMPTY;
 }
 static inline i32 *inline_fn(i32 *arg0) { return (i32 *)((u8 *)arg0 + 4); }
-static inline void ctorB(i32 *p) { func_08007714(p); }
-static inline void dtorB(i32 *p, i32 k) { func_0800771C(p, k); }
+static inline void ctorB(i32 *p) { TilePaletteManager_PaletteHandleSet_Init(p); }
+static inline void dtorB(i32 *p, i32 k) { TilePaletteManager_PaletteHandleSet_Destroy(p, k); }
 static inline void resetWin(void **h, void *created)
 {
     void **slot = h;
@@ -58,22 +70,22 @@ static inline void NewWin1(void **h)
     struct{i32 v; struct{u8 q[3];} e[0];} a_,b_;
     u8 pad[8]; void *padp = pad;
     void *m = func_080005D4(4);
-    func_08008364(&a_.v);
+    TilePaletteManager_TileHandleSet_Init(&a_.v);
     ctorB(&b_.v);
     resetWin(h, func_08050A4C(m, 0, 0x1F, 0, 1, &a_.v, inline_fn(&a_.v)));
     dtorB(&b_.v, 2);
-    func_0800836C(&a_.v, 2);
+    TilePaletteManager_TileHandleSet_Destroy(&a_.v, 2);
 }
 static inline void NewWin(void **h, i32 x)
 {
     struct{i32 v; struct{u8 q[3];} e[0];} a_,b_;
     u8 pad[8]; void *padp = pad;
     void *m = func_080005D4(4);
-    func_08008364(&a_.v);
+    TilePaletteManager_TileHandleSet_Init(&a_.v);
     ctorB(&b_.v);
     resetWin(h, func_08050A4C(m, 0, 0x1F, 0, x, &a_.v, inline_fn(&a_.v)));
     dtorB(&b_.v, 2);
-    func_0800836C(&a_.v, 2);
+    TilePaletteManager_TileHandleSet_Destroy(&a_.v, 2);
 }
 static inline i32 Say(u8 *self, u8 *a, u8 *b, u8 *c, u8 *d, u8 *e)
 {
@@ -110,13 +122,13 @@ static inline i32 Ask(u8 *self, u8 *a, u8 *b, u8 *c, u8 *d, u8 *e, u8 *f)
 #define POP(v) { Stack *s_ = STACK; u32 i_ = s_->n * 4 - 4; v = *(u32 *)((u8 *)s_->data + i_); if (s_->n != 0) s_->n--; }
 extern void func_08009380(void *, i32, i32, i32);
 extern void func_08009354(void *, i32, i32, i32);
-extern u16 *func_08008920(void *);
-extern void func_08008B74(void *, u16);
-extern void func_08008B90(void *, u16);
-extern void func_08008BB8(void *, u16);
-extern void func_08008BE8(void *);
-extern i32 func_08008CD8(void *);
-extern void func_08008DF0(void);
+extern u16 *SceneContext_GetDisplayRegs(void *);
+extern void SoundManager_PlaySongById(void *, u16);
+extern void SoundManager_Unresolved_08008B90(void *, u16);
+extern void SoundManager_Unresolved_08008BB8(void *, u16);
+extern void SoundManager_PlayerStop(void *);
+extern i32 SoundManager_Unresolved_08008CD8(void *);
+extern void SoundManager_StopAllPlayers(void);
 typedef struct { u32 map:10; u16 x:16; u16 y:16; } __attribute__((packed, aligned(2))) Pos;
 #define OBJ (*(u8 **)(self + 0x368))
 #define VT(o) (*(u8 **)(o))
@@ -125,7 +137,7 @@ static inline void *FindFree(void ***v)
     void **it = v[0];
     void **end = v[1];
     for (; it != end; ++it)
-        if (!(u8)func_08008CD8(*it))
+        if (!(u8)SoundManager_Unresolved_08008CD8(*it))
             return *it;
     return *(end - 1);
 }
@@ -148,9 +160,9 @@ static inline void *FindFree(void ***v)
 static inline void Snd(void *p, i32 a, u16 id)
 {
     switch (a) {
-    case 0: func_08008B74(p, id); break;
-    case 1: func_08008B90(p, id); break;
-    case 2: func_08008BB8(p, id); break;
+    case 0: SoundManager_PlaySongById(p, id); break;
+    case 1: SoundManager_Unresolved_08008B90(p, id); break;
+    case 2: SoundManager_Unresolved_08008BB8(p, id); break;
     }
 }
 extern void *func_080D314C(void *, const void *, u32);
@@ -320,11 +332,11 @@ i32 func_080DDA4C(u8 *arg0, i32 arg1)
         self[0x3A0] = 0;
         { u32 v = mode == 2; self[0x3A1] = v; }
         d = self + 4;
-        *func_08008920(d) = *func_08008920(d) | 0xE00;
+        *SceneContext_GetDisplayRegs(d) = *SceneContext_GetDisplayRegs(d) | 0xE00;
         if (mode == 1)
-            { u16 *q = func_08008920(d) + 40; *q = func_08008920(d)[40] | 0x80; }
+            { u16 *q = SceneContext_GetDisplayRegs(d) + 40; *q = SceneContext_GetDisplayRegs(d)[40] | 0x80; }
         else
-            { u16 *q = func_08008920(d) + 40; *q = func_08008920(d)[40] | 0xC0; }
+            { u16 *q = SceneContext_GetDisplayRegs(d) + 40; *q = SceneContext_GetDisplayRegs(d)[40] | 0xC0; }
         ret52: return 1;
     }
     case 22: {
@@ -353,7 +365,7 @@ i32 func_080DDA4C(u8 *arg0, i32 arg1)
         break;
     }
     case 26:
-        func_08008BE8(self + 0x374);
+        SoundManager_PlayerStop(self + 0x374);
         break;
     case 27: {
         u32 b, a; void *p;
@@ -363,7 +375,7 @@ i32 func_080DDA4C(u8 *arg0, i32 arg1)
         break;
     }
     case 28:
-        func_08008DF0();
+        SoundManager_StopAllPlayers();
         break;
     case 2: {
         u32 d, c, b, a; u8 *actor;

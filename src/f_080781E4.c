@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PaletteHandleSet_Init func_08007714
+#define TilePaletteManager_PaletteHandleSet_Destroy func_0800771C
+#define TilePaletteManager_TileHandleSet_Init func_08008364
+#define TilePaletteManager_TileHandleSet_Destroy func_0800836C
+#define SceneContext_Construct func_0800844C
 #include "prelude.h"
 /* ABI: func_0800BF14 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
 extern i32 func_0800BF14();
@@ -12,8 +18,8 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
 extern u8 D_080E6FE4[],D_080E6FF0[],D_080FBE92[],D_080FBE9C[],D_080FBEA4[],D_080FBEB8[],D_084AE370[],D_0875382C[];
 void *func_080005D4(i32);
-void func_08007714(void*); void func_0800771C(void*,i32);
-void func_08008364(void*); void func_0800836C(void*,i32); void func_0800844C(void*);
+void TilePaletteManager_PaletteHandleSet_Init(void*); void TilePaletteManager_PaletteHandleSet_Destroy(void*,i32);
+void TilePaletteManager_TileHandleSet_Init(void*); void TilePaletteManager_TileHandleSet_Destroy(void*,i32); void SceneContext_Construct(void*);
 u8 *func_08009AFC(void*); i32 func_0800BA24(void*,i32);
 i32 func_0800DF34(void*); void func_0800E904(void*,void*);
 i32 func_0800E914(void*); i32 func_0800E920(void*); i32 func_0800F1E4(void*); i32 func_0800F238(void*);
@@ -47,11 +53,11 @@ struct { void *owned; u32 a; u8 b[16]; union {u8 frame[32];u16 ids[4];struct {u3
 u8 *res,*res2,*text,*text2,*root,*root2,*farm,*entry; u32 i,n,j,count,k; u32 volatile *tree; void *node; u8 *allocated; u8 *name; u32 *ap; u8 *bp; u16 *ids; u8 *tx2; List786 *lp; u8 *tx; volatile List786 *cp,*cq; u8 *rs2;
 out[0]=(u32)D_080E6FF0;
 allocated=func_080005D4(0x1ec);node=*owner;*owner=0;f.owned=node;
-ap=&f.a;p=allocated; func_0800844C(p);*(u32*)(p+4)=(u32)D_080E6FE4;*(void**)(p+8)=base;
+ap=&f.a;p=allocated; SceneContext_Construct(p);*(u32*)(p+4)=(u32)D_080E6FE4;*(void**)(p+8)=base;
 node=f.owned;f.owned=0;*(void**)(p+12)=node;*(i32*)(p+16)=arg;p[20]=0;
-func_08008364(ap);{u32 og=HZ(ap)+8;func_08007714((u8*)&f+og);}bp=f.b;
+TilePaletteManager_TileHandleSet_Init(ap);{u32 og=HZ(ap)+8;TilePaletteManager_PaletteHandleSet_Init((u8*)&f+og);}bp=f.b;
 func_08050A4C(p+24,0,31,15,0,ap,bp);
-func_0800771C(bp,2);func_0800836C(ap,2);
+TilePaletteManager_PaletteHandleSet_Destroy(bp,2);TilePaletteManager_TileHandleSet_Destroy(ap,2);
 func_0803C344(p+28);func_0807530C(p+32);
 res=p+40;func_0805E410(res,D_084AE370);
 func_0805E4D4(p+88,res,0);func_0805E568(p+120,res+HZ8(p),HZ(res),HZ8(res)+256);

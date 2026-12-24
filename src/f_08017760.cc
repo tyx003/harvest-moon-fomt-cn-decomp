@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 
 /* ~GameManager destructor (sets vtable 080E5F10, ends on base vtable 080E61EC):
@@ -12,7 +14,7 @@ typedef struct {i32 a,b;} PairAB;
 extern "C" {
 extern u8 D_080E5304[],D_080E55E0[];
 void func_08000608(void*); void sub_08000628(void*);
-void func_08008B74(void*,i32); i32 D_08008CD8(void*);
+void SoundManager_PlaySongById(void*,i32); i32 D_08008CD8(void*);
 void sub_0800ED40(void*); void sub_0801D9BC(void*,void*,i32);
 void *sub_0801DB58(void*); void D_0803AE3C(void*,i32);
 void sub_080A14B4(void*,void*,void*); i32 sub_080A45D8(void*);
@@ -35,7 +37,7 @@ void func_08017760(u8 *game,i32 flags) {
         if(!game[0x10c9]) {
             v=(void**)sub_0801DB58(game);
             obj=firstAvailable((void**)v[0],(void**)v[1]);
-            func_08008B74(obj,0x6d);
+            SoundManager_PlaySongById(obj,0x6d);
             if(sub_080A45D8(state)!=2) {
                 farm=*(void**)(game+0x1038);
                 sub_080A14B4((u8*)farm+0x1cd4,state,(u8*)farm+0x214c);

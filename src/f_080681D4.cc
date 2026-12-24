@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #include <new>
@@ -30,8 +33,8 @@ typedef vector<Elem,Alloc<Elem> > Vec;
 typedef vector<Icon,Alloc<Icon> > IconVec;
 typedef vector<Label,Alloc<Label> > LabelVec;
 extern "C" {
-Vec *func_08008918(i32);
-void func_08008F14(Elem *, void *, u32, u32);
+Vec *SceneContext_GetTransferQueue(i32);
+void DmaTransfer_BuildCopyDescriptor(Elem *, void *, u32, u32);
 void func_0804E718(Size, void *, i32, i32, u32);
 void func_0804E81C(u32, u16, i32, i32, u16, i32);
 void func_0804EB50(i32, u32, u32, i32, i32);
@@ -64,10 +67,10 @@ static inline u8 *Acc(u8 *base, unsigned int offset) { return base + offset; }
 static inline void Draw22(u8 *self, u32 off, u32 text) { func_0804E718(Size(2, 2), self + off, 0, 0, text); }
 static inline void Draw62(u8 *self, u32 off, u32 text) { func_0804E718(Size(6, 2), self + off, 0, 0, text); }
 static inline void Draw82(u8 *self, u32 off, u32 text) { func_0804E718(Size(8, 2), self + off, 0, 0, text); }
-static inline void Make(Elem *x, void *buf, i32 addr, u32 bytes) { func_08008F14(x, buf, addr, bytes); }
-#define UPLOADP(buf, t, k, bytes) { Elem xfer; Vec *v; t = k; { Vec *result = func_08008918(FIELD(self, 0x0)); i32 size = bytes; v = result; Make(&xfer, buf, MEM_VRAM + t * 0x20, size); } { Elem *p = &xfer; v->push_back(*p); } }
-#define UPLOADT(buf, t, k, bytes) { Elem xfer; Vec *v; void *src; t = k; v = func_08008918(FIELD(self, 0x0)); src = buf; Make(&xfer, src, MEM_VRAM + t * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
-#define UPLOADL(buf, p1, bytes) { Elem xfer; Vec *v; void *src; v = func_08008918(FIELD(self, 0x0)); src = buf; Make(&xfer, src, MEM_PALETTE + p1 * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
+static inline void Make(Elem *x, void *buf, i32 addr, u32 bytes) { DmaTransfer_BuildCopyDescriptor(x, buf, addr, bytes); }
+#define UPLOADP(buf, t, k, bytes) { Elem xfer; Vec *v; t = k; { Vec *result = SceneContext_GetTransferQueue(FIELD(self, 0x0)); i32 size = bytes; v = result; Make(&xfer, buf, MEM_VRAM + t * 0x20, size); } { Elem *p = &xfer; v->push_back(*p); } }
+#define UPLOADT(buf, t, k, bytes) { Elem xfer; Vec *v; void *src; t = k; v = SceneContext_GetTransferQueue(FIELD(self, 0x0)); src = buf; Make(&xfer, src, MEM_VRAM + t * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
+#define UPLOADL(buf, p1, bytes) { Elem xfer; Vec *v; void *src; v = SceneContext_GetTransferQueue(FIELD(self, 0x0)); src = buf; Make(&xfer, src, MEM_PALETTE + p1 * 0x20, bytes); { Elem *p = &xfer; v->push_back(*p); } }
 static inline u32 Map(u8 *w) { return FIELD(w, 0x18); }
 #define TILES(r, c, id, w, h, pal) func_0804E81C(Map(win) + ((r) << 6) + (c), id, w, h, pal, 0x20)
 #define CELL(r) (Map(win) + ((r) << 6))

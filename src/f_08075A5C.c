@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -19,15 +21,15 @@ typedef i32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_08008E6C(i32, i32, i32);                /* extern */
+M2C_UNK DmaTransfer_CopyMemoryDma3(i32, i32, i32);                /* extern */
 
 i32 func_08075A5C(void *arg0) {
     i32 temp_r1;
 
-    func_08008E6C(M2C_FIELD(arg0, i32 *, 0xC), M2C_FIELD(arg0, i32 *, 0x10), M2C_FIELD(arg0, i32 *, 0x14));
+    DmaTransfer_CopyMemoryDma3(M2C_FIELD(arg0, i32 *, 0xC), M2C_FIELD(arg0, i32 *, 0x10), M2C_FIELD(arg0, i32 *, 0x14));
     temp_r1 = M2C_FIELD(arg0, i32 *, 0x1C);
     if (temp_r1 != 0) {
-        func_08008E6C(M2C_FIELD(arg0, i32 *, 0x18), temp_r1, M2C_FIELD(arg0, i32 *, 0x20));
+        DmaTransfer_CopyMemoryDma3(M2C_FIELD(arg0, i32 *, 0x18), temp_r1, M2C_FIELD(arg0, i32 *, 0x20));
     }
     return 0;
 }

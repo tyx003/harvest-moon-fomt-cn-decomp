@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -8,8 +11,8 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 i32 func_0805E628(void *);
 void func_0805E5A4(void *, i32);
 void func_080D30CC(void *,i32,void *);
-i32 func_08007C30(void *,i32);
-i32 func_080079F0(void *,i32);
+i32 TilePaletteManager_TilePool_ReleaseHandle(void *,i32);
+i32 TilePaletteManager_Unresolved_080079F0(void *,i32);
 i32 func_08000608(void *);
 typedef struct { u16 a[8]; u16 value; } AnimTail;
 static inline void setTail(AnimTail *p,i32 v) {p->value=v;}
@@ -23,6 +26,6 @@ void *obj=*(void **)p; void *table=*(void **)obj;
 end=p+0x88;
 func_080D30CC(obj,p[0x8C],*(void **)((u8 *)table+0x4C));
 start=p+4;
-if(start) {cur=end;if(start!=cur) {u8 *begin=start; do {cur-=0x2C;q=cur+0x20;func_08007C30(q,*(i32 *)(q+4));func_080079F0(q,2);}while(begin!=cur);}}
+if(start) {cur=end;if(start!=cur) {u8 *begin=start; do {cur-=0x2C;q=cur+0x20;TilePaletteManager_TilePool_ReleaseHandle(q,*(i32 *)(q+4));TilePaletteManager_Unresolved_080079F0(q,2);}while(begin!=cur);}}
 if(flags&1)func_08000608(p);
 }

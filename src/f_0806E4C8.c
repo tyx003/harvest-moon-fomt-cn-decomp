@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetResourceQueue func_08008928
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -11,12 +15,12 @@ static inline u16 ReadU16At(i32 i, u8 *p) { return *(u16 *)(p+i); }
 static inline u8 ReadU8At(i32 i, u8 *p) { return *(u8 *)(p+i); }
 /* Graphic-resource accessors: res is a {pointer, id} pair; these resolve
  * the id to the shared palette number / base tile index. */
-i32 func_080074C8(i32, u32);
-u32 func_08007D54(i32, u32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(i32, u32);
+u32 TilePaletteManager_TilePool_ResolveHandle(i32, u32);
 /* Sprite-list accessor: returns the frame's OAM list (u8 count + 8-byte records). */
-i32 func_08008928(i32 *);
-static inline u16 ResolvePalette(u8 *p) { return func_080074C8((i32)p, *(u32 *)(p+4)); }
-static inline u32 ResolveTileBase(u8 *p) { return func_08007D54((i32)p, *(u32 *)(p+4)); }
+i32 SceneContext_GetResourceQueue(i32 *);
+static inline u16 ResolvePalette(u8 *p) { return TilePaletteManager_PalettePool_HandleToIndex((i32)p, *(u32 *)(p+4)); }
+static inline u32 ResolveTileBase(u8 *p) { return TilePaletteManager_TilePool_ResolveHandle((i32)p, *(u32 *)(p+4)); }
 /* attr1 of the prebuilt sprite record at +0x3c, so the x field can be patched. */
 typedef struct { u16 x:9,rest:7; } OamAttr1;
 /* Packed GBA OAM attributes: attr0 = y, rot/scale+double (2), OBJ mode (2),
@@ -26,7 +30,7 @@ typedef struct { u32 y:8,rotDbl:2,objMode:2,mosaic:1,bpp8:1,shape:2,x:9,paramLo:
 /* Appends one 8-byte OAM record built from o. */
 static inline void PushOam(void *obj, OamAttrs *o) {
  u8 *q; u32 n; u8 *dst;
- q=(u8 *)func_08008928((i32 *)obj); n=*q;
+ q=(u8 *)SceneContext_GetResourceQueue((i32 *)obj); n=*q;
  if(n<=127) { dst=q+(n*8+4); *(u32 *)dst=*(u32 *)o; *(u16 *)(dst+4)=*(u16 *)((u8 *)o+4); *q=n+1; }
 }
 static inline u16 ReadU16(u8 *p) { return *(u16 *)p; }
@@ -34,7 +38,7 @@ static inline u16 ReadU16(u8 *p) { return *(u16 *)p; }
  * u16 attr2 at +0x40). */
 static inline void PushPrebuiltOam(u8 *obj) {
  u8 *q; u32 n; u8 *dst;
- q=(u8 *)func_08008928((i32 *)obj); n=*q;
+ q=(u8 *)SceneContext_GetResourceQueue((i32 *)obj); n=*q;
  if(n<=127) { dst=q+(n*8+4); *(u32 *)dst=*(u32 *)(obj+0x3c); *(u16 *)(dst+4)=ReadU16(obj+0x40); *q=n+1; }
 }
 static inline i8 ReadS8(u8 *p) { return *(i8 *)p; }

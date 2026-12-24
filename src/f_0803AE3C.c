@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,8 +8,8 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-i32 func_08007C30(void *,i32);
-i32 func_080079F0(void *,i32);
+i32 TilePaletteManager_TilePool_ReleaseHandle(void *,i32);
+i32 TilePaletteManager_Unresolved_080079F0(void *,i32);
 i32 func_08000608(void *);
 void func_080D30CC(void *,i32,void *);
 
@@ -35,8 +38,8 @@ void func_0803AE3C(u8 *p, i32 flags) {
     if (q != end2) {
         do {
             ptr = q + 0x20;
-            func_08007C30(ptr, *(i32 *)(ptr + 4));
-            func_080079F0(ptr, 2);
+            TilePaletteManager_TilePool_ReleaseHandle(ptr, *(i32 *)(ptr + 4));
+            TilePaletteManager_Unresolved_080079F0(ptr, 2);
             q += 0x28;
         } while (q != end2);
     }

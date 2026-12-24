@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #include <new>
@@ -8,8 +11,8 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern "C" {
 }
-extern "C" void func_08008F14(void *, const void *, u32, u32);
-struct Elem { Elem(const void *src,u32 dst,u32 n){ func_08008F14(this,src,dst,n); } i32 a, b, c, d; ~Elem() {} };
+extern "C" void DmaTransfer_BuildCopyDescriptor(void *, const void *, u32, u32);
+struct Elem { Elem(const void *src,u32 dst,u32 n){ DmaTransfer_BuildCopyDescriptor(this,src,dst,n); } i32 a, b, c, d; ~Elem() {} };
 struct Size { Size() {} Size(u32 x, u32 y) : w(x), h(y) {} i16 w, h; };
 extern "C" {
 typedef struct { Elem *begin; Elem *end; i32 pad; Elem *cap; } Vec;
@@ -77,7 +80,7 @@ static inline void PushBack(Vec *v, const Elem &xr) { const Elem *x=&xr;
 extern "C" {
 #define Field(p,T,o) (*(T*)((u8*)(p)+(o)))
 extern void *func_0807685C(void *,void *,void *,i32,const void *);
-extern Vec *func_08008918(void *);
+extern Vec *SceneContext_GetTransferQueue(void *);
 extern void func_0804E5C8(Size,void *,u32);
 extern void func_0804E718(Size,void *,u32,void *,const void *);
 extern u32 D_080E6E98[];
@@ -92,7 +95,7 @@ void *func_08062BE0(u8 *const object,void *owner,void *state,i32 mode,const void
  func_0807685C(object,owner,state,mode,text);
  Field(object,u32*,0x5B4)=D_080E6E98;
  i32 i=15;do{i--;}while(i!=-1);
- Vec *q=func_08008918(Field(object,void*,0));
+ Vec *q=SceneContext_GetTransferQueue(Field(object,void*,0));
  Fill82(object,0x5BC);
  Draw82(object,0x5BC,(void*)0x080FB144); UPLOAD(Acc(object,0x5BC),(MEM_VRAM + 0x700),0x180);
  Draw82(object,0x740,(void*)0x080FB14C); UPLOAD(Acc(object,0x740),(MEM_VRAM + 0x880),0x180);

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
 // WVFX_TC: D:/HMcnDecom/DSHworkspace/Toolkit/workbench/work/tc_longcall
 /* 0x0803B0FC (US sub_0803B37C, 236 B): fresh port of US src/sub_0803B37C.c.
  * sub_030004DC is an IWRAM function (0x030004DC) and must be called through
@@ -28,7 +30,7 @@ typedef struct Rec3B37C
   i16 y;
   u8 pad3[0x1C - 0x18];
 } Rec3B37C;
-i32 func_08007D54(void *, u32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void *, u32);
 static inline u8 *inline_fn(u8 *arg0, int arg1)
 {
   return arg0 + arg1;
@@ -85,7 +87,7 @@ void func_0803B0FC(u8 *arg0, i32 arg1)
       i32 y = (((r->y - sy) + 8) & 0xFF) - 8;
       u8 *p = ents + ((v * 40) + 4);
       u8 *q = p + 0x20;
-      i32 ret = func_08007D54(q, *((u32 *) (q + 4)));
+      i32 ret = TilePaletteManager_TilePool_ResolveHandle(q, *((u32 *) (q + 4)));
       void *o;
       do { do { do { do { do { do { do { o = *((void **) arg0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
       {

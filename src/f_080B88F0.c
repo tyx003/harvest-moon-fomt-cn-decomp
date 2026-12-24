@@ -1,3 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -38,10 +43,10 @@ typedef struct {
 extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *func_080D3378(i32);
-extern void *func_08008F14(void *, void *, i32, i32);
-extern i32 func_080074C8(void *, i32);
-extern Vec *func_08008918(void *);
-extern void *func_08008928(void *);
+extern void *DmaTransfer_BuildCopyDescriptor(void *, void *, i32, i32);
+extern i32 TilePaletteManager_PalettePool_HandleToIndex(void *, i32);
+extern Vec *SceneContext_GetTransferQueue(void *);
+extern void *SceneContext_GetResourceQueue(void *);
 extern u8 func_0805E634(void *);
 extern void func_0805E6E0(void *, void *, u32, Draw *);
 extern u16 func_080B87E0(void *, i32, i32, u8);
@@ -91,13 +96,13 @@ static inline void FillInsert(Vec *v, Elem *pos, u32 n, const Elem *x) {
 
 static inline i32 GetHandleIdx(Obj *o, u8 idx) {
     Handle *h = (Handle *)((u8 *)o + idx * 8 + 0x72C);
-    return func_080074C8(h, h->b);
+    return TilePaletteManager_PalettePool_HandleToIndex(h, h->b);
 }
 
-static inline Elem *MakeUp(Elem *e, void *a, i32 b, i32 c) { func_08008F14(e, a, b, c); return e; }
+static inline Elem *MakeUp(Elem *e, void *a, i32 b, i32 c) { DmaTransfer_BuildCopyDescriptor(e, a, b, c); return e; }
 static inline Elem *MakeUpTile(Elem *e, Res *r, u32 tile, i32 base) {
     u32 sz = ResSize(r);
-    func_08008F14(e, r->p, (tile << 5) + base, sz);
+    DmaTransfer_BuildCopyDescriptor(e, r->p, (tile << 5) + base, sz);
     return e;
 }
 static inline void PushBack(Vec *v, const Elem *x) {
@@ -167,12 +172,12 @@ void func_080B88F0(Obj *o, u8 idx, i32 tile)
     d.b = val = tile + idx * 4;
     {
         Handle *h = (Handle *)((u32)(idx * 8) + (u32)o + 0x72C);
-        d.a = func_080074C8(h, h->b);
+        d.a = TilePaletteManager_PalettePool_HandleToIndex(h, h->b);
     }
     d.h = 1;
     d.c = o->items[idx].c;
     {
-        void *q = func_08008928(o);
+        void *q = SceneContext_GetResourceQueue(o);
         void *q0 = frame.r[0].p;
         void *qq = q0;
         Res *r0 = &frame.r[0];
@@ -182,7 +187,7 @@ void func_080B88F0(Obj *o, u8 idx, i32 tile)
     }
     if (o->items[idx].flag) {
         {
-            Vec *v0 = func_08008918(o);
+            Vec *v0 = SceneContext_GetTransferQueue(o);
             Res *r1 = &frame.r[1];
             void *p1 = r1->p;
             u32 sz1 = 0;
@@ -190,7 +195,7 @@ void func_080B88F0(Obj *o, u8 idx, i32 tile)
             PushDma(v0 + HZ(sz1), &e, p1, val, (MEM_VRAM + 0x10000), sz1);
         }
         {
-            Vec *v2 = func_08008918(o);
+            Vec *v2 = SceneContext_GetTransferQueue(o);
             void *p2 = frame.r[2].p;
             i32 idx2 = GetHandleIdx(o, idx);
             u32 sz2 = ResSize(&frame.r[2]);

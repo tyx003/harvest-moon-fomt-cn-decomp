@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
 #include "prelude.h"
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -11,7 +14,7 @@ namespace Api27 {extern "C" {
 extern u16 D_080F1018[];
 i32 func_0800F1E4(void*);u32 sub_0800FFE4(void*);Product27*sub_0800FFE8(void*),*sub_0800FFEC(void*);void sub_08010038(void*);
 Tool27 func_0800DBF0(const Stack27*);Tool27 sub_0800E564(void*,Tool27);u16 sub_0800DB74(const Tool27*);u32 sub_0800E1AC(const Product27*);Product27 sub_080262D8(void*);
-u8 IsRecordEmpty(void*);void func_08031F44(void*,u32);void func_0805E594(void*,void*,u32);u8 func_08008CD8(void*);void func_08008B74(void*,u32);
+u8 IsRecordEmpty(void*);void func_08031F44(void*,u32);void func_0805E594(void*,void*,u32);u8 SoundManager_Unresolved_08008CD8(void*);void SoundManager_PlaySongById(void*,u32);
 }}
 using namespace Api27;
 #define PTR(p,o) (*(u8 **)((p)+(o)))
@@ -76,11 +79,11 @@ q=PTR(p,16);if(q){i32 val;val=p[32]+54;{u8*v=virt0(PTR(PTR(q,0),0),100);func_080
 *state=46;*done=1;anim=402;{struct H {u16 h;};struct H *h;h=(struct H *)out;h->h=65535;i=*state;}
 SWITCH(A)
 func_08031F44(p,(u16)anim);{u8***vec=(u8***)virt0(PTR(p,0),332);first=vec[0];last=vec[1];}
-{u8*sel;while(first!=last){if(!func_08008CD8(*first)){sel=*first;goto found110;}first++;}sel=last[-1];found110:func_08008B74(sel,110);return 1;}
+{u8*sel;while(first!=last){if(!SoundManager_Unresolved_08008CD8(*first)){sel=*first;goto found110;}first++;}sel=last[-1];found110:SoundManager_PlaySongById(sel,110);return 1;}
 }else{
 Product27 item=sub_080262D8(p);if(!sub_0800E1AC(&item))return 0;
 virt1(PTR(p,0),348,&item);p[192]=1;{u8*s=p+60;*s=14;state=s;}anim=402;{u16*o=(u16*)(p+124);struct H {u16 h;};struct H *h;h=(struct H *)o;h->h=65535;i=*state;out=o;}
 SWITCH(B)
 func_08031F44(p,(u16)anim);{u8***vec=(u8***)virt0(PTR(p,0),332);first=vec[0];last=vec[1];}
-{u8*sel;while(first!=last){if(!func_08008CD8(*first)){sel=*first;goto found108;}first++;}sel=last[-1];found108:func_08008B74(sel,108);}
+{u8*sel;while(first!=last){if(!SoundManager_Unresolved_08008CD8(*first)){sel=*first;goto found108;}first++;}sel=last[-1];found108:SoundManager_PlaySongById(sel,108);}
 }return 1;}

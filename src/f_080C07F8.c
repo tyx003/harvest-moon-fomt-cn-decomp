@@ -1,3 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PaletteHandleSet_Init func_08007714
+#define TilePaletteManager_PaletteHandleSet_Destroy func_0800771C
+#define TilePaletteManager_TileHandleSet_Init func_08008364
+#define TilePaletteManager_TileHandleSet_Destroy func_0800836C
+#define SceneContext_Construct func_0800844C
+#define SceneContext_GetDisplayRegs func_08008920
+#define SoundManager_Unresolved_08008B5C func_08008B5C
 #include "prelude.h"
 #undef EC
 
@@ -17,13 +25,13 @@ typedef i32 M2C_UNK32;
 #endif
 
 void *func_080005D4(i32);                            /* extern */
-M2C_UNK func_08007714(M2C_UNK *);                    /* extern */
-M2C_UNK func_0800771C(M2C_UNK *, i32);               /* extern */
-M2C_UNK func_08008364(M2C_UNK *);                    /* extern */
-M2C_UNK func_0800836C(M2C_UNK *, i32);               /* extern */
-M2C_UNK func_0800844C();                             /* extern */
-i32 func_08008920(void *);                           /* extern */
-M2C_UNK func_08008B5C(void *, i32);                  /* extern */
+M2C_UNK TilePaletteManager_PaletteHandleSet_Init(M2C_UNK *);                    /* extern */
+M2C_UNK TilePaletteManager_PaletteHandleSet_Destroy(M2C_UNK *, i32);               /* extern */
+M2C_UNK TilePaletteManager_TileHandleSet_Init(M2C_UNK *);                    /* extern */
+M2C_UNK TilePaletteManager_TileHandleSet_Destroy(M2C_UNK *, i32);               /* extern */
+M2C_UNK SceneContext_Construct();                             /* extern */
+i32 SceneContext_GetDisplayRegs(void *);                           /* extern */
+M2C_UNK SoundManager_Unresolved_08008B5C(void *, i32);                  /* extern */
 M2C_UNK func_08009308(void *, i32);                  /* extern */
 i32 func_08050A4C(void *, i32, i32, i32, i32, M2C_UNK *, M2C_UNK *); /* extern */
 i32 func_0805E410(void *, i32);                      /* extern */
@@ -63,18 +71,18 @@ void *func_080C07F8(void *arg0, void *arg1) {
     void *temp_r5_2;
 
     sp14 = arg1;
-    func_0800844C();
+    SceneContext_Construct();
     M2C_FIELD(arg0, i32 *, 4) = (i32)D_080E7984;
     var_r0 = 3;
     do {
         var_r0 -= 1;
     } while (var_r0 != -1);
     temp_r5 = func_080005D4(4);
-    func_08008364(&spC);
-    func_08007714(&sp10);
+    TilePaletteManager_TileHandleSet_Init(&spC);
+    TilePaletteManager_PaletteHandleSet_Init(&sp10);
     M2C_FIELD(arg0, i32 *, 0x51C) = func_08050A4C(temp_r5, 0, 0x18, 0, 0, &spC, &sp10);
-    func_0800771C(&sp10, 2);
-    func_0800836C(&spC, 2);
+    TilePaletteManager_PaletteHandleSet_Destroy(&sp10, 2);
+    TilePaletteManager_TileHandleSet_Destroy(&spC, 2);
     M2C_FIELD(arg0, i32 *, 0x520) = func_0805E410(func_080005D4(0x30), 0x084C4718);
     M2C_FIELD(arg0, i32 *, 0x524) = func_0805E410(func_080005D4(0x30), 0x084C3FAC);
     M2C_FIELD(arg0, i32 *, 0x528) = func_0805E410(func_080005D4(0x30), 0x084C6708);
@@ -85,7 +93,7 @@ void *func_080C07F8(void *arg0, void *arg1) {
     M2C_FIELD(arg0, i32 *, 0x53C) = func_0805E410(func_080005D4(0x30), 0x084B1FCC);
     M2C_FIELD(arg0, i32 *, 0x540) = func_0805E410(func_080005D4(0x30), 0x084C3840);
     temp_r5_2 = func_080005D4(0x10);
-    temp_r1 = func_08008920(arg0);
+    temp_r1 = SceneContext_GetDisplayRegs(arg0);
     M2C_FIELD(temp_r5_2, i32 *, 0) = 0;
     M2C_FIELD(temp_r5_2, i32 *, 4) = 0;
     M2C_FIELD(temp_r5_2, i32 *, 8) = (i32)D_080E4FC0;
@@ -190,11 +198,11 @@ void *func_080C07F8(void *arg0, void *arg1) {
     clearC0(sp30);
     clearC0(sp34);
     clearC0(sp38);
-    func_08008B5C(arg0 + 0x810, 0);
-    func_08008B5C(arg0 + 0x814, 1);
-    func_08008B5C(arg0 + 0x818, 2);
-    func_08008B5C(arg0 + 0x81C, 3);
-    func_08008B5C(arg0 + 0x820, 4);
+    SoundManager_Unresolved_08008B5C(arg0 + 0x810, 0);
+    SoundManager_Unresolved_08008B5C(arg0 + 0x814, 1);
+    SoundManager_Unresolved_08008B5C(arg0 + 0x818, 2);
+    SoundManager_Unresolved_08008B5C(arg0 + 0x81C, 3);
+    SoundManager_Unresolved_08008B5C(arg0 + 0x820, 4);
     temp_r0 = arg0 + 0x824;
     M2C_FIELD(arg0, i32 *, 0x824) = 0;
     M2C_FIELD(temp_r0, i32 *, 4) = 0;

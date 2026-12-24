@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
 #include "prelude.h"
 #undef EC
 
@@ -21,14 +27,14 @@ extern u8 D_081048A8[];
 extern u8 D_081048DC[];
 extern u8 D_081048FC[];
 extern u8 D_0810491C[];
-i32 func_080088E4(void*); i32 func_08008928(void*); i32 func_08008920(void*); i32 func_08008948(void*); i32 func_08008954(void*);
+i32 SceneContext_GetInput(void*); i32 SceneContext_GetResourceQueue(void*); i32 SceneContext_GetDisplayRegs(void*); i32 SceneContext_GetTaskQueue(void*); i32 SceneContext_GetEvents(void*);
 u32 func_08050AC8(void*,i32,i32,i32,i32,i32,void*);
 void func_08050AF4(void*); void func_08050B0C(void*); void func_08050B54(void*,void*,i32,void*);
 i32 func_0809FE54(void*); i32 func_0809F874(void*,i32);
 /* Advances the message menu and opens the text for its selected entry. */
 void func_080A2378(u8 *menu) {
 void *controller; i32 world,menuState,inputState,viewState,clockState; u8 *farmState; void *selection;
-controller=*(void**)(menu+16); world=func_080088E4(menu); menuState=func_08008928(menu); inputState=func_08008920(menu); viewState=func_08008948(menu); clockState=func_08008954(menu); selection=menu+20;
+controller=*(void**)(menu+16); world=SceneContext_GetInput(menu); menuState=SceneContext_GetResourceQueue(menu); inputState=SceneContext_GetDisplayRegs(menu); viewState=SceneContext_GetTaskQueue(menu); clockState=SceneContext_GetEvents(menu); selection=menu+20;
 switch(func_08050AC8(controller,world,menuState,inputState,viewState,clockState,selection)) {
 case 0: if(*(i8*)(menu+534)==0){func_08050AF4(*(void**)(menu+16)); *(i8*)(menu+534)=3;} else *(i8*)(menu+534)=2; break;
 case 3: if(*(i8*)(menu+534)==5){func_08050B0C(*(void**)(menu+16)); *(i8*)(menu+534)=1;} else if(*(i8*)(menu+534)==3) {

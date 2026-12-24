@@ -1,3 +1,10 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SoundManager_PlaySongById func_08008B74
+#define SoundManager_Unresolved_08008B90 func_08008B90
+#define SoundManager_Unresolved_08008CD8 func_08008CD8
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -8,9 +15,9 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 #define F47(p,T,o) (*(T*)((u8*)(p)+(o)))
 namespace N47 {extern "C" {
-i32 func_080074C8(void*,u32);u32 func_08007D54(void*,u32);
-void func_08008B74(void*,u32);void func_08008B90(void*,u32);u8 func_08008CD8(void*);
-void*func_08008F14(void*,const void*,u32,u32);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void*,u32);u32 TilePaletteManager_TilePool_ResolveHandle(void*,u32);
+void SoundManager_PlaySongById(void*,u32);void SoundManager_Unresolved_08008B90(void*,u32);u8 SoundManager_Unresolved_08008CD8(void*);
+void*DmaTransfer_BuildCopyDescriptor(void*,const void*,u32,u32);
 i32 func_080505F4(u32,u32,u16);u32 func_0805055C(u32,u32);
 void func_0805E594(void*,void*,u32);u32 func_0805E634(void*);
 void func_0805E6E0(void*,const void*,u16,void*);
@@ -31,7 +38,7 @@ struct Bundle47 {Part47 sprites,tiles,palette,other;};
 struct Archive47;struct V47 {void*reserved[4];Bundle47(*GetBundle)(Archive47*,u16);};
 struct Archive47 {V47*vtable;};
 struct Sequence47 {Archive47*archive;Part47 entries;u16 index,remaining;i16 step;u8 pending;Bundle47 Frame()const{return archive->vtable->GetBundle(archive,((const u16*)entries.data)[index*2]);}};
-struct Command47 {const void*source;u32 destination,size,control;Command47(){}Command47(const void*s,u32 d,u32 n){N47::func_08008F14(this,s,d,n);}};
+struct Command47 {const void*source;u32 destination,size,control;Command47(){}Command47(const void*s,u32 d,u32 n){N47::DmaTransfer_BuildCopyDescriptor(this,s,d,n);}};
 struct Queue47 {u32 count;Command47 commands[8];void Push(const Command47&c){if(count<=7){Command47*p=commands+count;if(p)*p=c;++count;}}};
 struct Sprite47 {u32 first,second;Sprite47():first(0),second(0){}void X(u32 x){first=(first&0xFE00FFFF)|((x&511)<<16);}u32 X()const{return(first>>16)&511;}void Y(u32 y){first=(first&0xFFFFFF00)|(u8)y;}void Tile(u32 t){second=(second&0xFFFFFC00)|(t&1023);}void Palette(u32 p){second=(second&0xFFFF0FFF)|((p&15)<<12);}};
 struct Sprites47 {u8 count;Sprite47 entries[128];void Push(const Sprite47&s){u32 n=count;if(n<=127){u8*p=(u8*)(entries+n);F47(p,u32,0)=s.first;F47(p,u16,4)=s.second;count=n+1;}}};
@@ -50,10 +57,10 @@ struct Panel47 {i16 x,y;u16 palette,tile,priority;u32 effect;u8 flip,matrix;u32 
 typedef char InputSize47[sizeof(Input47)==12?1:-1];typedef char SequenceSize47[sizeof(Sequence47)==20?1:-1];typedef char BundleSize47[sizeof(Bundle47)==32?1:-1];typedef char SpriteSize47[sizeof(Sprite47)==8?1:-1];typedef char PanelSize47[sizeof(Panel47)==28?1:-1];
 typedef void(*Fn47)(void*,void*);
 #define QueueCall47(q,slot,arg) ({u8*vt_=F47(q,u8*,8);(*(Fn47*)(vt_+(slot)))((q),(arg));})
-#define Tile47(s,o) ({u8*tp_=(s)+(o);N47::func_08007D54(tp_,F47(tp_,u32,4));})
-#define Palette47(s,o) ({u8*pp_=(s)+(o);N47::func_080074C8(pp_,F47(pp_,u32,4));})
-static inline void UploadQ47(Queue47*q,const void*data,u32 dest,u32 count){Command47 c;N47::func_08008F14(&c,data,dest,count);u32 n=q->count;const Command47*src=&c;if(n<=7){Command47*p=q->commands+n;if(p)*p=*src;++q->count;}}
-static inline Queue47*Mk47(Queue47*q,Command47*c,const void*d,u32 a,u32 n){N47::func_08008F14(c,d,a,n);return q;}
+#define Tile47(s,o) ({u8*tp_=(s)+(o);N47::TilePaletteManager_TilePool_ResolveHandle(tp_,F47(tp_,u32,4));})
+#define Palette47(s,o) ({u8*pp_=(s)+(o);N47::TilePaletteManager_PalettePool_HandleToIndex(pp_,F47(pp_,u32,4));})
+static inline void UploadQ47(Queue47*q,const void*data,u32 dest,u32 count){Command47 c;N47::DmaTransfer_BuildCopyDescriptor(&c,data,dest,count);u32 n=q->count;const Command47*src=&c;if(n<=7){Command47*p=q->commands+n;if(p)*p=*src;++q->count;}}
+static inline Queue47*Mk47(Queue47*q,Command47*c,const void*d,u32 a,u32 n){N47::DmaTransfer_BuildCopyDescriptor(c,d,a,n);return q;}
 #define Upload47(s,d,a,n) ({Command47 c_;Queue47*q_=Mk47(&F47(s,Queue47,0x3C),&c_,d,a,n);u32 n_=q_->count;const Command47*src_=&c_;if(n_<=7){Command47*p_=q_->commands+n_;if(p_)*p_=*src_;++q_->count;}})
 #define Upload47P(s,d,a,n) ({Command47 c_;Queue47*q_=Mk47(&F47(s,Queue47,0x3C),&c_,d,a,n);u32 n_=q_->count;const Command47*src_=&c_;if(n_<=7){Command47*p_;do{p_=q_->commands+n_;}while(0);if(p_)*p_=*src_;++F47(s,u32,0x3C);}})
 static inline u8 Busy47(u8*o){return o[0x1A];}
@@ -68,12 +75,12 @@ extern "C" u32 func_0804F530(u8*self,u8*input,Sprites47*sprites,u8*display,void*
  switch(F47(self,u32,8)){
  case 0:case 3:break;
  case 1:if(F47(self,u8,0xC)>8){switch(Sel47(self)){case 0:F47(self,u32,8)=3;break;case 1:F47(self,u32,8)=4;break;case 2:F47(self,u32,8)=5;break;}}
- else{++F47(self,u8,0xC);if(NZ47(self,0x148)&&({u32 k_=FL550(self);k_&1;})&&sound&&!func_08008CD8(sound))func_08008B74(sound,0xC8);}break;
+ else{++F47(self,u8,0xC);if(NZ47(self,0x148)&&({u32 k_=FL550(self);k_&1;})&&sound&&!SoundManager_Unresolved_08008CD8(sound))SoundManager_PlaySongById(sound,0xC8);}break;
  case 2:if(!F47(self,u8,0xC))F47(self,u32,8)=0;else --F47(self,u8,0xC);break;
  case 4:case 5:{i32 s=func_080AD7B0(self+0xEC,self+0xD0,&control);switch(s){case 0:F47(self,u32,8)=3;break;case 1:F47(self,u32,8)=4;break;case 2:if(F47(self,u32,8)!=5){func_0805E594(self+0x1C0,self+0x190,0);F47(self,u32,8)=5;}break;}
- if(F47(self,u8,0xEB)){if(({u32 k_=FL550(self);k_&4;})&&sound)func_08008B90(sound,0xC9);F47(self,u8,0xEB)=0;}break;}
- case 6:if(!Busy47(self+0xD0)){if(pressed&1){F47(self,u32,8)=3;if(({u32 k_=FL550(self);k_&32;})&&sound)func_08008B74(sound,0xC5);}
- else{u32 b7=((u32)held<<24)>>31;u32 b6=((u32)held<<25)>>31;u32 b5=((u32)held<<26)>>31;u32 b4=((u32)held<<27)>>31;if((b7^b6)!=(b5^b4)){u32 old=F47(self,u32,0x158);u32 value=func_080505F4(F47(self,u32,0x15C),old,held);F47(self,u32,0x158)=value;if(value!=old&&({u32 k_=FL550(self);k_&16;})&&sound)func_08008B74(sound,0xCB);}}}break;
+ if(F47(self,u8,0xEB)){if(({u32 k_=FL550(self);k_&4;})&&sound)SoundManager_Unresolved_08008B90(sound,0xC9);F47(self,u8,0xEB)=0;}break;}
+ case 6:if(!Busy47(self+0xD0)){if(pressed&1){F47(self,u32,8)=3;if(({u32 k_=FL550(self);k_&32;})&&sound)SoundManager_PlaySongById(sound,0xC5);}
+ else{u32 b7=((u32)held<<24)>>31;u32 b6=((u32)held<<25)>>31;u32 b5=((u32)held<<26)>>31;u32 b4=((u32)held<<27)>>31;if((b7^b6)!=(b5^b4)){u32 old=F47(self,u32,0x158);u32 value=func_080505F4(F47(self,u32,0x15C),old,held);F47(self,u32,0x158)=value;if(value!=old&&({u32 k_=FL550(self);k_&16;})&&sound)SoundManager_PlaySongById(sound,0xCB);}}}break;
  }
  {u8*v=self+0x20;if(!Empty47(v))QueueCall47(queue,0x1C,v);}
  if(F47(self,u32,8)!=0){
@@ -82,7 +89,7 @@ extern "C" u32 func_0804F530(u8*self,u8*input,Sprites47*sprites,u8*display,void*
   if(((i32)(st.w<<30)<0)){const void*data=frame.tiles.Data();u32 tile=Tile47(self,0x18);Upload47(self,data,(MEM_VRAM + 0x10000)+tile*32,frame.tiles.Size());}
   OamU47 sprite;sprite.d=*(const u64*)frame.sprites.data;
   if(F47(self,u32,8)==6){u32 pos=func_0805055C(F47(self,u32,0x15C),F47(self,u32,0x158));u32 y=sprite.f.y+0x73;sprite.f.y=y+((pos<<30)>>30)*17;{u32 x=sprite.f.x+8;x+=((pos<<25)>>27)<<3;sprite.f.x=x;}}
-  else{sprite.f.x=sprite.f.x+236;sprite.f.y=sprite.f.y+160;if(!(st.w<<31)&&(i32)(st.w<<30)<0&&({u32 k_=FL550(self);k_&8;})&&sound)func_08008B74(sound,0xCA);}
+  else{sprite.f.x=sprite.f.x+236;sprite.f.y=sprite.f.y+160;if(!(st.w<<31)&&(i32)(st.w<<30)<0&&({u32 k_=FL550(self);k_&8;})&&sound)SoundManager_PlaySongById(sound,0xCA);}
   sprite.f.pal=(u16)Palette47(self,0x10);
   sprite.f.tile=(Tile47(self,0x18)<<22)>>22;
   sprite.f.mosaic=1;
@@ -97,7 +104,7 @@ extern "C" u32 func_0804F530(u8*self,u8*input,Sprites47*sprites,u8*display,void*
  WR47(0x48,0x3F);WR47(0x4A,0x3F&~(1<<layer));
  u32 progress=F47(self,u8,0xC);
  if(progress>8){
-  {u8*obj=self+0xD0;i32 idx=func_080074C8(F47(obj,void*,4),F47(F47(obj,u8*,4),i32,4));
+  {u8*obj=self+0xD0;i32 idx=TilePaletteManager_PalettePool_HandleToIndex(F47(obj,void*,4),F47(F47(obj,u8*,4),i32,4));
   if(idx>=0){
    struct{u32 a;u32 b;} sprite;
    i32 i,j,k,x,v,id,nexti,ish,nextid,i2;u32 count,flag;u8*p,*q,*sptr;
@@ -109,7 +116,7 @@ extern "C" u32 func_0804F530(u8*self,u8*input,Sprites47*sprites,u8*display,void*
      do{
       *(u64*)&base=0;flag=0x1000;base.a=((((base.a|flag)&0xffff3fff)|0x4000)&0x3fffffff)|0x80000000;
       v=F47(ppe,i32,8);
-      if(((0-v)|v)<0){u32 tile=(func_08007D54(pp4,v)<<22)>>22;u32 m=0xfffffc00;base.b=(base.b&m)|tile;}
+      if(((0-v)|v)<0){u32 tile=(TilePaletteManager_TilePool_ResolveHandle(pp4,v)<<22)>>22;u32 m=0xfffffc00;base.b=(base.b&m)|tile;}
       else{u32 m=0xfffffcff;m&=base.a;base.a=m|0x200;}
       *(u64*)&sprite=*(u64*)&base;
       {u32 yb;u32 m;i2=id;yb=(u8)i2;m=0xffffff00;sprite.a=(sprite.a&m)|yb;}

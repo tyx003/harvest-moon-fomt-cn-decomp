@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -12,9 +16,9 @@ struct Pair0807A88C {u32 value;u16 count;Pair0807A88C(){} Pair0807A88C(u32 v,u32
 struct Block0807A88C {Pair0807A88C p0,p1,p2,p3;Block0807A88C():p0(0,0),p1(0,0),p2(0,0),p3(0,0){} Block0807A88C(const Block0807A88C &o){func_080D33E8(this,&o,32);}};
 extern "C" {
 typedef struct { void *object; u8 pad[8]; u16 index; } Frame0807A88C;
-i32 func_080074C8(i32 unused, u32 arg1);
-u32 func_08007D54(i32 unused, u32 arg1);
-void func_08008E6C(i32 src, i32 dst, i32 size);
+i32 TilePaletteManager_PalettePool_HandleToIndex(i32 unused, u32 arg1);
+u32 TilePaletteManager_TilePool_ResolveHandle(i32 unused, u32 arg1);
+void DmaTransfer_CopyMemoryDma3(i32 src, i32 dst, i32 size);
 Block0807A88C func_0805E4D4(void *tbl, u32 idx);
 
 static inline Block0807A88C runVirtual0807A88C(void *r,i32 v,u32 *vt){return ((Block0807A88C(*)(void*,i32))vt[4])(r,v);}
@@ -25,8 +29,8 @@ e2=&b.p2;
 
 {Frame0807A88C *fr;void *r;u32 *vt;u32 idx,table;u16 v;u8 *tp;
 fr=(Frame0807A88C *)(obj+0x774);r=fr->object;vt=*(u32 **)r;idx=fr->index;tp=obj+0x778;idx<<=2;table=*(u32 *)tp;v=*(u16 *)(table+idx);b=runVirtual0807A88C(r,v,vt);}
-{u8 *at,*dst;u32 val,n;val=e2->value;at=obj+0x818;dst=(u8 *)(MEM_PALETTE + 0x200)+func_080074C8((i32)at,*(i32 *)(at+4))*32;n=e2->value?e2->count:0;func_08008E6C(val,(i32)dst,n);}
+{u8 *at,*dst;u32 val,n;val=e2->value;at=obj+0x818;dst=(u8 *)(MEM_PALETTE + 0x200)+TilePaletteManager_PalettePool_HandleToIndex((i32)at,*(i32 *)(at+4))*32;n=e2->value?e2->count:0;DmaTransfer_CopyMemoryDma3(val,(i32)dst,n);}
 b=func_0805E4D4(obj+0x744,0);
-{u8 *at,*dst;u32 val,n;val=e2->value;at=obj+0x838;dst=(u8 *)(MEM_PALETTE + 0x200)+func_080074C8((i32)at,*(i32 *)(at+4))*32;n=e2->value?e2->count:0;func_08008E6C(val,(i32)dst,n);}
-{u8 *at,*dst;u32 val,n;val=e1->value;at=obj+0x830;dst=(u8 *)(MEM_VRAM + 0x10000)+func_08007D54((i32)at,*(i32 *)(at+4))*32;n=e1->value?e1->count:0;func_08008E6C(val,(i32)dst,n);}}
+{u8 *at,*dst;u32 val,n;val=e2->value;at=obj+0x838;dst=(u8 *)(MEM_PALETTE + 0x200)+TilePaletteManager_PalettePool_HandleToIndex((i32)at,*(i32 *)(at+4))*32;n=e2->value?e2->count:0;DmaTransfer_CopyMemoryDma3(val,(i32)dst,n);}
+{u8 *at,*dst;u32 val,n;val=e1->value;at=obj+0x830;dst=(u8 *)(MEM_VRAM + 0x10000)+TilePaletteManager_TilePool_ResolveHandle((i32)at,*(i32 *)(at+4))*32;n=e1->value?e1->count:0;DmaTransfer_CopyMemoryDma3(val,(i32)dst,n);}}
 }

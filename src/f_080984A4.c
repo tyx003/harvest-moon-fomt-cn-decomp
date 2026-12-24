@@ -1,3 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetTaskQueue func_08008948
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -17,8 +22,8 @@ extern u8 D_08100B70[];
 extern u8 D_083ED9FC[];
 void func_080CCE30(void *);
 void *func_080005D4(u32);
-void *func_08008918(void *);
-void *func_08008948(void *);
+void *SceneContext_GetTransferQueue(void *);
+void *SceneContext_GetTaskQueue(void *);
 void *func_080CA7D4(void *, void *, void *, u32, void *, UiFlagByte);
 void *func_080CB96C(void *, void *, void *, u32, void *, UiFlagByte);
 void func_080CA8A0(void *);
@@ -36,8 +41,8 @@ u16 func_0800DCC0(void *);
 void func_0800DF30(void *, i32);
 u16 func_0800DF64(void *);
 i16 func_08096A70(void *, void *);
-i32 func_080074C8(void *, u32);
-void func_08008E6C(void *, void *, u16);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void *, u32);
+void DmaTransfer_CopyMemoryDma3(void *, void *, u16);
 
 inline static u32 ReadFoodByte(FoodUiRecord *food, i32 id)
 {
@@ -119,7 +124,7 @@ void func_080984A4(u8 *ui, u16 *itemIds)
   flagByte[0] = 0;
   func_080CCE30(ui);
   ReplaceOwnedSlot((void **) (ui + 120), 0);
-  ReplaceOwnedSlot((void **) (ui + 120), func_080CA7D4(func_080005D4(668), func_08008918(ui), func_08008948(ui), 8, D_08100B68, (UiFlagByte){flagByte[0]}));
+  ReplaceOwnedSlot((void **) (ui + 120), func_080CA7D4(func_080005D4(668), SceneContext_GetTransferQueue(ui), SceneContext_GetTaskQueue(ui), 8, D_08100B68, (UiFlagByte){flagByte[0]}));
   func_080CA8A0(*((void **) (ui + 120)));
   toolIndex = 0;
   do
@@ -135,7 +140,7 @@ void func_080984A4(u8 *ui, u16 *itemIds)
   }
   while (toolIndex <= 7);
   ReplaceOwnedSlot((void **) (ui + 124), 0);
-  ReplaceOwnedSlot((void **) (ui + 124), func_080CB96C(func_080005D4(812), func_08008918(ui), func_08008948(ui), 8, D_08100B70, (UiFlagByte){0}));
+  ReplaceOwnedSlot((void **) (ui + 124), func_080CB96C(func_080005D4(812), SceneContext_GetTransferQueue(ui), SceneContext_GetTaskQueue(ui), 8, D_08100B70, (UiFlagByte){0}));
   func_080CBB20(*((void **) (ui + 124)));
   func_0800EFCC(&packedItem);
   {u32 z; ui[861] = z = 0; ui[860] = z;}
@@ -199,7 +204,7 @@ void func_080984A4(u8 *ui, u16 *itemIds)
   assets = assetsCopy;
   palette = AssetPointer(&assets.p[2]);
   paletteHandle = ui + 800;
-  paletteIndex = func_080074C8(paletteHandle, *((u32 *) (paletteHandle + 4)));
-  func_08008E6C(*palettePtr, (void *) ((MEM_PALETTE + 0x200) + (paletteIndex * 32)), AssetSize(&assets.p[2]));
+  paletteIndex = TilePaletteManager_PalettePool_HandleToIndex(paletteHandle, *((u32 *) (paletteHandle + 4)));
+  DmaTransfer_CopyMemoryDma3(*palettePtr, (void *) ((MEM_PALETTE + 0x200) + (paletteIndex * 32)), AssetSize(&assets.p[2]));
  itemOut=(void *)100; itemOut=(void *)101; itemOut=(void *)102; itemOut=(void *)103; itemOut=(void *)104; itemOut=(void *)105; itemOut=(void *)106; itemOut=(void *)107; itemOut=(void *)108;
     }

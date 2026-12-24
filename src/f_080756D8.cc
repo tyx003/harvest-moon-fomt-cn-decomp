@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
 #include "prelude.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
@@ -6,7 +8,7 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-extern "C" int func_080074C8(void *, int);
+extern "C" int TilePaletteManager_PalettePool_HandleToIndex(void *, int);
 struct Node { int color; Node *parent; Node *left; Node *right; unsigned key; int value; };
 struct Less { bool operator()(const unsigned &a, const unsigned &b) const { return a < b; } };
 struct Tree {
@@ -33,5 +35,5 @@ extern "C" int func_080756D8(Holder *h, unsigned key) {
     bool found = it != o->tree.end();
     if (!found)
         return -1;
-    return func_080074C8(o->sub, it->value);
+    return TilePaletteManager_PalettePool_HandleToIndex(o->sub, it->value);
 }

@@ -1,5 +1,5 @@
 #include "prelude.h"
-
+//建议名:Mine_DescendToNextFloor（脚本 call 0x135） next=id+1，生成下一层，取到达坐标并写位置
 typedef struct { u8 x, y; i16 pad; struct { u8 q[3]; } e[0]; } Tile15;
 typedef struct { u32 count; Tile15 data[12]; } Vec15;
 typedef struct { i16 x, y, x2, y2; struct { u8 q[3]; } e[0]; } Rect15;

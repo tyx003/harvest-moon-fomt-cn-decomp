@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -11,8 +14,8 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 typedef struct R955 {u32 w[4];} R955;
 typedef struct V955 {R955 *begin,*end,*unused,*cap;} V955;
 typedef struct I955 {u16 id;u16 data[8];u16 flags:12;u16 visible:1;u16 rest:3;} I955;
-V955 *func_08008918(void *);
-void func_08008F14(R955 *,void *,u32,u32);
+V955 *SceneContext_GetTransferQueue(void *);
+void DmaTransfer_BuildCopyDescriptor(R955 *,void *,u32,u32);
 void func_0800DC88(void *,i32);
 u8 *func_0800DC98(void *);
 void func_0800DF30(void *,i32);
@@ -58,7 +61,7 @@ if(item.visible){u8 *destBase=obj+i*0x504;u32 size; u16 *sz=sizes+4; sz[0]=c20; 
 else{j=0;while(*name){temp.names.text[j]=0x81;temp.names.text[j+1]=0x48;name+=2;j+=2;}temp.names.text[j]=0;{u8 *destBase=obj+i*0x504;u32 size;u16 *sz=sizes+6;*(u16*)((u8*)&item+(60|HZ(j)))=c20;sz[1]=c2;size=*(u32*)sz;func_0804E780(size,destBase+0x374,0,0,temp.names.text,0,c1);}}
 obj[0x365]++;
 }
-{V955 *t=func_08008918(obj); func_08008F14(&temp.record,obj+i*0x504+0x374,(v=t,(MEM_VRAM + 0x2000)+i*0x500),0x500);}
+{V955 *t=SceneContext_GetTransferQueue(obj); DmaTransfer_BuildCopyDescriptor(&temp.record,obj+i*0x504+0x374,(v=t,(MEM_VRAM + 0x2000)+i*0x500),0x500);}
 record=food;Append955(v,record,c1);
 }
 last=obj[0x365]-1;obj[0x365]=last;if(obj[0x364]>obj[0x365])obj[0x364]=last;

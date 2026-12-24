@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DiaryMenu_SceneCtor func_08004B70
+#define EntryName_ProfileSceneCtor func_08004C60
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -7,8 +10,8 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 typedef struct O { void **vt; } O;
 void *func_080005D4(u32);
-O *func_08004B70(void *);
-O *func_08004C60(void *);
+O *DiaryMenu_SceneCtor(void *);
+O *EntryName_ProfileSceneCtor(void *);
 void func_080D30CC(O *,i32,void *);
 i32 func_080CFA7C(i32);
 void func_080D30C4(void *);

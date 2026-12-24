@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -28,6 +30,6 @@ void func_080D30CC(void *, i32, void *);
 
 O **func_080DAB48(O **out, O *in);
 
-i32 func_08008E6C(i32, i32, i32);
+i32 DmaTransfer_CopyMemoryDma3(i32, i32, i32);
 
 i32 sub_080E0D98(void *arg0);

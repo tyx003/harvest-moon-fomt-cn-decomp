@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetTransferQueue func_08008918
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #include <new>
@@ -25,8 +28,8 @@ void *func_080D314C(void *, const void *, unsigned long);
 void func_080D33E8(void *,const void *,u32);
 u32 func_080D3330(const u8 *);
 }
-extern "C" void func_08008F14(void *, const void *, u32, u32);
-struct Elem { Elem(const void *src,u32 dst,u32 n){ func_08008F14(this,src,dst,n); } i32 a, b, c, d; ~Elem() {} };
+extern "C" void DmaTransfer_BuildCopyDescriptor(void *, const void *, u32, u32);
+struct Elem { Elem(const void *src,u32 dst,u32 n){ DmaTransfer_BuildCopyDescriptor(this,src,dst,n); } i32 a, b, c, d; ~Elem() {} };
 
 template<class T> struct Alloc {
  typedef T value_type;typedef T*pointer;typedef const T*const_pointer;typedef T&reference;typedef const T&const_reference;typedef unsigned long size_type;typedef long difference_type;
@@ -70,7 +73,7 @@ typedef MyVec<Elem> Vec;
 extern "C" {
 #define Field(p,T,o) (*(T*)((u8*)(p)+(o)))
 extern void *func_0807685C(void *,void *,void *,i32,const void *);
-extern Vec *func_08008918(void *);
+extern Vec *SceneContext_GetTransferQueue(void *);
 extern void func_0804E718(Size,void *,u32,void *,const void *);
 extern void func_0804E81C(u16 *,u16,u32,u32,u16,i32);
 extern void func_0804EB50(u32,u16 *,u32,i32,i32);
@@ -85,8 +88,8 @@ static inline void Draw22(u8 *self, u32 off, const void *text) { func_0804E718(S
 static inline void Draw42(u8 *self, u32 off, const void *text) { func_0804E718(Size(4, 2), self + off, 0, 0, text); }
 static inline void Draw62(u8 *self, u32 off, const void *text) { func_0804E718(Size(6, 2), self + off, 0, 0, text); }
 static inline void Draw82(u8 *self, u32 off, const void *text) { func_0804E718(Size(8, 2), self + off, 0, 0, text); }
-#define UPLOADT(buf, t, k, bytes) { Vec *v; u32 n; Vec *v0 = func_08008918(Field(object,void*,0)); n = bytes; v = v0; v->push_back(Elem(buf, MEM_VRAM + t * 0x20, n)); }
-#define UPLOADK(buf, dst, bytes) { Vec *v; const void *b; v = func_08008918(Field(object,void*,0)); b = buf; v->push_back(Elem(b, dst, bytes)); }
+#define UPLOADT(buf, t, k, bytes) { Vec *v; u32 n; Vec *v0 = SceneContext_GetTransferQueue(Field(object,void*,0)); n = bytes; v = v0; v->push_back(Elem(buf, MEM_VRAM + t * 0x20, n)); }
+#define UPLOADK(buf, dst, bytes) { Vec *v; const void *b; v = SceneContext_GetTransferQueue(Field(object,void*,0)); b = buf; v->push_back(Elem(b, dst, bytes)); }
 struct Date { u8 season:2; u8 day:5;
  u32 mday(){return day+1;} u32 getS(){return season;} u32 getD(){return day;}
  inline void prev(); } __attribute__((packed));

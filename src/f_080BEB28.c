@@ -1,3 +1,11 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_UpdateFrame func_080087D0
+#define SceneContext_InputUpdateKeys func_080088C0
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -12,16 +20,16 @@ extern u32 D_08107A5C[];extern u8 D_08107A68[];
 void func_0804E98C(i32,void*,i32);void func_080D314C(void*,void*,i32);
 /* StringAppend: copies src onto the end of dst (from dst's NUL). */
 void func_080D3294(void*,void*);
-void func_080087D0(void*);
-void func_080088C0(void*);
+void SceneContext_UpdateFrame(void*);
+void SceneContext_InputUpdateKeys(void*);
 /* Scene accessors used to build the window-update argument bundle
  * (input, sprite list, display registers, transfer queue, event queue);
  * the sound object lives at scene+1404. */
-void *func_080088E4(void*);
-void *func_08008928(void*);
-u16 *func_08008920(void*);
-i32 func_08008948(void*);
-i32 func_08008954(void*);
+void *SceneContext_GetInput(void*);
+void *SceneContext_GetResourceQueue(void*);
+u16 *SceneContext_GetDisplayRegs(void*);
+i32 SceneContext_GetTaskQueue(void*);
+i32 SceneContext_GetEvents(void*);
 /* Message-window API, each taking the window handle pointer:
  * func_08050BE8 clears the window-visible flag, func_08050AC0 reads the
  * window state, func_08050AC8 runs the window state machine (see
@@ -43,7 +51,7 @@ typedef struct {u32 word;u16 half;} TextChunk;
 static inline void Copy6(void*out,void*src){TextChunk*a,*b;a=out;b=src;a->word=b->word;a->half=b->half;}
 /* Runs the message window of scene p (handle at p+1048) for one frame and
  * returns the new window state. */
-static inline u32 UpdateWindow(u8*p,void**handle){void *win,*input,*sprites;u16*display;i32 queue,events;u8 *sound;win=*handle;input=func_080088E4(p);sprites=func_08008928(p);display=func_08008920(p);queue=func_08008948(p);events=func_08008954(p);sound=p+1404;return func_08050AC8(win,input,sprites,display,queue,events,sound);}
+static inline u32 UpdateWindow(u8*p,void**handle){void *win,*input,*sprites;u16*display;i32 queue,events;u8 *sound;win=*handle;input=SceneContext_GetInput(p);sprites=SceneContext_GetResourceQueue(p);display=SceneContext_GetDisplayRegs(p);queue=SceneContext_GetTaskQueue(p);events=SceneContext_GetEvents(p);sound=p+1404;return func_08050AC8(win,input,sprites,display,queue,events,sound);}
 /* Minigame results message state (runs while scene+1440 == 1): builds
  * "<control codes> Cleared with <score> points." from the score byte at
  * scene+1536, shows it in the scene's message window, and ends the state
@@ -59,10 +67,10 @@ struct {int unused;} unusedLocal;
  memcpy(text,D_08107A5C,10);memcpy(text,D_08107A5C,10);
  func_080D3294(text,number);func_080D3294(text,D_08107A68);
  textPending=1;frames=0;
- tileSlot=func_08008920(p);tileValue=&tile;*tileValue=0x1740;*tileSlot=*tileValue; /* hide the window box's map entry */
+ tileSlot=SceneContext_GetDisplayRegs(p);tileValue=&tile;*tileValue=0x1740;*tileSlot=*tileValue; /* hide the window box's map entry */
  winHandle=(void**)(p+1048);func_08050BE8(*winHandle);UpdateWindow(p,winHandle);func_080BD974(p);
  while(*(i32*)(p+1440)==1){
- func_080087D0(p);func_080088C0(p);
+ SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
  winHandle=(void**)(p+1048);prevState=func_08050AC0(*winHandle);winState=UpdateWindow(p,winHandle);
  switch(winState){
  case 0:if(!textPending)*(i32*)(p+1440)=2;else func_08050AE8(*(void**)(p+1048));break;

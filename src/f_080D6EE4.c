@@ -1,3 +1,8 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_Construct func_0800787C
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define TilePaletteManager_Unresolved_08007CE0 func_08007CE0
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -8,10 +13,10 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 /* identical to func_080D6570 (matched), with its names changed by decomp.wtf */
 typedef struct {u32 a,b;} Entry;
 typedef struct {Entry *begin,*end;u32 unused;Entry *cap;} Vec;
-i32 func_0800787C(void *);
-i32 func_080079F0(void *,i32);
-i32 func_08007C30(void *,i32);
-i32 func_08007CE0(void *,i32);
+i32 TilePaletteManager_TilePool_Construct(void *);
+i32 TilePaletteManager_Unresolved_080079F0(void *,i32);
+i32 TilePaletteManager_TilePool_ReleaseHandle(void *,i32);
+i32 TilePaletteManager_Unresolved_08007CE0(void *,i32);
 void *func_080CFA7C(i32);
 void *func_080D3378(i32);
 void func_080CFAE4(void *);
@@ -29,11 +34,11 @@ void func_080D6EE4(Vec *v,u32 n) {
  Entry *p,*start;
  start=allocEntries(n,&bytes);p=start;
  for(;src!=end;src++,p++) {
- if(p) {func_0800787C(p);p->b=func_08007CE0(p,src->b);}
+ if(p) {TilePaletteManager_TilePool_Construct(p);p->b=TilePaletteManager_Unresolved_08007CE0(p,src->b);}
  }
  result=start;
  {Entry *last=v->end;Entry *cur=v->begin;
- for(;cur!=last;cur++) {func_08007C30(cur,cur->b);func_080079F0(cur,2);}
+ for(;cur!=last;cur++) {TilePaletteManager_TilePool_ReleaseHandle(cur,cur->b);TilePaletteManager_Unresolved_080079F0(cur,2);}
  }
  if(v->begin)func_080CFAE4(v->begin);
  }else {result=allocEntries(n,&bytes);}

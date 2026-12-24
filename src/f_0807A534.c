@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_HandleToIndex func_080074C8
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SceneContext_GetResourceQueue func_08008928
+#define DmaTransfer_BuildCopyDescriptor func_08008F14
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -13,11 +19,11 @@ typedef struct {u32 w[4];} Upload79;
 typedef struct {Upload79 *begin,*end,*unused,*limit;} UploadVector79;
 typedef struct {u64 y:8,aff:2,mode:2,mosaic:1,color:1,shape:2,x:9,matrix:3,flipx:1,flipy:1,size:2,tile:10,priority:2,palette:4,unused:16;} SpriteBits79;
 typedef union {SpriteBits79 f;u32 w[2];u64 all;} Sprite79;
-i32 func_080074C8(void*,i32);
-i32 func_08007D54(void*,i32);
-UploadVector79 *func_08008918(void*);
-u8 *func_08008928(void*);
-void func_08008F14(void*,void*,i32,u16);
+i32 TilePaletteManager_PalettePool_HandleToIndex(void*,i32);
+i32 TilePaletteManager_TilePool_ResolveHandle(void*,i32);
+UploadVector79 *SceneContext_GetTransferQueue(void*);
+u8 *SceneContext_GetResourceQueue(void*);
+void DmaTransfer_BuildCopyDescriptor(void*,void*,i32,u16);
 void func_0805E634(void*);
 void func_0805E6E0(void*,void*,u16,void*);
 void *func_080CFA7C(u32);
@@ -25,8 +31,8 @@ void *func_080D3378(u32);
 void func_080CFAE4(void*);
 void func_080D314C(void*,void*,u32);
 #define F79(p,o,t) (*(t *)((u8*)(p)+(o)))
-static inline i32 GetTile79(u8*p){return func_08007D54(p,F79(p,4,i32));}
-static inline u16 GetPal79(u8*p){return func_080074C8(p,F79(p,4,i32));}
+static inline i32 GetTile79(u8*p){return TilePaletteManager_TilePool_ResolveHandle(p,F79(p,4,i32));}
+static inline u16 GetPal79(u8*p){return TilePaletteManager_PalettePool_HandleToIndex(p,F79(p,4,i32));}
 static inline void InitRef79(DrawRef79 *r){r->p=0;r->n=0;}
 static inline void *RefP79(DrawRef79 *r){return r->p;}
 static inline u16 RefN79(DrawRef79 *r){return r->p?r->n:0;}
@@ -90,7 +96,7 @@ void func_0807A534(u8 *p){
   u8 *gf=p+0x820;
   {u32 v,m;v=((i*16+8)&511)<<16;m=0xfe00ffff;sprite.w[0]=(m&sprite.w[0])|v;}
   {u32 t=(u32)((GetTile79(gf)+i*4)<<22)>>22;u32 m=0xFFFFFC00u;Sprite79 *s=&sprite;s->w[1]=(s->w[1]&m)|t;}
-  Append79(func_08008928(p),&sprite);
+  Append79(SceneContext_GetResourceQueue(p),&sprite);
  }
  if(F79(p,0x844,i32)>0){
   UploadVector79 *v;i32 tile;u16 n;void *source;u8 *gfx;void *q;
@@ -101,11 +107,11 @@ void func_0807A534(u8 *p){
   l.config.tile=GetTile79(gfx);
   l.config.pal=GetPal79(p+0x818);
   l.config.mode=2;l.config.enabled=1;
-  v=func_08008918(p);source=RefP79(&l.frame.refs[1]);
-  tile=func_08007D54(gfx,F79(gfx,4,i32));n=RefN79(&l.frame.refs[1]);
-  func_08008F14(&l.scratch.upload,source,(tile<<5)+(MEM_VRAM + 0x10000),n);
+  v=SceneContext_GetTransferQueue(p);source=RefP79(&l.frame.refs[1]);
+  tile=TilePaletteManager_TilePool_ResolveHandle(gfx,F79(gfx,4,i32));n=RefN79(&l.frame.refs[1]);
+  DmaTransfer_BuildCopyDescriptor(&l.scratch.upload,source,(tile<<5)+(MEM_VRAM + 0x10000),n);
   Push79(v,&l.scratch.upload);
-  {u8 *out;void *src2;void *pass;u16 n2;out=func_08008928(p);src2=l.frame.refs[0].p;pass=src2;n2=0;if(pass)n2=l.frame.refs[0].n;func_0805E6E0(out,pass,n2,&l.config);}
+  {u8 *out;void *src2;void *pass;u16 n2;out=SceneContext_GetResourceQueue(p);src2=l.frame.refs[0].p;pass=src2;n2=0;if(pass)n2=l.frame.refs[0].n;func_0805E6E0(out,pass,n2,&l.config);}
  }
  if(F79(p,0x844,i32)<F79(p,0x848,i32)){
   UploadVector79 *v;i32 tile;u16 n;void *source;u8 *gfx;UploadVector79 *q;
@@ -113,15 +119,15 @@ void func_0807A534(u8 *p){
   l.config=F79(p,0x7bc,DrawConfig79);
   l.config.x=232;l.config.y=152;
   gfx=p+0x810;
-  l.config.tile=func_08007D54(gfx,F79(gfx,4,i32))+4;
+  l.config.tile=TilePaletteManager_TilePool_ResolveHandle(gfx,F79(gfx,4,i32))+4;
   l.config.pal=GetPal79(p+0x818);
   l.config.mode=2;l.config.enabled=1;
-  v=func_08008918(p);source=RefP79(&l.frame.refs[1]);
-  tile=func_08007D54(gfx,F79(gfx,4,i32));n=RefN79(&l.frame.refs[1]);
+  v=SceneContext_GetTransferQueue(p);source=RefP79(&l.frame.refs[1]);
+  tile=TilePaletteManager_TilePool_ResolveHandle(gfx,F79(gfx,4,i32));n=RefN79(&l.frame.refs[1]);
   q=v;
-  func_08008F14(&l.scratch.upload,source,(tile<<5)+(MEM_VRAM + 0x10080),n);
+  DmaTransfer_BuildCopyDescriptor(&l.scratch.upload,source,(tile<<5)+(MEM_VRAM + 0x10080),n);
   Push79(q,&l.scratch.upload);
-  {u8 *out;void *src2;void *pass;u16 n2;out=func_08008928(p);src2=l.frame.refs[0].p;pass=src2;n2=0;if(pass)n2=l.frame.refs[0].n;func_0805E6E0(out,pass,n2,&l.config);}
+  {u8 *out;void *src2;void *pass;u16 n2;out=SceneContext_GetResourceQueue(p);src2=l.frame.refs[0].p;pass=src2;n2=0;if(pass)n2=l.frame.refs[0].n;func_0805E6E0(out,pass,n2,&l.config);}
  }
  if(F79(p,0x80c,u8)){
   u16 n;void *source;void *pass;u8 *out;
@@ -131,6 +137,6 @@ void func_0807A534(u8 *p){
   l.config.tile=GetTile79(p+0x830);
   l.config.pal=GetPal79(p+0x838);
   l.config.mode=1;l.config.enabled=1;
-  out=func_08008928(p);source=l.frame.refs[0].p;pass=source;n=0;if(pass)n=RefNOnly79(&l.frame.refs[0]);func_0805E6E0(out,pass,n,&l.config);
+  out=SceneContext_GetResourceQueue(p);source=l.frame.refs[0].p;pass=source;n=0;if(pass)n=RefNOnly79(&l.frame.refs[0]);func_0805E6E0(out,pass,n,&l.config);
  }
 }

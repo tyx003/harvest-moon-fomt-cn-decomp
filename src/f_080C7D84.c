@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_PalettePool_Release func_0800718C
+#define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
+#define TilePaletteManager_Unresolved_080079F0 func_080079F0
+#define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define SceneContext_Destroy func_080086C4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -25,11 +31,11 @@ typedef i32 M2C_UNK32;
  * (member word +4) then release the 8-byte slot with flags 2. */
 M2C_UNK func_08000540(i32, u16);                     /* stop the sound with the given id */
 M2C_UNK func_08000608(void *);                       /* operator delete */
-M2C_UNK func_0800718C(void *, i32);                  /* release slot, kind A */
-M2C_UNK func_080073E8(void *, i32);                  /* destroy payload, kind A */
-M2C_UNK func_080079F0(void *, i32);                  /* release slot, kind B */
-M2C_UNK func_08007C30(void *, i32);                  /* destroy payload, kind B */
-M2C_UNK func_080086C4(void *, M2C_UNK);              /* base-class destructor */
+M2C_UNK TilePaletteManager_PalettePool_Release(void *, i32);                  /* release slot, kind A */
+M2C_UNK TilePaletteManager_PalettePool_ReleaseHandle(void *, i32);                  /* destroy payload, kind A */
+M2C_UNK TilePaletteManager_Unresolved_080079F0(void *, i32);                  /* release slot, kind B */
+M2C_UNK TilePaletteManager_TilePool_ReleaseHandle(void *, i32);                  /* destroy payload, kind B */
+M2C_UNK SceneContext_Destroy(void *, M2C_UNK);              /* base-class destructor */
 M2C_UNK func_08050A98(void *, i32);                  /* destroy window handle holder */
 M2C_UNK func_08075A48(i32, i32);                     /* destroy helper of the owned sub-object */
 M2C_UNK func_080CFAE4(void *);                             /* heap func_080CFAE4 */
@@ -72,8 +78,8 @@ void func_080C7D84(void *obj, M2C_UNK flags) {
         kindABeginLoop=obj+0x3EC;
         do {
             kindAWalk -= 8;
-            func_080073E8(kindAWalk, M2C_FIELD(kindAWalk, i32 *, 4));
-            func_0800718C(kindAWalk, 2);
+            TilePaletteManager_PalettePool_ReleaseHandle(kindAWalk, M2C_FIELD(kindAWalk, i32 *, 4));
+            TilePaletteManager_PalettePool_Release(kindAWalk, 2);
         } while (kindABeginLoop != kindAWalk);
     }
     kindBBegin = obj + 0x3A4;
@@ -84,42 +90,42 @@ void func_080C7D84(void *obj, M2C_UNK flags) {
         if (kindBBegin != kindBWalk) {
             do {
                 kindBWalk -= 8;
-                func_08007C30(kindBWalk, M2C_FIELD(kindBWalk, i32 *, 4));
-                func_080079F0(kindBWalk, 2);
+                TilePaletteManager_TilePool_ReleaseHandle(kindBWalk, M2C_FIELD(kindBWalk, i32 *, 4));
+                TilePaletteManager_Unresolved_080079F0(kindBWalk, 2);
             } while ((obj + 0x3A4) != kindBWalk);
         }
     }
     /* Ten 8-byte owned members at +0x354..+0x39C. */
     slot39C = obj + 0x39C;
-    func_080073E8(slot39C, M2C_FIELD(slot39C, i32 *, 4));
-    func_0800718C(slot39C, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(slot39C, M2C_FIELD(slot39C, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(slot39C, 2);
     slot394 = obj + 0x394;
-    func_08007C30(slot394, M2C_FIELD(slot394, i32 *, 4));
-    func_080079F0(slot394, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(slot394, M2C_FIELD(slot394, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(slot394, 2);
     slot38C = obj + 0x38C;
-    func_08007C30(slot38C, M2C_FIELD(slot38C, i32 *, 4));
-    func_080079F0(slot38C, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(slot38C, M2C_FIELD(slot38C, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(slot38C, 2);
     slot384 = obj + 0x384;
-    func_080073E8(slot384, M2C_FIELD(slot384, i32 *, 4));
-    func_0800718C(slot384, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(slot384, M2C_FIELD(slot384, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(slot384, 2);
     slot37C = obj + 0x37C;
-    func_08007C30(slot37C, M2C_FIELD(slot37C, i32 *, 4));
-    func_080079F0(slot37C, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(slot37C, M2C_FIELD(slot37C, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(slot37C, 2);
     slot374 = obj + 0x374;
-    func_08007C30(slot374, M2C_FIELD(slot374, i32 *, 4));
-    func_080079F0(slot374, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(slot374, M2C_FIELD(slot374, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(slot374, 2);
     slot36C = obj + 0x36C;
-    func_080073E8(slot36C, M2C_FIELD(slot36C, i32 *, 4));
-    func_0800718C(slot36C, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(slot36C, M2C_FIELD(slot36C, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(slot36C, 2);
     slot364 = obj + 0x364;
-    func_08007C30(slot364, M2C_FIELD(slot364, i32 *, 4));
-    func_080079F0(slot364, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(slot364, M2C_FIELD(slot364, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(slot364, 2);
     slot35C = obj + 0x35C;
-    func_080073E8(slot35C, M2C_FIELD(slot35C, i32 *, 4));
-    func_0800718C(slot35C, 2);
+    TilePaletteManager_PalettePool_ReleaseHandle(slot35C, M2C_FIELD(slot35C, i32 *, 4));
+    TilePaletteManager_PalettePool_Release(slot35C, 2);
     slot354 = obj + 0x354;
-    func_08007C30(slot354, M2C_FIELD(slot354, i32 *, 4));
-    func_080079F0(slot354, 2);
+    TilePaletteManager_TilePool_ReleaseHandle(slot354, M2C_FIELD(slot354, i32 *, 4));
+    TilePaletteManager_Unresolved_080079F0(slot354, 2);
     func_08050A98(obj + 0x348, 2);                   /* destroy the window handle */
     /* 16-byte-element list: count at +0x20, elements from +0x24; the
      * element type has a trivial destructor, so the walk does nothing. */
@@ -149,5 +155,5 @@ void func_080C7D84(void *obj, M2C_UNK flags) {
         }
         func_08000608(owned);
     }
-    func_080086C4(obj, flags);
+    SceneContext_Destroy(obj, flags);
 }

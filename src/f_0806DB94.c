@@ -1,3 +1,9 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneContext_GetInput func_080088E4
+#define SceneContext_GetDisplayRegs func_08008920
+#define SceneContext_GetResourceQueue func_08008928
+#define SceneContext_GetTaskQueue func_08008948
+#define SceneContext_GetEvents func_08008954
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,11 +11,11 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-i32 func_080088E4(void *object);
-i32 func_08008928(void *object);
-i32 func_08008920(void *object);
-i32 func_08008948(void *object);
-i32 func_08008954(void *object);
+i32 SceneContext_GetInput(void *object);
+i32 SceneContext_GetResourceQueue(void *object);
+i32 SceneContext_GetDisplayRegs(void *object);
+i32 SceneContext_GetTaskQueue(void *object);
+i32 SceneContext_GetEvents(void *object);
 i32 func_08050AC8(i32 a0, i32 a1, i32 a2, i32 a3, i32 a4, i32 a5, u8 *a6);
 void func_08050AE8(i32 a0);
 void func_08050B00(i32 a0);
@@ -27,8 +33,8 @@ void func_0806DB94(u8 *obj) {
     i32 a1,a2,a3,a4,a5;
     u8 *slot;
     b = *(i32 *)(obj + 0x0C);
-    a1=func_080088E4(obj); a2=func_08008928(obj); a3=func_08008920(obj); a4=func_08008948(obj);
-    a5=func_08008954(obj); slot=obj+0x10;
+    a1=SceneContext_GetInput(obj); a2=SceneContext_GetResourceQueue(obj); a3=SceneContext_GetDisplayRegs(obj); a4=SceneContext_GetTaskQueue(obj);
+    a5=SceneContext_GetEvents(obj); slot=obj+0x10;
     v=func_08050AC8(b,a1,a2,a3,a4,a5,slot);
     switch (v) {
     case 0:

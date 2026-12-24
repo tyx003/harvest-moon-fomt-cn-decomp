@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TilePaletteManager_TilePool_ResolveHandle func_08007D54
+#define SceneContext_GetTransferQueue func_08008918
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -19,9 +23,9 @@ extern void *func_080CFA7C(i32);
 extern void func_080CFAE4(void *);
 extern void *sub_080D3C0C(i32);
 extern void *BuildDmaTransfer(void *, i32, i32, i32);
-extern i32 func_08007D54(void *, i32);
-extern void *func_08008918(void*);
-extern void func_08008B74(void*,i32);
+extern i32 TilePaletteManager_TilePool_ResolveHandle(void *, i32);
+extern void *SceneContext_GetTransferQueue(void*);
+extern void SoundManager_PlaySongById(void*,i32);
 extern void D_08008C30(i32*,u16);
 extern void func_0804E98C(i32,u8*,u32);
 extern void *func_080D314C(void*,const void*,u32);
@@ -55,8 +59,8 @@ func_0804E5C8(*(u32*)mkSize(&sizeClear,4,2),self+12,0);
 value=*count;digitTiles=self+12;
 if(value>9){pal=1;func_0804E780(*(u32*)mkSize(&sizeHi,4,2),digitTiles,0,0,text,zero,pal);}
 else{pal=3;func_0804E780(*(u32*)mkSize(&sizeLo,4,2),digitTiles,0,0,text,0,pal);}
-uploads=func_08008918(self);
-{i32 vramSlot;u8 *alloc;alloc=self+0x5B0;vramSlot=func_08007D54(alloc,*(i32*)(alloc+4));size=256;uploads2=uploads;newReq=MakeUpload(&req,(i32)digitTiles,(MEM_VRAM + 0x10000)+(vramSlot<<5),size);PushBack(uploads2,newReq);}
-if(self[0x5FD]==0){*(i32*)(self+0x5A0)=4;*(i32*)(self+0x5AC)=0;D_08008C30((i32*)(self+0x578),256);func_08008B74(self+0x580,187);}
+uploads=SceneContext_GetTransferQueue(self);
+{i32 vramSlot;u8 *alloc;alloc=self+0x5B0;vramSlot=TilePaletteManager_TilePool_ResolveHandle(alloc,*(i32*)(alloc+4));size=256;uploads2=uploads;newReq=MakeUpload(&req,(i32)digitTiles,(MEM_VRAM + 0x10000)+(vramSlot<<5),size);PushBack(uploads2,newReq);}
+if(self[0x5FD]==0){*(i32*)(self+0x5A0)=4;*(i32*)(self+0x5AC)=0;D_08008C30((i32*)(self+0x578),256);SoundManager_PlaySongById(self+0x580,187);}
 }
 }

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SoundManager_PlaySongById func_08008B74
 #include "prelude.h"
 #undef EC
 
@@ -5,7 +7,7 @@ i32 func_080B90E0(void *, u16, u16, i32, i32, i32, i32, i32);
 void func_080B9168(void *);
 void func_080B9230(void *, i32);
 void func_080B925C(void *, i32);
-void func_08008B74(void *, i32);
+void SoundManager_PlaySongById(void *, i32);
 volatile short func_0805E5A4(void *, u16);
 
 /* Resolves an encounter between two actors: if both lie in each other's
@@ -92,7 +94,7 @@ void func_080B8EDC(u8 *p, u8 firstIndex, u8 secondIndex)
     actorA[0x9A] = 1;
     do
     {
-      func_08008B74(p + 0x710, 0xB5);
+      SoundManager_PlaySongById(p + 0x710, 0xB5);
     }
     while (0);
   }
