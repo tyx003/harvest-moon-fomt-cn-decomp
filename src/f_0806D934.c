@@ -4,6 +4,9 @@
 #define SceneContext_InputUpdateKeys func_080088C0
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef struct { u8 season:2; u8 day:5; u8 rest:1; } SaveBirthday;
@@ -19,9 +22,9 @@ void SceneContext_UpdateFrame(void *);
 void SceneContext_InputUpdateKeys(void *);
 u8 *SceneContext_GetDisplayRegs(void *);
 u32 *SceneContext_GetTaskQueue(void *);
-void func_08009308(void *, void *);
-void func_08009354(void *, i32, i32, i32);
-void func_08009380(void *, i32, i32, i32);
+void ScreenFade_StateConstruct(void *, void *);
+void ScreenFade_StartTowardZero(void *, i32, i32, i32);
+void ScreenFade_StartTowardFull(void *, i32, i32, i32);
 void func_0806DFAC(void *);
 void func_0806E1B0(void *);
 void func_0806E2F4(void *);
@@ -69,7 +72,7 @@ inline static FxObj *InitFxObj(FxObj *o, void *q)
   o->busy = 0;
   o->b = 0;
   o->vt = D_080E4FC0;
-  func_08009308(&o->record, q);
+  ScreenFade_StateConstruct(&o->record, q);
   return o;
 }
 
@@ -117,7 +120,7 @@ void *func_0806D934(void **out, u8 *scene)
   func_0806DFAC(scene);
   func_0806E1B0(scene);
   func_0806E2F4(scene);
-  {FxObj *h=handle.p;i32 id=0x889;func_08009354(&h->record, id, 1, 1);}
+  {FxObj *h=handle.p;i32 id=0x889;ScreenFade_StartTowardZero(&h->record, id, 1, 1);}
   AttachFx(SceneContext_GetTaskQueue(scene), &handle.p);
   do
   {
@@ -210,7 +213,7 @@ void *func_0806D934(void **out, u8 *scene)
         break;
 
       case 3:
-        {FxObj *h=handle.p;i32 id=0x889;func_08009380(&h->record, id, 1, 1);}
+        {FxObj *h=handle.p;i32 id=0x889;ScreenFade_StartTowardFull(&h->record, id, 1, 1);}
         AttachFx(SceneContext_GetTaskQueue(scene), &handle.p);
         advance:
       (*((u16 *) (scene + 0x27c)))++;

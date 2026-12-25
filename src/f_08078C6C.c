@@ -8,6 +8,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -18,7 +21,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 extern void SceneContext_SetDisplayFlagAndWait(void*),SceneContext_UpdateFrame(void*),SceneContext_InputUpdateKeys(void*);
 extern void *SceneContext_GetDisplayRegs(void*),*SceneContext_GetTaskQueue(void*),*func_080005D4(u32);
 extern u32 SceneContext_InputGetHeldKeys(void*),SceneContext_InputGetNewKeys(void*),SceneContext_InputGetRepeatKeys(void*);
-extern void func_08009308(void*,void*),func_08009354(void*,i32,i32,i32),func_08009380(void*,i32,i32,i32);
+extern void ScreenFade_StateConstruct(void*,void*),ScreenFade_StartTowardZero(void*,i32,i32,i32),ScreenFade_StartTowardFull(void*,i32,i32,i32);
 extern void func_080793E8(void*),func_080795EC(void*),func_0807995C(void*),func_08079B28(void*),func_0807A420(void*),func_0807A534(void*),func_0807AB1C(void*,i32),SoundManager_PlaySongById(void*,i32);
 extern u32 D_080E4FC0[],D_08107DAC[];
 extern i32 func_0807AB98(void*);
@@ -39,7 +42,7 @@ void *func_08078C6C(void *out,u8 *o){
  struct RefPtr790 *moveRef;void **savedPtr;u16 *regTile;u32 cancel;i32 done1,done2;
  SceneContext_SetDisplayFlagAndWait(o);
  set790(SceneContext_GetDisplayRegs(o),&t.value,63,0x50);
- {u8 *p=func_080005D4(16);void *a=SceneContext_GetDisplayRegs(o);W(p,0)=0;W(p,4)=0;P(p,8)=(u8*)D_080E4FC0;func_08009308(p+12,a);t.obj=p;}
+ {u8 *p=func_080005D4(16);void *a=SceneContext_GetDisplayRegs(o);W(p,0)=0;W(p,4)=0;P(p,8)=(u8*)D_080E4FC0;ScreenFade_StateConstruct(p+12,a);t.obj=p;}
  func_080793E8(o);func_0807A420(o);
  cancel=0;
  savedPtr=&t.tmp;moveRef=(struct RefPtr790*)&t.ptr;
@@ -47,7 +50,7 @@ void *func_08078C6C(void *out,u8 *o){
  if(I(o,0xa58)<=6){
  SceneContext_SetDisplayFlagAndWait(o);
  {u16 value=H(o,0x856);H(o,0x840)=value;H(o,0x842)=value;}W(o,0x844)=(u32)H(o,0x840)<<16;
- func_080795EC(o);SND790(func_08009354);attach790(o,&t.obj);
+ func_080795EC(o);SND790(ScreenFade_StartTowardZero);attach790(o,&t.obj);
  done1=0;
  phaseA790:
  SceneContext_UpdateFrame(o);SceneContext_InputUpdateKeys(o);
@@ -81,7 +84,7 @@ void *func_08078C6C(void *out,u8 *o){
  {i32 *w=&I(o,0x844);i32 max;i32 v=*w+0x40000;*w=v;do{max=I(o,0x848);}while(0);if(v>max)*w=max;}
  {i32*w=&I(o,0x844);i32 v=((i16*)w)[1];H(o,0x840)=v;
  if(!(v&15)){func_0807995C(o);W(o,0xa58)=2;}}break;
- case 5:SND790(func_08009380);attach790(o,&t.obj);W(o,0xa58)=6;break;
+ case 5:SND790(ScreenFade_StartTowardFull);attach790(o,&t.obj);W(o,0xa58)=6;break;
  case 6:
  if(!busy790(t.obj)){if(S(o,0xa70)<0)cancel=1;else W(o,0xa58)=7;done1=1;}break;
  }
@@ -92,7 +95,7 @@ void *func_08078C6C(void *out,u8 *o){
  if(done1!=1)goto phaseA790;
  if(cancel)goto finish790;
  }
- SceneContext_SetDisplayFlagAndWait(o);func_08079B28(o);SND790(func_08009354);attach790(o,&t.obj);
+ SceneContext_SetDisplayFlagAndWait(o);func_08079B28(o);SND790(ScreenFade_StartTowardZero);attach790(o,&t.obj);
  done2=0;
  do{
  SceneContext_UpdateFrame(o);SceneContext_InputUpdateKeys(o);
@@ -134,7 +137,7 @@ void *func_08078C6C(void *out,u8 *o){
  case 10:{u32 value=W(o,0x844);func_0807AB1C(o,((value-1)&0xfff00000)-value);if(!W(o,0x844)||(u8)((u32(*)(void*))func_0807AB98)(o))W(o,0xa58)=12;break;}
  case 11:{u32 value=W(o,0x844);func_0807AB1C(o,((value+0x100000)&0xfff00000)-value);if(W(o,0x844)==W(o,0x848)||(u8)func_0807AB98(o))W(o,0xa58)=12;break;}
  case 12:{t.keys2=SceneContext_InputGetHeldKeys(o);{u8 *kp2=(u8*)&t.keys2;if(!(kp2[0]&192)||!(kp2[1]&2))W(o,0xa58)=9;}}break;
- case 13:SND790(func_08009380);attach790(o,&t.obj);W(o,0xa58)=14;break;
+ case 13:SND790(ScreenFade_StartTowardFull);attach790(o,&t.obj);W(o,0xa58)=14;break;
  case 14:if(!busy790(t.obj)){if(o[0xa56]==1)cancel=1;else W(o,0xa58)=0;done2=1;}break;
  }
  {u8 *regs=SceneContext_GetDisplayRegs(o);regTile=&t.value;*regTile=H(o,0x840);*(u16*)((u8*)regs+0x16)=*regTile;}func_0807A534(o);

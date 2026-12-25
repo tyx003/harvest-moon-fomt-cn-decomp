@@ -6,6 +6,8 @@
 #define SceneContext_GetTaskQueue func_08008948
 #define SceneContext_GetEvents func_08008954
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 /* ABI: func_080B05FC full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
 extern i32 func_080B05FC();
@@ -27,14 +29,14 @@ void func_080AE208(void *);
 void SceneContext_UpdateFrame(void *);
 #undef EC
 
-void func_08009354(void*,i16,i32,i32);void func_08009380(void*,i16,i32,i32);
+void ScreenFade_StartTowardZero(void*,i16,i32,i32);void ScreenFade_StartTowardFull(void*,i16,i32,i32);
 extern u8 *SceneContext_GetDisplayRegs(),*SceneContext_GetTaskQueue(),*SceneContext_GetResourceQueue(),*SceneContext_GetEvents(),*SceneContext_GetInput();
 static inline void AttachToSceneQueue(u8 *p,u8 **slot){void (**v)(void*,void*);v=*(void(***)(void*,void*))(p+8);v[4](p,*slot);}
 static inline void SetBlendMask(u8 *p,u16 *tmp,u16 v){*(volatile u16*)tmp=v;*(u16*)(p+80)=v;}
 static inline int busyval(i32 v){return ((-v)|v)<0;}
 static inline int busy(u8 *p){return busyval(*(i32*)p);}
-static inline void StartSceneSe(u8 *p,i32 id){func_08009354(p+12,id,1,1);}
-static inline void StopSceneSe(u8 *p,i32 id){func_08009380(p+12,id,1,1);}
+static inline void StartSceneSe(u8 *p,i32 id){ScreenFade_StartTowardZero(p+12,id,1,1);}
+static inline void StopSceneSe(u8 *p,i32 id){ScreenFade_StartTowardFull(p+12,id,1,1);}
 static inline int busy2(u8 *p){i32 v,n;v=*(i32*)p;n=-v;v|=n;return v<0;}
 
 /* func_080ADF1C: runs the minigame scene to completion (called through the

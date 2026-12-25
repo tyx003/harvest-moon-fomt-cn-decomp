@@ -7,6 +7,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -27,8 +30,8 @@ void *func_080005D4(i32);
 void SceneContext_SetDisplayFlagAndWait(void*),SceneContext_UpdateFrame(void*),SceneContext_InputUpdateKeys(void*);
 u32 SceneContext_InputGetNewKeys(void*),SceneContext_InputGetRepeatKeys(void*);
 u8 *SceneContext_GetDisplayRegs(void*),*SceneContext_GetTaskQueue(void*);
-void SoundManager_PlaySongById(void*,i32);void func_08009308(void*,void*);
-void func_08009354(void*,i32,i32,i32),func_08009380(void*,i32,i32,i32);
+void SoundManager_PlaySongById(void*,i32);void ScreenFade_StateConstruct(void*,void*);
+void ScreenFade_StartTowardZero(void*,i32,i32,i32),ScreenFade_StartTowardFull(void*,i32,i32,i32);
 void func_080D314C(void*,void*,i32);
 void func_08050BDC(void*,i32);
 void func_0805D708(void*),func_0805D968(void*),func_0805D4A8(void*),func_0805DB68(void*),func_0805DD08(void*);
@@ -48,7 +51,7 @@ void *func_0805CEB8(i32 *out,u8 *p) {
 
  SceneContext_SetDisplayFlagAndWait(p);
  SetTemp5D(&f.temp,SceneContext_GetDisplayRegs(p),63,80);
- o=func_080005D4(16);{u8 *r=SceneContext_GetDisplayRegs(p);o->a=0;o->b=0;o->vt=(void**)D_080E4FC0;func_08009308(o->guard,r);}f.owner=o;
+ o=func_080005D4(16);{u8 *r=SceneContext_GetDisplayRegs(p);o->a=0;o->b=0;o->vt=(void**)D_080E4FC0;ScreenFade_StateConstruct(o->guard,r);}f.owner=o;
  func_08050BDC(*(void**)(p+16),117);
  food=&f.a;
 
@@ -57,7 +60,7 @@ void *func_0805CEB8(i32 *out,u8 *p) {
  if((i32)((u32)BASE[0x2C4A]<<28)<0) ORDER[1]=11;
  func_0805D708(p);func_0805D968(p);
  H(0xAD4)=0;H(0xAD6)=0;H(0xAD8)=0;H(0xADC)=2;H(0xADA)=0;
- {Owner5D *w=f.owner;i32 id=0x889;func_08009354(w->guard,id,1,1);}
+ {Owner5D *w=f.owner;i32 id=0x889;ScreenFade_StartTowardZero(w->guard,id,1,1);}
  owncall(SceneContext_GetTaskQueue(p),f.owner);
  done=0;
  do {
@@ -99,7 +102,7 @@ void *func_0805CEB8(i32 *out,u8 *p) {
     ((BF2_5D*)(BASE+0x2C48))->money=W(0xAD0);
     H(0xADA)=11;}else H(0xADA)=1;
    }break;
-  case 11:{Owner5D *w=f.owner;i32 id=0x889;func_08009380(w->guard,id,1,1);}owncall(SceneContext_GetTaskQueue(p),f.owner);H(0xADA)++;break;
+  case 11:{Owner5D *w=f.owner;i32 id=0x889;ScreenFade_StartTowardFull(w->guard,id,1,1);}owncall(SceneContext_GetTaskQueue(p),f.owner);H(0xADA)++;break;
   case 12:{Owner5D *w=f.owner; if((i32)(-w->a|w->a)>=0)done=1;}break;
   }
   func_0805D4A8(p);

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define GameState_RaiseCounterC func_080114A8
 #include "prelude.h"
 #undef EC
 
@@ -39,7 +41,7 @@ void func_080C78F4(void *a, i32 b);
 void func_080C7940(void *dest, void *src);
 i32 func_080C7924(void *p);
 i32 func_080C7930(void *p);
-void func_080114A8(void *base, i32 value);
+void GameState_RaiseCounterC(void *base, i32 value);
 
 u8 *func_080A3530(u8 *out, Actor *actor)
 {
@@ -94,7 +96,7 @@ u8 *func_080A3530(u8 *out, Actor *actor)
     v <<=24;v=(u32)v>>24;
     func_0809E134(info, 1, v);
     actor->item[0xC] = v;
-    func_080114A8(actor->base, func_080C7930(&f.s));
+    GameState_RaiseCounterC(actor->base, func_080C7930(&f.s));
 
     item = actor->item;
     actor->item = zero;

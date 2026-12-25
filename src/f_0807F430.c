@@ -5,6 +5,9 @@
 #define SceneContext_InputGetNewKeys func_080088D4
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 i32 func_0800F170();
@@ -40,9 +43,9 @@ void func_08075A80(void *, i16);
 void func_0807F1EC(void *, i32);
 u8 *SceneContext_GetDisplayRegs(void *);
 void *func_080005D4(u32);
-void func_08009308(void *, void *);
-void func_08009354(void *, i32, i32, i32);
-void func_08009380(void *, i32, i32, i32);
+void ScreenFade_StateConstruct(void *, void *);
+void ScreenFade_StartTowardZero(void *, i32, i32, i32);
+void ScreenFade_StartTowardFull(void *, i32, i32, i32);
 u8 *SceneContext_GetTaskQueue(void *);
 void SceneContext_UpdateFrame(void *);
 void SceneContext_InputUpdateKeys(void *);
@@ -152,7 +155,7 @@ static inline OwnX *ctor(OwnX *o, u8 *arg)
     o->a = 0;
     o->b = 0;
     o->vt = (void **)D_080E4FC0;
-    func_08009308(o->sub, arg);
+    ScreenFade_StateConstruct(o->sub, arg);
     return o;
 }
 static inline i32 same2(u8 *t, PairX *pr) { return func_0800DB10(t) == pr->id; }
@@ -245,7 +248,7 @@ void func_0807F430(u8 *p)
 
     tmp = func_080005D4(16);
     FA.obj = ctor(tmp, SceneContext_GetDisplayRegs(p));
-    func_08009354(FA.obj->sub, 0x889, 1, 1);
+    ScreenFade_StartTowardZero(FA.obj->sub, 0x889, 1, 1);
     {u8 *dispatch = SceneContext_GetTaskQueue(p);
     ((void (*)(void *, void *))(*(void ***)(dispatch + 8))[4])(dispatch, FA.obj);}
 
@@ -489,7 +492,7 @@ top:
                     if (!busy(&FA.obj)) {
                         STATE = 0;
                         done = 1;
-                        { i32 id = 0x889; func_08009380(FA.obj->sub, id, 1, 1); }
+                        { i32 id = 0x889; ScreenFade_StartTowardFull(FA.obj->sub, id, 1, 1); }
                         {u8 *d = SceneContext_GetTaskQueue(p);
                         ((void (*)(void *, void *))(*(void ***)(d + 8))[4])(d, FA.obj);}
                     }

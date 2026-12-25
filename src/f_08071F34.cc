@@ -1,6 +1,9 @@
 /* HMcn semantic names: generated ABI aliases */
 #define SceneContext_GetTransferQueue func_08008918
 #define DmaTransfer_BuildCopyDescriptor func_08008F14
+#define GameState_GetField6_A func_08010EEC
+#define GameState_GetField6_B func_08010EF4
+#define GameState_GetField6_C func_08010EFC
 #include "prelude.h"
 #include "gbaio.h"
 #include <new>
@@ -101,8 +104,8 @@ i32 func_0800D1E8(void *);
 i32 func_0800D1F0(void *);                           
 i32 func_0800E95C(void *);                           
 i32 func_0800E968(void *);                           
-i32 func_08010EEC(void *);                           
-i32 func_08010EFC(void *);                           
+i32 GameState_GetField6_A(void *);                           
+i32 GameState_GetField6_C(void *);                           
 void func_0804E5C8(Size, void *, i32);                   
 void func_0804E718(Size, void *, i32, i32, i32);              
 void func_0804E81C(i32, i32, i32, i32, i32, i32);                 
@@ -117,7 +120,7 @@ i32 func_0809AA94(void *);
 i32 func_0809AABC(void *);                           
 i32 func_0809AAE8(void *);                           
 i32 func_0809AB10(void *);                           
-i32 func_08010EF4(void *);                            
+i32 GameState_GetField6_B(void *);                            
                                    
 i32 func_080D0692(i32, i32);                         
 i32 func_080D0706(i32, i32);                         
@@ -276,17 +279,17 @@ BLOCK(spF8, 2, 0x080FB7F4, 0x521C, (MEM_VRAM + 0x900), 0x80, temp_r6_10, )
     row += 2;
     ICON(0);
     DRAW(8, 0x1CC, 4, 2);
-    NUM(func_08010EEC((void *)STATE), 0x32);
+    NUM(GameState_GetField6_A((void *)STATE), 0x32);
     DRAW(0x34, 0x38, 2, 2);
     row += 2;
     ICON(2);
     DRAW(8, 0x1D4, 8, 2);
-    NUM(func_08010EF4((void *)STATE), 0x32);
+    NUM(GameState_GetField6_B((void *)STATE), 0x32);
     DRAW(0x34, 0x38, 2, 2);
     row += 2;
     ICON(1);
     DRAW(8, 0x1E4, 6, 2);
-    NUM(func_08010EFC((void *)STATE), 0x32);
+    NUM(GameState_GetField6_C((void *)STATE), 0x32);
     DRAW(0x34, 0x38, 2, 2);
     row += 2;
     func_08074F90((void *)(arg0), 0x10, row * 8, 0x084D7E18, 0x084D7E98);

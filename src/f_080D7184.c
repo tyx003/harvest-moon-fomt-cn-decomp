@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TaskListGuard_Destroy func_080095A4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -18,7 +20,7 @@ extern i32 D_03000410;
 
 void func_080D70FC(void *arg0, i32 arg1);
 
-void func_080095A4(void *, i32);
+void TaskListGuard_Destroy(void *, i32);
 
 void func_080D728C(void *arg0, i32 arg1);
 
@@ -27,5 +29,5 @@ void func_080D7184(void *arg0, i32 arg1) {
     *(i32 *)(obj + 0x30) = (i32)D_080E4F4C;
     *(i32 *)(obj + 8) = (i32)D_080E4F58;
     func_080D70FC(arg0, 0);
-    func_080095A4(obj, arg1);
+    TaskListGuard_Destroy(obj, arg1);
 }

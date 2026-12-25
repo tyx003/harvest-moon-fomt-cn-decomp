@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define AnimalNameText_BuildFilteredNames func_08011914
 #include "prelude.h"
 
 extern u8 D_080F06A0[], D_080F06A4[], D_080F06AC[], D_080EFEB0[], D_080F06D0[],
@@ -7,7 +9,7 @@ extern void *memcpy_(void *, const void *, u32) asm("memcpy");
 extern void func_080D32E0(void *, void *);
 extern void func_08000608(void *);
 extern u8 *func_08009AFC(void *);
-extern void func_08011914(void *, i32, void *);
+extern void AnimalNameText_BuildFilteredNames(void *, i32, void *);
 extern void fn_08050B54(void *, void *, i32, i32);
 extern void *__builtin_new(u32);
 
@@ -75,7 +77,7 @@ void func_08014C70(u8 *arg) {
     copy14(D_080F06A4, b, 2);
     copy14(D_080F06AC, c, 2);
     append14(append14(append14(append14(append14(append14(append14(append14(appendDynamic(append14(&buf, D_080EFEB0), func_08009AFC(*(u8 **)(obj + 0x8C) + 0x14)), D_080F06D0), D_080F06A0), D_080F06D8), D_080F06A0), D_080F06E8), D_080F06A4), D_080F06A0), D_080F06AC);
-    func_08011914(obj, 2, &buf);
+    AnimalNameText_BuildFilteredNames(obj, 2, &buf);
     append14(append14(append14(append14(append14(&buf, D_080F06AC), D_080F0700), D_080F06A0), D_080EFF0C), D_080F06A4);
     fresh = __builtin_new(900);
     func_080D32E0(fresh, &buf);

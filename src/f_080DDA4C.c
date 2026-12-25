@@ -10,6 +10,8 @@
 #define SoundManager_PlayerStop func_08008BE8
 #define SoundManager_Unresolved_08008CD8 func_08008CD8
 #define SoundManager_StopAllPlayers func_08008DF0
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 extern u8 D_080F11FC[];
@@ -120,8 +122,8 @@ static inline i32 Ask(u8 *self, u8 *a, u8 *b, u8 *c, u8 *d, u8 *e, u8 *f)
     return 1;
 }
 #define POP(v) { Stack *s_ = STACK; u32 i_ = s_->n * 4 - 4; v = *(u32 *)((u8 *)s_->data + i_); if (s_->n != 0) s_->n--; }
-extern void func_08009380(void *, i32, i32, i32);
-extern void func_08009354(void *, i32, i32, i32);
+extern void ScreenFade_StartTowardFull(void *, i32, i32, i32);
+extern void ScreenFade_StartTowardZero(void *, i32, i32, i32);
 extern u16 *SceneContext_GetDisplayRegs(void *);
 extern void SoundManager_PlaySongById(void *, u16);
 extern void SoundManager_Unresolved_08008B90(void *, u16);
@@ -316,7 +318,7 @@ i32 func_080DDA4C(u8 *arg0, i32 arg1)
         POP(b); POP(a);
         FADE_SEL(a, mode, flag, ret51)
         SPEED_SEL(b, k, ret51)
-        func_08009380(*(void **)(self + 0x370), k, mode, flag);
+        ScreenFade_StartTowardFull(*(void **)(self + 0x370), k, mode, flag);
         STATE = 5;
         self[0x3A0] = 0;
         { u32 v = mode == 2; self[0x3A1] = v; }
@@ -327,7 +329,7 @@ i32 func_080DDA4C(u8 *arg0, i32 arg1)
         POP(b); POP(a);
         FADE_SEL(a, mode, flag, ret52)
         SPEED_SEL(b, k, ret52)
-        func_08009354(*(void **)(self + 0x370), k, mode, flag);
+        ScreenFade_StartTowardZero(*(void **)(self + 0x370), k, mode, flag);
         STATE = 6;
         self[0x3A0] = 0;
         { u32 v = mode == 2; self[0x3A1] = v; }

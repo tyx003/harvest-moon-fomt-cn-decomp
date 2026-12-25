@@ -22,6 +22,7 @@
 #define SceneContext_GetEvents func_08008954
 #define SoundManager_Unresolved_08008BB8 func_08008BB8
 #define SoundManager_PlayerStop func_08008BE8
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 
@@ -40,7 +41,7 @@ void SceneContext_UpdateFrame(void *); void SceneContext_InputUpdateKeys(void *)
 i32 SceneContext_GetInput(void *); void *SceneContext_GetResourceQueue(void *); i32 SceneContext_GetDisplayRegs(void *); void *SceneContext_GetTaskQueue(void *); i32 SceneContext_GetEvents(void *);
 i32 func_08050AC0(i32); i32 func_08050AC8(i32, i32, void *, i32, void *, i32, void *);
 void func_08050AE8(i32); void func_08050B00(i32); void func_08050B18(i32, void *); void func_08050B64(i32); void func_08050B70(i32);
-void SoundManager_Unresolved_08008BB8(void *, u32); void SoundManager_PlayerStop(void *); void func_08009380(void *, u32, u32, u32);
+void SoundManager_Unresolved_08008BB8(void *, u32); void SoundManager_PlayerStop(void *); void ScreenFade_StartTowardFull(void *, u32, u32, u32);
 void func_080B81F8(void *); void func_080BBCBC(void *, void *); void func_080B88F0(void *, u8, u32); void func_080BA6D0(void *, u32); void func_080BB320(void *, u32);
 void func_080D30CC(void *, void *, void *); void *func_080D314C(void *, const void *, u32); u32 func_080D3330(const void *);
 typedef struct { i16 x, y; u16 palette, tile, priority; } Panel;
@@ -177,7 +178,7 @@ void func_080B82C0(u8 *p)
           {
             void *obj;
             done = 1;
-            func_08009380((u8 *)*f7A0 + 12, 0x889, 1, 1);
+            ScreenFade_StartTowardFull((u8 *)*f7A0 + 12, 0x889, 1, 1);
             obj = SceneContext_GetTaskQueue(p);
             {
               void *vt = F(obj, void *, 8);

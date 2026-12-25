@@ -9,6 +9,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -25,9 +28,9 @@ i32 TilePaletteManager_PalettePool_AllocHandle(void *);
 void func_08097AC8(void *);
 i32 SceneContext_GetDisplayRegs(i32 *);
 void *func_080005D4(u32);
-void *func_08009308(void **,void *);
-void func_08009354(void *,i16,i32,i32);
-void func_08009380(void *,i16,i32,i32);
+void *ScreenFade_StateConstruct(void **,void *);
+void ScreenFade_StartTowardZero(void *,i16,i32,i32);
+void ScreenFade_StartTowardFull(void *,i16,i32,i32);
 void *SceneContext_GetTaskQueue(void *);
 void func_080D30CC(void *,i32,void *);
 void func_08095054(void *);
@@ -46,7 +49,7 @@ static inline i32 Busy(i32*p){i32 value=*p;return (-value|value)<0;}
 static inline i32 Inc(u8*p,u8 *limit){i32 n=*p;u32 max=*limit;if(n<max){i32 r=n+1;*p=r;return r;}return 0;}
 static inline i32 Dec(u8*p,i32 k){i32 n=p[k];if(n){n--;p[k]=n;return n;}return p[k+1];}
 static inline void Attach(u8*p,i32 **slot){u8*o;void *vt;void *fn;i32 *obj;o=SceneContext_GetTaskQueue(p);vt=*(void **)(o+8);obj=*slot;fn=*(void **)((u8 *)vt+16);func_080D30CC(o,(i32)obj,fn);}
-static inline void Rel(u8*a,i32 b,i32 c,i32 d){func_08009380(a+12,b,c,d);} i32 func_08094C88(u8 *p) {
+static inline void Rel(u8*a,i32 b,i32 c,i32 d){ScreenFade_StartTowardFull(a+12,b,c,d);} i32 func_08094C88(u8 *p) {
  struct {i16 val;i32 *own[1];SelRec rec;} local;
 #define val local.val
 #define own local.own
@@ -66,8 +69,8 @@ static inline void Rel(u8*a,i32 b,i32 c,i32 d){func_08009380(a+12,b,c,d);} i32 f
  obj=func_080005D4(16);
  cur=(i16*)SceneContext_GetDisplayRegs((i32*)p);
  obj[0]=result;obj[1]=result;obj[2]=(i32)D_080E4FC0;part=(u8*)obj+12;
- func_08009308((void **)part,cur);own[0]=obj;
- func_08009354(part,0x889,1,1);Attach(p,own);func_08095054(p);
+ ScreenFade_StateConstruct((void **)part,cur);own[0]=obj;
+ ScreenFade_StartTowardZero(part,0x889,1,1);Attach(p,own);func_08095054(p);
  done=0;
  Loop:
  {

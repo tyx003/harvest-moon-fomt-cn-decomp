@@ -10,6 +10,15 @@
 #define InputManager_Construct func_080091AC
 #define InputManager_ConstructDefault func_080091F0
 #define InputManager_UpdateRepeatKeys func_08009270
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StateDestroy func_0800932C
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
+#define ScreenFade_Update func_080093B4
+#define ScreenFade_GetStep func_080094AC
+#define OamBuffer_Init func_0800974C
+#define IntrusiveTaskList_NodeDestroy func_080098B4
+#define SceneController_UpdateFrame func_08011CB8
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -40,19 +49,19 @@ extern u8 D_080E5194[], D_080E5294[], D_080E52E4[], D_080E5134[];
 extern u8 D_080EFDF8[], D_080EFE08[], D_080EFE18[], D_080EFE24[], D_080EFE2B[];
 
 void InputManager_Construct(void *, i32, i32);
-void func_0800974C(void *, i32, i32);
+void OamBuffer_Init(void *, i32, i32);
 void *SceneContext_Unresolved_08008AE8(void *);
 void func_080D30CC(void *, void *, void *);
 void SceneContext_WaitForVBlank(void *);
-void func_080098B4(void *, i32);
+void IntrusiveTaskList_NodeDestroy(void *, i32);
 void *func_080CFA7C(u32);
 void *func_080D3378(u32);
 void func_080CFAE4(void *);
 void *func_080D31B0(void *, const void *, u32);
 void *func_080005D4(u32);
 void func_08000608(void *);
-void *func_08009308(void *, void *);
-void func_0800932C(void *, i32);
+void *ScreenFade_StateConstruct(void *, void *);
+void ScreenFade_StateDestroy(void *, i32);
 void *func_0803B244(void *, void *);
 void func_0801F910(void *, void *, i32, i32);
 void func_080DBA68(void *, u32, i32, i32);
@@ -62,8 +71,8 @@ void *func_0803C2E0(void *, i32, i32, i32, i32);
 void *func_0803BD0C(void *, i32, i32, i32, i32, i32);
 void func_0803CB10(void *, void *, i32);
 void func_0803D014(void *, i32);
-void func_08009354(void *, i32, i32, i32);
-void func_08009380(void *, i32, i32, i32);
+void ScreenFade_StartTowardZero(void *, i32, i32, i32);
+void ScreenFade_StartTowardFull(void *, i32, i32, i32);
 void TilePaletteManager_TileHandleSet_Init(void *);
 void TilePaletteManager_PaletteHandleSet_Init(void *);
 void TilePaletteManager_PaletteHandleSet_Destroy(void *, i32);
@@ -80,7 +89,7 @@ void func_0803F4EC(void *, u32, u32);
 void func_080D76F4(void *);
 void InputManager_UpdateRepeatKeys(void *);
 i32 func_080D099C(void);
-i16 func_080094AC(void *);
+i16 ScreenFade_GetStep(void *);
 i32 func_0803BDA0(void *, void *, void *, void *, void *, void *, void *);
 i32 func_08050AC8(void *, void *, void *, void *, void *, void *, void *);
 void InputManager_ConstructDefault(void *, u32);
@@ -108,8 +117,8 @@ u32 func_0800DBF0(void *);
 i32 func_0800E530(void *, u32);
 u16 func_0800DB40(void *);
 void func_0803D078(void *, u32);
-void func_080093B4(void *);
-void func_08011CB8(void *, void *);
+void ScreenFade_Update(void *);
+void SceneController_UpdateFrame(void *, void *);
 
 #define W(p, o) (*(i32 *)((u8 *)(p) + (o)))
 #define P(p, o) (*(void **)((u8 *)(p) + (o)))
@@ -191,13 +200,13 @@ static inline void PushRecR2(RVec *v0, u32 *t, u16 h, i32 k) {
 }
 
 /* ---- owning pointers ---- */
-static inline void ResetA(void **slot, void *t) { void *p = t; void *old = *slot; if (p != old && old != 0) { func_0800932C(old, 3); } *slot = p; }
+static inline void ResetA(void **slot, void *t) { void *p = t; void *old = *slot; if (p != old && old != 0) { ScreenFade_StateDestroy(old, 3); } *slot = p; }
 static inline void ResetV0(void **slot, void *t) { void *p = t; void *old = *slot; if (p != old && old != 0) { VC0(old, 8, FnD)(old, 3); } *slot = p; }
 static inline void ResetV4(void **slot, void *t) { void *p = t; void *old = *slot; if (p != old && old != 0) { VC4(old, 8, FnD)(old, 3); } *slot = p; }
 static inline void ResetD(void **slot, void *t) { void *p = t; void *old = *slot; if (p != old && old != 0) { func_08050A98(old, 3); } *slot = p; }
 static inline void DelV0(void *p) { if (p != 0) { VC0(p, 8, FnD)(p, 3); } }
 
-static inline u32 Fading(void *f) { return func_080094AC(f) != 0; }
+static inline u32 Fading(void *f) { return ScreenFade_GetStep(f) != 0; }
 static inline u32 Empty(i32 *q) { return *q == 0; }
 static inline u32 AllEmpty(u8 *g, i32 *q) { u32 r = 0; if (Empty(q) && Empty(&W(g, 0x38C)) && Empty(&W(g, 0x4D0))) { r = 1; } return r; }
 static inline void FadeFlags(u8 *s) { H(s, 0x10) &= 0xF0FF; H(s, 0x60) &= 0xFF3F; H(s, 0x5C) = 0; }
@@ -279,8 +288,8 @@ static inline void SendEvt2(u8 *scene, Pair *p) { func_080DBA48(scene, p->a, p->
 #define HUD (*(void **)(scene + 0xB4))
 #define MENU (*(void **)(scene + 0xB8))
 
-#define FADEOUT() func_08009380(FADER, 0x889, 1, 1)
-#define FADEIN() func_08009354(FADER, 0x889, 1, 1)
+#define FADEOUT() ScreenFade_StartTowardFull(FADER, 0x889, 1, 1)
+#define FADEIN() ScreenFade_StartTowardZero(FADER, 0x889, 1, 1)
 
 /* new X(game, Rec12(kind)) into the auto_ptr slot tA[3]; tB holds the by-value copy */
 #define NEWX(kindv) { \
@@ -338,7 +347,7 @@ void **func_080D7930(void **out, u8 *scene)
     u32 dz;
 
     InputManager_Construct(&keys, 30, 4);
-    func_0800974C(buf, 0, 32);
+    OamBuffer_Init(buf, 0, 32);
     {
         u16 *flag = (u16 *)(scene + 0x10);
         u32 zero = 0;
@@ -350,7 +359,7 @@ void **func_080D7930(void **out, u8 *scene)
         b = scene + 0x68;
         { u8 *v = SceneContext_Unresolved_08008AE8(b); func_080D30CC(v, t, *(void **)(*(u8 **)(v + 8) + 16)); }
         SceneContext_WaitForVBlank(b);
-        func_080098B4(t, 2);
+        IntrusiveTaskList_NodeDestroy(t, 2);
     }
     {
         u16 *w = TW;
@@ -361,7 +370,7 @@ void **func_080D7930(void **out, u8 *scene)
     { PVec *v = (PVec *)(scene + 0xD0); void *e = scene + 0xC4; PushBackP(v, &e); v = 0; }
     { PVec *v = (PVec *)(scene + 0xD0); void *e = scene + 0xC8; PushBackP(v, &e); v = 0; }
     { PVec *v = (PVec *)(scene + 0xD0); void *e = scene + 0xCC; PushBackP(v, &e); v = 0; }
-    { void *a = func_08009308(func_080005D4(4), scene + 0x10); ResetA(&FADER, a); }
+    { void *a = ScreenFade_StateConstruct(func_080005D4(4), scene + 0x10); ResetA(&FADER, a); }
     { void *b = func_0803B244(func_080005D4(0x68), GAME); ResetV0((void **)(scene + 0xB0), b); }
     if (W(scene, 0x90) == 41 && B(scene, 0x94) != 0) {
         Ref ref; void *p; void **dst = &MAP;
@@ -555,7 +564,7 @@ void **func_080D7930(void **out, u8 *scene)
             break;
         case 4:
             {
-                u32 r; u32 f; u8 *a; u32 t; { i32 v = func_080094AC(FADER); r = -v; r |= v; r >>= 31; } if (r) a = 0; t = r << 24; f = t >> 24;
+                u32 r; u32 f; u8 *a; u32 t; { i32 v = ScreenFade_GetStep(FADER); r = -v; r |= v; r >>= 31; } if (r) a = 0; t = r << 24; f = t >> 24;
                 if (!f) {
                     u8 *b; void *g; a = func_080005D4(16); g = GAME;
                     P(a, 0) = D_080E5054; P(a, 4) = g;
@@ -950,7 +959,7 @@ void **func_080D7930(void **out, u8 *scene)
                 }
             }
         }
-        if (B(scene, 0xEA) == 0) { func_080093B4(FADER); }
+        if (B(scene, 0xEA) == 0) { ScreenFade_Update(FADER); }
         if (STATE == 0) {
             u8 *g0 = G0;
             Queue *q = (Queue *)(g0 + 0x378);
@@ -966,7 +975,7 @@ void **func_080D7930(void **out, u8 *scene)
                 }
             }
         }
-        func_08011CB8(scene, buf);
+        SceneController_UpdateFrame(scene, buf);
     }
 ret:
     return out;

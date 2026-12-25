@@ -7,6 +7,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define DmaTransfer_BuildCopyDescriptor func_08008F14
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #include "gbaio.h"
 void func_0804E5C8(u32 size, void *dest, u32 color);
@@ -44,9 +47,9 @@ void *SceneContext_GetTransferQueue(void *);                         /* extern *
 void *SceneContext_GetDisplayRegs(void *);                         /* extern */
 void *SceneContext_GetTaskQueue(void *);                         /* extern */
 M2C_UNK DmaTransfer_BuildCopyDescriptor(void *, void *, i32, i32);  /* extern */
-M2C_UNK func_08009308(i32 *, void *);                /* extern */
-M2C_UNK func_08009354(i32 *, i32, i32, i32);         /* extern */
-M2C_UNK func_08009380(i32 *, i32, i32, i32);         /* extern */
+M2C_UNK ScreenFade_StateConstruct(i32 *, void *);                /* extern */
+M2C_UNK ScreenFade_StartTowardZero(i32 *, i32, i32, i32);         /* extern */
+M2C_UNK ScreenFade_StartTowardFull(i32 *, i32, i32, i32);         /* extern */
 u32 func_08009B00(void *);                           /* extern */
 M2C_UNK func_08009B70(void *, u32);                  /* extern */
 M2C_UNK func_08009BB4(void *, u32);                  /* extern */
@@ -179,9 +182,9 @@ void func_08083DA0(u8 *o) {
  h=(MenuHandle*)func_080005D4(16);
  { u8 *d=SceneContext_GetDisplayRegs(o);
  h->a=0;h->b=0;h->vt=D_080E4FC0;
- func_08009308((i32*)&h->payload,d);}
+ ScreenFade_StateConstruct((i32*)&h->payload,d);}
  local.h=h;
- func_08009354((i32*)&h->payload,0x889,1,1);
+ ScreenFade_StartTowardZero((i32*)&h->payload,0x889,1,1);
  owncall(SceneContext_GetTaskQueue(o),local.h);
  done=0;
  if(func_08009B00(B(o)+0x14)==0x3E7) o[0x61F0]=1;
@@ -426,7 +429,7 @@ void func_08083DA0(u8 *o) {
  u32 busy=(u32)(-local.h->a|local.h->a)>>31;
  if(!busy) {
  STATE=busy;done=1;
- { u32 id=0x889; func_08009380((i32*)&local.h->payload,id,1,1); }
+ { u32 id=0x889; ScreenFade_StartTowardFull((i32*)&local.h->payload,id,1,1); }
  owncall(SceneContext_GetTaskQueue(o),local.h);
  }
  }break;

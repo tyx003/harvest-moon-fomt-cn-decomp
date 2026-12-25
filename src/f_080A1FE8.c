@@ -7,6 +7,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 
@@ -16,7 +19,7 @@ void SceneContext_SetDisplayFlagAndWait(void*);void SceneContext_UpdateFrame(voi
 void func_080A25DC(void*);void func_080A2A74(void*);void func_080A2378(void*);void func_080A2CDC(void*);
 i32 SceneContext_GetDisplayRegs(void*);void *SceneContext_GetTaskQueue(void*);
 void *func_080005D4(u32);
-void func_08009308(void*,i32);void func_08009354(void*,i32,i32,i32);void func_08009380(void*,i32,i32,i32);
+void ScreenFade_StateConstruct(void*,i32);void ScreenFade_StartTowardZero(void*,i32,i32,i32);void ScreenFade_StartTowardFull(void*,i32,i32,i32);
 u32 SceneContext_InputGetRepeatKeys(void*);u32 SceneContext_InputGetNewKeys(void*);void SoundManager_PlaySongById(void*,i32);
 typedef struct {void **from;void *value;} MoveA25;
 static inline void *takeA25(MoveA25*t){void*v=t->value;*t->from=0;return v;}
@@ -34,8 +37,8 @@ i32 done; i32 valid; i32 i; i32 cancel; i32 none;u8*q;u8*r;
 SceneContext_SetDisplayFlagAndWait(p);func_080A25DC(p);func_080A2A74(p);
 {u8 *d=(u8*)SceneContext_GetDisplayRegs(p);*(u16*)&mk=63;maskA25((u16*)(d+80),(u16*)&mk);}
 {u8 *n=func_080005D4(16);i32 dr=SceneContext_GetDisplayRegs(p);
-*(u32*)n=0;*(u32*)(n+4)=0;*(void**)(n+8)=D_080E4FC0;func_08009308(n+12,dr);owner=n;
-func_08009354(n+12,0x889,1,1);}
+*(u32*)n=0;*(u32*)(n+4)=0;*(void**)(n+8)=D_080E4FC0;ScreenFade_StateConstruct(n+12,dr);owner=n;
+ScreenFade_StartTowardZero(n+12,0x889,1,1);}
 attachA25(p,&owner);
 p[0x216]=2;H(0x214)=0;done=0;
 do {
@@ -65,7 +68,7 @@ if((u16)(SceneContext_InputGetNewKeys(p)&2) || (u16)(SceneContext_InputGetNewKey
 if(cancel)H(0x214)=3;
 }break;
 case 2:if((i8)p[0x216]==2)H(0x214)=1;break;
-case 3:{u8*o=owner;i32 snd=0x889;func_08009380(o+12,snd,1,1);}attachA25(p,&owner);H(0x214)=4;break;
+case 3:{u8*o=owner;i32 snd=0x889;ScreenFade_StartTowardFull(o+12,snd,1,1);}attachA25(p,&owner);H(0x214)=4;break;
 case 4:none=*(u32*)owner;if((i32)((0-none)|none)>=0)done=1;break;
 }
 func_080A2378(p);func_080A2CDC(p);

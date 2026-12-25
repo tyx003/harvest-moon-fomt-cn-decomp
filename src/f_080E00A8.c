@@ -1,5 +1,6 @@
 /* HMcn semantic names: generated ABI aliases */
 #define SceneContext_Destroy func_080086C4
+#define ScreenFade_StateDestroy func_0800932C
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -10,7 +11,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 extern u32 D_080E6B48[], D_080E6B54[], D_080E6B68[];
 
 void func_080CFAE4(void *ptr);
-void func_0800932C(void *ptr, i32 flags);
+void ScreenFade_StateDestroy(void *ptr, i32 flags);
 void func_08050A98(void *ptr, i32 flags);
 void func_080D30CC(void *ptr, i32 flags, void *val);
 /* ABI: func_080D30CC is the _call_via_r2 veneer; arguments pass through in r0-r2. Casts below keep this TU target signature. */
@@ -32,7 +33,7 @@ void func_080E00A8(i32 *obj, i32 arg1) {
 
     v = *(void **)(obj + 0xDC);
     if (v != NULL)
-        func_0800932C(v, 3);
+        ScreenFade_StateDestroy(v, 3);
 
     v = *(void **)(obj + 0xDB);
     if (v != NULL)

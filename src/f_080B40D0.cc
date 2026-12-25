@@ -25,6 +25,7 @@
 #define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #define DmaTransfer_FillMemoryDma3 func_08008EC0
 #define DmaTransfer_BuildCopyDescriptor func_08008F14
+#define ScreenFade_StartTowardZero func_08009354
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -180,7 +181,7 @@ void TilePaletteManager_PalettePool_Construct(void*);void TilePaletteManager_Pal
 void*func_08050A4C(void*,i32,i32,i32,i32,void*,void*);void func_08050A98(void*,i32);void func_08050BDC(void*,u32);
 u32 func_08050AC0(void*);u32 func_08050AC8(void*,void*,void*,void*,void*,void*,void*);void func_08050AE8(void*);void func_08050B00(void*);void func_08050B18(void*,const void*);void func_08050BBC(void*,const void*,const void*,const void*,i32,i32,i32);i32 func_08050B7C(void*);void func_08050B64(void*);void func_08050B70(void*);
 void func_080B5004(void*);void func_080BA6D0(void*,u32);void SceneContext_UpdateFrame(void*);void SceneContext_InputUpdateKeys(void*);i32 func_080B9CF8(void*,i32);void func_080BB320(void*,u32);void func_080B94F4(void*);void func_080B88F0(void*,u8,u32);
-void*SceneContext_GetInput(void*);void*SceneContext_GetDisplayRegs(void*);void*SceneContext_GetResourceQueue(void*);void*SceneContext_GetTaskQueue(void*);void*SceneContext_GetEvents(void*);void func_08009354(void*,i32,i32,i32);u32 func_0805E634(void*);void func_0805E6E0(void*,const void*,u16,Panel17*);
+void*SceneContext_GetInput(void*);void*SceneContext_GetDisplayRegs(void*);void*SceneContext_GetResourceQueue(void*);void*SceneContext_GetTaskQueue(void*);void*SceneContext_GetEvents(void*);void ScreenFade_StartTowardZero(void*,i32,i32,i32);u32 func_0805E634(void*);void func_0805E6E0(void*,const void*,u16,Panel17*);
 extern u8 D_081075BC[];
 }
 struct LockA{u32 state;LockA(){TilePaletteManager_TileHandleSet_Init(this);}~LockA(){TilePaletteManager_TileHandleSet_Destroy(this,2);}};
@@ -236,7 +237,7 @@ extern "C" void func_080B40D0(u8*self){using namespace P46;
   for(i32 i=0;i<2;++i){func_080B88F0(self,i,numberTile);u32 a=i*64;if(F(self+a,u8,0xAB)){F(self+((u16)(u32)self>>16),Panel17*,0x924+i*4)->x=(F(self+a,u16,0x8A)>>8)-9;F(self+((u8)(u32)self>>8),Panel17*,0x924+i*4)->y=(F(self+a,u16,0x8C)>>8)-32;
     if((i32)(func_0805E634(F(self+((u16)((u32)self>>16)>>16),void*,0x91C+i*4))<<30)<0){F(self,Bundle17,0x92C+i*32)=F(self+((u8)((u32)self>>8)>>8),Controller17*,0x91C+i*4)->GetFrame();{Vec*q=C17::SceneContext_GetTransferQueue(self);const void*data=F(self,Part17,0x934+i*32).address;const void*d2=data;u32 t=(i*4+effectTile);u32 count=F(self,Part17,0x934+i*32).Size();{Vec*_v=q;q=0;Upload17(_v,Elem((i32)d2,(MEM_VRAM + 0x10000)+t*32,count));}}PaletteUpload(self,0x93C+i*32);}DrawPartZ(self,0x92C+i*32,0x924+i*4);}}
   DrawActors(self);
-  if(!started){void*fade=F(self,void*,0x7A0);u32 snd=0x889;func_08009354((u8*)fade+12,snd,1,1);void*queue=SceneContext_GetTaskQueue(self);QueueFade(queue,F(self,void*,0x7A0));started=1;}
+  if(!started){void*fade=F(self,void*,0x7A0);u32 snd=0x889;ScreenFade_StartTowardZero((u8*)fade+12,snd,1,1);void*queue=SceneContext_GetTaskQueue(self);QueueFade(queue,F(self,void*,0x7A0));started=1;}
  }
  timer=100; timer=101; timer=102; timer=103; timer=104; timer=105; timer=106; timer=107; timer=108; timer=109; timer=110; timer=111; timer=112; timer=113; timer=114; timer=115; timer=116; timer=117; timer=118; timer=119; timer=120; timer=121; timer=122; timer=123; timer=124; timer=125; timer=126; timer=127; timer=128;
     }

@@ -12,6 +12,8 @@
 #define SceneContext_GetTaskQueue func_08008948
 #define DmaTransfer_FillMemoryDma3 func_08008EC0
 #define DmaTransfer_BuildCopyDescriptor func_08008F14
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -173,7 +175,7 @@ extern void DmaTransfer_FillMemoryDma3(u32,void*,u32);
 extern void SceneContext_UpdateFrame(void*),SceneContext_InputUpdateKeys(void*);extern u32 SceneContext_InputGetRepeatKeys(void*);
 extern Vec *SceneContext_GetTransferQueue(void*);extern SpriteList *SceneContext_GetResourceQueue(void*);struct CommandQueue {u32 m0,m1;virtual void v0();virtual void v1();virtual void Push(void *command);};
 extern CommandQueue *SceneContext_GetTaskQueue(void*);
-extern void func_08009354(void*,i16,i32,i32),func_08009380(void*,i16,i32,i32);
+extern void ScreenFade_StartTowardZero(void*,i16,i32,i32),ScreenFade_StartTowardFull(void*,i16,i32,i32);
 extern u32 func_080D3330(const void*);
 static inline void ReplaceOwned(void **slot,void *value){if(value!=*slot)func_08000608(*slot);*slot=value;}
 #define MakeAnimation(owner,archiveOffset,animationOffset) ({Animation *a_=func_0805E568(func_080005D4(20),Field(owner,ResourceArchive*,archiveOffset),0,256);ReplaceOwned((void**)(owner+(animationOffset)),a_);a_;})
@@ -231,9 +233,9 @@ void func_080B5258(u8 *const owner){
  bool firstFrame=true,finishing=false;
  if(!Field(owner,u32,0xb14))do{void **fade=&Field(owner,void*,0x7a0);
   SceneContext_UpdateFrame(owner);SceneContext_InputUpdateKeys(owner);u32 pressed=SceneContext_InputGetRepeatKeys(owner);
-  if(firstFrame){func_08009354((u8*)*fade+12,0x889,1,1);SceneContext_GetTaskQueue(owner)->Push(*fade);firstFrame=false;}
+  if(firstFrame){ScreenFade_StartTowardZero((u8*)*fade+12,0x889,1,1);SceneContext_GetTaskQueue(owner)->Push(*fade);firstFrame=false;}
   if(finishing){if(!Busy(*fade))Field(owner,u32,0xb14)=1;}
-  else{pressed&=1;if(pressed){u32 k=((u32)(u16)pressed>>16)+0x700;k+=0xa0;void **f2=(void**)((u32)owner+k);if(!Busy(*f2)){finishing=true;func_08009380((u8*)*f2+12,0x889,1,1);SceneContext_GetTaskQueue(owner)->Push(*f2);}}}
+  else{pressed&=1;if(pressed){u32 k=((u32)(u16)pressed>>16)+0x700;k+=0xa0;void **f2=(void**)((u32)owner+k);if(!Busy(*f2)){finishing=true;ScreenFade_StartTowardFull((u8*)*f2+12,0x889,1,1);SceneContext_GetTaskQueue(owner)->Push(*f2);}}}
   for(i=0;i<6;++i)SceneContext_GetResourceQueue(owner)->Append(text[i]);a=(Animation*)fade;
   DrawPart(owner,Field(owner,ResourceBundle,0x974).section0,Field(owner,SpriteParameters*,0x970));
   DrawPart(owner,Field(owner,ResourceBundle,0x99c).section0,Field(owner,SpriteParameters*,0x998));

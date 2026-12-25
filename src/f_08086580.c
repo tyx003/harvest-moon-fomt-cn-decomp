@@ -7,6 +7,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define DmaTransfer_BuildCopyDescriptor func_08008F14
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #include "gbaio.h"
 /* ABI: func_0800D21C is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
@@ -40,9 +43,9 @@ extern i32 func_080C7FC4();
 /* ABI: func_080088D4's C definition returns u16, but the original callers used
    implicit int ABI without truncating r0; keep i32 to preserve codegen. */
 i32 SceneContext_InputGetNewKeys(void *);
-void func_08009380(void *, i16, i32, i32);
-void func_08009354(void *, i16, i32, i32);
-void * func_08009308(void *, void *);
+void ScreenFade_StartTowardFull(void *, i16, i32, i32);
+void ScreenFade_StartTowardZero(void *, i16, i32, i32);
+void * ScreenFade_StateConstruct(void *, void *);
 void func_0809A610(void *, u32);
 void func_080CA19C(void *);
 void func_080CA304(void *);
@@ -299,9 +302,9 @@ i32 func_08086580(u8 *o) {
  h=func_080005D4(16);
  { u8 *d=SceneContext_GetDisplayRegs(o);
  h->a=0;h->b=0;h->vt=D_080E4FC0;
- func_08009308(&h->payload,d);}
+ ScreenFade_StateConstruct(&h->payload,d);}
  local.h=h;
- func_08009354(&h->payload,0x889,1,1);
+ ScreenFade_StartTowardZero(&h->payload,0x889,1,1);
  owncall(SceneContext_GetTaskQueue(o),local.h);
  done=0;
  for(;;){
@@ -496,7 +499,7 @@ i32 func_08086580(u8 *o) {
  r=AddA(o,MkAnim1(&z));
  if(r==-1) {STATE=7;break;}
  W(o,0x43D8)=z;
- {MenuHandle *hh=local.h;i32 id=0x889;func_08009380(&hh->payload,id,1,1);}
+ {MenuHandle *hh=local.h;i32 id=0x889;ScreenFade_StartTowardFull(&hh->payload,id,1,1);}
  owncall(SceneContext_GetTaskQueue(o),local.h);
  STATE=12;W(o,0x43DC)=r;
  } else if(entry.id==2) {
@@ -504,7 +507,7 @@ i32 func_08086580(u8 *o) {
  r=AddB2(o,&z);
  if(r==-1) {STATE=7;break;}
  W(o,0x43D8)=1;
- {MenuHandle *hh=local.h;i32 id=0x889;func_08009380(&hh->payload,id,1,1);}
+ {MenuHandle *hh=local.h;i32 id=0x889;ScreenFade_StartTowardFull(&hh->payload,id,1,1);}
  owncall(SceneContext_GetTaskQueue(o),local.h);
  STATE=12;W(o,0x43DC)=r;
  }
@@ -548,7 +551,7 @@ i32 func_08086580(u8 *o) {
  break;
  case 11:
  if(W(o,0x350)==3 && !BUSY(local.h)) {
- done=1;{i32 id=0x889;func_08009380(&local.h->payload,id,1,1);}
+ done=1;{i32 id=0x889;ScreenFade_StartTowardFull(&local.h->payload,id,1,1);}
  owncall(SceneContext_GetTaskQueue(o),local.h);
  }
  break;

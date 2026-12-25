@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define GameState_GetFlagBit4 func_08010EE4
 #include "prelude.h"
 #undef EC
 
@@ -32,7 +34,7 @@ extern u8 func_0809C7D0(void *, i32, u32);
 extern void func_0809A3A8(u8 *, u8 *, i32);
 extern u8 func_0800B104(i32, i32);
 extern i32 func_0800B120(i32, i32);
-extern u8 func_08010EE4(u8 *);
+extern u8 GameState_GetFlagBit4(u8 *);
 extern i32 func_080D099C(void);
 extern i32 func_080D0688(i32, i32);
 extern u8 D_08104994[];
@@ -274,7 +276,7 @@ LocalFishEvent func_080A3984(i32 location, u8 rod, u8 *farm)
                 id = -1;
                 break;
             }
-            if (func_08010EE4(farm) == 0)
+            if (GameState_GetFlagBit4(farm) == 0)
                 id = -1;
             break;
         }

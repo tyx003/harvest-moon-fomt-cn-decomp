@@ -3,6 +3,7 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 
@@ -11,7 +12,7 @@ void SceneContext_UpdateFrame(void*);
 u16 *SceneContext_GetDisplayRegs(void*);
 u8 *SceneContext_GetTaskQueue(void*);
 void SoundManager_PlaySongById(void*,i32);
-void func_08009380(void*,i32,i32,i32);
+void ScreenFade_StartTowardFull(void*,i32,i32,i32);
 void func_080C2780(void*);
 void func_080C75A0(u32*,void*,u8);
 u16 func_080D099C(void);
@@ -66,7 +67,7 @@ if(wait==finishWait) {
 *(i32*)(scene+0x8A0)=2;
 q=*(u8**)(scene+0x544);busy=*(i32*)q;
 if(((-busy)|busy)>=0) {
-func_08009380(q+12,0x889,1,1);
+ScreenFade_StartTowardFull(q+12,0x889,1,1);
 handler=SceneContext_GetTaskQueue(scene);
 ((DialogNotifyFn)*(void**)(*(u8**)(handler+8)+16))(handler,*(i32*)(scene+0x544));
 }

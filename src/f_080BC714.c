@@ -6,14 +6,16 @@
 #define SceneContext_GetTaskQueue func_08008948
 #define SceneContext_GetEvents func_08008954
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 /* ABI: func_080BCA98 full prototype not applied; keep the original implicit-int call ABI for codegen parity. */
 extern i32 func_080BCA98();
 /* ABI: the C definition takes (void), but this ROM caller passes an ignored
    scene pointer in r0. */
 void func_080BC8F0(void *);
-void func_08009380(void *, i16, i32, i32);
-void func_08009354(void *, i16, i32, i32);
+void ScreenFade_StartTowardFull(void *, i16, i32, i32);
+void ScreenFade_StartTowardZero(void *, i16, i32, i32);
 void SoundManager_PlaySongById(void *, u16);
 void func_080BD974(void *);
 void func_080BF190(void *);
@@ -51,7 +53,7 @@ static inline int busy(u8 *p){i32 v;v=*(i32*)p;return ((-v)|v)<0;}
 void *func_080BC714(void **out,u8 *scene){
 struct {u16 mask;void *owner[3];} frame;void **windowSlot;void **owner;void **owner2;u8 **seSlot;void *window,*input,*sprites,*display,*taskQueue,*events;
 func_080BC8F0(scene);{u8 *q;q=SceneContext_GetDisplayRegs(scene);SetBlendMask(q,&frame.mask,63);}
-{u8 **seSlot;seSlot=(u8**)(scene+1084);{u8*q;i32 id;q=*seSlot;id=2185;q+=12;func_08009354(q,id,1,1);}
+{u8 **seSlot;seSlot=(u8**)(scene+1084);{u8*q;i32 id;q=*seSlot;id=2185;q+=12;ScreenFade_StartTowardZero(q,id,1,1);}
 AttachToSceneQueue(SceneContext_GetTaskQueue(scene),seSlot);}
 func_080BE390(scene);func_080BE470(scene);func_080BC9E0(scene);func_080BCA98(scene);SoundManager_PlaySongById(scene+1400,34);
 {u32 state;state=*(u32*)(scene+1440);owner=frame.owner;owner2=frame.owner+1;
@@ -65,7 +67,7 @@ case 3:func_080BED74(scene);break;
 case 4:func_080BF190(scene);break;
 }}while(*(u32*)(scene+1440)!=5);}
 {u8 **seSlot;seSlot=(u8**)(scene+1084);
-if(!busy(*seSlot)){{u8*q;i32 id;q=*seSlot;id=2185;q+=12;func_08009380(q,id,1,1);}AttachToSceneQueue(SceneContext_GetTaskQueue(scene),seSlot);}}
+if(!busy(*seSlot)){{u8*q;i32 id;q=*seSlot;id=2185;q+=12;ScreenFade_StartTowardFull(q,id,1,1);}AttachToSceneQueue(SceneContext_GetTaskQueue(scene),seSlot);}}
 seSlot=(u8**)(scene+1084);
 {i32 busyBits; {i32 v=*(i32*)*seSlot; busyBits=-v; busyBits|=v;} if(busyBits<0){u8 *sound;windowSlot=(void**)(scene+1048);sound=scene+1404;do{
 SceneContext_UpdateFrame(scene);

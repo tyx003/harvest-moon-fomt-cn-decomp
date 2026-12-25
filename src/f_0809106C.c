@@ -12,6 +12,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 void func_08090EF0();
@@ -59,9 +62,9 @@ M2C_UNK SceneContext_UpdateFrame(void *);                       /* extern */
 i32 SceneContext_GetTransferQueue(void *);                           /* extern */
 void *SceneContext_GetDisplayRegs(void *);                         /* extern */
 void *SceneContext_GetTaskQueue(void *);                         /* extern */
-M2C_UNK func_08009308(void *, void *);               /* extern */
-M2C_UNK func_08009354(void *, i32, i32, i32);        /* extern */
-void func_08009380(void *, i32, i32, i32);           /* extern */
+M2C_UNK ScreenFade_StateConstruct(void *, void *);               /* extern */
+M2C_UNK ScreenFade_StartTowardZero(void *, i32, i32, i32);        /* extern */
+void ScreenFade_StartTowardFull(void *, i32, i32, i32);           /* extern */
 i32 func_0800DF34(Tool *);                                 /* extern */
 Tool func_0800E530(i32, Tool);                           /* extern */
 M2C_UNK func_0800EB0C(i32, i32);                     /* extern */
@@ -339,9 +342,9 @@ void **func_0809106C(void **arg0, void *arg1) {
     M2C_FIELD(temp_r4_8, i32 *, 4) = 0;
     M2C_FIELD(temp_r4_8, i32 *, 8) = 0x080E4FC0;
     temp_r5_6 = (void *)(((u32)(temp_r4_8)) + 0xC);
-    func_08009308(temp_r5_6, temp_r1_3);
+    ScreenFade_StateConstruct(temp_r5_6, temp_r1_3);
     sp14 = temp_r4_8;
-    func_08009354(temp_r5_6, 0x889, 1, 1);
+    ScreenFade_StartTowardZero(temp_r5_6, 0x889, 1, 1);
     temp_r0_5 = SceneContext_GetTaskQueue(arg1);
     M2C_FIELD(M2C_FIELD(temp_r0_5, void **, 8), M2C_UNK (**)(void *, void *), 0x10)(temp_r0_5, sp14);
     sp44 = 0;
@@ -877,7 +880,7 @@ block_193:
     }
     sp4C = ((u32) sp4C >> 3) * 8;
 block_195:
-    { u8 *o = sp14; i32 id = 0x889; func_08009380(o + 0xC, id, 1, 1); }
+    { u8 *o = sp14; i32 id = 0x889; ScreenFade_StartTowardFull(o + 0xC, id, 1, 1); }
     temp_r0_25 = SceneContext_GetTaskQueue(arg1);
     M2C_FIELD(M2C_FIELD(temp_r0_25, void **, 8), M2C_UNK (**)(void *, void *), 0x10)(temp_r0_25, sp14);
     M2C_FIELD(arg1, u32 *, 0x108) = 6U;
@@ -917,7 +920,7 @@ block_205:
         goto loop_16;
     }
     sp5C = 1;
-    { i32 id = 0x889; func_08009380((u8 *)sp14 + 0xC, id, 1, 1); }
+    { i32 id = 0x889; ScreenFade_StartTowardFull((u8 *)sp14 + 0xC, id, 1, 1); }
     temp_r0_26 = SceneContext_GetTaskQueue(arg1);
     M2C_FIELD(M2C_FIELD(temp_r0_26, void **, 8), M2C_UNK (**)(void *, void *), 0x10)(temp_r0_26, sp14);
     goto loop_16;

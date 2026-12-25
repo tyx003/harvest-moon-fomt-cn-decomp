@@ -10,6 +10,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -30,9 +33,9 @@ u32 SceneContext_InputGetRepeatKeys(void *);
 u8 *SceneContext_GetDisplayRegs(void *);
 u8 *SceneContext_GetTaskQueue(void *);
 void SoundManager_PlaySongById(void *,i32);
-void func_08009308(void *,void *);
-void func_08009354(void *,i32,i32,i32);
-void func_08009380(void *,i32,i32,i32);
+void ScreenFade_StateConstruct(void *,void *);
+void ScreenFade_StartTowardZero(void *,i32,i32,i32);
+void ScreenFade_StartTowardFull(void *,i32,i32,i32);
 void func_08050BDC(void *,i32);
 void func_08050BE8(void *);
 void func_08057CB4(void *,i32);
@@ -84,7 +87,7 @@ void *func_0805863C(void **out,u8 *p) {
  {u8 *d_=SceneContext_GetDisplayRegs(p); color=0x3f; *(u16 *)(d_+0x50)=0x3f;}
  {u8 *t=func_080005D4(16); u8 *d_=SceneContext_GetDisplayRegs(p);
  *(i32 *)t=0; *(i32 *)(t+4)=0; *(void **)(t+8)=D_080E4FC0;
- func_08009308(t+12,d_); owner=t;}
+ ScreenFade_StateConstruct(t+12,d_); owner=t;}
  func_08050BDC(P(16),0x75);
  {i32 i; for(i=0;i<4;i++){
  u8 *q=p+i*44; u8 *e; i32 o;
@@ -99,7 +102,7 @@ void *func_0805863C(void **out,u8 *p) {
  if(B(0x1108)) H(0x1104)=13;
  else {
  func_08059A24(p);func_08059D6C(p,0);func_0805A17C(p);
- SND(func_08009354);DISPATCH;
+ SND(ScreenFade_StartTowardZero);DISPATCH;
  }
  while(H(0x1104)!=13) {
  SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
@@ -144,7 +147,7 @@ void *func_0805863C(void **out,u8 *p) {
  func_08059608(p);
  if(B(0x1109)==2){if(!B(0x110a))H(0x1104)=10;else{H(0x1104)=1;func_0805A17C(p);}}break;
  case 5:case 10:
- SND(func_08009380);DISPATCH;H(0x1104)++;break;
+ SND(ScreenFade_StartTowardFull);DISPATCH;H(0x1104)++;break;
  case 11:
  {u8 f=*(i32 *)owner!=0;
  if(!f){func_0809A6F8(P(8)+0x1aa8,H(0x1100)*50);W(0x10f0)-=H(0x1100)*50;H(0x1104)=13;}}break;
@@ -158,7 +161,7 @@ void *func_0805863C(void **out,u8 *p) {
  reset588(p,0x608,0);reset588(p,0x618,0);reset588(p,0x620,0);reset588(p,0x648,0);
  reset588(p,0x5c8,1);reset588(p,0x5d8,1);reset588(p,0x5e8,1);reset588(p,0x5f8,1);reset588(p,0x638,1);
  func_0805A850(p);func_0805AA5C(p);func_0805B0D4(p);SoundManager_PlaySongById(p+24,0x21);
- SND(func_08009354);DISPATCH;
+ SND(ScreenFade_StartTowardZero);DISPATCH;
  while(H(0x1104)!=29){
  SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
  flag=0;
@@ -194,7 +197,7 @@ void *func_0805863C(void **out,u8 *p) {
  W(0x11cc)=EH(H(0x10e2))->h4c;W(0x11d0)=EH(H(0x10e4))->h4c;
  func_08059608(p);if(B(0x1109)==2)H(0x1104)++;break;
  case 14:
- SND(func_08009380);DISPATCH;H(0x1104)++;break;
+ SND(ScreenFade_StartTowardFull);DISPATCH;H(0x1104)++;break;
  case 15:{u8 f=*(i32 *)owner!=0; if(!f)H(0x1104)++;}break;
  }
  func_0805B97C(p);
@@ -204,7 +207,7 @@ void *func_0805863C(void **out,u8 *p) {
  reset588(p,0x608,1);reset588(p,0x618,1);reset588(p,0x620,1);
  FU(0x10ea)=0xffff;func_08059A24(p);func_08059D6C(p,1);
  FU(0x10fe)=EH(H(0x10de))->h56*EH(H(0x10de))->h54;
- SND(func_08009354);DISPATCH;
+ SND(ScreenFade_StartTowardZero);DISPATCH;
  while(H(0x1104)!=36){
  SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
  switch((i16)(H(0x1104)-29)){
@@ -230,7 +233,7 @@ void *func_0805863C(void **out,u8 *p) {
  case 4:
  func_08059608(p);if(B(0x1109)==2&&((u16)(SceneContext_InputGetNewKeys(p)&1)))H(0x1104)++;break;
  case 5:
- SND(func_08009380);DISPATCH;H(0x1104)++;break;
+ SND(ScreenFade_StartTowardFull);DISPATCH;H(0x1104)++;break;
  case 6:
  {u8 f=*(i32 *)owner!=0; if(!f){H(0x1104)++;func_08057CB4(P(8)+0x2c1c,1);}}break;
  case 7: break;

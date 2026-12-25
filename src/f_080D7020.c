@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define IntrusiveTaskList_NodeDestroy func_080098B4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -20,8 +22,8 @@ typedef i32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_080098B4();                             /* extern */
+M2C_UNK IntrusiveTaskList_NodeDestroy();                             /* extern */
 
 void func_080D7020(void) {
-    func_080098B4();
+    IntrusiveTaskList_NodeDestroy();
 }

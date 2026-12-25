@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define GameState_Construct func_08010338
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -8,7 +10,7 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 void *func_080005D4(i32);
-u32 func_08010338(void *, u8 *, u8 *, u32, u8 *);
+u32 GameState_Construct(void *, u8 *, u8 *, u32, u8 *);
 void func_0803F478(void *, i32);
 u8 *func_080D38E8(u8 *);
 void *func_080D3884(u8 *);
@@ -48,7 +50,7 @@ u8 **func_080D6410(u8 **out, u8 *arg1) {
     obj = raw;
     n = *(u8 *)(arg1 + 0x24);
     *(u32 *)obj = (i32)(D_080E5038);
-    v = func_08010338(func_080005D4(0x34F4), a1, a2, n, a3);
+    v = GameState_Construct(func_080005D4(0x34F4), a1, a2, n, a3);
     *(u32 *)(obj + 4) = v;
     func_0803F478(obj + 8, v);
     {

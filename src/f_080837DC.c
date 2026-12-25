@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define GameState_GetFlagBit1 func_08010E30
 #include "prelude.h"
 #undef EC
 extern u8 D_080E4E68[];
@@ -17,7 +19,7 @@ typedef struct Data83 {Ent83 e[4];} Data83;
 typedef struct Fields83 {u16 a,b,c,d,e;u32 f;u8 g,h;u32 i;u8 j;} Fields83;
 typedef struct Frame83 {Row83 row;Asset83 asset;u16 pos[2];Anim83 anim;Fields83 fields;volatile u8 flag;Data83 data;Info83 info;Data83 tmp;u8 key0,key1;} Frame83;
 extern Info83 D_080FF084[];extern u8 D_083ED9FC[];
-u32 func_08009B00(void*);u32 func_0800BEF4(u8*);u32 func_0800BF64(void*);u32 func_0800C540(u8*);u32 func_0800CE44(u8*);u32 func_08010E30(void*);
+u32 func_08009B00(void*);u32 func_0800BEF4(u8*);u32 func_0800BF64(void*);u32 func_0800C540(u8*);u32 func_0800CE44(u8*);u32 GameState_GetFlagBit1(void*);
 void func_0800DF30(void*,i32);u16 func_0800DF64(u8*);
 void func_0804EB50(i32,i16*,u32,i32,i32);
 void func_0804E81C(u16*,u16,u32,u32,u16,i32);
@@ -42,7 +44,7 @@ else if(func_0800BEF4(*(u8**)(p+8)+500)==1)idPushActor83(p,3);
 else if(!(u8)func_0800BF64(*(u8**)(p+8)+500))idPushActor83(p,4);
 if(func_0800C540(*(u8**)(p+8)+1040)==0)idPushActor83(p,5);
 if(func_0800CE44(*(u8**)(p+8)+1520)==0)idPushActor83(p,6);
-if(!(u8)func_08010E30(*(void**)(p+8)))idPushActor83(p,7);
+if(!(u8)GameState_GetFlagBit1(*(void**)(p+8)))idPushActor83(p,7);
 if(func_0800BEF4(*(u8**)(p+8)+500)==2){{u32 o1=0x2a4;idPushQ((Ids83*)(p+o1),8);}{u32 o2=0x2a4;idPushQ((Ids83*)(p+o2),9);}{u32 o3=0x2a4;idPushQ((Ids83*)(p+o3),10);}}
 row.mode=16;func_0805E410(&asset,D_083ED9FC);pos[0]=0;pos[1]=0;zb=0;zw=0;InitSub((u8*)&asset,(u8*)&anim);
 {Fields83*pfl;pfl=&fields;pfl->a=zw;pfl->b=zw;pfl->c=zw;pfl->d=zw;pfl->e=zw;pfl->f=zw;pfl->g=zb;pfl->h=zb;pfl->i=zw;pfl->j=zb;}

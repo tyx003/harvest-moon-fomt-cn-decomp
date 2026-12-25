@@ -12,6 +12,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -37,9 +40,9 @@ i32 SceneContext_GetTransferQueue(u8 *);
 u16 *SceneContext_GetDisplayRegs(u8 *);
 u8 *SceneContext_GetTaskQueue(u8 *);
 void SoundManager_PlaySongById(u8 *, i32);
-void func_08009308(u8 *, void *);
-void func_08009354(u8 *, i32, i32, i32);
-void func_08009380(u8 *, i32, i32, i32);
+void ScreenFade_StateConstruct(u8 *, void *);
+void ScreenFade_StartTowardZero(u8 *, i32, i32, i32);
+void ScreenFade_StartTowardFull(u8 *, i32, i32, i32);
 i32 func_0800F5D8(i32);
 i32 func_08050B7C(u8 *);
 void func_08050B98(u8 *, void *, void *, i32, i32, i32, i32, i32);
@@ -129,9 +132,9 @@ void func_0808E23C(u8 *p) {
         FW(c,0) = 0;
         FW(c,4) = 0;
         *(u8**)(c+8) = D_080E4FC0;
-        func_08009308(c + 12, q);
+        ScreenFade_StateConstruct(c + 12, q);
         obj = c;
-        func_08009354(c + 12, 0x889, 1, 1);
+        ScreenFade_StartTowardZero(c + 12, 0x889, 1, 1);
     }
     dispatch(SceneContext_GetTaskQueue(p), &obj);
     done = 0;
@@ -208,7 +211,7 @@ top:
                 if (b[0x84]) func_080CE4E0(b);
                 else if (busy(obj) >= 0) {
                     done = 1;
-                    {i32 id=0x889; func_08009380(obj + 12, id, 1, 1);}
+                    {i32 id=0x889; ScreenFade_StartTowardFull(obj + 12, id, 1, 1);}
                     dispatch(SceneContext_GetTaskQueue(p), &obj);
                 }
             } else if (KP(8)) {

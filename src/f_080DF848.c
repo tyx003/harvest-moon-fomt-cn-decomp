@@ -10,6 +10,11 @@
 #define SceneContext_GetEvents func_08008954
 #define DmaTransfer_BuildFillDescriptor func_08008F68
 #define InputManager_ConstructDefault func_080091F0
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StateDestroy func_0800932C
+#define ScreenFade_StartTowardFull func_08009380
+#define ScreenFade_Update func_080093B4
+#define ScreenFade_GetStep func_080094AC
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -21,7 +26,7 @@ extern u16 D_080F120A[];
 extern void *D_080F8230[];
 void SceneContext_SetDisplayFlagAndWait(void*); void SceneContext_UpdateFrame(void*); void SceneContext_InputUpdateKeys(void*);
 void *SceneContext_GetInput(void*); void *SceneContext_GetTransferQueue(void*); u16 *SceneContext_GetDisplayRegs(void*); void *SceneContext_GetResourceQueue(void*); void *SceneContext_GetTaskQueue(void*); void *SceneContext_GetEvents(void*);
-void *func_080005D4(u32); void *func_08009308(void*,void*); void func_0800932C(void*,i32); i16 func_080094AC(void*); void func_08009380(void*,i32,i32,i32); void func_080093B4(void*);
+void *func_080005D4(u32); void *ScreenFade_StateConstruct(void*,void*); void ScreenFade_StateDestroy(void*,i32); i16 ScreenFade_GetStep(void*); void ScreenFade_StartTowardFull(void*,i32,i32,i32); void ScreenFade_Update(void*);
 void func_0803EB60(void*,void*); void func_080AD15C(void*);
 void func_08050A98(void*,i32); i32 func_08050AC0(void*); void *func_08050B7C(void*);
 i32 func_08050AC8(void*,void*,void*,void*,void*,void*,void*);
@@ -90,13 +95,13 @@ static inline void PushRecR(RVec *v0, u32 *t, u16 h, i32 k) {
     if (v0->end != v0->cap) { if (v0->end != 0) { *v0->end = *x; } v0->end++; } else { FillInsertR(v, v0->end, 1, x); }
 }
 static inline void MkRefI(Ref *t0, void *o, void *v) { Ref *u = t0; u->owner = o; t0->p = v; u = 0; }
-static inline void ResetA(void **slot, void *t) { void *p = t; void *old = *slot; if (p != old && old != 0) { func_0800932C(old, 3); } *slot = p; }
+static inline void ResetA(void **slot, void *t) { void *p = t; void *old = *slot; if (p != old && old != 0) { ScreenFade_StateDestroy(old, 3); } *slot = p; }
 static inline void ResetV0d(void **dst, void **slot, void *t) { void *p = t; void *old = *slot; if (p != old && old != 0) { VC0(old, 8, FnD)(old, 3); } *dst = p; }
 static inline void ResetD(void **slot, void *t) { void *p = t; void *old = *slot; if (p != old && old != 0) { func_08050A98(old, 3); } *slot = p; }
 static inline void DelV0(void *p) { if (p != 0) { VC0(p, 8, FnD)(p, 3); } }
 static inline void SetP(void **d, void *v) { *d = v; }
 static inline void DlgUpdate(void *m, void *k, void *bf, void *a, void *b, void *v, void *c) { func_08050AC8(m, k, bf, a, b, v, c); }
-static inline u32 Fading(void *f) { return func_080094AC(f) != 0; }
+static inline u32 Fading(void *f) { return ScreenFade_GetStep(f) != 0; }
 
 #define STATE W(p, 0x364)
 #define OBJ P(p, 0x368)
@@ -126,12 +131,12 @@ void **func_080DF848(void **out, u8 *p)
         ResetV0d(dst, &OBJ, q);
         DelV0(s.o.t);
     }
-    { void *a = func_08009308(func_080005D4(4), SceneContext_GetDisplayRegs(io)); ResetA(&FADER, a); }
+    { void *a = ScreenFade_StateConstruct(func_080005D4(4), SceneContext_GetDisplayRegs(io)); ResetA(&FADER, a); }
     for (;;) {
         SceneContext_InputUpdateKeys(io);
         if ((({ u32 kk = H(SceneContext_GetInput(io), 8); kk & 8; })) && !Fading(FADER)) {
             if (!DLG || (func_08050AC0(DLG) != 1 && func_08050AC0(DLG) != 2)) {
-                func_08009380(FADER, 0x889, 1, 1); STATE = 1;
+                ScreenFade_StartTowardFull(FADER, 0x889, 1, 1); STATE = 1;
             }
         }
         if (DLG) {
@@ -197,7 +202,7 @@ void **func_080DF848(void **out, u8 *p)
             s.r.w[0] = (u32)v0; s.r.w[1] = (u32)v1; s.r.w[2] = (u32)v2; s.r.w[3] = (u32)v3;
             VC0(OBJ, 16, FnP)(OBJ, &s.r);
         }
-        func_080093B4(FADER);
+        ScreenFade_Update(FADER);
         SceneContext_UpdateFrame(io);
     }
 ret:

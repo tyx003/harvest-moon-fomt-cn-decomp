@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define GameState_GetFlagBit0 func_08010E28
+#define GameState_GetFlagBit1 func_08010E30
+#define GameState_GetFlagBit2 func_08010E38
 #include "prelude.h"
 #define func_080D09A2 func_080D0706
 #define sub_0800AF70 func_0800AF3C
@@ -26,9 +30,9 @@
 #define sub_0800CF1C func_0800CEE8
 #define sub_0800E9B4 func_0800E980
 #define sub_0800F5EC func_0800F5B8
-#define sub_08010E5C func_08010E28
-#define sub_08010E64 func_08010E30
-#define sub_08010E6C func_08010E38
+#define sub_08010E5C GameState_GetFlagBit0
+#define sub_08010E64 GameState_GetFlagBit1
+#define sub_08010E6C GameState_GetFlagBit2
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 typedef void (*MPlayFunc)();

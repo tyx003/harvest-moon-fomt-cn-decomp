@@ -12,6 +12,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -42,9 +45,9 @@ extern i32 SceneContext_GetTransferQueue(void *);
 extern void *SceneContext_GetDisplayRegs(void *);                         
 extern void *SceneContext_GetTaskQueue(void *);                         
 extern void SoundManager_PlaySongById(void *, i32);                        
-extern void func_08009308(void *, void *);                     
-extern void func_08009354(void *, i32, i32, i32);              
-extern void func_08009380(void *, i32, i32, i32);              
+extern void ScreenFade_StateConstruct(void *, void *);                     
+extern void ScreenFade_StartTowardZero(void *, i32, i32, i32);              
+extern void ScreenFade_StartTowardFull(void *, i32, i32, i32);              
 extern i32 func_0800F5D8(i32);                              
 extern void func_0808E90C(void *, i32);                        
 extern void func_0808E9DC(void *, i32);                        
@@ -188,9 +191,9 @@ void func_080904A0(void *arg0) {
     W(temp_r4_6,0x4) = 0;
     P(temp_r4_6,0x8) = (void *)(0x080E4FC0);
     temp_r5_6 = temp_r4_6 + 0xC;
-    func_08009308(temp_r5_6, temp_r1_3);
+    ScreenFade_StateConstruct(temp_r5_6, temp_r1_3);
     hold.p = temp_r4_6;
-    func_08009354(temp_r5_6, 0x889, 1, 1);
+    ScreenFade_StartTowardZero(temp_r5_6, 0x889, 1, 1);
     temp_r0_7 = SceneContext_GetTaskQueue(arg0);
     call909(temp_r0_7, (i32)hold.p, P(P(temp_r0_7,0x8),0x10));
     var_r8 = 0;
@@ -284,7 +287,7 @@ block_56:
                     temp_r1_7 = W(hold.p,0x0);
                     if ((i32) ((0 - temp_r1_7) | temp_r1_7) >= 0) {
                         var_r8 = 1;
-                        func_08009380(hold.p + 0xC, 0x889, 1, 1);
+                        ScreenFade_StartTowardFull(hold.p + 0xC, 0x889, 1, 1);
                         temp_r0_10 = SceneContext_GetTaskQueue(arg0);
                         call909(temp_r0_10, (i32)hold.p, P(P(temp_r0_10,0x8),0x10));
                     }

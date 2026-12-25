@@ -1,5 +1,8 @@
 /* HMcn semantic names: generated ABI aliases */
 #define DmaTransfer_CopyMemoryDma3 func_08008E6C
+#define GameState_GetFlagBit0 func_08010E28
+#define GameState_GetFlagBit1 func_08010E30
+#define GameState_GetFlagBit2 func_08010E38
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -21,7 +24,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
  * set, each with its own winter variant. */
 static inline u8 isThree(i32 v){u8 r=0;if(v==3)r=1;return r;}
 extern u8 D_087558A4[],D_08758288[],D_08757B3C[],D_0875A3B4[],D_084DB1DC[],D_084DDBC0[],D_084DB4E8[],D_084DDECC[],D_08757C34[],D_08757C08[],D_08757C28[],D_0875A474[],D_08757BFC[],D_0875A494[],D_08757C68[],D_0875A480[],D_08757C54[];
-i32 func_0800E304(void*);i32 func_08010E28(void*);i32 func_08010E30(void*);i32 func_08010E38(void*);
+i32 func_0800E304(void*);i32 GameState_GetFlagBit0(void*);i32 GameState_GetFlagBit1(void*);i32 GameState_GetFlagBit2(void*);
 void func_080D07E4(void*,void*);void DmaTransfer_CopyMemoryDma3(void*,void*,i32);
 void func_080779BC(void*,i32,void*);void func_080779EC(void*,i32,i32,i32,i32,i32,i32);
 void func_08077A48(u8 *scene){
@@ -35,7 +38,7 @@ tilemapBank29=D_084DB4E8;if(winter)tilemapBank29=D_084DDECC;func_080779BC(scene,
 if(season==0)func_080779EC(scene,30,10,10,5,3,(i32)(u8*)0x084DDB84); /* spring patch */
 else if(season==2)func_080779EC(scene,30,10,10,5,3,(i32)(u8*)0x084DDB58); /* autumn patch */
 if(season==1)func_080779EC(scene,29,24,7,3,2,(i32)(u8*)0x084DDB78); /* summer patch */
-if((u8)func_08010E28(*(void**)(scene+8)))func_080779EC(scene,29,0,5,3,2,winter?(i32)(u8*)0x084E03C4:(i32)(u8*)0x084DDB4C);
-if((u8)func_08010E30(*(void**)(scene+8)))func_080779EC(scene,29,14,5,2,2,winter?(i32)(u8*)0x084E03E4:(i32)(u8*)0x084DDBB8);
-if((u8)func_08010E38(*(void**)(scene+8)))func_080779EC(scene,29,27,6,3,3,winter?(i32)(u8*)0x084E03D0:(i32)(u8*)0x084DDBA4);
+if((u8)GameState_GetFlagBit0(*(void**)(scene+8)))func_080779EC(scene,29,0,5,3,2,winter?(i32)(u8*)0x084E03C4:(i32)(u8*)0x084DDB4C);
+if((u8)GameState_GetFlagBit1(*(void**)(scene+8)))func_080779EC(scene,29,14,5,2,2,winter?(i32)(u8*)0x084E03E4:(i32)(u8*)0x084DDBB8);
+if((u8)GameState_GetFlagBit2(*(void**)(scene+8)))func_080779EC(scene,29,27,6,3,3,winter?(i32)(u8*)0x084E03D0:(i32)(u8*)0x084DDBA4);
 }

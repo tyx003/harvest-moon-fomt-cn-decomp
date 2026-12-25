@@ -7,6 +7,8 @@
 #define SceneContext_GetTaskQueue func_08008948
 #define SceneContext_GetEvents func_08008954
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 
@@ -30,8 +32,8 @@ void func_080C364C(void*);
 void func_080C2780(void*);
 void func_080C75A0(u32*,void*,u8);
 void SoundManager_PlaySongById(void*,i32);
-void func_08009354(void*,i16,i32,i32);
-void func_08009380(void*,i16,i32,i32);
+void ScreenFade_StartTowardZero(void*,i16,i32,i32);
+void ScreenFade_StartTowardFull(void*,i16,i32,i32);
 void func_080D30CC(void*,void*,void*);
 void func_0805E5A4(void*,i32);
 #define W(o) (*(i32*)(p+(o)))
@@ -39,8 +41,8 @@ void func_0805E5A4(void*,i32);
 static inline void mAttach(u8*t,u8**slot){void *a=*(void**)(t+8);void *b=*slot;func_080D30CC(t,b,*(void**)((u8*)a+16));}
 #define CLEAR {u8 z0=0;u8 *c=p+0x904;i32 n=24;do{c[0]=z0;c[1]=z0;c+=4;n--;}while(n>=0);}
 #define CELL(n) {u32 c1,c2;func_080C75A0(&c1,p,n);{u8 v=c1+8;p[0x97D]=v;}func_080C75A0(&c2,p,n);{u8 v=(c2>>8)+24;p[0x97E]=v;}}
-#define HIDE {u8 **slot=(u8**)(p+0x544);u8 *q=*slot;i32 busy=*(i32*)q;if(((-busy)|busy)>=0){{i32 k=0x889;func_08009380(q+12,k,1,1);}mAttach(SceneContext_GetTaskQueue(p),slot);}{i32 x=*(i32*)*slot;bz=-x;bz|=x;}}
-#define SHOW(TAIL) {u8 **slot=(u8**)(p+0x544);{u8 *q=*slot;i32 k=0x889;func_08009354(q+12,k,1,1);}mAttach(SceneContext_GetTaskQueue(p),slot);TAIL}
+#define HIDE {u8 **slot=(u8**)(p+0x544);u8 *q=*slot;i32 busy=*(i32*)q;if(((-busy)|busy)>=0){{i32 k=0x889;ScreenFade_StartTowardFull(q+12,k,1,1);}mAttach(SceneContext_GetTaskQueue(p),slot);}{i32 x=*(i32*)*slot;bz=-x;bz|=x;}}
+#define SHOW(TAIL) {u8 **slot=(u8**)(p+0x544);{u8 *q=*slot;i32 k=0x889;ScreenFade_StartTowardZero(q+12,k,1,1);}mAttach(SceneContext_GetTaskQueue(p),slot);TAIL}
 #define WAIT1 if((u32)bz>>31){do{SceneContext_UpdateFrame(p);{i32 x=**(i32**)(p+0x544);bz=-x;bz|=x;}}while((u32)bz>>31);}
 static inline i32 BusyV(u8*p){return **(i32**)(p+0x544);}
 #define WAIT2(L) if((u32)bz>>31){L: do{SceneContext_UpdateFrame(p);func_080C2780(p);{i32 x=**(i32**)(p+0x544);bz=-x;bz|=x;}}while(0);if((u32)bz>>31)goto L;}

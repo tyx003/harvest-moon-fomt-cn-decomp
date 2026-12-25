@@ -239,7 +239,7 @@ PROGBITS_RE = re.compile(rb'^\t\.section ([A-Za-z0-9_.]+),"ax",%progbits\r?$', r
 
 OLD_AGBCC = {
     "src/m4a.c",
-    "src/TilePaletteManager/TilePaletteManager_PaletteHandleSet_Construct.c",
+    "src/005TilePaletteManager/TilePaletteManager_PaletteHandleSet_Construct.c",
     "src/f_08032770.c",
     "src/f_08020034.c",
     "src/f_08021390.c",
@@ -330,7 +330,7 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
         )
 
     is_cpp = repo_source.endswith((".cc", ".cpp"))
-    is_f = Path(repo_source).name.startswith("f_") or repo_source.startswith(("src/DiaryMenu/", "src/EntryName/", "src/TilePaletteManager/", "src/SceneContext/", "src/SoundManager/", "src/DmaTransfer/", "src/InputManager/"))
+    is_f = Path(repo_source).name.startswith("f_") or repo_source.startswith(("src/003DiaryMenu/", "src/004EntryName/", "src/005TilePaletteManager/", "src/006SceneContext/", "src/007SoundManager/", "src/008DmaTransfer/", "src/009InputManager/", "src/010ScreenFade/", "src/011TaskListGuard/", "src/012DisplayBuffer/", "src/013OamBuffer/", "src/014IntrusiveTaskList/", "src/034GameState/", "src/035GameOptions/", "src/036FarmHouseDecorationSelection/, src/037SaveData/, src/038AnimalNameText/, src/039SceneController/"))
     if is_cpp:
         compiler = CC1PLUS
         cflags = CXXFLAGS_LENIENT if is_f else CXXFLAGS

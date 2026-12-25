@@ -5,6 +5,9 @@
 #define SceneContext_InputGetNewKeys func_080088D4
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void operator delete(void *, void *) {}
@@ -24,7 +27,7 @@ struct Archive72 {ArchiveV72*table;};
 namespace A72 {extern "C" {
 void*func_0805E410(void*,const void*);void*func_0805E568(void*,void*,u32,u32);void func_0805E5A4(void*,u32);
 void SceneContext_SetDisplayFlagAndWait(void*),func_080C7FC4(void*),SceneContext_UpdateFrame(void*),SceneContext_InputUpdateKeys(void*),func_080C90D0(void*);u32 SceneContext_InputGetNewKeys(void*);
-u8*SceneContext_GetDisplayRegs(void*);void*SceneContext_GetTaskQueue(void*);void*func_080005D4(u32);void func_08009308(void*,void*),func_08009354(void*,u32,u32,u32),func_08009380(void*,u32,u32,u32);
+u8*SceneContext_GetDisplayRegs(void*);void*SceneContext_GetTaskQueue(void*);void*func_080005D4(u32);void ScreenFade_StateConstruct(void*,void*),ScreenFade_StartTowardZero(void*,u32,u32,u32),ScreenFade_StartTowardFull(void*,u32,u32,u32);
 u8 func_0800B104(void*,u32);u32 func_0800B120(void*,u32);
 u16 func_0800DB40(const Tool72*);const u8*func_0800DB14(const Tool72*);Tool72 func_0800DBF0(const Stack72*);i32 func_0800DB10(const Tool72*);u8 func_0800DC14(const Stack72*);u32 func_0800DC28(const Stack72*);void func_0800DC3C(Stack72*,u32);
 u32 func_0800F970(void*,u32),func_0800B3F0(void*,u32),func_0800F9DC(void*,u32),func_0800B454(void*,u32);u32 func_0800FEA8(void*,u32,u32),func_0800B588(void*,u32,u32);
@@ -98,7 +101,7 @@ extern "C" void func_0807CD80(u8*self){
  IconRow72 icon;Product72 product;icon.column=16;i32 row=4;union AB72{u32 w[12];} abuf;ArchiveData72*ap=(ArchiveData72*)&abuf;func_0805E410(ap,(const void*)0x083ED9FC);Preview72 preview(ap);
  for(u32 i=0;i<F72(self,MenuList72,0x2A4).Count();++i){icon.row=row*8;product=ProductAtE72(F72(self,MenuList72,0x2A4).At(i));Tool72 tool(product.id);u16 seq=func_0800DB40(&tool);func_0805E5A4(&preview.animation,seq);preview.frame=preview.animation.Frame();icon.tiles=(&preview.frame.tiles)->data;icon.palette=(&preview.frame.palette)->data;F72(self,RowList72,0x20).Append(icon);{u8*dst=F72(F72(self,void*,0x1C),u8*,0x18);dst+=row*64;dst+=0x32;func_0804EB50(product.price,dst,160,0,32);}func_0804E81C(F72(F72(self,void*,0x1C),u8*,0x18)+row*64+0x34,32,2,2,0,32);row+=2;}
  func_080758E4(F72(self,void*,0x1C),F72(self,i16,12));func_08075A80(F72(self,void*,0x1C),(i16)((row+8)*8));func_0807CD44(self,F72(self,u32,0x10));u8*regs=SceneContext_GetDisplayRegs(self);F72(regs,R16_72,0x50)=R16_72(63);
- {Event72*event=(Event72*)func_080005D4(16);void*display=SceneContext_GetDisplayRegs(self);event->active=0;event->state=0;event->table=(void*)0x080E4FC0;func_08009308(&event->fade,display);Owner72 owner(event);func_08009354(&owner.p->fade,0x889,1,1);EnqueueO72(self,owner);bool done=false;
+ {Event72*event=(Event72*)func_080005D4(16);void*display=SceneContext_GetDisplayRegs(self);event->active=0;event->state=0;event->table=(void*)0x080E4FC0;ScreenFade_StateConstruct(&event->fade,display);Owner72 owner(event);ScreenFade_StartTowardZero(&owner.p->fade,0x889,1,1);EnqueueO72(self,owner);bool done=false;
  for(;;){SceneContext_UpdateFrame(self);SceneContext_InputUpdateKeys(self);if(owner.p->Busy()){func_080C90D0(self);continue;}if(done)goto out;
  switch(F72(self,u32,0x708)){
  case 0:{if(F72(self,u32,0x14)!=F72(self,u32,0x10))func_0807CD44(self,F72(self,u32,0x10));
@@ -111,7 +114,7 @@ extern "C" void func_0807CD80(u8*self){
  case 2:if(F72(self,u32,0x350)==3){func_08050BE8(self+0x348);F72(self,u32,0x708)=0;F72(self,u32,0x14)=0xFFFFFFFFU;}break;
  case 3:if(SceneContext_InputGetNewKeys(self)&1){const u32 hoff=0x1C34;u8*box=self+0x684;u32 amount=F72(box,u32,0x14);bool allInStorage=true;func_080CA304(box);func_0807CD44(self,F72(self,u32,0x10));product=Selected72(self);func_0809A6F8(Game72(self)+0x1AA8,product.price*amount);func_080C7F74(self);bool heldEmpty=func_0800DC14(((Stack72*)(Game72(self)+hoff)));if(heldEmpty){Stack72*held=((Stack72*)(Game72(self)+hoff));*held=Stack72(Tool72(product.id),amount);goto none;}else{{Tool72 held=func_0800DBF0(((Stack72*)(Game72(self)+hoff)));if(SameIdR72(held,product.id)){u32 room=99-func_0800DC28(((Stack72*)(Game72(self)+hoff)));if(amount>room){func_0800DC3C(((Stack72*)(Game72(self)+hoff)),room);amount-=room;if(room)allInStorage=false;}else{func_0800DC3C(((Stack72*)(Game72(self)+hoff)),amount);amount=0;}}}if(amount){u32 left=func_0800FEA8(Game72(self)+0x1C38,product.id,amount);if(amount>left)allInStorage=false;if(left){func_0800B588(Game72(self)+0x380,product.id,left);if(allInStorage)func_080CA3B0(self,(const void*)0x080FD664);else func_080CA3B0(self,(const void*)0x080FD6B0);}else goto none;}else none:func_080CA3B0(self,(const void*)0x080FD620);}func_08050BDC(self+0x348,0x44);F72(self,u32,0x708)=1;self[0x70C]=1;}
  else if((u16)SceneContext_InputGetNewKeys(self)&2){func_080CA304(self+0x684);F72(self,u32,0x708)=0;func_0807CD44(self,F72(self,u32,0x10));}else{u8*box=self+0x684;if(box[8])func_080CA19C(box);}break;
- case 4:if(F72(self,u32,0x350)==3&&!owner.p->Busy()){done=true;{u32 id=0x889;func_08009380(&owner.p->fade,id,1,1);}EnqueueO72(self,owner);}break;
+ case 4:if(F72(self,u32,0x350)==3&&!owner.p->Busy()){done=true;{u32 id=0x889;ScreenFade_StartTowardFull(&owner.p->fade,id,1,1);}EnqueueO72(self,owner);}break;
  }func_080C90D0(self);}
 }out:;((ArchiveData72*)&abuf)->~ArchiveData72();}
 extern "C" {void*__6Tool72Ui() __attribute__((alias("func_0800DB0C")));void*__7Stack72G6Tool72Ui() __attribute__((alias("func_0800DBC0")));}

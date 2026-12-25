@@ -5,6 +5,7 @@
 #define TilePaletteManager_Unresolved_080079F0 func_080079F0
 #define TilePaletteManager_TilePool_AllocHandle func_08007B5C
 #define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define IntrusiveTaskList_NodeDestroy func_080098B4
 #include "prelude.h"
 typedef void (*MPlayFunc)();
 typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u16 e : 10; u8 f : 6; } h; } PosDesc10_6;
@@ -22,13 +23,13 @@ void TilePaletteManager_TilePool_Construct(void*);
 void TilePaletteManager_Unresolved_080079F0(void*,i32);
 i32 TilePaletteManager_TilePool_AllocHandle(void*,i32);
 void TilePaletteManager_TilePool_ReleaseHandle(void*,i32);
-void func_080098B4(void*,i32);
+void IntrusiveTaskList_NodeDestroy(void*,i32);
 void func_0805E410(void*,void*);
 void func_0805E568(void*,void*,i32,i32);
 }
 /* 24-byte list-registered node: links +0/+4, vtable +8 (D_080E6C10),
  * destroyed through func_080098B4(this, 2). */
-struct TaskNode { i32 link0, link1; void *vt; i32 w3, w4, w5; TaskNode() : link0(0), link1(0), vt(D_080E6C10), w3(0), w4(0), w5(0) {} ~TaskNode() { func_080098B4(this, 2); } };
+struct TaskNode { i32 link0, link1; void *vt; i32 w3, w4, w5; TaskNode() : link0(0), link1(0), vt(D_080E6C10), w3(0), w4(0), w5(0) {} ~TaskNode() { IntrusiveTaskList_NodeDestroy(this, 2); } };
 /* Tile-pool reference: func_0800787C initializes the shared pool, func_08007B5C
  * acquires a handle, func_08007C30 releases it, func_080079F0 shuts the pool down. */
 struct TilePoolRef { i32 pool, id; TilePoolRef() { TilePaletteManager_TilePool_Construct(this); id = TilePaletteManager_TilePool_AllocHandle(this, 2); } ~TilePoolRef() { TilePaletteManager_TilePool_ReleaseHandle(this, id); TilePaletteManager_Unresolved_080079F0(this, 2); } };

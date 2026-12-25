@@ -1,3 +1,7 @@
+/* HMcn semantic names: generated ABI aliases */
+#define GameState_GetFlagBit0 func_08010E28
+#define GameState_GetFlagBit1 func_08010E30
+#define GameState_GetFlagBit2 func_08010E38
 #include "prelude.h"
 #include "gbaio.h"
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -47,9 +51,9 @@ u32 func_0800E4FC(i32);                              /* extern */
 u8 func_0800E51C(i32);                               /* extern */
 u32 func_0800E938(i32);                              /* extern */
 u32 func_0800F5B8(i32);                              /* extern */
-u8 func_08010E28(i32);                               /* extern */
-u8 func_08010E30(i32);                               /* extern */
-u8 func_08010E38(i32);                               /* extern */
+u8 GameState_GetFlagBit0(i32);                               /* extern */
+u8 GameState_GetFlagBit1(i32);                               /* extern */
+u8 GameState_GetFlagBit2(i32);                               /* extern */
 u32 func_080451F8(i32, i32, i32);                    /* extern */
 u32 func_0804524C(i32, i32, i32, i32, bool);               /* extern */
 u32 func_0809AC60(i32);                              /* extern */
@@ -146,13 +150,13 @@ case 0x10: {
 return func_0800CE44(W + 0x5F0);
 }
 case 0x11: {
-return func_08010E28(W);
+return GameState_GetFlagBit0(W);
 }
 case 0x12: {
-return func_08010E30(W);
+return GameState_GetFlagBit1(W);
 }
 case 0x13: {
-return func_08010E38(W);
+return GameState_GetFlagBit2(W);
 }
 case 0x14: {
 return func_0800BF64(W + 0x1F4);

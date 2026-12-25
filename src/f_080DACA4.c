@@ -1,5 +1,6 @@
 /* HMcn semantic names: generated ABI aliases */
 #define DiaryMenu_SceneCtorWithOwner func_08004BAC
+#define SceneController_Construct func_08011DA4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -13,7 +14,7 @@ typedef struct G { O *p; O **ref; O *saved; } G;
 void *func_080005D4(i32);
 O *func_080835F4(void*,u32*,u32,u8,u32,u32,u32,u32);
 O *DiaryMenu_SceneCtorWithOwner(void*,u32,u32*);
-O *func_08011DA4(void*,u32,void*);
+O *SceneController_Construct(void*,u32,void*);
 void func_080D30CC(void*,i32,void*);
 extern void *D_080E76B8[];
 

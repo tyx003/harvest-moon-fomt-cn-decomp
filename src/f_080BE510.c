@@ -8,6 +8,8 @@
 #define SceneContext_GetEvents func_08008954
 #define SoundManager_PlaySongById func_08008B74
 #define SoundManager_Unresolved_08008B90 func_08008B90
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 
@@ -17,7 +19,7 @@ extern u16 *SceneContext_GetDisplayRegs(void*);
 extern int func_080C0584(void*),func_08050AC0(void*),func_08050AC8(void*,void*,void*,void*,void*,void*,void*),func_08050B7C(void*);
 extern void func_08050BDC(void*,u16),func_08050AE8(void*),func_08050B00(void*),func_08050B18(void*,void*),func_08050B64(void*),func_08050B70(void*);
 extern void func_08050BBC(void*,void*,void*,void*,int,int,int);
-extern void func_08009380(void*,int,int,int),func_08009354(void*,int,int,int),SoundManager_Unresolved_08008B90(void*,int),SoundManager_PlaySongById(void*,int);
+extern void ScreenFade_StartTowardFull(void*,int,int,int),ScreenFade_StartTowardZero(void*,int,int,int),SoundManager_Unresolved_08008B90(void*,int),SoundManager_PlaySongById(void*,int);
 extern void func_080D30CC(void*,void*,void*);
 extern u8 D_081078E0[],D_081078F4[],D_081078FC[],D_08107904[],D_0810792C[],D_08107968[],D_081079CC[],D_08107A18[],D_08107A28[],D_08107A34[],D_08107A40[];
 #define OBJ (*(void**)(p+0x418))
@@ -27,8 +29,8 @@ static inline int Busy(void *s){i32 x=*(i32*)s;return (u32)(-x|x)>>31;}
 static inline int Busy2(void *s){i32 x=*(i32*)s;return (u32)(x|-x)>>31;}
 #define LOOPC Busy2(SND)!=0
 #define Queue(p) {void *b=SceneContext_GetTaskQueue(p);void **vt=*(void***)((u8*)b+8);func_080D30CC(b,SND,vt[4]);}
-static inline void StopS(void *a){i32 id=0x889;func_08009380((u8*)a+12,id,1,1);}
-static inline void StartS(void *a){i32 id=0x889;func_08009354((u8*)a+12,id,1,1);}
+static inline void StopS(void *a){i32 id=0x889;ScreenFade_StartTowardFull((u8*)a+12,id,1,1);}
+static inline void StartS(void *a){i32 id=0x889;ScreenFade_StartTowardZero((u8*)a+12,id,1,1);}
 void func_080BE510(u8*p) {
 u16 h;
 i32 state,timer,done;u32 angle;
@@ -45,9 +47,9 @@ case 0:
 if(state==8) WORD(0x5a0)=1;
 else {func_08050AE8(OBJ);if(state==5) { void *a;i32 t;
 a=SND;
-if(!Busy(a)) {{i32 id=0x889;func_08009380((u8*)a+12,id,1,1);}Queue(p);}
+if(!Busy(a)) {{i32 id=0x889;ScreenFade_StartTowardFull((u8*)a+12,id,1,1);}Queue(p);}
 while(({i32 x=*(i32*)SND;t=-x;t|=x;(u32)t>>31;})) {i32 d1,d2;SceneContext_UpdateFrame(p);func_080BD974(p);d1=state^timer;d2=d1^mode;d1=d2^done;d2=d1^angle;d1=d2^result;}
-t=0;{void *s=SND;i32 id=0x889;func_08009354((u8*)s+12,id,1,1);}Queue(p);
+t=0;{void *s=SND;i32 id=0x889;ScreenFade_StartTowardZero((u8*)s+12,id,1,1);}Queue(p);
 }}break;
 case 3:
 switch(mode) {

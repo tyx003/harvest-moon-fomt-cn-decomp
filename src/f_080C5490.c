@@ -6,6 +6,8 @@
 #define SceneContext_GetResourceQueue func_08008928
 #define SceneContext_GetTaskQueue func_08008948
 #define DmaTransfer_BuildCopyDescriptor func_08008F14
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -69,7 +71,7 @@ static inline void pushTransfer(Transfers *v,Transfer *val0){Transfer *val;val=v
  else FillInsertCS(v,v->end,1,val);
 }
 void func_080C2780(void *);void SceneContext_UpdateFrame(void *);
-void *SceneContext_GetTaskQueue(void *);void func_08009380(void *,i32,i32,i32);void func_08009354(void *,i32,i32,i32);
+void *SceneContext_GetTaskQueue(void *);void ScreenFade_StartTowardFull(void *,i32,i32,i32);void ScreenFade_StartTowardZero(void *,i32,i32,i32);
 void func_0804E98C(i32,void *,i32);void func_0804E8BC(u32,void *,i32);void sub_0804E7B4(u32,void *,i32);void func_0804E780(u32,void *,i32,i32,void *,i32,i32);
 static inline void enq2(u8 *o,u8 **pp){u8 *q=SceneContext_GetTaskQueue(o);((void (*)(void *,void *))(*(void **)(*(u8 **)(q+8)+16)))(q,*pp);}
 static inline void SetDec(u8 *b,i32 k,u8 *t){*b=k;func_0804E98C(k,t,0);}
@@ -101,9 +103,9 @@ void func_080C5490(u8 *o){
   func_080C2780(o);
  }
  if(*(i32 *)(o+0x89c)==2){u32 size1,size2;
-  {u8 **pp=(u8 **)(o+0x544);u8 *se=*pp;i32 x=*(i32 *)se;if(((-x)|x)>=0){{i32 id=0x889;func_08009380(se+12,id,1,1);}enq2(o,pp);}
+  {u8 **pp=(u8 **)(o+0x544);u8 *se=*pp;i32 x=*(i32 *)se;if(((-x)|x)>=0){{i32 id=0x889;ScreenFade_StartTowardFull(se+12,id,1,1);}enq2(o,pp);}
   {i32 y=*(i32 *)pp;y=*(i32 *)y;if(((-y)|y)<0)do{u32 d1,d2;SceneContext_UpdateFrame(o);func_080C2780(o);d1=(u32)o;d2=d1^7;d1=d2^9;d2=d1^5;d1=d2^3;}while(busy(o));}}
-  {u8 **pp=(u8 **)(o+0x544);u8 *se=*pp;{i32 id=0x889;func_08009354(se+12,id,1,1);}enq2(o,pp);}
+  {u8 **pp=(u8 **)(o+0x544);u8 *se=*pp;{i32 id=0x889;ScreenFade_StartTowardZero(se+12,id,1,1);}enq2(o,pp);}
   {u8 *q=*(u8 **)(o+0x5f0);u32 full=256;i32 zero=0;*(u16 *)(q+16)=full;*(u16 *)(*(u8 **)(o+0x5a0)+16)=full;*(u16 *)(*(u8 **)(o+0x728)+16)=full;
   SetDec(o+0x97b,25,text);
   {u16 *p=(u16 *)&size1;u32 a=4,b=2;p[0]=a;p[1]=b;}sub_0804E7B4(size1,o+12,0);{i32 one=1;

@@ -7,6 +7,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -22,13 +25,13 @@ void TilePaletteManager_PalettePool_ReleaseHandle(void*,void*);
 void *TilePaletteManager_PalettePool_AllocHandle(void*);
 void SceneContext_SetDisplayFlagAndWait(void*); void SceneContext_UpdateFrame(void*); void SceneContext_InputUpdateKeys(void*);
 u8 *SceneContext_GetDisplayRegs(void*); u8 *SceneContext_GetTaskQueue(void*);
-void SoundManager_PlaySongById(void*,i32); void func_08009308(void*,void*);
-void func_08009354(void*,i32,i32,i32); void func_08009380(void*,i32,i32,i32);
+void SoundManager_PlaySongById(void*,i32); void ScreenFade_StateConstruct(void*,void*);
+void ScreenFade_StartTowardZero(void*,i32,i32,i32); void ScreenFade_StartTowardFull(void*,i32,i32,i32);
 void func_08050B18(void*,void*); i16 func_080970B0(void*);
 void func_080977F4(void*); void func_080984A4(void*,void*);
 void func_08098C18(void*,i32,i32,i32); void func_080CD0B0(void*);
 void func_080D30CC(void*,i32,void*);
-static inline u8 *makeMenu(u8 *p){u8 *created,*q;created=func_080005D4(16);q=SceneContext_GetDisplayRegs(p);*(u32*)created=0;*(u32*)(created+4)=0;*(void**)(created+8)=D_080E4FC0;func_08009308(created+12,q);return created;}
+static inline u8 *makeMenu(u8 *p){u8 *created,*q;created=func_080005D4(16);q=SceneContext_GetDisplayRegs(p);*(u32*)created=0;*(u32*)(created+4)=0;*(void**)(created+8)=D_080E4FC0;ScreenFade_StateConstruct(created+12,q);return created;}
 static inline u16 *valueptr(volatile u16 *v){return (u16*)v;}
 static inline void dispatch(u8 *p,u8 **slot) { u8 *vt; u8 *a; void *fn; vt=*(u8 **)(p+8); a=*slot; fn=*(void **)(vt+16); func_080D30CC(p,(i32)a,fn); }
 /* ABI: obj is volatile; the explicit (u8 **) casts at dispatch call sites preserve this inline helper ABI. */
@@ -36,8 +39,8 @@ static inline void destroy(u8 *p) { if(p) func_080D30CC(p,3,*(void **)(*(u8 **)(
 static inline void clear(u8 **slot) { u8 *z=0; if(z!=*slot) destroy(*slot); *slot=z; }
 static inline i32 busy(u32 *p) {u32 v;v=*p;return (i32)(-v | v);}
 typedef struct {u32 v:16;} __attribute__((packed)) Value972;
-static inline void Fade972(u8 *base,i32 key,i32 mode){func_08009380(base+12,key,mode,1);}
-static inline void FadeIn972(u8 *base,i32 key,i32 mode){func_08009354(base+12,key,mode,1);}
+static inline void Fade972(u8 *base,i32 key,i32 mode){ScreenFade_StartTowardFull(base+12,key,mode,1);}
+static inline void FadeIn972(u8 *base,i32 key,i32 mode){ScreenFade_StartTowardZero(base+12,key,mode,1);}
 static inline void destroy2(u8 *o){if(o) func_080D30CC(o,3,*(void **)(*(u8 **)(o+8)+12));}
 i32 func_08096D68(u8 *p)
 {
@@ -51,7 +54,7 @@ i32 func_08096D68(u8 *p)
  func_080984A4(p,p+0x348);
  {u16 *regs=(u16*)SceneContext_GetDisplayRegs(p);*&value=63;regs[40]=63;}
  {u8 *c=makeMenu(p);obj=c;field=c+12;}
- func_08009354(field,0x889,1,1); dispatch(SceneContext_GetTaskQueue(p),(u8 **)&obj);
+ ScreenFade_StartTowardZero(field,0x889,1,1); dispatch(SceneContext_GetTaskQueue(p),(u8 **)&obj);
  p[0x33d2]=2; done=0; ret=0;
  do {
  SceneContext_UpdateFrame(p); SceneContext_InputUpdateKeys(p);

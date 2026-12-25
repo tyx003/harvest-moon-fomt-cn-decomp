@@ -6,6 +6,10 @@
 #define SceneContext_InputGetRepeatKeys func_080088DC
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
+#define ScreenFade_TaskDestroy func_080094C0
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -16,15 +20,15 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 void SceneContext_UpdateFrame(void*); void SceneContext_InputUpdateKeys(void*);
 u32 SceneContext_InputGetHeldKeys(void*);u32 SceneContext_InputGetNewKeys(void*);u32 SceneContext_InputGetRepeatKeys(void*);
 u8 *SceneContext_GetDisplayRegs(void*);void *SceneContext_GetTaskQueue(void*);
-void func_08009308(void*,void*);void func_08009354(void*,i32,i32,i32);void func_08009380(void*,i32,i32,i32);
-void func_080094C0(void*,i32);void func_08075EEC(void*);void func_08076840(void*,i32);i32 func_0807684C(void*);
+void ScreenFade_StateConstruct(void*,void*);void ScreenFade_StartTowardZero(void*,i32,i32,i32);void ScreenFade_StartTowardFull(void*,i32,i32,i32);
+void ScreenFade_TaskDestroy(void*,i32);void func_08075EEC(void*);void func_08076840(void*,i32);i32 func_0807684C(void*);
 extern u8 D_080E4FC0[];
 typedef struct { i32 state,aux; void *vtable; void *taskPtr; } SoundTask;
 static inline void SetBlendMask(u8*q,u16*m){*m=63;*(u16*)(q+0x50)=63;}
-static inline void InitSoundTask(SoundTask*c,void*q){c->state=0;c->aux=0;c->vtable=D_080E4FC0;func_08009308(&c->taskPtr,q);}
+static inline void InitSoundTask(SoundTask*c,void*q){c->state=0;c->aux=0;c->vtable=D_080E4FC0;ScreenFade_StateConstruct(&c->taskPtr,q);}
 static inline void AttachToSceneQueue(void *p,SoundTask *c){((void(*)(void*,void*))(*(void**)(*(u32*)((u8*)p+8)+16)))(p,c);}
-static inline void StartViewerJingle(SoundTask*c,i32 id){func_08009354(&c->taskPtr,id,1,1);}
-static inline void StopViewerJingle(SoundTask*c){func_08009380(&c->taskPtr,0x889,1,1);}
+static inline void StartViewerJingle(SoundTask*c,i32 id){ScreenFade_StartTowardZero(&c->taskPtr,id,1,1);}
+static inline void StopViewerJingle(SoundTask*c){ScreenFade_StartTowardFull(&c->taskPtr,0x889,1,1);}
 
 /* func_08076600: runs the modal full-screen text viewer (entered through
  * the 0x03760-style factories). Plays the open jingle (SE 0x889) through a
@@ -68,5 +72,5 @@ void func_08076600(u8 *viewer){
  goto loop;
  }
  done:
- func_080094C0(taskPtr,2);
+ ScreenFade_TaskDestroy(taskPtr,2);
 }

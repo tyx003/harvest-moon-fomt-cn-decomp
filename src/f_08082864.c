@@ -5,6 +5,9 @@
 #define SceneContext_InputGetNewKeys func_080088D4
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 /* ABI: func_0800B3F0 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
 extern i32 func_0800B3F0();
@@ -61,10 +64,10 @@ extern i32 func_080C7FC4();
 /* ABI: func_080088D4's C definition returns u16, but the original callers used
    implicit int ABI without truncating r0; keep i32 to preserve codegen. */
 i32 SceneContext_InputGetNewKeys(void *);
-void func_08009380(void *, i16, i32, i32);
+void ScreenFade_StartTowardFull(void *, i16, i32, i32);
 void * func_08050B7C(void *);
-void func_08009354(void *, i16, i32, i32);
-void * func_08009308(void *, void *);
+void ScreenFade_StartTowardZero(void *, i16, i32, i32);
+void * ScreenFade_StateConstruct(void *, void *);
 void func_0809E858(void *, i32, i32);
 void func_08050B98(void *, i32, i32, i32, i32, i32, i32, i32);
 void func_080C7F74(void *);
@@ -170,9 +173,9 @@ i32 func_08082864(u8 *o) {
  h=func_080005D4(16);
  { u8 *d=SceneContext_GetDisplayRegs(o);
  h->a=0;h->b=0;h->vt=D_080E4FC0;
- func_08009308(&h->payload,d);}
+ ScreenFade_StateConstruct(&h->payload,d);}
  local.h=h;
- func_08009354(&h->payload,0x889,1,1);
+ ScreenFade_StartTowardZero(&h->payload,0x889,1,1);
  owncall82(SceneContext_GetTaskQueue(o),local.h);
  done=0;
  
@@ -280,7 +283,7 @@ i32 func_08082864(u8 *o) {
  }}
  if(i==func_0800F5D8(B82(o)+0x1C38)) {MSG82(340);SHOW82(0xA8);STATE82=4;break;}
  activate:
- {MenuHandle *hh=local.h;i32 id=0x889;func_08009380(&hh->payload,id,1,1);}
+ {MenuHandle *hh=local.h;i32 id=0x889;ScreenFade_StartTowardFull(&hh->payload,id,1,1);}
  owncall82(SceneContext_GetTaskQueue(o),local.h);
  STATE82=12;break;
  case 9:
@@ -312,7 +315,7 @@ i32 func_08082864(u8 *o) {
  }MSG82(294);SHOW82(0xA8);STATE82=11;break;
  case 11:
  if(W82(o,0x350)==3 && !BUSY82(local.h)) {
- done=1;{i32 id=0x889;func_08009380(&local.h->payload,id,1,1);}
+ done=1;{i32 id=0x889;ScreenFade_StartTowardFull(&local.h->payload,id,1,1);}
  owncall82(SceneContext_GetTaskQueue(o),local.h);
  }break;
  case 12:

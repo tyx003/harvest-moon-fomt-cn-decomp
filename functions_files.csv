@@ -1,323 +1,323 @@
 ﻿address,size,current_file,semantic_file,category,confidence,enabled,evidence
-0x0800018C,0x154,src/main.cc,src/system_main.cc,system,high,yes,existing semantic source module
-0x080002E0,0x1E4,src/sram_proxy_1.cc,src/system_sram_proxy_1.cc,system,high,no,existing semantic filename
-0x080004C4,0xD8,src/interrupt.cc,src/system_interrupt.cc,system,high,no,existing semantic filename
-0x0800059C,0x9C,src/new.cc,src/system_new.cc,system,high,no,existing semantic filename
-0x08000638,0x4,src/pure_virtual.c,src/system_pure_virtual.c,system,high,no,existing semantic filename
-0x0800063C,0x1B0,src/sram_proxy_2.cc,src/system_sram_proxy_2.cc,system,high,no,existing semantic filename
-0x080007EC,0x40,src/scene.cc,src/system_scene.cc,system,high,no,existing semantic filename
-0x0800082C,0xE8,src/scene_main.cc,src/system_scene_main.cc,system,high,no,existing semantic filename
-0x08000914,0x450,src/intro_scene_08000914.cc,src/intro_scene/intro_scene_main.cc,intro_scene,high,yes,existing semantic source module
-0x08000D64,0xB8,src/intro_scene_08000D64.cc,src/intro_scene/intro_scene_update.cc,intro_scene,high,yes,existing semantic filename
-0x08000E1C,0x140,src/intro_scene_08000E1C.cc,src/intro_scene/intro_scene_load.cc,intro_scene,high,yes,existing semantic source module
-0x08000F5C,0x9C,src/intro_scene_08000F5C.cc,src/intro_scene/intro_scene_graphics_init.cc,intro_scene,high,yes,existing semantic filename
-0x08000FF8,0x9E0,src/intro_scene_08000FF8.c,src/intro_scene/intro_scene_play.c,intro_scene,high,yes,existing semantic filename
-0x080019D8,0xB08,src/intro_scene_080019D8.c,src/intro_scene/intro_scene_execute_phase.c,intro_scene,high,yes,existing semantic filename
-0x080024E0,0x1100,src/intro_scene_080024E0.cc,src/intro_scene/intro_scene_run_segment.cc,intro_scene,high,yes,existing semantic filename
-0x080035E0,0x138,src/intro_scene_080035E0.c,src/intro_scene/intro_scene_draw.c,intro_scene,high,yes,existing semantic source module
-0x08003718,0x90,src/intro_scene_iface.cc,src/intro_scene/intro_scene_interface.cc,intro_scene,high,yes,existing semantic filename
-0x080037A8,0x3B0,src/DiaryMenu/DiaryMenu_FormatSaveSummary.c,src/DiaryMenu/DiaryMenu_FormatSaveSummary.c,DiaryMenu,high,no,semantic filename applied
-0x08003B58,0x74,src/DiaryMenu/DiaryMenu_LoadFadeInEffect.c,src/DiaryMenu/DiaryMenu_LoadFadeInEffect.c,DiaryMenu,high,no,semantic filename applied
-0x08003BCC,0x74,src/DiaryMenu/DiaryMenu_LoadFadeOutEffect.c,src/DiaryMenu/DiaryMenu_LoadFadeOutEffect.c,DiaryMenu,high,no,semantic filename applied
-0x08003C40,0x58,src/DiaryMenu/DiaryMenu_UpdateTextWindow.c,src/DiaryMenu/DiaryMenu_UpdateTextWindow.c,DiaryMenu,high,no,semantic filename applied
-0x08003C98,0x170,src/DiaryMenu/DiaryMenu_BuildTextLayer.c,src/DiaryMenu/DiaryMenu_BuildTextLayer.c,DiaryMenu,high,no,semantic filename applied
-0x08003E08,0x98,src/DiaryMenu/DiaryMenu_CursorSetStable.c,src/DiaryMenu/DiaryMenu_CursorSetStable.c,DiaryMenu,module,no,semantic filename applied
-0x08003EA0,0x64,src/DiaryMenu/DiaryMenu_CursorSetActive.c,src/DiaryMenu/DiaryMenu_CursorSetActive.c,DiaryMenu,high,no,semantic filename applied
-0x08003F04,0xB0,src/DiaryMenu/DiaryMenu_UpdateHelpText.c,src/DiaryMenu/DiaryMenu_UpdateHelpText.c,DiaryMenu,high,no,semantic filename applied
-0x08003FB4,0x104,src/DiaryMenu/DiaryMenu_SaveSlot.c,src/DiaryMenu/DiaryMenu_SaveSlot.c,DiaryMenu,high,no,semantic filename applied
-0x080040B8,0x13C,src/DiaryMenu/DiaryMenu_LoadSlot.cc,src/DiaryMenu/DiaryMenu_LoadSlot.cc,DiaryMenu,high,no,semantic filename applied
-0x080041F4,0x394,src/DiaryMenu/DiaryMenu_ConstructTask.c,src/DiaryMenu/DiaryMenu_ConstructTask.c,DiaryMenu,high,no,semantic filename applied
-0x08004588,0x5E8,src/DiaryMenu/DiaryMenu_Run.c,src/DiaryMenu/DiaryMenu_Run.c,DiaryMenu,high,no,semantic filename applied
-0x08004B70,0x3C,src/DiaryMenu/DiaryMenu_SceneCtor.c,src/DiaryMenu/DiaryMenu_SceneCtor.c,DiaryMenu,high,no,semantic filename applied
-0x08004BAC,0x48,src/DiaryMenu/DiaryMenu_SceneCtorWithOwner.c,src/DiaryMenu/DiaryMenu_SceneCtorWithOwner.c,DiaryMenu,high,no,semantic filename applied
-0x08004BF4,0x30,src/DiaryMenu/DiaryMenu_SceneDtor.c,src/DiaryMenu/DiaryMenu_SceneDtor.c,DiaryMenu,high,no,semantic filename applied
-0x08004C24,0x3C,src/DiaryMenu/DiaryMenu_SceneRun.c,src/DiaryMenu/DiaryMenu_SceneRun.c,DiaryMenu,high,no,semantic filename applied
-0x08004C60,0xC,src/EntryName/EntryName_ProfileSceneCtor.c,src/EntryName/EntryName_ProfileSceneCtor.c,EntryName,module,no,semantic filename applied
-0x08004C6C,0x14,src/EntryName/EntryName_ProfileSceneDtor.c,src/EntryName/EntryName_ProfileSceneDtor.c,EntryName,module,no,semantic filename applied
-0x08004C80,0x294,src/EntryName/EntryName_CreateNewGameProfile.cc,src/EntryName/EntryName_CreateNewGameProfile.cc,EntryName,module,no,semantic filename applied
-0x08004F14,0x224,src/EntryName/EntryName_ProfileConfirmConstruct.c,src/EntryName/EntryName_ProfileConfirmConstruct.c,EntryName,module,no,semantic filename applied
-0x08005138,0x30,src/EntryName/EntryName_ProfileConfirmDtor.c,src/EntryName/EntryName_ProfileConfirmDtor.c,EntryName,module,no,semantic filename applied
-0x08005168,0x15C,src/EntryName/EntryName_ProfileConfirmRun.c,src/EntryName/EntryName_ProfileConfirmRun.c,EntryName,module,no,semantic filename applied
-0x080052C4,0xC,src/EntryName/EntryName_ProfileConfirmBegin.c,src/EntryName/EntryName_ProfileConfirmBegin.c,EntryName,module,no,semantic filename applied
-0x080052D0,0x18,src/EntryName/EntryName_ProfileConfirmReset.c,src/EntryName/EntryName_ProfileConfirmReset.c,EntryName,module,no,semantic filename applied
-0x080052E8,0x3EC,src/EntryName/EntryName_ProfileConfirmBuildGraphics.cc,src/EntryName/EntryName_ProfileConfirmBuildGraphics.cc,EntryName,module,no,semantic filename applied
-0x080056D4,0x18C,src/EntryName/EntryName_ProfileConfirmUpdate.c,src/EntryName/EntryName_ProfileConfirmUpdate.c,EntryName,module,no,semantic filename applied
-0x08005860,0x44,src/EntryName/EntryName_ProfileConfirmSceneCtor.c,src/EntryName/EntryName_ProfileConfirmSceneCtor.c,EntryName,module,no,semantic filename applied
-0x080058A4,0x30,src/EntryName/EntryName_ProfileConfirmSceneDtor.c,src/EntryName/EntryName_ProfileConfirmSceneDtor.c,EntryName,module,no,semantic filename applied
-0x080058D4,0x3C,src/EntryName/EntryName_ProfileConfirmSceneRun.c,src/EntryName/EntryName_ProfileConfirmSceneRun.c,EntryName,module,no,semantic filename applied
-0x08005910,0x10,src/EntryName/EntryName_ProfileConfirmGetResult.c,src/EntryName/EntryName_ProfileConfirmGetResult.c,EntryName,module,no,semantic filename applied
-0x08005920,0xC,src/EntryName/EntryName_ProfileConfirmGetDirectResult.c,src/EntryName/EntryName_ProfileConfirmGetDirectResult.c,EntryName,module,no,semantic filename applied
-0x0800592C,0xE0,src/EntryName/EntryName_InputConstruct.c,src/EntryName/EntryName_InputConstruct.c,EntryName,module,no,semantic filename applied
-0x08005A0C,0x30,src/EntryName/EntryName_InputDtor.c,src/EntryName/EntryName_InputDtor.c,EntryName,module,no,semantic filename applied
-0x08005A3C,0x174,src/EntryName/EntryName_InputRun.c,src/EntryName/EntryName_InputRun.c,EntryName,module,no,semantic filename applied
-0x08005BB0,0x4C8,src/EntryName/EntryName_InputBuildGraphics.c,src/EntryName/EntryName_InputBuildGraphics.c,EntryName,module,no,semantic filename applied
-0x08006078,0x190,src/EntryName/EntryName_SetupNameEntrySprites.cc,src/EntryName/EntryName_SetupNameEntrySprites.cc,EntryName,module,no,semantic filename applied
-0x08006208,0x48,src/EntryName/EntryName_InputReset.c,src/EntryName/EntryName_InputReset.c,EntryName,module,no,semantic filename applied
-0x08006250,0x16C,src/EntryName/EntryName_DrawTextBar.cc,src/EntryName/EntryName_DrawTextBar.cc,EntryName,module,no,semantic filename applied
-0x080063BC,0x378,src/EntryName/EntryName_DrawTextQueue.c,src/EntryName/EntryName_DrawTextQueue.c,EntryName,module,no,semantic filename applied
-0x08006734,0x74,src/EntryName/EntryName_QueueSprites.c,src/EntryName/EntryName_QueueSprites.c,EntryName,module,no,semantic filename applied
-0x080067A8,0x12C,src/EntryName/EntryName_LayoutStatusCounter.c,src/EntryName/EntryName_LayoutStatusCounter.c,EntryName,module,no,semantic filename applied
-0x080068D4,0x1EC,src/EntryName/EntryName_NameEntryCursor_Move.c,src/EntryName/EntryName_NameEntryCursor_Move.c,EntryName,module,no,semantic filename applied
-0x08006AC0,0xFC,src/EntryName/EntryName_AppendGlyph.c,src/EntryName/EntryName_AppendGlyph.c,EntryName,module,no,semantic filename applied
-0x08006BBC,0x50,src/EntryName/EntryName_DeleteCharacter.c,src/EntryName/EntryName_DeleteCharacter.c,EntryName,module,no,semantic filename applied
-0x08006C0C,0xA4,src/EntryName/EntryName_ValidateName.c,src/EntryName/EntryName_ValidateName.c,EntryName,module,no,semantic filename applied
-0x08006CB0,0x230,src/EntryName/EntryName_UpdateNameEntryScreen.c,src/EntryName/EntryName_UpdateNameEntryScreen.c,EntryName,module,no,semantic filename applied
-0x08006EE0,0x1A0,src/EntryName/EntryName_UpdateConfirmDialog.c,src/EntryName/EntryName_UpdateConfirmDialog.c,EntryName,module,no,semantic filename applied
-0x08007080,0x2C,src/EntryName/EntryName_InputSceneCtor.c,src/EntryName/EntryName_InputSceneCtor.c,EntryName,module,no,semantic filename applied
-0x080070AC,0x30,src/EntryName/EntryName_InputSceneDtor.c,src/EntryName/EntryName_InputSceneDtor.c,EntryName,module,no,semantic filename applied
-0x080070DC,0x3C,src/EntryName/EntryName_InputSceneRun.c,src/EntryName/EntryName_InputSceneRun.c,EntryName,module,no,semantic filename applied
-0x08007118,0x18,src/EntryName/EntryName_GetName.c,src/EntryName/EntryName_GetName.c,EntryName,module,no,semantic filename applied
-0x08007130,0x4C,src/TilePaletteManager/TilePaletteManager_PalettePool_Construct.c,src/TilePaletteManager/TilePaletteManager_PalettePool_Construct.c,TilePaletteManager,module,no,semantic filename applied
-0x0800717C,0x10,src/TilePaletteManager/TilePaletteManager_PalettePool_AddRef.c,src/TilePaletteManager/TilePaletteManager_PalettePool_AddRef.c,TilePaletteManager,module,no,semantic filename applied
-0x0800718C,0x38,src/TilePaletteManager/TilePaletteManager_PalettePool_Release.c,src/TilePaletteManager/TilePaletteManager_PalettePool_Release.c,TilePaletteManager,module,no,semantic filename applied
-0x080071C4,0x1B0,src/TilePaletteManager/TilePaletteManager_PalettePool_SetReservedRange.cc,src/TilePaletteManager/TilePaletteManager_PalettePool_SetReservedRange.cc,TilePaletteManager,module,no,semantic filename applied
-0x08007374,0x74,src/TilePaletteManager/TilePaletteManager_PalettePool_AllocHandle.c,src/TilePaletteManager/TilePaletteManager_PalettePool_AllocHandle.c,TilePaletteManager,module,no,semantic filename applied
-0x080073E8,0x7C,src/TilePaletteManager/TilePaletteManager_PalettePool_ReleaseHandle.c,src/TilePaletteManager/TilePaletteManager_PalettePool_ReleaseHandle.c,TilePaletteManager,module,no,semantic filename applied
-0x08007464,0x64,src/TilePaletteManager/TilePaletteManager_PalettePool_RetainHandle.c,src/TilePaletteManager/TilePaletteManager_PalettePool_RetainHandle.c,TilePaletteManager,module,no,semantic filename applied
-0x080074C8,0x50,src/TilePaletteManager/TilePaletteManager_PalettePool_HandleToIndex.c,src/TilePaletteManager/TilePaletteManager_PalettePool_HandleToIndex.c,TilePaletteManager,module,no,semantic filename applied
-0x08007518,0x54,src/TilePaletteManager/TilePaletteManager_PalettePool_GetHandleRefCount.c,src/TilePaletteManager/TilePaletteManager_PalettePool_GetHandleRefCount.c,TilePaletteManager,module,no,semantic filename applied
-0x0800756C,0x10,src/TilePaletteManager/TilePaletteManager_PalettePool_GetAllocatedCount.c,src/TilePaletteManager/TilePaletteManager_PalettePool_GetAllocatedCount.c,TilePaletteManager,module,no,semantic filename applied
-0x0800757C,0x4,src/TilePaletteManager/TilePaletteManager_PalettePool_GetCapacity.c,src/TilePaletteManager/TilePaletteManager_PalettePool_GetCapacity.c,TilePaletteManager,module,no,semantic filename applied
-0x08007580,0x194,src/TilePaletteManager/TilePaletteManager_PaletteHandleSet_Construct.c,src/TilePaletteManager/TilePaletteManager_PaletteHandleSet_Construct.c,TilePaletteManager,module,no,semantic filename applied
-0x08007714,0x8,src/TilePaletteManager/TilePaletteManager_PaletteHandleSet_Init.c,src/TilePaletteManager/TilePaletteManager_PaletteHandleSet_Init.c,TilePaletteManager,module,no,semantic filename applied
-0x0800771C,0x5C,src/TilePaletteManager/TilePaletteManager_PaletteHandleSet_Destroy.c,src/TilePaletteManager/TilePaletteManager_PaletteHandleSet_Destroy.c,TilePaletteManager,module,no,semantic filename applied
-0x08007778,0x6C,src/TilePaletteManager/TilePaletteManager_PaletteHandleSet_Acquire.c,src/TilePaletteManager/TilePaletteManager_PaletteHandleSet_Acquire.c,TilePaletteManager,module,no,semantic filename applied
-0x080077E4,0x68,src/TilePaletteManager/TilePaletteManager_Bitmap_AllocateAligned.c,src/TilePaletteManager/TilePaletteManager_Bitmap_AllocateAligned.c,TilePaletteManager,module,no,semantic filename applied
-0x0800784C,0x30,src/TilePaletteManager/TilePaletteManager_Bitmap_FreeAligned.c,src/TilePaletteManager/TilePaletteManager_Bitmap_FreeAligned.c,TilePaletteManager,module,no,semantic filename applied
-0x0800787C,0x15C,src/TilePaletteManager/TilePaletteManager_TilePool_Construct.cc,src/TilePaletteManager/TilePaletteManager_TilePool_Construct.cc,TilePaletteManager,module,no,semantic filename applied
-0x080079D8,0x18,src/TilePaletteManager/TilePaletteManager_Unresolved_080079D8.c,src/TilePaletteManager/TilePaletteManager_Unresolved_080079D8.c,TilePaletteManager,module,no,semantic filename applied
-0x080079F0,0x40,src/TilePaletteManager/TilePaletteManager_Unresolved_080079F0.c,src/TilePaletteManager/TilePaletteManager_Unresolved_080079F0.c,TilePaletteManager,module,no,semantic filename applied
-0x08007A30,0x12C,src/TilePaletteManager/TilePaletteManager_Unresolved_08007A30.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08007A30.c,TilePaletteManager,module,no,semantic filename applied
-0x08007B5C,0xD4,src/TilePaletteManager/TilePaletteManager_TilePool_AllocHandle.c,src/TilePaletteManager/TilePaletteManager_TilePool_AllocHandle.c,TilePaletteManager,module,no,semantic filename applied
-0x08007C30,0xB0,src/TilePaletteManager/TilePaletteManager_TilePool_ReleaseHandle.c,src/TilePaletteManager/TilePaletteManager_TilePool_ReleaseHandle.c,TilePaletteManager,module,no,semantic filename applied
-0x08007CE0,0x74,src/TilePaletteManager/TilePaletteManager_Unresolved_08007CE0.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08007CE0.c,TilePaletteManager,module,no,semantic filename applied
-0x08007D54,0x6C,src/TilePaletteManager/TilePaletteManager_TilePool_ResolveHandle.c,src/TilePaletteManager/TilePaletteManager_TilePool_ResolveHandle.c,TilePaletteManager,module,no,semantic filename applied
-0x08007DC0,0x6C,src/TilePaletteManager/TilePaletteManager_Unresolved_08007DC0.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08007DC0.c,TilePaletteManager,module,no,semantic filename applied
-0x08007E2C,0x68,src/TilePaletteManager/TilePaletteManager_Unresolved_08007E2C.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08007E2C.c,TilePaletteManager,module,no,semantic filename applied
-0x08007E94,0x14,src/TilePaletteManager/TilePaletteManager_Unresolved_08007E94.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08007E94.c,TilePaletteManager,module,no,semantic filename applied
-0x08007EA8,0x8,src/TilePaletteManager/TilePaletteManager_Unresolved_08007EA8.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08007EA8.c,TilePaletteManager,module,no,semantic filename applied
-0x08007EB0,0x20,src/TilePaletteManager/TilePaletteManager_Unresolved_08007EB0.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08007EB0.c,TilePaletteManager,module,no,semantic filename applied
-0x08007ED0,0x20,src/TilePaletteManager/TilePaletteManager_Unresolved_08007ED0.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08007ED0.c,TilePaletteManager,module,no,semantic filename applied
-0x08007EF0,0x9C,src/TilePaletteManager/TilePaletteManager_Unresolved_08007EF0.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08007EF0.c,TilePaletteManager,module,no,semantic filename applied
-0x08007F8C,0x9C,src/TilePaletteManager/TilePaletteManager_Unresolved_08007F8C.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08007F8C.c,TilePaletteManager,module,no,semantic filename applied
-0x08008028,0x80,src/TilePaletteManager/TilePaletteManager_Unresolved_08008028.c,src/TilePaletteManager/TilePaletteManager_Unresolved_08008028.c,TilePaletteManager,module,no,semantic filename applied
-0x080080A8,0x4C,src/TilePaletteManager/TilePaletteManager_Unresolved_080080A8.c,src/TilePaletteManager/TilePaletteManager_Unresolved_080080A8.c,TilePaletteManager,module,no,semantic filename applied
-0x080080F4,0x4,src/TilePaletteManager/TilePaletteManager_Unresolved_080080F4.c,src/TilePaletteManager/TilePaletteManager_Unresolved_080080F4.c,TilePaletteManager,module,no,semantic filename applied
-0x080080F8,0x4,src/TilePaletteManager/TilePaletteManager_Unresolved_080080F8.c,src/TilePaletteManager/TilePaletteManager_Unresolved_080080F8.c,TilePaletteManager,module,no,semantic filename applied
-0x080080FC,0x9C,src/TilePaletteManager/TilePaletteManager_Unresolved_080080FC.c,src/TilePaletteManager/TilePaletteManager_Unresolved_080080FC.c,TilePaletteManager,module,no,semantic filename applied
-0x08008198,0x1CC,src/TilePaletteManager/TilePaletteManager_TileHandleSet_Construct.c,src/TilePaletteManager/TilePaletteManager_TileHandleSet_Construct.c,TilePaletteManager,module,no,semantic filename applied
-0x08008364,0x8,src/TilePaletteManager/TilePaletteManager_TileHandleSet_Init.c,src/TilePaletteManager/TilePaletteManager_TileHandleSet_Init.c,TilePaletteManager,module,no,semantic filename applied
-0x0800836C,0x6C,src/TilePaletteManager/TilePaletteManager_TileHandleSet_Destroy.c,src/TilePaletteManager/TilePaletteManager_TileHandleSet_Destroy.c,TilePaletteManager,module,no,semantic filename applied
-0x080083D8,0x74,src/TilePaletteManager/TilePaletteManager_TileHandleSet_Acquire.c,src/TilePaletteManager/TilePaletteManager_TileHandleSet_Acquire.c,TilePaletteManager,module,no,semantic filename applied
-0x0800844C,0x98,src/SceneContext/SceneContext_Construct.c,src/SceneContext/SceneContext_Construct.c,SceneContext,module,no,semantic filename applied
-0x080084E4,0x98,src/SceneContext/SceneContext_ConstructWithInputConfig.c,src/SceneContext/SceneContext_ConstructWithInputConfig.c,SceneContext,module,no,semantic filename applied
-0x0800857C,0xA4,src/SceneContext/SceneContext_ConstructWithResourceConfig.c,src/SceneContext/SceneContext_ConstructWithResourceConfig.c,SceneContext,module,no,semantic filename applied
-0x08008620,0xA4,src/SceneContext/SceneContext_ConstructWithConfigs.c,src/SceneContext/SceneContext_ConstructWithConfigs.c,SceneContext,module,no,semantic filename applied
-0x080086C4,0x68,src/SceneContext/SceneContext_Destroy.c,src/SceneContext/SceneContext_Destroy.c,SceneContext,module,no,semantic filename applied
-0x0800872C,0x50,src/SceneContext/SceneContext_SetDisplayFlagAndWait.c,src/SceneContext/SceneContext_SetDisplayFlagAndWait.c,SceneContext,module,no,semantic filename applied
-0x0800877C,0x54,src/SceneContext/SceneContext_ClearDisplayFlagAndWait.c,src/SceneContext/SceneContext_ClearDisplayFlagAndWait.c,SceneContext,module,no,semantic filename applied
-0x080087D0,0xF0,src/SceneContext/SceneContext_UpdateFrame.c,src/SceneContext/SceneContext_UpdateFrame.c,SceneContext,module,no,semantic filename applied
-0x080088C0,0xC,src/SceneContext/SceneContext_InputUpdateKeys.c,src/SceneContext/SceneContext_InputUpdateKeys.c,SceneContext,module,no,semantic filename applied
-0x080088CC,0x8,src/SceneContext/SceneContext_InputGetHeldKeys.c,src/SceneContext/SceneContext_InputGetHeldKeys.c,SceneContext,module,no,semantic filename applied
-0x080088D4,0x8,src/SceneContext/SceneContext_InputGetNewKeys.c,src/SceneContext/SceneContext_InputGetNewKeys.c,SceneContext,module,no,semantic filename applied
-0x080088DC,0x8,src/SceneContext/SceneContext_InputGetRepeatKeys.c,src/SceneContext/SceneContext_InputGetRepeatKeys.c,SceneContext,module,no,semantic filename applied
-0x080088E4,0x4,src/SceneContext/SceneContext_GetInput.c,src/SceneContext/SceneContext_GetInput.c,SceneContext,module,no,semantic filename applied
-0x080088E8,0x10,src/SceneContext/SceneContext_InputSetRepeatDelay.c,src/SceneContext/SceneContext_InputSetRepeatDelay.c,SceneContext,module,no,semantic filename applied
-0x080088F8,0x10,src/SceneContext/SceneContext_InputSetRepeatInterval.c,src/SceneContext/SceneContext_InputSetRepeatInterval.c,SceneContext,module,no,semantic filename applied
-0x08008908,0x8,src/SceneContext/SceneContext_InputGetRepeatDelay.c,src/SceneContext/SceneContext_InputGetRepeatDelay.c,SceneContext,module,no,semantic filename applied
-0x08008910,0x8,src/SceneContext/SceneContext_InputGetRepeatInterval.c,src/SceneContext/SceneContext_InputGetRepeatInterval.c,SceneContext,module,no,semantic filename applied
-0x08008918,0x8,src/SceneContext/SceneContext_GetTransferQueue.c,src/SceneContext/SceneContext_GetTransferQueue.c,SceneContext,module,no,semantic filename applied
-0x08008920,0x8,src/SceneContext/SceneContext_GetDisplayRegs.c,src/SceneContext/SceneContext_GetDisplayRegs.c,SceneContext,module,no,semantic filename applied
-0x08008928,0x8,src/SceneContext/SceneContext_GetResourceQueue.c,src/SceneContext/SceneContext_GetResourceQueue.c,SceneContext,module,no,semantic filename applied
-0x08008930,0x8,src/SceneContext/SceneContext_Unresolved_08008930.c,src/SceneContext/SceneContext_Unresolved_08008930.c,SceneContext,module,no,semantic filename applied
-0x08008938,0x8,src/SceneContext/SceneContext_Unresolved_08008938.c,src/SceneContext/SceneContext_Unresolved_08008938.c,SceneContext,module,no,semantic filename applied
-0x08008940,0x8,src/SceneContext/SceneContext_Unresolved_08008940.c,src/SceneContext/SceneContext_Unresolved_08008940.c,SceneContext,module,no,semantic filename applied
-0x08008948,0xC,src/SceneContext/SceneContext_GetTaskQueue.c,src/SceneContext/SceneContext_GetTaskQueue.c,SceneContext,module,no,semantic filename applied
-0x08008954,0x14,src/SceneContext/SceneContext_GetEvents.c,src/SceneContext/SceneContext_GetEvents.c,SceneContext,module,no,semantic filename applied
-0x08008968,0xC,src/SceneContext/SceneContext_Unresolved_08008968.c,src/SceneContext/SceneContext_Unresolved_08008968.c,SceneContext,module,no,semantic filename applied
-0x08008974,0x14,src/SceneContext/SceneContext_Unresolved_08008974.c,src/SceneContext/SceneContext_Unresolved_08008974.c,SceneContext,module,no,semantic filename applied
-0x08008988,0xE8,src/SceneContext/SceneContext_AuxiliaryContainerConstruct.c,src/SceneContext/SceneContext_AuxiliaryContainerConstruct.c,SceneContext,module,no,semantic filename applied
-0x08008A70,0x78,src/SceneContext/SceneContext_AuxiliaryContainerDestroy.c,src/SceneContext/SceneContext_AuxiliaryContainerDestroy.c,SceneContext,module,no,semantic filename applied
-0x08008AE8,0x8,src/SceneContext/SceneContext_Unresolved_08008AE8.c,src/SceneContext/SceneContext_Unresolved_08008AE8.c,SceneContext,module,no,semantic filename applied
-0x08008AF0,0x8,src/SceneContext/SceneContext_Unresolved_08008AF0.c,src/SceneContext/SceneContext_Unresolved_08008AF0.c,SceneContext,module,no,semantic filename applied
-0x08008AF8,0xC,src/SceneContext/SceneContext_WaitForVBlank.c,src/SceneContext/SceneContext_WaitForVBlank.c,SceneContext,module,no,semantic filename applied
-0x08008B04,0x10,src/SoundManager/SoundManager_Init.c,src/SoundManager/SoundManager_Init.c,SoundManager,module,no,semantic filename applied
-0x08008B14,0xC,src/SoundManager/SoundManager_Unresolved_08008B14.c,src/SoundManager/SoundManager_Unresolved_08008B14.c,SoundManager,module,no,semantic filename applied
-0x08008B20,0xC,src/SoundManager/SoundManager_Unresolved_08008B20.c,src/SoundManager/SoundManager_Unresolved_08008B20.c,SoundManager,module,no,semantic filename applied
-0x08008B2C,0x30,src/SoundManager/SoundManager_Unresolved_08008B2C.c,src/SoundManager/SoundManager_Unresolved_08008B2C.c,SoundManager,module,no,semantic filename applied
-0x08008B5C,0x18,src/SoundManager/SoundManager_Unresolved_08008B5C.c,src/SoundManager/SoundManager_Unresolved_08008B5C.c,SoundManager,module,no,semantic filename applied
-0x08008B74,0x1C,src/SoundManager/SoundManager_PlaySongById.c,src/SoundManager/SoundManager_PlaySongById.c,SoundManager,module,no,semantic filename applied
-0x08008B90,0x28,src/SoundManager/SoundManager_Unresolved_08008B90.c,src/SoundManager/SoundManager_Unresolved_08008B90.c,SoundManager,module,no,semantic filename applied
-0x08008BB8,0x30,src/SoundManager/SoundManager_Unresolved_08008BB8.c,src/SoundManager/SoundManager_Unresolved_08008BB8.c,SoundManager,module,no,semantic filename applied
-0x08008BE8,0xC,src/SoundManager/SoundManager_PlayerStop.c,src/SoundManager/SoundManager_PlayerStop.c,SoundManager,module,no,semantic filename applied
-0x08008BF4,0xC,src/SoundManager/SoundManager_PlayerContinue.c,src/SoundManager/SoundManager_PlayerContinue.c,SoundManager,module,no,semantic filename applied
-0x08008C00,0x10,src/SoundManager/SoundManager_PlayerFadeOut.c,src/SoundManager/SoundManager_PlayerFadeOut.c,SoundManager,module,no,semantic filename applied
-0x08008C10,0x10,src/SoundManager/SoundManager_PlayerFadeOutTemporarily.c,src/SoundManager/SoundManager_PlayerFadeOutTemporarily.c,SoundManager,module,no,semantic filename applied
-0x08008C20,0x10,src/SoundManager/SoundManager_PlayerFadeIn.c,src/SoundManager/SoundManager_PlayerFadeIn.c,SoundManager,module,no,semantic filename applied
-0x08008C30,0x10,src/SoundManager/SoundManager_Unresolved_08008C30.c,src/SoundManager/SoundManager_Unresolved_08008C30.c,SoundManager,module,no,semantic filename applied
-0x08008C40,0x1C,src/SoundManager/SoundManager_Unresolved_08008C40.c,src/SoundManager/SoundManager_Unresolved_08008C40.c,SoundManager,module,no,semantic filename applied
-0x08008C5C,0x1C,src/SoundManager/SoundManager_Unresolved_08008C5C.c,src/SoundManager/SoundManager_Unresolved_08008C5C.c,SoundManager,module,no,semantic filename applied
-0x08008C78,0x1C,src/SoundManager/SoundManager_Unresolved_08008C78.c,src/SoundManager/SoundManager_Unresolved_08008C78.c,SoundManager,module,no,semantic filename applied
-0x08008C94,0x1C,src/SoundManager/SoundManager_Unresolved_08008C94.c,src/SoundManager/SoundManager_Unresolved_08008C94.c,SoundManager,module,no,semantic filename applied
-0x08008CB0,0x1C,src/SoundManager/SoundManager_Unresolved_08008CB0.c,src/SoundManager/SoundManager_Unresolved_08008CB0.c,SoundManager,module,no,semantic filename applied
-0x08008CCC,0xC,src/SoundManager/SoundManager_Unresolved_08008CCC.c,src/SoundManager/SoundManager_Unresolved_08008CCC.c,SoundManager,module,no,semantic filename applied
-0x08008CD8,0xC,src/SoundManager/SoundManager_Unresolved_08008CD8.c,src/SoundManager/SoundManager_Unresolved_08008CD8.c,SoundManager,module,no,semantic filename applied
-0x08008CE4,0x8,src/SoundManager/SoundManager_Unresolved_08008CE4.c,src/SoundManager/SoundManager_Unresolved_08008CE4.c,SoundManager,module,no,semantic filename applied
-0x08008CEC,0x8,src/SoundManager/SoundManager_Unresolved_08008CEC.c,src/SoundManager/SoundManager_Unresolved_08008CEC.c,SoundManager,module,no,semantic filename applied
-0x08008CF4,0x8,src/SoundManager/SoundManager_Unresolved_08008CF4.c,src/SoundManager/SoundManager_Unresolved_08008CF4.c,SoundManager,module,no,semantic filename applied
-0x08008CFC,0x8,src/SoundManager/SoundManager_Unresolved_08008CFC.c,src/SoundManager/SoundManager_Unresolved_08008CFC.c,SoundManager,module,no,semantic filename applied
-0x08008D04,0x14,src/SoundManager/SoundManager_GetPlayerZero.c,src/SoundManager/SoundManager_GetPlayerZero.c,SoundManager,module,no,semantic filename applied
-0x08008D18,0x1C,src/SoundManager/SoundManager_GetPlayerFive.c,src/SoundManager/SoundManager_GetPlayerFive.c,SoundManager,module,no,semantic filename applied
-0x08008D34,0x8,src/SoundManager/SoundManager_Unresolved_08008D34.c,src/SoundManager/SoundManager_Unresolved_08008D34.c,SoundManager,module,no,semantic filename applied
-0x08008D3C,0x8,src/SoundManager/SoundManager_Unresolved_08008D3C.c,src/SoundManager/SoundManager_Unresolved_08008D3C.c,SoundManager,module,no,semantic filename applied
-0x08008D44,0x20,src/SoundManager/SoundManager_GetPlayerForSong.c,src/SoundManager/SoundManager_GetPlayerForSong.c,SoundManager,module,no,semantic filename applied
-0x08008D64,0x14,src/SoundManager/SoundManager_GetSongHeaderByte0.c,src/SoundManager/SoundManager_GetSongHeaderByte0.c,SoundManager,module,no,semantic filename applied
-0x08008D78,0x14,src/SoundManager/SoundManager_GetSongHeaderByte2.c,src/SoundManager/SoundManager_GetSongHeaderByte2.c,SoundManager,module,no,semantic filename applied
-0x08008D8C,0xC,src/SoundManager/SoundManager_Unresolved_08008D8C.c,src/SoundManager/SoundManager_Unresolved_08008D8C.c,SoundManager,module,no,semantic filename applied
-0x08008D98,0xC,src/SoundManager/SoundManager_Unresolved_08008D98.c,src/SoundManager/SoundManager_Unresolved_08008D98.c,SoundManager,module,no,semantic filename applied
-0x08008DA4,0xC,src/SoundManager/SoundManager_Unresolved_08008DA4.c,src/SoundManager/SoundManager_Unresolved_08008DA4.c,SoundManager,module,no,semantic filename applied
-0x08008DB0,0x10,src/SoundManager/SoundManager_SongStart.c,src/SoundManager/SoundManager_SongStart.c,SoundManager,module,no,semantic filename applied
-0x08008DC0,0x10,src/SoundManager/SoundManager_SongStartOrChange.c,src/SoundManager/SoundManager_SongStartOrChange.c,SoundManager,module,no,semantic filename applied
-0x08008DD0,0x10,src/SoundManager/SoundManager_SongStartOrContinue.c,src/SoundManager/SoundManager_SongStartOrContinue.c,SoundManager,module,no,semantic filename applied
-0x08008DE0,0x10,src/SoundManager/SoundManager_SongStop.c,src/SoundManager/SoundManager_SongStop.c,SoundManager,module,no,semantic filename applied
-0x08008DF0,0xC,src/SoundManager/SoundManager_StopAllPlayers.c,src/SoundManager/SoundManager_StopAllPlayers.c,SoundManager,module,no,semantic filename applied
-0x08008DFC,0x10,src/SoundManager/SoundManager_SongContinue.c,src/SoundManager/SoundManager_SongContinue.c,SoundManager,module,no,semantic filename applied
-0x08008E0C,0xC,src/SoundManager/SoundManager_ContinueAllPlayers.c,src/SoundManager/SoundManager_ContinueAllPlayers.c,SoundManager,module,no,semantic filename applied
-0x08008E18,0xC,src/f_08008E18.c,src/hardware_08008E18.c,hardware,module,no,address band placeholder
-0x08008E24,0xC,src/f_08008E24.c,src/hardware_08008E24.c,hardware,module,no,address band placeholder
-0x08008E30,0x3C,src/DmaTransfer/DmaTransfer_BuildControl.c,src/DmaTransfer/DmaTransfer_BuildControl.c,DmaTransfer,module,no,semantic filename applied
-0x08008E6C,0x54,src/DmaTransfer/DmaTransfer_CopyMemoryDma3.c,src/DmaTransfer/DmaTransfer_CopyMemoryDma3.c,DmaTransfer,module,no,semantic filename applied
-0x08008EC0,0x54,src/DmaTransfer/DmaTransfer_FillMemoryDma3.c,src/DmaTransfer/DmaTransfer_FillMemoryDma3.c,DmaTransfer,module,no,semantic filename applied
-0x08008F14,0x54,src/DmaTransfer/DmaTransfer_BuildCopyDescriptor.c,src/DmaTransfer/DmaTransfer_BuildCopyDescriptor.c,DmaTransfer,module,no,semantic filename applied
-0x08008F68,0x58,src/DmaTransfer/DmaTransfer_BuildFillDescriptor.c,src/DmaTransfer/DmaTransfer_BuildFillDescriptor.c,DmaTransfer,module,no,semantic filename applied
-0x08008FC0,0x2C,src/DmaTransfer/DmaTransfer_ExecuteDescriptor.c,src/DmaTransfer/DmaTransfer_ExecuteDescriptor.c,DmaTransfer,module,no,semantic filename applied
-0x08008FEC,0x38,src/DmaTransfer/DmaTransfer_ExecuteDescriptors.c,src/DmaTransfer/DmaTransfer_ExecuteDescriptors.c,DmaTransfer,module,no,semantic filename applied
-0x08009024,0x78,src/DmaTransfer/DmaTransfer_ExecuteDescriptorSplit.c,src/DmaTransfer/DmaTransfer_ExecuteDescriptorSplit.c,DmaTransfer,module,no,semantic filename applied
-0x0800909C,0x98,src/DmaTransfer/DmaTransfer_ExecuteDescriptorsSplit.c,src/DmaTransfer/DmaTransfer_ExecuteDescriptorsSplit.c,DmaTransfer,module,no,semantic filename applied
-0x08009134,0x14,src/InputManager/InputManager_ReadKeys.c,src/InputManager/InputManager_ReadKeys.c,InputManager,module,no,semantic filename applied
-0x08009148,0x14,src/InputManager/InputManager_SampleKeys.c,src/InputManager/InputManager_SampleKeys.c,InputManager,module,no,semantic filename applied
-0x0800915C,0x4,src/InputManager/InputManager_SetKeyState.c,src/InputManager/InputManager_SetKeyState.c,InputManager,module,no,semantic filename applied
-0x08009160,0x10,src/InputManager/InputManager_SampleKeysAndGet.c,src/InputManager/InputManager_SampleKeysAndGet.c,InputManager,module,no,semantic filename applied
-0x08009170,0x14,src/InputManager/InputManager_InitFromHardware.c,src/InputManager/InputManager_InitFromHardware.c,InputManager,module,no,semantic filename applied
-0x08009184,0x14,src/InputManager/InputManager_InitFromValue.c,src/InputManager/InputManager_InitFromValue.c,InputManager,module,no,semantic filename applied
-0x08009198,0x14,src/InputManager/InputManager_UpdateNewKeys.c,src/InputManager/InputManager_UpdateNewKeys.c,InputManager,module,no,semantic filename applied
-0x080091AC,0x44,src/InputManager/InputManager_Construct.c,src/InputManager/InputManager_Construct.c,InputManager,module,no,semantic filename applied
-0x080091F0,0x3C,src/InputManager/InputManager_ConstructDefault.c,src/InputManager/InputManager_ConstructDefault.c,InputManager,module,no,semantic filename applied
-0x0800922C,0x44,src/InputManager/InputManager_ConstructWithConfig.c,src/InputManager/InputManager_ConstructWithConfig.c,InputManager,module,no,semantic filename applied
-0x08009270,0x60,src/InputManager/InputManager_UpdateRepeatKeys.c,src/InputManager/InputManager_UpdateRepeatKeys.c,InputManager,module,no,semantic filename applied
-0x080092D0,0x34,src/InputManager/InputManager_SetRepeatDelay.c,src/InputManager/InputManager_SetRepeatDelay.c,InputManager,module,no,semantic filename applied
-0x08009304,0x4,src/InputManager/InputManager_SetRepeatInterval.c,src/InputManager/InputManager_SetRepeatInterval.c,InputManager,module,no,semantic filename applied
-0x08009308,0x24,src/f_08009308.c,src/hardware_08009308.c,hardware,module,no,address band placeholder
-0x0800932C,0x20,src/f_0800932C.c,src/hardware_0800932C.c,hardware,module,no,address band placeholder
-0x0800934C,0x8,src/f_0800934C.c,src/hardware_0800934C.c,hardware,module,no,address band placeholder
-0x08009354,0x2C,src/f_08009354.c,src/hardware_08009354.c,hardware,module,no,address band placeholder
-0x08009380,0x28,src/f_08009380.c,src/hardware_08009380.c,hardware,module,no,address band placeholder
-0x080093A8,0xC,src/f_080093A8.c,src/hardware_080093A8.c,hardware,module,no,address band placeholder
-0x080093B4,0xF8,src/f_080093B4.c,src/hardware_080093B4.c,hardware,module,no,address band placeholder
-0x080094AC,0x8,src/f_080094AC.c,src/hardware_080094AC.c,hardware,module,no,address band placeholder
-0x080094B4,0xC,src/f_080094B4.c,src/hardware_080094B4.c,hardware,module,no,address band placeholder
-0x080094C0,0x28,src/f_080094C0.c,src/hardware_080094C0.c,hardware,module,no,address band placeholder
-0x080094E8,0x18,src/f_080094E8.c,src/hardware_080094E8.c,hardware,module,no,address band placeholder
-0x08009500,0x10,src/f_08009500.c,src/hardware_08009500.c,hardware,module,no,address band placeholder
-0x08009510,0x14,src/f_08009510.c,src/hardware_08009510.c,hardware,module,no,address band placeholder
-0x08009524,0x10,src/f_08009524.c,src/hardware_08009524.c,hardware,module,no,address band placeholder
-0x08009534,0x10,src/f_08009534.c,src/hardware_08009534.c,hardware,module,no,address band placeholder
-0x08009544,0xC,src/f_08009544.c,src/hardware_08009544.c,hardware,module,no,address band placeholder
-0x08009550,0x24,src/f_08009550.c,src/hardware_08009550.c,hardware,module,no,address band placeholder
-0x08009574,0x30,src/f_08009574.cc,src/hardware_08009574.cc,hardware,module,no,address band placeholder
-0x080095A4,0x24,src/f_080095A4.c,src/hardware_080095A4.c,hardware,module,no,address band placeholder
-0x080095C8,0x3C,src/f_080095C8.cc,src/hardware_080095C8.cc,hardware,module,no,address band placeholder
-0x08009604,0x3C,src/f_08009604.c,src/hardware_08009604.c,hardware,module,no,address band placeholder
-0x08009640,0x3C,src/f_08009640.c,src/hardware_08009640.c,hardware,module,no,address band placeholder
-0x0800967C,0x3C,src/f_0800967C.c,src/hardware_0800967C.c,hardware,module,no,address band placeholder
-0x080096B8,0x40,src/f_080096B8.c,src/hardware_080096B8.c,hardware,module,no,address band placeholder
-0x080096F8,0x20,src/f_080096F8.c,src/hardware_080096F8.c,hardware,module,no,address band placeholder
-0x08009718,0x34,src/f_08009718.c,src/hardware_08009718.c,hardware,module,no,address band placeholder
-0x0800974C,0x38,src/f_0800974C.c,src/hardware_0800974C.c,hardware,module,no,address band placeholder
-0x08009784,0x14,src/f_08009784.c,src/hardware_08009784.c,hardware,module,no,address band placeholder
-0x08009798,0x14,src/f_08009798.c,src/hardware_08009798.c,hardware,module,no,address band placeholder
-0x080097AC,0x90,src/f_080097AC.c,src/hardware_080097AC.c,hardware,module,no,address band placeholder
-0x0800983C,0x30,src/f_0800983C.c,src/hardware_0800983C.c,hardware,module,no,address band placeholder
-0x0800986C,0x14,src/f_0800986C.c,src/hardware_0800986C.c,hardware,module,no,address band placeholder
-0x08009880,0x20,src/f_08009880.c,src/hardware_08009880.c,hardware,module,no,address band placeholder
-0x080098A0,0x14,src/f_080098A0.c,src/hardware_080098A0.c,hardware,module,no,address band placeholder
-0x080098B4,0x2C,src/f_080098B4.c,src/hardware_080098B4.c,hardware,module,no,address band placeholder
-0x080098E0,0x4,src/f_080098E0.c,src/hardware_080098E0.c,hardware,module,no,address band placeholder
-0x080098E4,0x2C,src/f_080098E4.c,src/hardware_080098E4.c,hardware,module,no,address band placeholder
-0x08009910,0x38,src/f_08009910.c,src/hardware_08009910.c,hardware,module,no,address band placeholder
-0x08009948,0x28,src/f_08009948.c,src/hardware_08009948.c,hardware,module,no,address band placeholder
-0x08009970,0x1C,src/f_08009970.c,src/hardware_08009970.c,hardware,module,no,address band placeholder
-0x0800998C,0x2C,src/f_0800998C.c,src/hardware_0800998C.c,hardware,module,no,address band placeholder
-0x080099B8,0x24,src/f_080099B8.c,src/hardware_080099B8.c,hardware,module,no,address band placeholder
-0x080099DC,0x18,src/f_080099DC.c,src/hardware_080099DC.c,hardware,module,no,address band placeholder
-0x080099F4,0x18,src/f_080099F4.c,src/hardware_080099F4.c,hardware,module,no,address band placeholder
-0x08009A0C,0x28,src/f_08009A0C.c,src/hardware_08009A0C.c,hardware,module,no,address band placeholder
-0x08009A34,0xC,src/f_08009A34.c,src/hardware_08009A34.c,hardware,module,no,address band placeholder
-0x08009A40,0x10,src/f_08009A40.c,src/hardware_08009A40.c,hardware,module,no,address band placeholder
-0x08009A50,0x544,src/farm.cc,src/farm.cc,farm,high,no,existing semantic filename
-0x08009F94,0x1128,src/field.cc,src/farm_field.cc,farm,high,no,existing semantic filename
-0x0800B0BC,0x210,src/shipping_bin.cc,src/farm_shipping_bin.cc,farm,high,no,existing semantic filename
-0x0800B2CC,0x374,src/tool_chest.cc,src/farm_tool_chest.cc,farm,high,no,existing semantic filename
-0x0800B640,0x284,src/fridge.cc,src/farm_fridge.cc,farm,high,no,existing semantic filename
-0x0800B8C4,0x27C,src/shelf.cc,src/shelf.cc,farm,high,no,existing semantic filename
-0x0800BB40,0xF8,src/record_player.cc,src/farm_record_player.cc,farm,high,no,existing semantic filename
-0x0800BC38,0x218,src/code_0800BC58.cc,src/farm_0800BC38.cc,farm,module,no,address band placeholder
-0x0800BE50,0x5E0,src/farm_house.cc,src/farm_house.cc,farm,high,no,existing semantic filename
-0x0800C430,0x96C,src/coop.cc,src/farm_coop.cc,farm,high,no,existing semantic filename
-0x0800CD9C,0xD70,src/barn.cc,src/farm_barn.cc,farm,high,no,existing semantic filename
-0x0800DB0C,0x7B8,src/item.cc,src/item.cc,item,high,no,existing semantic filename
-0x0800E2C4,0x70,src/code_0800E2E4.cc,src/item_0800E2C4.cc,item,module,no,address band placeholder
-0x0800E334,0xC98,src/farmer.cc,src/item_farmer.cc,item,high,no,existing semantic filename
-0x0800EFCC,0x184,src/rucksack_item.cc,src/item_rucksack.cc,item,high,no,existing semantic filename
-0x0800F150,0x404,src/held_item.cc,src/item_held.cc,item,high,no,existing semantic filename
-0x0800F554,0xA18,src/rucksack.cc,src/item_rucksack2.cc,item,high,no,existing semantic filename
-0x0800FF6C,0xC0,src/more_items_0800FF6C.c,src/item_0800FF6C.c,item,high,no,existing semantic filename
-0x0801002C,0xA4,src/game_scene_0801002C.c,src/game_scene_0801002C.c,game_scene,high,no,existing semantic filename
-0x080100D0,0x14,src/gs_gap_080100D0.c,src/game_scene_gap_080100D0.c,game_scene,high,no,existing semantic filename
-0x080100E4,0x48,src/game_scene_080100E4.c,src/game_scene_080100E4.c,game_scene,high,no,existing semantic filename
-0x0801012C,0xC,src/gs_gap_0801012C.c,src/game_scene_gap_0801012C.c,game_scene,high,no,existing semantic filename
-0x08010138,0x48,src/game_scene_08010138.c,src/game_scene_08010138.c,game_scene,high,no,existing semantic filename
-0x08010180,0xC8,src/game_scene_08010180.c,src/game_scene_08010180.c,game_scene,high,no,existing semantic filename
-0x08010248,0xE0,src/game_scene_08010248.c,src/game_scene_08010248.c,game_scene,high,no,existing semantic filename
-0x08010328,0x10,src/f_08010328.c,src/script_field_08010328.c,script_field,module,no,address band placeholder
-0x08010338,0xAF0,src/f_08010338.cc,src/script_field_08010338.cc,script_field,module,no,address band placeholder
-0x08010E28,0x8,src/f_08010E28.c,src/script_field_08010E28.c,script_field,module,no,address band placeholder
-0x08010E30,0x8,src/f_08010E30.c,src/script_field_08010E30.c,script_field,module,no,address band placeholder
-0x08010E38,0x8,src/f_08010E38.c,src/script_field_08010E38.c,script_field,module,no,address band placeholder
-0x08010E40,0x8,src/f_08010E40.c,src/script_field_08010E40.c,script_field,module,no,address band placeholder
-0x08010E48,0x9C,src/f_08010E48.c,src/script_field_08010E48.c,script_field,module,no,address band placeholder
-0x08010EE4,0x8,src/f_08010EE4.c,src/script_field_08010EE4.c,script_field,module,no,address band placeholder
-0x08010EEC,0x8,src/f_08010EEC.c,src/script_field_08010EEC.c,script_field,module,no,address band placeholder
-0x08010EF4,0x8,src/f_08010EF4.c,src/script_field_08010EF4.c,script_field,module,no,address band placeholder
-0x08010EFC,0x8,src/f_08010EFC.c,src/script_field_08010EFC.c,script_field,module,no,address band placeholder
-0x08010F04,0xC,src/f_08010F04.c,src/script_field_08010F04.c,script_field,module,no,address band placeholder
-0x08010F10,0xC,src/f_08010F10.c,src/script_field_08010F10.c,script_field,module,no,address band placeholder
-0x08010F1C,0xC,src/f_08010F1C.c,src/script_field_08010F1C.c,script_field,module,no,address band placeholder
-0x08010F28,0xC,src/f_08010F28.c,src/script_field_08010F28.c,script_field,module,no,address band placeholder
-0x08010F34,0x4B8,src/f_08010F34.cc,src/script_field_08010F34.cc,script_field,module,no,address band placeholder
-0x080113EC,0x4C,src/f_080113EC.c,src/script_field_080113EC.c,script_field,module,no,address band placeholder
-0x08011438,0xC,src/f_08011438.c,src/script_field_08011438.c,script_field,module,no,address band placeholder
-0x08011444,0x34,src/f_08011444.c,src/script_field_08011444.c,script_field,module,no,address band placeholder
-0x08011478,0x30,src/f_08011478.c,src/script_field_08011478.c,script_field,module,no,address band placeholder
-0x080114A8,0x30,src/f_080114A8.c,src/script_field_080114A8.c,script_field,module,no,address band placeholder
-0x080114D8,0x18,src/f_080114D8.c,src/script_field_080114D8.c,script_field,module,no,address band placeholder
-0x080114F0,0xC,src/f_080114F0.c,src/script_field_080114F0.c,script_field,module,no,address band placeholder
-0x080114FC,0x4,src/f_080114FC.c,src/script_field_080114FC.c,script_field,module,no,address band placeholder
-0x08011500,0x4,src/f_08011500.c,src/script_field_08011500.c,script_field,module,no,address band placeholder
-0x08011504,0x1C,src/f_08011504.c,src/script_field_08011504.c,script_field,module,no,address band placeholder
-0x08011520,0x4,src/f_08011520.c,src/script_field_08011520.c,script_field,module,no,address band placeholder
-0x08011524,0xC,src/f_08011524.c,src/script_field_08011524.c,script_field,module,no,address band placeholder
-0x08011530,0x18,src/f_08011530.c,src/script_field_08011530.c,script_field,module,no,address band placeholder
-0x08011548,0x20,src/f_08011548.c,src/script_field_08011548.c,script_field,module,no,address band placeholder
-0x08011568,0x20,src/f_08011568.c,src/script_field_08011568.c,script_field,module,no,address band placeholder
-0x08011588,0x8,src/f_08011588.c,src/script_field_08011588.c,script_field,module,no,address band placeholder
-0x08011590,0xA0,src/f_08011590.c,src/script_field_08011590.c,script_field,module,no,address band placeholder
-0x08011630,0x2E4,src/f_08011630.c,src/script_field_08011630.c,script_field,module,no,address band placeholder
-0x08011914,0x3A4,src/f_08011914.c,src/script_field_08011914.c,script_field,module,no,address band placeholder
-0x08011CB8,0xEC,src/f_08011CB8.c,src/script_field_08011CB8.c,script_field,module,no,address band placeholder
-0x08011DA4,0x114,src/f_08011DA4.c,src/script_field_08011DA4.c,script_field,module,no,address band placeholder
-0x08011EB8,0x40,src/f_08011EB8.c,src/script_field_08011EB8.c,script_field,module,no,address band placeholder
-0x08011EF8,0x3C,src/f_08011EF8.c,src/script_field_08011EF8.c,script_field,module,no,address band placeholder
+0x0800018C,0x154,src/001System/system_main.cc,src/001System/system_main.cc,system,high,yes,existing semantic source module
+0x080002E0,0x1E4,src/001System/sram_proxy_1.cc,src/system_sram_proxy_1.cc,system,high,no,existing semantic filename
+0x080004C4,0xD8,src/001System/interrupt.cc,src/system_interrupt.cc,system,high,no,existing semantic filename
+0x0800059C,0x9C,src/001System/new.cc,src/system_new.cc,system,high,no,existing semantic filename
+0x08000638,0x4,src/001System/pure_virtual.c,src/system_pure_virtual.c,system,high,no,existing semantic filename
+0x0800063C,0x1B0,src/001System/sram_proxy_2.cc,src/system_sram_proxy_2.cc,system,high,no,existing semantic filename
+0x080007EC,0x40,src/001System/scene.cc,src/system_scene.cc,system,high,no,existing semantic filename
+0x0800082C,0xE8,src/001System/scene_main.cc,src/system_scene_main.cc,system,high,no,existing semantic filename
+0x08000914,0x450,src/intro_scene_08000914.cc,src/002IntroScene/intro_scene_main.cc,intro_scene,high,yes,existing semantic source module
+0x08000D64,0xB8,src/intro_scene_08000D64.cc,src/002IntroScene/intro_scene_update.cc,intro_scene,high,yes,existing semantic filename
+0x08000E1C,0x140,src/intro_scene_08000E1C.cc,src/002IntroScene/intro_scene_load.cc,intro_scene,high,yes,existing semantic source module
+0x08000F5C,0x9C,src/intro_scene_08000F5C.cc,src/002IntroScene/intro_scene_graphics_init.cc,intro_scene,high,yes,existing semantic filename
+0x08000FF8,0x9E0,src/intro_scene_08000FF8.c,src/002IntroScene/intro_scene_play.c,intro_scene,high,yes,existing semantic filename
+0x080019D8,0xB08,src/intro_scene_080019D8.c,src/002IntroScene/intro_scene_execute_phase.c,intro_scene,high,yes,existing semantic filename
+0x080024E0,0x1100,src/intro_scene_080024E0.cc,src/002IntroScene/intro_scene_run_segment.cc,intro_scene,high,yes,existing semantic filename
+0x080035E0,0x138,src/intro_scene_080035E0.c,src/002IntroScene/intro_scene_draw.c,intro_scene,high,yes,existing semantic source module
+0x08003718,0x90,src/intro_scene_iface.cc,src/002IntroScene/intro_scene_interface.cc,intro_scene,high,yes,existing semantic filename
+0x080037A8,0x3B0,src/003DiaryMenu/DiaryMenu_FormatSaveSummary.c,src/003DiaryMenu/DiaryMenu_FormatSaveSummary.c,DiaryMenu,high,no,semantic filename applied
+0x08003B58,0x74,src/003DiaryMenu/DiaryMenu_LoadFadeInEffect.c,src/003DiaryMenu/DiaryMenu_LoadFadeInEffect.c,DiaryMenu,high,no,semantic filename applied
+0x08003BCC,0x74,src/003DiaryMenu/DiaryMenu_LoadFadeOutEffect.c,src/003DiaryMenu/DiaryMenu_LoadFadeOutEffect.c,DiaryMenu,high,no,semantic filename applied
+0x08003C40,0x58,src/003DiaryMenu/DiaryMenu_UpdateTextWindow.c,src/003DiaryMenu/DiaryMenu_UpdateTextWindow.c,DiaryMenu,high,no,semantic filename applied
+0x08003C98,0x170,src/003DiaryMenu/DiaryMenu_BuildTextLayer.c,src/003DiaryMenu/DiaryMenu_BuildTextLayer.c,DiaryMenu,high,no,semantic filename applied
+0x08003E08,0x98,src/003DiaryMenu/DiaryMenu_CursorSetStable.c,src/003DiaryMenu/DiaryMenu_CursorSetStable.c,DiaryMenu,module,no,semantic filename applied
+0x08003EA0,0x64,src/003DiaryMenu/DiaryMenu_CursorSetActive.c,src/003DiaryMenu/DiaryMenu_CursorSetActive.c,DiaryMenu,high,no,semantic filename applied
+0x08003F04,0xB0,src/003DiaryMenu/DiaryMenu_UpdateHelpText.c,src/003DiaryMenu/DiaryMenu_UpdateHelpText.c,DiaryMenu,high,no,semantic filename applied
+0x08003FB4,0x104,src/003DiaryMenu/DiaryMenu_SaveSlot.c,src/003DiaryMenu/DiaryMenu_SaveSlot.c,DiaryMenu,high,no,semantic filename applied
+0x080040B8,0x13C,src/003DiaryMenu/DiaryMenu_LoadSlot.cc,src/003DiaryMenu/DiaryMenu_LoadSlot.cc,DiaryMenu,high,no,semantic filename applied
+0x080041F4,0x394,src/003DiaryMenu/DiaryMenu_ConstructTask.c,src/003DiaryMenu/DiaryMenu_ConstructTask.c,DiaryMenu,high,no,semantic filename applied
+0x08004588,0x5E8,src/003DiaryMenu/DiaryMenu_Run.c,src/003DiaryMenu/DiaryMenu_Run.c,DiaryMenu,high,no,semantic filename applied
+0x08004B70,0x3C,src/003DiaryMenu/DiaryMenu_SceneCtor.c,src/003DiaryMenu/DiaryMenu_SceneCtor.c,DiaryMenu,high,no,semantic filename applied
+0x08004BAC,0x48,src/003DiaryMenu/DiaryMenu_SceneCtorWithOwner.c,src/003DiaryMenu/DiaryMenu_SceneCtorWithOwner.c,DiaryMenu,high,no,semantic filename applied
+0x08004BF4,0x30,src/003DiaryMenu/DiaryMenu_SceneDtor.c,src/003DiaryMenu/DiaryMenu_SceneDtor.c,DiaryMenu,high,no,semantic filename applied
+0x08004C24,0x3C,src/003DiaryMenu/DiaryMenu_SceneRun.c,src/003DiaryMenu/DiaryMenu_SceneRun.c,DiaryMenu,high,no,semantic filename applied
+0x08004C60,0xC,src/004EntryName/EntryName_ProfileSceneCtor.c,src/004EntryName/EntryName_ProfileSceneCtor.c,EntryName,module,no,semantic filename applied
+0x08004C6C,0x14,src/004EntryName/EntryName_ProfileSceneDtor.c,src/004EntryName/EntryName_ProfileSceneDtor.c,EntryName,module,no,semantic filename applied
+0x08004C80,0x294,src/004EntryName/EntryName_CreateNewGameProfile.cc,src/004EntryName/EntryName_CreateNewGameProfile.cc,EntryName,module,no,semantic filename applied
+0x08004F14,0x224,src/004EntryName/EntryName_ProfileConfirmConstruct.c,src/004EntryName/EntryName_ProfileConfirmConstruct.c,EntryName,module,no,semantic filename applied
+0x08005138,0x30,src/004EntryName/EntryName_ProfileConfirmDtor.c,src/004EntryName/EntryName_ProfileConfirmDtor.c,EntryName,module,no,semantic filename applied
+0x08005168,0x15C,src/004EntryName/EntryName_ProfileConfirmRun.c,src/004EntryName/EntryName_ProfileConfirmRun.c,EntryName,module,no,semantic filename applied
+0x080052C4,0xC,src/004EntryName/EntryName_ProfileConfirmBegin.c,src/004EntryName/EntryName_ProfileConfirmBegin.c,EntryName,module,no,semantic filename applied
+0x080052D0,0x18,src/004EntryName/EntryName_ProfileConfirmReset.c,src/004EntryName/EntryName_ProfileConfirmReset.c,EntryName,module,no,semantic filename applied
+0x080052E8,0x3EC,src/004EntryName/EntryName_ProfileConfirmBuildGraphics.cc,src/004EntryName/EntryName_ProfileConfirmBuildGraphics.cc,EntryName,module,no,semantic filename applied
+0x080056D4,0x18C,src/004EntryName/EntryName_ProfileConfirmUpdate.c,src/004EntryName/EntryName_ProfileConfirmUpdate.c,EntryName,module,no,semantic filename applied
+0x08005860,0x44,src/004EntryName/EntryName_ProfileConfirmSceneCtor.c,src/004EntryName/EntryName_ProfileConfirmSceneCtor.c,EntryName,module,no,semantic filename applied
+0x080058A4,0x30,src/004EntryName/EntryName_ProfileConfirmSceneDtor.c,src/004EntryName/EntryName_ProfileConfirmSceneDtor.c,EntryName,module,no,semantic filename applied
+0x080058D4,0x3C,src/004EntryName/EntryName_ProfileConfirmSceneRun.c,src/004EntryName/EntryName_ProfileConfirmSceneRun.c,EntryName,module,no,semantic filename applied
+0x08005910,0x10,src/004EntryName/EntryName_ProfileConfirmGetResult.c,src/004EntryName/EntryName_ProfileConfirmGetResult.c,EntryName,module,no,semantic filename applied
+0x08005920,0xC,src/004EntryName/EntryName_ProfileConfirmGetDirectResult.c,src/004EntryName/EntryName_ProfileConfirmGetDirectResult.c,EntryName,module,no,semantic filename applied
+0x0800592C,0xE0,src/004EntryName/EntryName_InputConstruct.c,src/004EntryName/EntryName_InputConstruct.c,EntryName,module,no,semantic filename applied
+0x08005A0C,0x30,src/004EntryName/EntryName_InputDtor.c,src/004EntryName/EntryName_InputDtor.c,EntryName,module,no,semantic filename applied
+0x08005A3C,0x174,src/004EntryName/EntryName_InputRun.c,src/004EntryName/EntryName_InputRun.c,EntryName,module,no,semantic filename applied
+0x08005BB0,0x4C8,src/004EntryName/EntryName_InputBuildGraphics.c,src/004EntryName/EntryName_InputBuildGraphics.c,EntryName,module,no,semantic filename applied
+0x08006078,0x190,src/004EntryName/EntryName_SetupNameEntrySprites.cc,src/004EntryName/EntryName_SetupNameEntrySprites.cc,EntryName,module,no,semantic filename applied
+0x08006208,0x48,src/004EntryName/EntryName_InputReset.c,src/004EntryName/EntryName_InputReset.c,EntryName,module,no,semantic filename applied
+0x08006250,0x16C,src/004EntryName/EntryName_DrawTextBar.cc,src/004EntryName/EntryName_DrawTextBar.cc,EntryName,module,no,semantic filename applied
+0x080063BC,0x378,src/004EntryName/EntryName_DrawTextQueue.c,src/004EntryName/EntryName_DrawTextQueue.c,EntryName,module,no,semantic filename applied
+0x08006734,0x74,src/004EntryName/EntryName_QueueSprites.c,src/004EntryName/EntryName_QueueSprites.c,EntryName,module,no,semantic filename applied
+0x080067A8,0x12C,src/004EntryName/EntryName_LayoutStatusCounter.c,src/004EntryName/EntryName_LayoutStatusCounter.c,EntryName,module,no,semantic filename applied
+0x080068D4,0x1EC,src/004EntryName/EntryName_NameEntryCursor_Move.c,src/004EntryName/EntryName_NameEntryCursor_Move.c,EntryName,module,no,semantic filename applied
+0x08006AC0,0xFC,src/004EntryName/EntryName_AppendGlyph.c,src/004EntryName/EntryName_AppendGlyph.c,EntryName,module,no,semantic filename applied
+0x08006BBC,0x50,src/004EntryName/EntryName_DeleteCharacter.c,src/004EntryName/EntryName_DeleteCharacter.c,EntryName,module,no,semantic filename applied
+0x08006C0C,0xA4,src/004EntryName/EntryName_ValidateName.c,src/004EntryName/EntryName_ValidateName.c,EntryName,module,no,semantic filename applied
+0x08006CB0,0x230,src/004EntryName/EntryName_UpdateNameEntryScreen.c,src/004EntryName/EntryName_UpdateNameEntryScreen.c,EntryName,module,no,semantic filename applied
+0x08006EE0,0x1A0,src/004EntryName/EntryName_UpdateConfirmDialog.c,src/004EntryName/EntryName_UpdateConfirmDialog.c,EntryName,module,no,semantic filename applied
+0x08007080,0x2C,src/004EntryName/EntryName_InputSceneCtor.c,src/004EntryName/EntryName_InputSceneCtor.c,EntryName,module,no,semantic filename applied
+0x080070AC,0x30,src/004EntryName/EntryName_InputSceneDtor.c,src/004EntryName/EntryName_InputSceneDtor.c,EntryName,module,no,semantic filename applied
+0x080070DC,0x3C,src/004EntryName/EntryName_InputSceneRun.c,src/004EntryName/EntryName_InputSceneRun.c,EntryName,module,no,semantic filename applied
+0x08007118,0x18,src/004EntryName/EntryName_GetName.c,src/004EntryName/EntryName_GetName.c,EntryName,module,no,semantic filename applied
+0x08007130,0x4C,src/005TilePaletteManager/TilePaletteManager_PalettePool_Construct.c,src/005TilePaletteManager/TilePaletteManager_PalettePool_Construct.c,TilePaletteManager,module,no,semantic filename applied
+0x0800717C,0x10,src/005TilePaletteManager/TilePaletteManager_PalettePool_AddRef.c,src/005TilePaletteManager/TilePaletteManager_PalettePool_AddRef.c,TilePaletteManager,module,no,semantic filename applied
+0x0800718C,0x38,src/005TilePaletteManager/TilePaletteManager_PalettePool_Release.c,src/005TilePaletteManager/TilePaletteManager_PalettePool_Release.c,TilePaletteManager,module,no,semantic filename applied
+0x080071C4,0x1B0,src/005TilePaletteManager/TilePaletteManager_PalettePool_SetReservedRange.cc,src/005TilePaletteManager/TilePaletteManager_PalettePool_SetReservedRange.cc,TilePaletteManager,module,no,semantic filename applied
+0x08007374,0x74,src/005TilePaletteManager/TilePaletteManager_PalettePool_AllocHandle.c,src/005TilePaletteManager/TilePaletteManager_PalettePool_AllocHandle.c,TilePaletteManager,module,no,semantic filename applied
+0x080073E8,0x7C,src/005TilePaletteManager/TilePaletteManager_PalettePool_ReleaseHandle.c,src/005TilePaletteManager/TilePaletteManager_PalettePool_ReleaseHandle.c,TilePaletteManager,module,no,semantic filename applied
+0x08007464,0x64,src/005TilePaletteManager/TilePaletteManager_PalettePool_RetainHandle.c,src/005TilePaletteManager/TilePaletteManager_PalettePool_RetainHandle.c,TilePaletteManager,module,no,semantic filename applied
+0x080074C8,0x50,src/005TilePaletteManager/TilePaletteManager_PalettePool_HandleToIndex.c,src/005TilePaletteManager/TilePaletteManager_PalettePool_HandleToIndex.c,TilePaletteManager,module,no,semantic filename applied
+0x08007518,0x54,src/005TilePaletteManager/TilePaletteManager_PalettePool_GetHandleRefCount.c,src/005TilePaletteManager/TilePaletteManager_PalettePool_GetHandleRefCount.c,TilePaletteManager,module,no,semantic filename applied
+0x0800756C,0x10,src/005TilePaletteManager/TilePaletteManager_PalettePool_GetAllocatedCount.c,src/005TilePaletteManager/TilePaletteManager_PalettePool_GetAllocatedCount.c,TilePaletteManager,module,no,semantic filename applied
+0x0800757C,0x4,src/005TilePaletteManager/TilePaletteManager_PalettePool_GetCapacity.c,src/005TilePaletteManager/TilePaletteManager_PalettePool_GetCapacity.c,TilePaletteManager,module,no,semantic filename applied
+0x08007580,0x194,src/005TilePaletteManager/TilePaletteManager_PaletteHandleSet_Construct.c,src/005TilePaletteManager/TilePaletteManager_PaletteHandleSet_Construct.c,TilePaletteManager,module,no,semantic filename applied
+0x08007714,0x8,src/005TilePaletteManager/TilePaletteManager_PaletteHandleSet_Init.c,src/005TilePaletteManager/TilePaletteManager_PaletteHandleSet_Init.c,TilePaletteManager,module,no,semantic filename applied
+0x0800771C,0x5C,src/005TilePaletteManager/TilePaletteManager_PaletteHandleSet_Destroy.c,src/005TilePaletteManager/TilePaletteManager_PaletteHandleSet_Destroy.c,TilePaletteManager,module,no,semantic filename applied
+0x08007778,0x6C,src/005TilePaletteManager/TilePaletteManager_PaletteHandleSet_Acquire.c,src/005TilePaletteManager/TilePaletteManager_PaletteHandleSet_Acquire.c,TilePaletteManager,module,no,semantic filename applied
+0x080077E4,0x68,src/005TilePaletteManager/TilePaletteManager_Bitmap_AllocateAligned.c,src/005TilePaletteManager/TilePaletteManager_Bitmap_AllocateAligned.c,TilePaletteManager,module,no,semantic filename applied
+0x0800784C,0x30,src/005TilePaletteManager/TilePaletteManager_Bitmap_FreeAligned.c,src/005TilePaletteManager/TilePaletteManager_Bitmap_FreeAligned.c,TilePaletteManager,module,no,semantic filename applied
+0x0800787C,0x15C,src/005TilePaletteManager/TilePaletteManager_TilePool_Construct.cc,src/005TilePaletteManager/TilePaletteManager_TilePool_Construct.cc,TilePaletteManager,module,no,semantic filename applied
+0x080079D8,0x18,src/005TilePaletteManager/TilePaletteManager_Unresolved_080079D8.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_080079D8.c,TilePaletteManager,module,no,semantic filename applied
+0x080079F0,0x40,src/005TilePaletteManager/TilePaletteManager_Unresolved_080079F0.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_080079F0.c,TilePaletteManager,module,no,semantic filename applied
+0x08007A30,0x12C,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007A30.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007A30.c,TilePaletteManager,module,no,semantic filename applied
+0x08007B5C,0xD4,src/005TilePaletteManager/TilePaletteManager_TilePool_AllocHandle.c,src/005TilePaletteManager/TilePaletteManager_TilePool_AllocHandle.c,TilePaletteManager,module,no,semantic filename applied
+0x08007C30,0xB0,src/005TilePaletteManager/TilePaletteManager_TilePool_ReleaseHandle.c,src/005TilePaletteManager/TilePaletteManager_TilePool_ReleaseHandle.c,TilePaletteManager,module,no,semantic filename applied
+0x08007CE0,0x74,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007CE0.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007CE0.c,TilePaletteManager,module,no,semantic filename applied
+0x08007D54,0x6C,src/005TilePaletteManager/TilePaletteManager_TilePool_ResolveHandle.c,src/005TilePaletteManager/TilePaletteManager_TilePool_ResolveHandle.c,TilePaletteManager,module,no,semantic filename applied
+0x08007DC0,0x6C,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007DC0.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007DC0.c,TilePaletteManager,module,no,semantic filename applied
+0x08007E2C,0x68,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007E2C.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007E2C.c,TilePaletteManager,module,no,semantic filename applied
+0x08007E94,0x14,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007E94.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007E94.c,TilePaletteManager,module,no,semantic filename applied
+0x08007EA8,0x8,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007EA8.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007EA8.c,TilePaletteManager,module,no,semantic filename applied
+0x08007EB0,0x20,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007EB0.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007EB0.c,TilePaletteManager,module,no,semantic filename applied
+0x08007ED0,0x20,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007ED0.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007ED0.c,TilePaletteManager,module,no,semantic filename applied
+0x08007EF0,0x9C,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007EF0.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007EF0.c,TilePaletteManager,module,no,semantic filename applied
+0x08007F8C,0x9C,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007F8C.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08007F8C.c,TilePaletteManager,module,no,semantic filename applied
+0x08008028,0x80,src/005TilePaletteManager/TilePaletteManager_Unresolved_08008028.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_08008028.c,TilePaletteManager,module,no,semantic filename applied
+0x080080A8,0x4C,src/005TilePaletteManager/TilePaletteManager_Unresolved_080080A8.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_080080A8.c,TilePaletteManager,module,no,semantic filename applied
+0x080080F4,0x4,src/005TilePaletteManager/TilePaletteManager_Unresolved_080080F4.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_080080F4.c,TilePaletteManager,module,no,semantic filename applied
+0x080080F8,0x4,src/005TilePaletteManager/TilePaletteManager_Unresolved_080080F8.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_080080F8.c,TilePaletteManager,module,no,semantic filename applied
+0x080080FC,0x9C,src/005TilePaletteManager/TilePaletteManager_Unresolved_080080FC.c,src/005TilePaletteManager/TilePaletteManager_Unresolved_080080FC.c,TilePaletteManager,module,no,semantic filename applied
+0x08008198,0x1CC,src/005TilePaletteManager/TilePaletteManager_TileHandleSet_Construct.c,src/005TilePaletteManager/TilePaletteManager_TileHandleSet_Construct.c,TilePaletteManager,module,no,semantic filename applied
+0x08008364,0x8,src/005TilePaletteManager/TilePaletteManager_TileHandleSet_Init.c,src/005TilePaletteManager/TilePaletteManager_TileHandleSet_Init.c,TilePaletteManager,module,no,semantic filename applied
+0x0800836C,0x6C,src/005TilePaletteManager/TilePaletteManager_TileHandleSet_Destroy.c,src/005TilePaletteManager/TilePaletteManager_TileHandleSet_Destroy.c,TilePaletteManager,module,no,semantic filename applied
+0x080083D8,0x74,src/005TilePaletteManager/TilePaletteManager_TileHandleSet_Acquire.c,src/005TilePaletteManager/TilePaletteManager_TileHandleSet_Acquire.c,TilePaletteManager,module,no,semantic filename applied
+0x0800844C,0x98,src/006SceneContext/SceneContext_Construct.c,src/006SceneContext/SceneContext_Construct.c,SceneContext,module,no,semantic filename applied
+0x080084E4,0x98,src/006SceneContext/SceneContext_ConstructWithInputConfig.c,src/006SceneContext/SceneContext_ConstructWithInputConfig.c,SceneContext,module,no,semantic filename applied
+0x0800857C,0xA4,src/006SceneContext/SceneContext_ConstructWithResourceConfig.c,src/006SceneContext/SceneContext_ConstructWithResourceConfig.c,SceneContext,module,no,semantic filename applied
+0x08008620,0xA4,src/006SceneContext/SceneContext_ConstructWithConfigs.c,src/006SceneContext/SceneContext_ConstructWithConfigs.c,SceneContext,module,no,semantic filename applied
+0x080086C4,0x68,src/006SceneContext/SceneContext_Destroy.c,src/006SceneContext/SceneContext_Destroy.c,SceneContext,module,no,semantic filename applied
+0x0800872C,0x50,src/006SceneContext/SceneContext_SetDisplayFlagAndWait.c,src/006SceneContext/SceneContext_SetDisplayFlagAndWait.c,SceneContext,module,no,semantic filename applied
+0x0800877C,0x54,src/006SceneContext/SceneContext_ClearDisplayFlagAndWait.c,src/006SceneContext/SceneContext_ClearDisplayFlagAndWait.c,SceneContext,module,no,semantic filename applied
+0x080087D0,0xF0,src/006SceneContext/SceneContext_UpdateFrame.c,src/006SceneContext/SceneContext_UpdateFrame.c,SceneContext,module,no,semantic filename applied
+0x080088C0,0xC,src/006SceneContext/SceneContext_InputUpdateKeys.c,src/006SceneContext/SceneContext_InputUpdateKeys.c,SceneContext,module,no,semantic filename applied
+0x080088CC,0x8,src/006SceneContext/SceneContext_InputGetHeldKeys.c,src/006SceneContext/SceneContext_InputGetHeldKeys.c,SceneContext,module,no,semantic filename applied
+0x080088D4,0x8,src/006SceneContext/SceneContext_InputGetNewKeys.c,src/006SceneContext/SceneContext_InputGetNewKeys.c,SceneContext,module,no,semantic filename applied
+0x080088DC,0x8,src/006SceneContext/SceneContext_InputGetRepeatKeys.c,src/006SceneContext/SceneContext_InputGetRepeatKeys.c,SceneContext,module,no,semantic filename applied
+0x080088E4,0x4,src/006SceneContext/SceneContext_GetInput.c,src/006SceneContext/SceneContext_GetInput.c,SceneContext,module,no,semantic filename applied
+0x080088E8,0x10,src/006SceneContext/SceneContext_InputSetRepeatDelay.c,src/006SceneContext/SceneContext_InputSetRepeatDelay.c,SceneContext,module,no,semantic filename applied
+0x080088F8,0x10,src/006SceneContext/SceneContext_InputSetRepeatInterval.c,src/006SceneContext/SceneContext_InputSetRepeatInterval.c,SceneContext,module,no,semantic filename applied
+0x08008908,0x8,src/006SceneContext/SceneContext_InputGetRepeatDelay.c,src/006SceneContext/SceneContext_InputGetRepeatDelay.c,SceneContext,module,no,semantic filename applied
+0x08008910,0x8,src/006SceneContext/SceneContext_InputGetRepeatInterval.c,src/006SceneContext/SceneContext_InputGetRepeatInterval.c,SceneContext,module,no,semantic filename applied
+0x08008918,0x8,src/006SceneContext/SceneContext_GetTransferQueue.c,src/006SceneContext/SceneContext_GetTransferQueue.c,SceneContext,module,no,semantic filename applied
+0x08008920,0x8,src/006SceneContext/SceneContext_GetDisplayRegs.c,src/006SceneContext/SceneContext_GetDisplayRegs.c,SceneContext,module,no,semantic filename applied
+0x08008928,0x8,src/006SceneContext/SceneContext_GetResourceQueue.c,src/006SceneContext/SceneContext_GetResourceQueue.c,SceneContext,module,no,semantic filename applied
+0x08008930,0x8,src/006SceneContext/SceneContext_Unresolved_08008930.c,src/006SceneContext/SceneContext_Unresolved_08008930.c,SceneContext,module,no,semantic filename applied
+0x08008938,0x8,src/006SceneContext/SceneContext_Unresolved_08008938.c,src/006SceneContext/SceneContext_Unresolved_08008938.c,SceneContext,module,no,semantic filename applied
+0x08008940,0x8,src/006SceneContext/SceneContext_Unresolved_08008940.c,src/006SceneContext/SceneContext_Unresolved_08008940.c,SceneContext,module,no,semantic filename applied
+0x08008948,0xC,src/006SceneContext/SceneContext_GetTaskQueue.c,src/006SceneContext/SceneContext_GetTaskQueue.c,SceneContext,module,no,semantic filename applied
+0x08008954,0x14,src/006SceneContext/SceneContext_GetEvents.c,src/006SceneContext/SceneContext_GetEvents.c,SceneContext,module,no,semantic filename applied
+0x08008968,0xC,src/006SceneContext/SceneContext_Unresolved_08008968.c,src/006SceneContext/SceneContext_Unresolved_08008968.c,SceneContext,module,no,semantic filename applied
+0x08008974,0x14,src/006SceneContext/SceneContext_Unresolved_08008974.c,src/006SceneContext/SceneContext_Unresolved_08008974.c,SceneContext,module,no,semantic filename applied
+0x08008988,0xE8,src/006SceneContext/SceneContext_AuxiliaryContainerConstruct.c,src/006SceneContext/SceneContext_AuxiliaryContainerConstruct.c,SceneContext,module,no,semantic filename applied
+0x08008A70,0x78,src/006SceneContext/SceneContext_AuxiliaryContainerDestroy.c,src/006SceneContext/SceneContext_AuxiliaryContainerDestroy.c,SceneContext,module,no,semantic filename applied
+0x08008AE8,0x8,src/006SceneContext/SceneContext_Unresolved_08008AE8.c,src/006SceneContext/SceneContext_Unresolved_08008AE8.c,SceneContext,module,no,semantic filename applied
+0x08008AF0,0x8,src/006SceneContext/SceneContext_Unresolved_08008AF0.c,src/006SceneContext/SceneContext_Unresolved_08008AF0.c,SceneContext,module,no,semantic filename applied
+0x08008AF8,0xC,src/006SceneContext/SceneContext_WaitForVBlank.c,src/006SceneContext/SceneContext_WaitForVBlank.c,SceneContext,module,no,semantic filename applied
+0x08008B04,0x10,src/007SoundManager/SoundManager_Init.c,src/007SoundManager/SoundManager_Init.c,SoundManager,module,no,semantic filename applied
+0x08008B14,0xC,src/007SoundManager/SoundManager_Unresolved_08008B14.c,src/007SoundManager/SoundManager_Unresolved_08008B14.c,SoundManager,module,no,semantic filename applied
+0x08008B20,0xC,src/007SoundManager/SoundManager_Unresolved_08008B20.c,src/007SoundManager/SoundManager_Unresolved_08008B20.c,SoundManager,module,no,semantic filename applied
+0x08008B2C,0x30,src/007SoundManager/SoundManager_Unresolved_08008B2C.c,src/007SoundManager/SoundManager_Unresolved_08008B2C.c,SoundManager,module,no,semantic filename applied
+0x08008B5C,0x18,src/007SoundManager/SoundManager_Unresolved_08008B5C.c,src/007SoundManager/SoundManager_Unresolved_08008B5C.c,SoundManager,module,no,semantic filename applied
+0x08008B74,0x1C,src/007SoundManager/SoundManager_PlaySongById.c,src/007SoundManager/SoundManager_PlaySongById.c,SoundManager,module,no,semantic filename applied
+0x08008B90,0x28,src/007SoundManager/SoundManager_Unresolved_08008B90.c,src/007SoundManager/SoundManager_Unresolved_08008B90.c,SoundManager,module,no,semantic filename applied
+0x08008BB8,0x30,src/007SoundManager/SoundManager_Unresolved_08008BB8.c,src/007SoundManager/SoundManager_Unresolved_08008BB8.c,SoundManager,module,no,semantic filename applied
+0x08008BE8,0xC,src/007SoundManager/SoundManager_PlayerStop.c,src/007SoundManager/SoundManager_PlayerStop.c,SoundManager,module,no,semantic filename applied
+0x08008BF4,0xC,src/007SoundManager/SoundManager_PlayerContinue.c,src/007SoundManager/SoundManager_PlayerContinue.c,SoundManager,module,no,semantic filename applied
+0x08008C00,0x10,src/007SoundManager/SoundManager_PlayerFadeOut.c,src/007SoundManager/SoundManager_PlayerFadeOut.c,SoundManager,module,no,semantic filename applied
+0x08008C10,0x10,src/007SoundManager/SoundManager_PlayerFadeOutTemporarily.c,src/007SoundManager/SoundManager_PlayerFadeOutTemporarily.c,SoundManager,module,no,semantic filename applied
+0x08008C20,0x10,src/007SoundManager/SoundManager_PlayerFadeIn.c,src/007SoundManager/SoundManager_PlayerFadeIn.c,SoundManager,module,no,semantic filename applied
+0x08008C30,0x10,src/007SoundManager/SoundManager_Unresolved_08008C30.c,src/007SoundManager/SoundManager_Unresolved_08008C30.c,SoundManager,module,no,semantic filename applied
+0x08008C40,0x1C,src/007SoundManager/SoundManager_Unresolved_08008C40.c,src/007SoundManager/SoundManager_Unresolved_08008C40.c,SoundManager,module,no,semantic filename applied
+0x08008C5C,0x1C,src/007SoundManager/SoundManager_Unresolved_08008C5C.c,src/007SoundManager/SoundManager_Unresolved_08008C5C.c,SoundManager,module,no,semantic filename applied
+0x08008C78,0x1C,src/007SoundManager/SoundManager_Unresolved_08008C78.c,src/007SoundManager/SoundManager_Unresolved_08008C78.c,SoundManager,module,no,semantic filename applied
+0x08008C94,0x1C,src/007SoundManager/SoundManager_Unresolved_08008C94.c,src/007SoundManager/SoundManager_Unresolved_08008C94.c,SoundManager,module,no,semantic filename applied
+0x08008CB0,0x1C,src/007SoundManager/SoundManager_Unresolved_08008CB0.c,src/007SoundManager/SoundManager_Unresolved_08008CB0.c,SoundManager,module,no,semantic filename applied
+0x08008CCC,0xC,src/007SoundManager/SoundManager_Unresolved_08008CCC.c,src/007SoundManager/SoundManager_Unresolved_08008CCC.c,SoundManager,module,no,semantic filename applied
+0x08008CD8,0xC,src/007SoundManager/SoundManager_Unresolved_08008CD8.c,src/007SoundManager/SoundManager_Unresolved_08008CD8.c,SoundManager,module,no,semantic filename applied
+0x08008CE4,0x8,src/007SoundManager/SoundManager_Unresolved_08008CE4.c,src/007SoundManager/SoundManager_Unresolved_08008CE4.c,SoundManager,module,no,semantic filename applied
+0x08008CEC,0x8,src/007SoundManager/SoundManager_Unresolved_08008CEC.c,src/007SoundManager/SoundManager_Unresolved_08008CEC.c,SoundManager,module,no,semantic filename applied
+0x08008CF4,0x8,src/007SoundManager/SoundManager_Unresolved_08008CF4.c,src/007SoundManager/SoundManager_Unresolved_08008CF4.c,SoundManager,module,no,semantic filename applied
+0x08008CFC,0x8,src/007SoundManager/SoundManager_Unresolved_08008CFC.c,src/007SoundManager/SoundManager_Unresolved_08008CFC.c,SoundManager,module,no,semantic filename applied
+0x08008D04,0x14,src/007SoundManager/SoundManager_GetPlayerZero.c,src/007SoundManager/SoundManager_GetPlayerZero.c,SoundManager,module,no,semantic filename applied
+0x08008D18,0x1C,src/007SoundManager/SoundManager_GetPlayerFive.c,src/007SoundManager/SoundManager_GetPlayerFive.c,SoundManager,module,no,semantic filename applied
+0x08008D34,0x8,src/007SoundManager/SoundManager_Unresolved_08008D34.c,src/007SoundManager/SoundManager_Unresolved_08008D34.c,SoundManager,module,no,semantic filename applied
+0x08008D3C,0x8,src/007SoundManager/SoundManager_Unresolved_08008D3C.c,src/007SoundManager/SoundManager_Unresolved_08008D3C.c,SoundManager,module,no,semantic filename applied
+0x08008D44,0x20,src/007SoundManager/SoundManager_GetPlayerForSong.c,src/007SoundManager/SoundManager_GetPlayerForSong.c,SoundManager,module,no,semantic filename applied
+0x08008D64,0x14,src/007SoundManager/SoundManager_GetSongHeaderByte0.c,src/007SoundManager/SoundManager_GetSongHeaderByte0.c,SoundManager,module,no,semantic filename applied
+0x08008D78,0x14,src/007SoundManager/SoundManager_GetSongHeaderByte2.c,src/007SoundManager/SoundManager_GetSongHeaderByte2.c,SoundManager,module,no,semantic filename applied
+0x08008D8C,0xC,src/007SoundManager/SoundManager_Unresolved_08008D8C.c,src/007SoundManager/SoundManager_Unresolved_08008D8C.c,SoundManager,module,no,semantic filename applied
+0x08008D98,0xC,src/007SoundManager/SoundManager_Unresolved_08008D98.c,src/007SoundManager/SoundManager_Unresolved_08008D98.c,SoundManager,module,no,semantic filename applied
+0x08008DA4,0xC,src/007SoundManager/SoundManager_Unresolved_08008DA4.c,src/007SoundManager/SoundManager_Unresolved_08008DA4.c,SoundManager,module,no,semantic filename applied
+0x08008DB0,0x10,src/007SoundManager/SoundManager_SongStart.c,src/007SoundManager/SoundManager_SongStart.c,SoundManager,module,no,semantic filename applied
+0x08008DC0,0x10,src/007SoundManager/SoundManager_SongStartOrChange.c,src/007SoundManager/SoundManager_SongStartOrChange.c,SoundManager,module,no,semantic filename applied
+0x08008DD0,0x10,src/007SoundManager/SoundManager_SongStartOrContinue.c,src/007SoundManager/SoundManager_SongStartOrContinue.c,SoundManager,module,no,semantic filename applied
+0x08008DE0,0x10,src/007SoundManager/SoundManager_SongStop.c,src/007SoundManager/SoundManager_SongStop.c,SoundManager,module,no,semantic filename applied
+0x08008DF0,0xC,src/007SoundManager/SoundManager_StopAllPlayers.c,src/007SoundManager/SoundManager_StopAllPlayers.c,SoundManager,module,no,semantic filename applied
+0x08008DFC,0x10,src/007SoundManager/SoundManager_SongContinue.c,src/007SoundManager/SoundManager_SongContinue.c,SoundManager,module,no,semantic filename applied
+0x08008E0C,0xC,src/007SoundManager/SoundManager_ContinueAllPlayers.c,src/007SoundManager/SoundManager_ContinueAllPlayers.c,SoundManager,module,no,semantic filename applied
+0x08008E18,0xC,src/007SoundManager/SoundManager_GetPlayerCount.c,src/007SoundManager/SoundManager_GetPlayerCount.c,SoundManager,module,no,inferred table count; no direct call confirmed
+0x08008E24,0xC,src/007SoundManager/SoundManager_GetSongCount.c,src/007SoundManager/SoundManager_GetSongCount.c,SoundManager,module,no,inferred table count; no direct call confirmed
+0x08008E30,0x3C,src/008DmaTransfer/DmaTransfer_BuildControl.c,src/008DmaTransfer/DmaTransfer_BuildControl.c,DmaTransfer,module,no,semantic filename applied
+0x08008E6C,0x54,src/008DmaTransfer/DmaTransfer_CopyMemoryDma3.c,src/008DmaTransfer/DmaTransfer_CopyMemoryDma3.c,DmaTransfer,module,no,semantic filename applied
+0x08008EC0,0x54,src/008DmaTransfer/DmaTransfer_FillMemoryDma3.c,src/008DmaTransfer/DmaTransfer_FillMemoryDma3.c,DmaTransfer,module,no,semantic filename applied
+0x08008F14,0x54,src/008DmaTransfer/DmaTransfer_BuildCopyDescriptor.c,src/008DmaTransfer/DmaTransfer_BuildCopyDescriptor.c,DmaTransfer,module,no,semantic filename applied
+0x08008F68,0x58,src/008DmaTransfer/DmaTransfer_BuildFillDescriptor.c,src/008DmaTransfer/DmaTransfer_BuildFillDescriptor.c,DmaTransfer,module,no,semantic filename applied
+0x08008FC0,0x2C,src/008DmaTransfer/DmaTransfer_ExecuteDescriptor.c,src/008DmaTransfer/DmaTransfer_ExecuteDescriptor.c,DmaTransfer,module,no,semantic filename applied
+0x08008FEC,0x38,src/008DmaTransfer/DmaTransfer_ExecuteDescriptors.c,src/008DmaTransfer/DmaTransfer_ExecuteDescriptors.c,DmaTransfer,module,no,semantic filename applied
+0x08009024,0x78,src/008DmaTransfer/DmaTransfer_ExecuteDescriptorSplit.c,src/008DmaTransfer/DmaTransfer_ExecuteDescriptorSplit.c,DmaTransfer,module,no,semantic filename applied
+0x0800909C,0x98,src/008DmaTransfer/DmaTransfer_ExecuteDescriptorsSplit.c,src/008DmaTransfer/DmaTransfer_ExecuteDescriptorsSplit.c,DmaTransfer,module,no,semantic filename applied
+0x08009134,0x14,src/009InputManager/InputManager_ReadKeys.c,src/009InputManager/InputManager_ReadKeys.c,InputManager,module,no,semantic filename applied
+0x08009148,0x14,src/009InputManager/InputManager_SampleKeys.c,src/009InputManager/InputManager_SampleKeys.c,InputManager,module,no,semantic filename applied
+0x0800915C,0x4,src/009InputManager/InputManager_SetKeyState.c,src/009InputManager/InputManager_SetKeyState.c,InputManager,module,no,semantic filename applied
+0x08009160,0x10,src/009InputManager/InputManager_SampleKeysAndGet.c,src/009InputManager/InputManager_SampleKeysAndGet.c,InputManager,module,no,semantic filename applied
+0x08009170,0x14,src/009InputManager/InputManager_InitFromHardware.c,src/009InputManager/InputManager_InitFromHardware.c,InputManager,module,no,semantic filename applied
+0x08009184,0x14,src/009InputManager/InputManager_InitFromValue.c,src/009InputManager/InputManager_InitFromValue.c,InputManager,module,no,semantic filename applied
+0x08009198,0x14,src/009InputManager/InputManager_UpdateNewKeys.c,src/009InputManager/InputManager_UpdateNewKeys.c,InputManager,module,no,semantic filename applied
+0x080091AC,0x44,src/009InputManager/InputManager_Construct.c,src/009InputManager/InputManager_Construct.c,InputManager,module,no,semantic filename applied
+0x080091F0,0x3C,src/009InputManager/InputManager_ConstructDefault.c,src/009InputManager/InputManager_ConstructDefault.c,InputManager,module,no,semantic filename applied
+0x0800922C,0x44,src/009InputManager/InputManager_ConstructWithConfig.c,src/009InputManager/InputManager_ConstructWithConfig.c,InputManager,module,no,semantic filename applied
+0x08009270,0x60,src/009InputManager/InputManager_UpdateRepeatKeys.c,src/009InputManager/InputManager_UpdateRepeatKeys.c,InputManager,module,no,semantic filename applied
+0x080092D0,0x34,src/009InputManager/InputManager_SetRepeatDelay.c,src/009InputManager/InputManager_SetRepeatDelay.c,InputManager,module,no,semantic filename applied
+0x08009304,0x4,src/009InputManager/InputManager_SetRepeatInterval.c,src/009InputManager/InputManager_SetRepeatInterval.c,InputManager,module,no,semantic filename applied
+0x08009308,0x24,src/010ScreenFade/ScreenFade_StateConstruct.c,src/010ScreenFade/ScreenFade_StateConstruct.c,ScreenFade,module,no,semantic filename applied
+0x0800932C,0x20,src/010ScreenFade/ScreenFade_StateDestroy.c,src/010ScreenFade/ScreenFade_StateDestroy.c,ScreenFade,module,no,semantic filename applied
+0x0800934C,0x8,src/010ScreenFade/ScreenFade_SetDisplayBuffer.c,src/010ScreenFade/ScreenFade_SetDisplayBuffer.c,ScreenFade,module,no,semantic filename applied
+0x08009354,0x2C,src/010ScreenFade/ScreenFade_StartTowardZero.c,src/010ScreenFade/ScreenFade_StartTowardZero.c,ScreenFade,module,no,semantic filename applied
+0x08009380,0x28,src/010ScreenFade/ScreenFade_StartTowardFull.c,src/010ScreenFade/ScreenFade_StartTowardFull.c,ScreenFade,module,no,semantic filename applied
+0x080093A8,0xC,src/010ScreenFade/ScreenFade_SetStep.c,src/010ScreenFade/ScreenFade_SetStep.c,ScreenFade,module,no,semantic filename applied
+0x080093B4,0xF8,src/010ScreenFade/ScreenFade_Update.c,src/010ScreenFade/ScreenFade_Update.c,ScreenFade,module,no,semantic filename applied
+0x080094AC,0x8,src/010ScreenFade/ScreenFade_GetStep.c,src/010ScreenFade/ScreenFade_GetStep.c,ScreenFade,module,no,semantic filename applied
+0x080094B4,0xC,src/010ScreenFade/ScreenFade_TaskUpdate.c,src/010ScreenFade/ScreenFade_TaskUpdate.c,ScreenFade,module,no,semantic filename applied
+0x080094C0,0x28,src/010ScreenFade/ScreenFade_TaskDestroy.c,src/010ScreenFade/ScreenFade_TaskDestroy.c,ScreenFade,module,no,semantic filename applied
+0x080094E8,0x18,src/010ScreenFade/ScreenFade_TaskIsActive.c,src/010ScreenFade/ScreenFade_TaskIsActive.c,ScreenFade,module,no,semantic filename applied
+0x08009500,0x10,src/010ScreenFade/ScreenFade_TaskGetStep.c,src/010ScreenFade/ScreenFade_TaskGetStep.c,ScreenFade,module,no,semantic filename applied
+0x08009510,0x14,src/010ScreenFade/ScreenFade_TaskSetStep.c,src/010ScreenFade/ScreenFade_TaskSetStep.c,ScreenFade,module,no,semantic filename applied
+0x08009524,0x10,src/010ScreenFade/ScreenFade_TaskStartTowardFull.c,src/010ScreenFade/ScreenFade_TaskStartTowardFull.c,ScreenFade,module,no,semantic filename applied
+0x08009534,0x10,src/010ScreenFade/ScreenFade_TaskStartTowardZero.c,src/010ScreenFade/ScreenFade_TaskStartTowardZero.c,ScreenFade,module,no,semantic filename applied
+0x08009544,0xC,src/010ScreenFade/ScreenFade_TaskSetDisplayBuffer.c,src/010ScreenFade/ScreenFade_TaskSetDisplayBuffer.c,ScreenFade,module,no,semantic filename applied
+0x08009550,0x24,src/010ScreenFade/ScreenFade_TaskConstruct.c,src/010ScreenFade/ScreenFade_TaskConstruct.c,ScreenFade,module,no,semantic filename applied
+0x08009574,0x30,src/011TaskListGuard/TaskListGuard_Clear.cc,src/011TaskListGuard/TaskListGuard_Clear.cc,TaskListGuard,module,no,semantic filename applied
+0x080095A4,0x24,src/011TaskListGuard/TaskListGuard_Destroy.c,src/011TaskListGuard/TaskListGuard_Destroy.c,TaskListGuard,module,no,semantic filename applied
+0x080095C8,0x3C,src/011TaskListGuard/TaskListGuard_Append.cc,src/011TaskListGuard/TaskListGuard_Append.cc,TaskListGuard,module,no,semantic filename applied
+0x08009604,0x3C,src/011TaskListGuard/TaskListGuard_Remove.c,src/011TaskListGuard/TaskListGuard_Remove.c,TaskListGuard,module,no,semantic filename applied
+0x08009640,0x3C,src/011TaskListGuard/TaskListGuard_Splice.c,src/011TaskListGuard/TaskListGuard_Splice.c,TaskListGuard,module,no,semantic filename applied
+0x0800967C,0x3C,src/011TaskListGuard/TaskListGuard_Swap.c,src/011TaskListGuard/TaskListGuard_Swap.c,TaskListGuard,module,no,semantic filename applied
+0x080096B8,0x40,src/012DisplayBuffer/DisplayBuffer_Init.c,src/012DisplayBuffer/DisplayBuffer_Init.c,DisplayBuffer,module,no,semantic filename applied
+0x080096F8,0x20,src/012DisplayBuffer/DisplayBuffer_CommitAll.c,src/012DisplayBuffer/DisplayBuffer_CommitAll.c,DisplayBuffer,module,no,semantic filename applied
+0x08009718,0x34,src/012DisplayBuffer/DisplayBuffer_CommitPartial.c,src/012DisplayBuffer/DisplayBuffer_CommitPartial.c,DisplayBuffer,module,no,semantic filename applied
+0x0800974C,0x38,src/013OamBuffer/OamBuffer_Init.c,src/013OamBuffer/OamBuffer_Init.c,OamBuffer,module,no,semantic filename applied
+0x08009784,0x14,src/013OamBuffer/OamBuffer_CopyDma.c,src/013OamBuffer/OamBuffer_CopyDma.c,OamBuffer,module,no,semantic filename applied
+0x08009798,0x14,src/013OamBuffer/OamBuffer_CopyCpu.c,src/013OamBuffer/OamBuffer_CopyCpu.c,OamBuffer,module,no,semantic filename applied
+0x080097AC,0x90,src/013OamBuffer/OamBuffer_CommitSorted.c,src/013OamBuffer/OamBuffer_CommitSorted.c,OamBuffer,module,no,semantic filename applied
+0x0800983C,0x30,src/013OamBuffer/OamBuffer_ResetFrame.c,src/013OamBuffer/OamBuffer_ResetFrame.c,OamBuffer,module,no,semantic filename applied
+0x0800986C,0x14,src/013OamBuffer/OamBuffer_CopyDmaAndReset.c,src/013OamBuffer/OamBuffer_CopyDmaAndReset.c,OamBuffer,module,no,semantic filename applied
+0x08009880,0x20,src/013OamBuffer/OamBuffer_CopyCpuAndReset.c,src/013OamBuffer/OamBuffer_CopyCpuAndReset.c,OamBuffer,module,no,semantic filename applied
+0x080098A0,0x14,src/013OamBuffer/OamBuffer_CommitSortedAndReset.c,src/013OamBuffer/OamBuffer_CommitSortedAndReset.c,OamBuffer,module,no,semantic filename applied
+0x080098B4,0x2C,src/014IntrusiveTaskList/IntrusiveTaskList_NodeDestroy.c,src/014IntrusiveTaskList/IntrusiveTaskList_NodeDestroy.c,IntrusiveTaskList,module,no,semantic filename applied
+0x080098E0,0x4,src/014IntrusiveTaskList/IntrusiveTaskList_NodeUpdateDefault.c,src/014IntrusiveTaskList/IntrusiveTaskList_NodeUpdateDefault.c,IntrusiveTaskList,module,no,semantic filename applied
+0x080098E4,0x2C,src/014IntrusiveTaskList/IntrusiveTaskList_Destroy.c,src/014IntrusiveTaskList/IntrusiveTaskList_Destroy.c,IntrusiveTaskList,module,no,semantic filename applied
+0x08009910,0x38,src/014IntrusiveTaskList/IntrusiveTaskList_Update.c,src/014IntrusiveTaskList/IntrusiveTaskList_Update.c,IntrusiveTaskList,module,no,semantic filename applied
+0x08009948,0x28,src/014IntrusiveTaskList/IntrusiveTaskList_Append.c,src/014IntrusiveTaskList/IntrusiveTaskList_Append.c,IntrusiveTaskList,module,no,semantic filename applied
+0x08009970,0x1C,src/014IntrusiveTaskList/IntrusiveTaskList_Remove.c,src/014IntrusiveTaskList/IntrusiveTaskList_Remove.c,IntrusiveTaskList,module,no,semantic filename applied
+0x0800998C,0x2C,src/014IntrusiveTaskList/IntrusiveTaskList_Clear.c,src/014IntrusiveTaskList/IntrusiveTaskList_Clear.c,IntrusiveTaskList,module,no,semantic filename applied
+0x080099B8,0x24,src/014IntrusiveTaskList/IntrusiveTaskList_Splice.c,src/014IntrusiveTaskList/IntrusiveTaskList_Splice.c,IntrusiveTaskList,module,no,semantic filename applied
+0x080099DC,0x18,src/014IntrusiveTaskList/IntrusiveTaskList_Swap.c,src/014IntrusiveTaskList/IntrusiveTaskList_Swap.c,IntrusiveTaskList,module,no,semantic filename applied
+0x080099F4,0x18,src/014IntrusiveTaskList/IntrusiveTaskList_IsEmpty.c,src/014IntrusiveTaskList/IntrusiveTaskList_IsEmpty.c,IntrusiveTaskList,module,no,semantic filename applied
+0x08009A0C,0x28,src/014IntrusiveTaskList/IntrusiveTaskList_Construct.c,src/014IntrusiveTaskList/IntrusiveTaskList_Construct.c,IntrusiveTaskList,module,no,semantic filename applied
+0x08009A34,0xC,src/014IntrusiveTaskList/IntrusiveTaskList_NodeIsLinked.c,src/014IntrusiveTaskList/IntrusiveTaskList_NodeIsLinked.c,IntrusiveTaskList,module,no,semantic filename applied
+0x08009A40,0x10,src/014IntrusiveTaskList/IntrusiveTaskList_NodeConstruct.c,src/014IntrusiveTaskList/IntrusiveTaskList_NodeConstruct.c,IntrusiveTaskList,module,no,semantic filename applied
+0x08009A50,0x544,src/015Farm/farm.cc,src/015Farm/farm.cc,Farm,high,no,existing class source organized
+0x08009F94,0x1128,src/016FieldPlot/field.cc,src/016FieldPlot/field.cc,FieldPlot,high,no,existing class source organized
+0x0800B0BC,0x210,src/017ShippingBin/shipping_bin.cc,src/017ShippingBin/shipping_bin.cc,ShippingBin,high,no,existing class source organized
+0x0800B2CC,0x374,src/018FarmHouseInterior/FarmHouseInterior_toolchest.cc,src/018FarmHouseInterior/FarmHouseInterior_toolchest.cc,FarmHouseInterior,high,no,existing class source organized
+0x0800B640,0x284,src/018FarmHouseInterior/FarmHouseInterior_fridge.cc,src/018FarmHouseInterior/FarmHouseInterior_fridge.cc,FarmHouseInterior,high,no,existing class source organized
+0x0800B8C4,0x27C,src/018FarmHouseInterior/FarmHouseInterior_shelf.cc,src/018FarmHouseInterior/FarmHouseInterior_shelf.cc,FarmHouseInterior,high,no,existing class source organized
+0x0800BB40,0xF8,src/018FarmHouseInterior/FarmHouseInterior_recordplayer.cc,src/018FarmHouseInterior/FarmHouseInterior_recordplayer.cc,FarmHouseInterior,high,no,existing class source organized
+0x0800BC38,0x218,src/018FarmHouseInterior/FarmHouseInterior_farmhouseflags.cc,src/018FarmHouseInterior/FarmHouseInterior_farmhouseflags.cc,FarmHouseInterior,module,no,existing class source organized
+0x0800BE50,0x5E0,src/018FarmHouseInterior/FarmHouseInterior_farmhouse.cc,src/018FarmHouseInterior/FarmHouseInterior_farmhouse.cc,FarmHouseInterior,high,no,existing class source organized
+0x0800C430,0x96C,src/024Coop/coop.cc,src/024Coop/coop.cc,Coop,high,no,existing class source organized
+0x0800CD9C,0xD70,src/025Barn/barn.cc,src/025Barn/barn.cc,Barn,high,no,existing class source organized
+0x0800DB0C,0x7B8,src/026Item/item.cc,src/026Item/item.cc,Item,high,no,existing source organized
+0x0800E2C4,0x70,src/027GameDate/game_date.cc,src/027GameDate/game_date.cc,GameDate,module,no,existing source organized
+0x0800E334,0xC98,src/028Farmer/farmer.cc,src/028Farmer/farmer.cc,Farmer,high,no,existing class source organized
+0x0800EFCC,0x184,src/029RucksackItem/rucksack_item.cc,src/029RucksackItem/rucksack_item.cc,RucksackItem,high,no,existing class source organized
+0x0800F150,0x404,src/030HeldItem/held_item.cc,src/030HeldItem/held_item.cc,HeldItem,high,no,existing class source organized
+0x0800F554,0xA18,src/031Rucksack/rucksack.cc,src/031Rucksack/rucksack.cc,Rucksack,high,no,existing source organized
+0x0800FF6C,0xC0,src/032ItemRecords/item_records.c,src/032ItemRecords/item_records.c,ItemRecords,high,no,existing source organized
+0x0801002C,0xA4,src/033GameScene/GameScene_Run.c,src/033GameScene/GameScene_Run.c,GameScene,high,no,existing source organized
+0x080100D0,0x14,src/033GameScene/GameScene_GetLocationArray.c,src/033GameScene/GameScene_GetLocationArray.c,GameScene,high,no,existing source organized
+0x080100E4,0x48,src/033GameScene/GameScene_GetFields.c,src/033GameScene/GameScene_GetFields.c,GameScene,high,no,existing source organized
+0x0801012C,0xC,src/033GameScene/GameScene_GetScriptEngine.c,src/033GameScene/GameScene_GetScriptEngine.c,GameScene,high,no,existing scene source organized
+0x08010138,0x48,src/033GameScene/GameScene_Dtor.c,src/033GameScene/GameScene_Dtor.c,GameScene,high,no,existing scene source organized
+0x08010180,0xC8,src/033GameScene/GameScene_CtorLoad.c,src/033GameScene/GameScene_CtorLoad.c,GameScene,high,no,existing scene source organized
+0x08010248,0xE0,src/033GameScene/GameScene_CtorNewGame.c,src/033GameScene/GameScene_CtorNewGame.c,GameScene,high,no,existing scene source organized
+0x08010328,0x10,src/034GameState/GameState_WaitForNonzeroRandom.c,src/034GameState/GameState_WaitForNonzeroRandom.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010338,0xAF0,src/034GameState/GameState_Construct.cc,src/034GameState/GameState_Construct.cc,GameState,module,no,source organized; semantic grouping provisional
+0x08010E28,0x8,src/034GameState/GameState_GetFlagBit0.c,src/034GameState/GameState_GetFlagBit0.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010E30,0x8,src/034GameState/GameState_GetFlagBit1.c,src/034GameState/GameState_GetFlagBit1.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010E38,0x8,src/034GameState/GameState_GetFlagBit2.c,src/034GameState/GameState_GetFlagBit2.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010E40,0x8,src/034GameState/GameState_GetFlagBit3.c,src/034GameState/GameState_GetFlagBit3.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010E48,0x9C,src/034GameState/GameState_AllAnimalsAffectionAbove199.c,src/034GameState/GameState_AllAnimalsAffectionAbove199.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010EE4,0x8,src/034GameState/GameState_GetFlagBit4.c,src/034GameState/GameState_GetFlagBit4.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010EEC,0x8,src/034GameState/GameState_GetField6_A.c,src/034GameState/GameState_GetField6_A.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010EF4,0x8,src/034GameState/GameState_GetField6_B.c,src/034GameState/GameState_GetField6_B.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010EFC,0x8,src/034GameState/GameState_GetField6_C.c,src/034GameState/GameState_GetField6_C.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010F04,0xC,src/034GameState/GameState_SetFlagBit0.c,src/034GameState/GameState_SetFlagBit0.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010F10,0xC,src/034GameState/GameState_SetFlagBit1.c,src/034GameState/GameState_SetFlagBit1.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010F1C,0xC,src/034GameState/GameState_SetFlagBit2.c,src/034GameState/GameState_SetFlagBit2.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010F28,0xC,src/034GameState/GameState_SetFlagBit3.c,src/034GameState/GameState_SetFlagBit3.c,GameState,module,no,source organized; semantic grouping provisional
+0x08010F34,0x4B8,src/034GameState/GameState_DayUpdate.cc,src/034GameState/GameState_DayUpdate.cc,GameState,module,no,source organized; semantic grouping provisional
+0x080113EC,0x4C,src/034GameState/GameState_SettleShipping.c,src/034GameState/GameState_SettleShipping.c,GameState,module,no,source organized; semantic grouping provisional
+0x08011438,0xC,src/034GameState/GameState_SetFlagBit4.c,src/034GameState/GameState_SetFlagBit4.c,GameState,module,no,source organized; semantic grouping provisional
+0x08011444,0x34,src/034GameState/GameState_RaiseCounterA.c,src/034GameState/GameState_RaiseCounterA.c,GameState,module,no,source organized; semantic grouping provisional
+0x08011478,0x30,src/034GameState/GameState_RaiseCounterB.c,src/034GameState/GameState_RaiseCounterB.c,GameState,module,no,source organized; semantic grouping provisional
+0x080114A8,0x30,src/034GameState/GameState_RaiseCounterC.c,src/034GameState/GameState_RaiseCounterC.c,GameState,module,no,source organized; semantic grouping provisional
+0x080114D8,0x18,src/035GameOptions/GameOptions_InitDefaults.c,src/035GameOptions/GameOptions_InitDefaults.c,GameOptions,module,no,source organized; semantic grouping provisional
+0x080114F0,0xC,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_Init.c,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_Init.c,FarmHouseDecorationSelection,module,no,source organized; semantic grouping provisional
+0x080114FC,0x4,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_GetSelected.c,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_GetSelected.c,FarmHouseDecorationSelection,module,no,source organized; semantic grouping provisional
+0x08011500,0x4,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_GetPending.c,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_GetPending.c,FarmHouseDecorationSelection,module,no,source organized; semantic grouping provisional
+0x08011504,0x1C,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_IsPendingReady.c,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_IsPendingReady.c,FarmHouseDecorationSelection,module,no,source organized; semantic grouping provisional
+0x08011520,0x4,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_SetSelected.c,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_SetSelected.c,FarmHouseDecorationSelection,module,no,source organized; semantic grouping provisional
+0x08011524,0xC,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_CommitPending.c,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_CommitPending.c,FarmHouseDecorationSelection,module,no,source organized; semantic grouping provisional
+0x08011530,0x18,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_ClearPending.c,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_ClearPending.c,FarmHouseDecorationSelection,module,no,source organized; semantic grouping provisional
+0x08011548,0x20,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_TickDelay.c,src/036FarmHouseDecorationSelection/FarmHouseDecorationSelection_TickDelay.c,FarmHouseDecorationSelection,module,no,source organized; semantic grouping provisional
+0x08011568,0x20,src/037SaveData/SaveData_ComputeByteSum.c,src/037SaveData/SaveData_ComputeByteSum.c,SaveData,module,no,save record source organized
+0x08011588,0x8,src/037SaveData/SaveData_GetRecordSize.c,src/037SaveData/SaveData_GetRecordSize.c,SaveData,module,no,save record source organized
+0x08011590,0xA0,src/037SaveData/SaveData_WriteRecord.c,src/037SaveData/SaveData_WriteRecord.c,SaveData,module,no,save record source organized
+0x08011630,0x2E4,src/037SaveData/SaveData_InitAndLoadRecord.c,src/037SaveData/SaveData_InitAndLoadRecord.c,SaveData,module,no,save record source organized
+0x08011914,0x3A4,src/038AnimalNameText/AnimalNameText_BuildFilteredNames.c,src/038AnimalNameText/AnimalNameText_BuildFilteredNames.c,AnimalNameText,module,no,animal name formatting source organized
+0x08011CB8,0xEC,src/039SceneController/SceneController_UpdateFrame.c,src/039SceneController/SceneController_UpdateFrame.c,SceneController,module,no,controller core source organized
+0x08011DA4,0x114,src/039SceneController/SceneController_Construct.c,src/039SceneController/SceneController_Construct.c,SceneController,module,no,controller core source organized
+0x08011EB8,0x40,src/039SceneController/SceneController_Destroy.c,src/039SceneController/SceneController_Destroy.c,SceneController,module,no,controller core source organized
+0x08011EF8,0x3C,src/039SceneController/SceneController_Run.c,src/039SceneController/SceneController_Run.c,SceneController,high,no,controller vtable run slot
 0x08011F34,0x40,src/f_08011F34.c,src/script_field_08011F34.c,script_field,module,no,address band placeholder
 0x08011F74,0x20,src/f_08011F74.c,src/script_field_08011F74.c,script_field,module,no,address band placeholder
 0x08011F94,0x20,src/f_08011F94.c,src/script_field_08011F94.c,script_field,module,no,address band placeholder

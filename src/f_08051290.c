@@ -7,6 +7,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -16,7 +19,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern void *func_080005D4(i32);
 extern void SceneContext_SetDisplayFlagAndWait(void*),SceneContext_UpdateFrame(void*),SceneContext_InputUpdateKeys(void*),func_0805147C(void*),func_08051B00(void*);
-extern void func_08009308(void*,void*),func_08009354(void*,i32,i32,i32),func_08009380(void*,i32,i32,i32),SoundManager_PlaySongById(void*,i32);
+extern void ScreenFade_StateConstruct(void*,void*),ScreenFade_StartTowardZero(void*,i32,i32,i32),ScreenFade_StartTowardFull(void*,i32,i32,i32),SoundManager_PlaySongById(void*,i32);
 extern void *SceneContext_GetDisplayRegs(),*SceneContext_GetTaskQueue();
 extern int SceneContext_InputGetHeldKeys(),SceneContext_InputGetNewKeys();
 extern u8 D_080E4FC0[];
@@ -42,8 +45,8 @@ void *func_08051290(void **out,u8 *scene){
  struct {u16 value;Obj515 *obj;void *tmp;void **ptr;void *aux;} t;
  Obj515 *o;Obj515 *ownedAnim;struct {void **ptr;void *aux;} *moveRef;void **savedPtr;u16 *regTile;u8 *dtorObj;u8 heldBits;int finished,confirmPressed;
  SceneContext_SetDisplayFlagAndWait(scene);{u8 *regs;regs=SceneContext_GetDisplayRegs(scene);set515(regs,&t.value,63,80);}
- o=func_080005D4(16);{u8 *regs;regs=SceneContext_GetDisplayRegs(scene);o->a=0;o->b=0;o->vt=D_080E4FC0;func_08009308(&o->member,regs);}t.obj=o;
- func_0805147C(scene);{u32 id;Obj515 *cur;cur=t.obj;id=2185;func_08009354(&cur->member,id,1,1);}
+ o=func_080005D4(16);{u8 *regs;regs=SceneContext_GetDisplayRegs(scene);o->a=0;o->b=0;o->vt=D_080E4FC0;ScreenFade_StateConstruct(&o->member,regs);}t.obj=o;
+ func_0805147C(scene);{u32 id;Obj515 *cur;cur=t.obj;id=2185;ScreenFade_StartTowardZero(&cur->member,id,1,1);}
  {u8 *v;void **vt;v=SceneContext_GetTaskQueue(scene);vt=*(void***)(v+8);((void(*)(void*,void*))vt[4])(v,t.obj);}
  *(i32*)(scene+2236)=0;do{do{finished=0;}while(0);}while(0);do{savedPtr=&t.tmp;}while(0);moveRef=(void*)&t.ptr;
  do{
@@ -57,7 +60,7 @@ void *func_08051290(void **out,u8 *scene){
  confirmPressed=0;if((u8)(SceneContext_InputGetNewKeys(scene)&2)||(u8)(SceneContext_InputGetNewKeys(scene)&8))confirmPressed=1;
  if(confirmPressed){SoundManager_PlaySongById(scene+12,198);*(i32*)(scene+2236)=2;}
  {u8 *regs;regs=SceneContext_GetDisplayRegs(scene);regTile=&t.value;*regTile=*(u16*)(scene+2232);*(u16*)(regs+22)=*regTile;}break;
- case 2:func_08009380(&t.obj->member,2185,1,1);{u8 *v;void **vt;v=SceneContext_GetTaskQueue(scene);vt=*(void***)(v+8);((void(*)(void*,void*))vt[4])(v,t.obj);}*(i32*)(scene+2236)=3;break;
+ case 2:ScreenFade_StartTowardFull(&t.obj->member,2185,1,1);{u8 *v;void **vt;v=SceneContext_GetTaskQueue(scene);vt=*(void***)(v+8);((void(*)(void*,void*))vt[4])(v,t.obj);}*(i32*)(scene+2236)=3;break;
  case 3:if((i32)(-t.obj->a|t.obj->a)>=0)do{finished=1;}while(0);break;
  }
  func_08051B00(scene);

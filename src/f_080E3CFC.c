@@ -1,5 +1,6 @@
 /* HMcn semantic names: generated ABI aliases */
 #define SceneContext_Destroy func_080086C4
+#define IntrusiveTaskList_NodeDestroy func_080098B4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -22,7 +23,7 @@ typedef i32 M2C_UNK32;
 
 M2C_UNK func_08000608(i32);
 M2C_UNK SceneContext_Destroy(void *, i32);
-void func_080098B4(void *, i32);
+void IntrusiveTaskList_NodeDestroy(void *, i32);
 M2C_UNK func_08050A98(i32, i32);
 M2C_UNK func_080D30CC(void **, i32, i32);
 /* ABI: func_080D30CC is the _call_via_r2 veneer; arguments pass through in r0-r2. Casts below keep this TU target signature. */
@@ -57,8 +58,8 @@ void func_080E3CFC(void *obj, i32 flags) {
     void *temp_r0_7;
 
     func_080E3FF8((i32)obj + 0x888, 2);
-    func_080098B4(obj + 0x82C, 2);
-    func_080098B4(obj + 0x820, 2);
+    IntrusiveTaskList_NodeDestroy(obj + 0x82C, 2);
+    IntrusiveTaskList_NodeDestroy(obj + 0x820, 2);
     func_08000608(M2C_FIELD(obj, i32 *, 0x7E8));
     func_08000608(M2C_FIELD(obj, i32 *, 0x7E4));
     func_08000608(M2C_FIELD(obj, i32 *, 0x7C0));

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define IntrusiveTaskList_Swap func_080099DC
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -6,5 +8,5 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 /* identical to func_080D71B0 (matched), with its names changed by decompdecomp */
-i32 func_08000528(i32);void func_080004F4(i32);void func_080099DC(void*,void*);
-static inline void init(u16*p){i32 x=1;x&=func_08000528(1);*p=x;}static inline void end(u16*p){if(*p)func_080004F4(*p);}void func_080D7228(void*a,void*b){u16 v;init(&v);func_080099DC(a,b);end(&v);}
+i32 func_08000528(i32);void func_080004F4(i32);void IntrusiveTaskList_Swap(void*,void*);
+static inline void init(u16*p){i32 x=1;x&=func_08000528(1);*p=x;}static inline void end(u16*p){if(*p)func_080004F4(*p);}void func_080D7228(void*a,void*b){u16 v;init(&v);IntrusiveTaskList_Swap(a,b);end(&v);}

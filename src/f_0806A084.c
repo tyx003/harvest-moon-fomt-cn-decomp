@@ -16,6 +16,9 @@
 #define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #define DmaTransfer_FillMemoryDma3 func_08008EC0
 #define DmaTransfer_BuildCopyDescriptor func_08008F14
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #include "gbaio.h"
 /* ABI: func_0800C550 is an absolute/C++/asm alias; keep the original implicit-int call ABI. */
@@ -63,9 +66,9 @@ i32 SceneContext_GetEvents(void*);
 void DmaTransfer_CopyMemoryDma3(const void*,u32,u32);
 void DmaTransfer_FillMemoryDma3(i32,u32,u32);
 void DmaTransfer_BuildCopyDescriptor(void*,void*,i32,i32);
-void func_08009308(void*,void*);
-void func_08009354(void*,i32,i32,i32);
-void func_08009380(void*,i32,i32,i32);
+void ScreenFade_StateConstruct(void*,void*);
+void ScreenFade_StartTowardZero(void*,i32,i32,i32);
+void ScreenFade_StartTowardFull(void*,i32,i32,i32);
 void *func_080005D4(u32);
 void func_08000608(void*);
 i32 TilePaletteManager_PalettePool_HandleToIndex(void*,i32);
@@ -408,8 +411,8 @@ void **func_0806A084(void **out, u8 *o) {
     {DlgH dlgh; i32 done, first;
     {u16 *q=SceneContext_GetDisplayRegs(o); u16 *t=&l.tmp; *t=63; q[40]=*t;}
     {Dlg *d=func_080005D4(16); void *regs=SceneContext_GetDisplayRegs(o);
-    d->a=0; d->b=0; d->vt=D_080E4FC0; func_08009308(&d->payload,regs); dlg=d;}
-    func_08009354(&dlg->payload,0x889,1,1);
+    d->a=0; d->b=0; d->vt=D_080E4FC0; ScreenFade_StateConstruct(&d->payload,regs); dlg=d;}
+    ScreenFade_StartTowardZero(&dlg->payload,0x889,1,1);
     attach(SceneContext_GetTaskQueue(o),&dlgh);
     done=0;
     for(;;){
@@ -592,7 +595,7 @@ void **func_0806A084(void **out, u8 *o) {
                 func_08050B00(o+0x134);
                 *(i32*)(o+20)=KIND(o); *(i32*)(o+24)=-1;
                 done=1;
-                {Dlg *d=dlg; i32 id=0x889; func_08009380(&d->payload,id,1,1);}
+                {Dlg *d=dlg; i32 id=0x889; ScreenFade_StartTowardFull(&d->payload,id,1,1);}
                 attach(SceneContext_GetTaskQueue(o),&dlgh);
             }
             break;
@@ -601,7 +604,7 @@ void **func_0806A084(void **out, u8 *o) {
                 *(i32*)(o+20)=KIND(o);
                 *(i32*)(o+24)=*(i32*)(o+SEL(o)*4+0x3aec);
                 done=1;
-                {Dlg *d=dlg; i32 id=0x889; func_08009380(&d->payload,id,1,1);}
+                {Dlg *d=dlg; i32 id=0x889; ScreenFade_StartTowardFull(&d->payload,id,1,1);}
                 attach(SceneContext_GetTaskQueue(o),&dlgh);
                 ST(o)=9;
             }

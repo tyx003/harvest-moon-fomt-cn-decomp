@@ -85,19 +85,25 @@ struct RecordPlayer
     /* +00 */ u32 album_id : 4;
 };
 
+// Two 60-bit event-state sets used by the farmhouse event flow.
+// The exact distinction is still being verified: the first set is pending,
+// while the second set contains events already transitioned by event 0x013A.
 struct Unk_0800BC58
 {
     Unk_0800BC58();
 
-    void method_0800BCB0(u32 unk);
-    void method_0800BCD0(u32 unk);
-    bool method_0800BD14(u32 unk) const;
-    bool method_0800BD40(u32 unk) const;
+    void method_0800BCB0(u32 event_id);
+    void method_0800BCD0(u32 event_id);
+    bool method_0800BD14(u32 event_id) const;
+    bool method_0800BD40(u32 event_id) const;
     u32 method_0800BD6C() const;
     u32 method_0800BDEC() const;
 
-    /* +00 */ BitArray<60> bit_array_00;
-    /* +08 */ BitArray<60> bit_array_08;
+    /* +00 */ BitArray<60> pending_events;
+    /* +08 */ BitArray<60> processed_events;
 };
+
+// Source-level semantic alias; the original class name remains the ABI name.
+typedef Unk_0800BC58 FarmHouseEventFlags;
 
 #endif // FURNITURE_HH

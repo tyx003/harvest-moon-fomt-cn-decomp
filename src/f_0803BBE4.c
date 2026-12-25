@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define IntrusiveTaskList_NodeDestroy func_080098B4
+#define IntrusiveTaskList_Destroy func_080098E4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -20,8 +23,8 @@ typedef i32 M2C_UNK32;
 #endif
 
 M2C_UNK func_08000608(void *);                       /* extern */
-void func_080098B4(void *, i32);                     /* extern */
-M2C_UNK func_080098E4(i32, i32);                     /* extern */
+void IntrusiveTaskList_NodeDestroy(void *, i32);                     /* extern */
+M2C_UNK IntrusiveTaskList_Destroy(i32, i32);                     /* extern */
 
 void func_0803BBE4(void *arg0, i32 arg1) {
     void *temp_r4;
@@ -29,9 +32,9 @@ void func_0803BBE4(void *arg0, i32 arg1) {
     M2C_FIELD(arg0, i32 *, 4) = 0x080E6BB8;
     temp_r4 = M2C_FIELD(arg0, void **, 0);
     if (temp_r4 != NULL) {
-        func_080098B4(temp_r4 + 0x44, 2);
-        func_080098B4(temp_r4 + 0x2C, 2);
-        func_080098E4((i32)temp_r4 + 0x10, 2);
+        IntrusiveTaskList_NodeDestroy(temp_r4 + 0x44, 2);
+        IntrusiveTaskList_NodeDestroy(temp_r4 + 0x2C, 2);
+        IntrusiveTaskList_Destroy((i32)temp_r4 + 0x10, 2);
         func_08000608(temp_r4);
     }
     if (1 & arg1) {

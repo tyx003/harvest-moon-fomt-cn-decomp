@@ -9,6 +9,9 @@
 #define SceneContext_GetEvents func_08008954
 #define DmaTransfer_CopyMemoryDma3 func_08008E6C
 #define DmaTransfer_FillMemoryDma3 func_08008EC0
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -28,7 +31,7 @@ extern void func_08050AE8(void*),func_08050BDC(void*,i32),func_08050BF4(void*,i3
 extern i32 func_0809F874(void*,i32);
 extern void func_080D0150(void),func_080D07C4(i32,void(*)(void)),func_0800050C(i32),func_08000540(i32,i32);
 extern void *func_080005D4(u32);
-extern void func_08009308(void*,void*),func_08009354(void*,i32,i32,i32),func_08009380(void*,i32,i32,i32);
+extern void ScreenFade_StateConstruct(void*,void*),ScreenFade_StartTowardZero(void*,i32,i32,i32),ScreenFade_StartTowardFull(void*,i32,i32,i32);
 extern i32 func_08050AC0(void*),func_08050AC8(void*,void*,void*,void*,void*,void*,void*);
 extern void func_08050B18(void*,void*),func_08050BBC(void*,void*,void*,void*,i32,i32,i32);
 extern i32 func_08050B7C(void*);
@@ -49,7 +52,7 @@ extern u8 D_080FFFC0[],D_080FFFE0[],D_08100004[],D_08100060[],D_081000D4[],D_081
 static inline void SetSt(u8 *o,i32 n){W(o,0x3e8)=n; o[0x3ec]=1;}
 #define SETSTATE(n) SetSt(o,n)
 enum KK{KN=-1,K0};
-static inline void Rel(u8*a,i32 k){func_08009380(a+12,k,1,1);}
+static inline void Rel(u8*a,i32 k){ScreenFade_StartTowardFull(a+12,k,1,1);}
 static inline i32 Upd(void*w,void*a,void*b,void*c,void*d,void*e,void*x){return func_08050AC8(w,a,b,c,d,e,x);}
 static inline void St(u8 *o,i32 n){W(o,0x3e8)=n;}
 static inline u8 *Base(u8*p,u32 k){return p+k;}
@@ -91,8 +94,8 @@ void func_08092E30(u8 *o)
  { u8 *ow=func_080005D4(16); u8 *g; void *a;
  a=SceneContext_GetDisplayRegs(o);
  W(ow,0)=zero;W(ow,4)=zero;P(ow,8)=(u8*)D_080E4FC0;
- g=ow+12; func_08009308(g,a); owned=ow;
- func_08009354(g,0x889,1,1);
+ g=ow+12; ScreenFade_StateConstruct(g,a); owned=ow;
+ ScreenFade_StartTowardZero(g,0x889,1,1);
  {void *m=SceneContext_GetTaskQueue(o);
  ((void(*)(void*,void*))P(P(m,8),16))(m,owned);}
  }
@@ -170,7 +173,7 @@ void func_08092E30(u8 *o)
  }break;
  case 7:
  if(W(o,0x1dc)==3){
- func_080CFB70();done=1;{u8 *a=owned; i32 id=0x889; func_08009380(a+12,id,1,1);}
+ func_080CFB70();done=1;{u8 *a=owned; i32 id=0x889; ScreenFade_StartTowardFull(a+12,id,1,1);}
  a=SceneContext_GetTaskQueue(o);((void(*)(void*,void*))P(P(a,8),16))(a,owned);
  SETSTATE(8);
  }break;

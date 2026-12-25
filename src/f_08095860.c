@@ -9,6 +9,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -31,9 +34,9 @@ u32 SceneContext_InputGetNewKeys(void*);
 u8 *SceneContext_GetDisplayRegs(void*);
 u8 *SceneContext_GetTaskQueue(void*);
 void SoundManager_PlaySongById(void*,i32);
-void func_08009308(void*,void*);
-void func_08009354(void*,i32,i32,i32);
-void func_08009380(void*,i32,i32,i32);
+void ScreenFade_StateConstruct(void*,void*);
+void ScreenFade_StartTowardZero(void*,i32,i32,i32);
+void ScreenFade_StartTowardFull(void*,i32,i32,i32);
 void func_080D30CC(void*,i32,void*);
 void func_08050C24(void*,i32);
 void func_08050B54(void*,void*,i32,i32);
@@ -42,14 +45,14 @@ void func_080987B0(void*,void*);
 void func_08098AD8(void*,i32);
 void func_08098C18(void*,u32,u32,i32);
 void func_080CD0B0(void*);
-static inline u8 *makeMenu(u8 *p,i32 z){u8 *created,*q;created=func_080005D4(16);q=SceneContext_GetDisplayRegs(p);*(u32*)created=z;*(u32*)(created+4)=z;*(void**)(created+8)=D_080E4FC0;func_08009308(created+12,q);return created;}
+static inline u8 *makeMenu(u8 *p,i32 z){u8 *created,*q;created=func_080005D4(16);q=SceneContext_GetDisplayRegs(p);*(u32*)created=z;*(u32*)(created+4)=z;*(void**)(created+8)=D_080E4FC0;ScreenFade_StateConstruct(created+12,q);return created;}
 static inline void dispatch(u8 *p,u8 **slot) { u8 *vt; u8 *a; void *fn; vt=*(u8 **)(p+8); a=*slot; fn=*(void **)(vt+16); func_080D30CC(p,(i32)a,fn); }
 static inline i32 busy(u32 *p) {u32 v;v=*p;return (i32)(-v | v);}
 static inline void destroy2(u8 *o){if(o) func_080D30CC(o,3,*(void **)(*(u8 **)(o+8)+12));}
 #define HZ(x) (((u32)(u16)(u32)(x))>>16)
 typedef struct {u32 a,b;} Handle;
-static inline void Fade(u8 *base,i32 key,i32 mode){func_08009380(base+12,key,mode,1);}
-static inline void FadeIn(u8 *base,i32 key,i32 mode){func_08009354(base+12,key,mode,1);}
+static inline void Fade(u8 *base,i32 key,i32 mode){ScreenFade_StartTowardFull(base+12,key,mode,1);}
+static inline void FadeIn(u8 *base,i32 key,i32 mode){ScreenFade_StartTowardZero(base+12,key,mode,1);}
 typedef struct {u8 x,y,z,w;} Pos;
 extern const Pos D_08118A20[];
 #define T D_08118A20

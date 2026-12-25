@@ -1,5 +1,8 @@
 /* HMcn semantic names: generated ABI aliases */
 #define SceneContext_GetResourceQueue func_08008928
+#define GameState_GetFlagBit0 func_08010E28
+#define GameState_GetFlagBit1 func_08010E30
+#define GameState_GetFlagBit2 func_08010E38
 #include "prelude.h"
 i32 func_08077E4C(void *, u32, u32, void *);
 #undef EC
@@ -9,7 +12,7 @@ typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 /* Moves the map sprite within bounds, then selects animation data for its current region. */
-i32 SceneContext_GetResourceQueue(void*);i32 func_08010E28(void*);i32 func_08010E30(void*);i32 func_08010E38(void*);void func_08050B54(void*,void*,i32,i32);void func_0805E634(void*);void func_08075744(void*,i32,void*,i32,i32);u32 func_0809DEE4(void*);void func_080D336C(void*,void*,u16,i32);void func_080D314C(void*,void*,i32);
+i32 SceneContext_GetResourceQueue(void*);i32 GameState_GetFlagBit0(void*);i32 GameState_GetFlagBit1(void*);i32 GameState_GetFlagBit2(void*);void func_08050B54(void*,void*,i32,i32);void func_0805E634(void*);void func_08075744(void*,i32,void*,i32,i32);u32 func_0809DEE4(void*);void func_080D336C(void*,void*,u16,i32);void func_080D314C(void*,void*,i32);
 typedef struct AnimationRegion {void *a,*b;i32 c,d,e;} AnimationRegion;extern AnimationRegion D_080FC7E8[];extern u8 D_080FC7FC[],D_080FC810[],D_080FC5EC[],D_080FCCB8[];
 typedef struct MapSpritePosition {u8 pad[140];i32 pixelX,pixelY;} MapSpritePosition;
 typedef struct SpriteFrameRecord {i32 words[8];} SpriteFrameRecord;
@@ -22,9 +25,9 @@ if(deltaX==0&&deltaY==0){animator=sprite+120;func_0805E634(animator);spriteId=Sc
 else func_08075744(sprite+32,SceneContext_GetResourceQueue(sprite),sprite+88,tileX,tileY);
 regionId=*(i32*)(sprite+148);regionSlot=(i32*)(sprite+148);
 if(deltaX!=0||deltaY!=0){regionId=40;
-if((u8)func_08010E28(*(void**)(sprite+8))&&(u8)func_08077E4C(sprite,tileX,tileY,D_080FC7E8))regionId=0;
-else if((u8)func_08010E30(*(void**)(sprite+8))&&(u8)func_08077E4C(sprite,tileX,tileY,D_080FC810))regionId=2;
-else if((u8)func_08010E38(*(void**)(sprite+8))&&(u8)func_08077E4C(sprite,tileX,tileY,D_080FC7FC))regionId=1;
+if((u8)GameState_GetFlagBit0(*(void**)(sprite+8))&&(u8)func_08077E4C(sprite,tileX,tileY,D_080FC7E8))regionId=0;
+else if((u8)GameState_GetFlagBit1(*(void**)(sprite+8))&&(u8)func_08077E4C(sprite,tileX,tileY,D_080FC810))regionId=2;
+else if((u8)GameState_GetFlagBit2(*(void**)(sprite+8))&&(u8)func_08077E4C(sprite,tileX,tileY,D_080FC7FC))regionId=1;
 else {regionFlag=(i32)((u32)*(u8*)(*(u8**)(sprite+8)+0x2210)<<30);firstRegion=9;if(regionFlag<0)firstRegion=3;regionIndex=firstRegion;regionOffset=regionIndex*20;while(regionIndex<=39){if((u8)func_08077E4C(sprite,tileX,tileY,(u8*)D_080FC7E8+regionOffset)){regionId=regionIndex;break;}regionOffset+=20;regionIndex++;}}*regionSlot=regionId;}
 switch(regionId){case 40:animationData=D_080FC5EC;break;case 29:if(sprite[20])animationData=sprite+280;else animationData=sprite+152;break;
 case 10:if(sprite[20]&&func_0809DEE4(*(u8**)(sprite+8)+0x1E28)>4){animationData=D_080FCCB8;break;}

@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define IntrusiveTaskList_Clear func_0800998C
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -5,4 +7,4 @@ typedef union { u8 b[6]; struct { u16 a : 10; u8 b : 6; u16 c : 10; u8 d : 6; u1
 typedef struct { u8 v; } __attribute__((packed)) UiFlagByte;
 typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
-void func_080004F4(i32);i32 func_08000528(i32);void func_0800998C(void*);static inline void init(u16*p){i32 x=1;x&=func_08000528(1);*p=x;}static inline void end(u16*p){if(*p)func_080004F4(*p);}void func_080D7044(void*p){u16 v;init(&v);func_0800998C(p);end(&v);}
+void func_080004F4(i32);i32 func_08000528(i32);void IntrusiveTaskList_Clear(void*);static inline void init(u16*p){i32 x=1;x&=func_08000528(1);*p=x;}static inline void end(u16*p){if(*p)func_080004F4(*p);}void func_080D7044(void*p){u16 v;init(&v);IntrusiveTaskList_Clear(p);end(&v);}

@@ -5,6 +5,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -15,13 +18,13 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 extern u8 D_080E4FC0[];
 void SceneContext_SetDisplayFlagAndWait(void*); void SceneContext_UpdateFrame(void*); void SceneContext_InputUpdateKeys(void*);
 i32 SceneContext_GetDisplayRegs(i32*); void *SceneContext_GetTaskQueue(void*); void *func_080005D4(i32);
-void func_08009308(void*,void*); void func_08009354(void*,i32,i32,i32); void func_08C7808A(void*,i32,i32,i32);
-void SoundManager_PlaySongById(void*,i32); void func_080773A8(void*); void func_0807753C(void*); void func_080775A4(void*); void func_08009380(void*,i32,i32,i32);
+void ScreenFade_StateConstruct(void*,void*); void ScreenFade_StartTowardZero(void*,i32,i32,i32); void func_08C7808A(void*,i32,i32,i32);
+void SoundManager_PlaySongById(void*,i32); void func_080773A8(void*); void func_0807753C(void*); void func_080775A4(void*); void ScreenFade_StartTowardFull(void*,i32,i32,i32);
 void func_080D30CC(void*,i32,void*);
 typedef struct {i32 a,b; void *vt; void *obj;} Holder774;
 typedef struct {void *volatile *from; void *value;} Transfer774;
-static inline void begin774(Holder774 *h,i32 id){func_08009354(&h->obj,id,1,0);}
-static inline void end774(Holder774 *h,i32 id){func_08009380(&h->obj,id,1,0);}
+static inline void begin774(Holder774 *h,i32 id){ScreenFade_StartTowardZero(&h->obj,id,1,0);}
+static inline void end774(Holder774 *h,i32 id){ScreenFade_StartTowardFull(&h->obj,id,1,0);}
 static inline void reg774(u16 *q,volatile i16 *v,u16 *src){u16 val=*src;*v=val;*q=val;}
 static inline void *take774(void *volatile *from,void *value){*from=0;return value;}
 static inline void attach774(u8 *p,Holder774 *volatile *hp){void *o;void **vt;o=SceneContext_GetTaskQueue(p);vt=*(void***)((u8*)o+8);func_080D30CC(o,(i32)*hp,vt[4]);}
@@ -36,7 +39,7 @@ SceneContext_SetDisplayFlagAndWait(p);
 created=func_080005D4(16);
 {u16 *q;q=(u16*)SceneContext_GetDisplayRegs((i32*)p);
 created->a=0; created->b=0; created->vt=D_080E4FC0;
-func_08009308(&created->obj,q);stack.h=created;}
+ScreenFade_StateConstruct(&created->obj,q);stack.h=created;}
 func_080773A8(p); func_0807753C(p); SoundManager_PlaySongById(p+8,36);
 {Holder774 *h=stack.h;i32 id=0x889;begin774(h,id);} attach774(p,&stack.h);
 done=0;tp=&stack.cleanup.tmp;tt=&stack.cleanup.t;

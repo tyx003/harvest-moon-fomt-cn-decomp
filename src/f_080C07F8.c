@@ -6,6 +6,7 @@
 #define SceneContext_Construct func_0800844C
 #define SceneContext_GetDisplayRegs func_08008920
 #define SoundManager_Unresolved_08008B5C func_08008B5C
+#define ScreenFade_StateConstruct func_08009308
 #include "prelude.h"
 #undef EC
 
@@ -32,7 +33,7 @@ M2C_UNK TilePaletteManager_TileHandleSet_Destroy(M2C_UNK *, i32);               
 M2C_UNK SceneContext_Construct();                             /* extern */
 i32 SceneContext_GetDisplayRegs(void *);                           /* extern */
 M2C_UNK SoundManager_Unresolved_08008B5C(void *, i32);                  /* extern */
-M2C_UNK func_08009308(void *, i32);                  /* extern */
+M2C_UNK ScreenFade_StateConstruct(void *, i32);                  /* extern */
 i32 func_08050A4C(void *, i32, i32, i32, i32, M2C_UNK *, M2C_UNK *); /* extern */
 i32 func_0805E410(void *, i32);                      /* extern */
 M2C_UNK func_080E4A38(void *);                       /* extern */
@@ -97,7 +98,7 @@ void *func_080C07F8(void *arg0, void *arg1) {
     M2C_FIELD(temp_r5_2, i32 *, 0) = 0;
     M2C_FIELD(temp_r5_2, i32 *, 4) = 0;
     M2C_FIELD(temp_r5_2, i32 *, 8) = (i32)D_080E4FC0;
-    func_08009308(temp_r5_2 + 0xC, temp_r1);
+    ScreenFade_StateConstruct(temp_r5_2 + 0xC, temp_r1);
     M2C_FIELD(arg0, void **, 0x544) = temp_r5_2;
     M2C_FIELD(arg0, i32 *, 0x550) = 0;
     M2C_FIELD(arg0, i32 *, 0x554) = 0;

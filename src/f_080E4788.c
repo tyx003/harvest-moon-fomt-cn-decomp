@@ -1,5 +1,6 @@
 /* HMcn semantic names: generated ABI aliases */
 #define SceneContext_Destroy func_080086C4
+#define IntrusiveTaskList_NodeDestroy func_080098B4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -12,7 +13,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 i32 func_08000608(i32);                          /* extern */
 i32 SceneContext_Destroy(void *, i32);                  /* extern */
-void func_080098B4(void *, i32);                     /* extern */
+void IntrusiveTaskList_NodeDestroy(void *, i32);                     /* extern */
 i32 func_08050A98(i32, i32);                     /* extern */
 i32 func_080D30CC(void **, i32, i32);            /* extern */
 i32 func_080E4ABC(i32, i32);                     /* extern */
@@ -35,8 +36,8 @@ void func_080E4788(void *self, i32 flags) {
     void *secondBufferStart;
 
     func_080E4ABC((i32)self + 0x83C, 2);
-    func_080098B4(self + 0x830, 2);
-    func_080098B4(self + 0x824, 2);
+    IntrusiveTaskList_NodeDestroy(self + 0x830, 2);
+    IntrusiveTaskList_NodeDestroy(self + 0x824, 2);
     func_08000608(FIELD_AT(self, i32 *, 0x7EC));
     func_08000608(FIELD_AT(self, i32 *, 0x7E8));
     func_08000608(FIELD_AT(self, i32 *, 0x7C4));

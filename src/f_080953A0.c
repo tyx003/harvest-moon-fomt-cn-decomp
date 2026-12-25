@@ -7,6 +7,9 @@
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -20,8 +23,8 @@ extern u8 D_080E4FC0[], D_08100B18[];
 void *func_080005D4(i32); i32 TilePaletteManager_PalettePool_AllocHandle(void *); void TilePaletteManager_PalettePool_ReleaseHandle(void *, i32);
 void SceneContext_SetDisplayFlagAndWait(void *); void SceneContext_UpdateFrame(void *); void SceneContext_InputUpdateKeys(void *);
 u8 *SceneContext_GetDisplayRegs(void *); u32 *SceneContext_GetTaskQueue(void *);
-void SoundManager_PlaySongById(void *, i32); void func_08009308(void *, void *);
-void func_08009354(void *, i32, i32, i32); void func_08009380(void *, i32, i32, i32);
+void SoundManager_PlaySongById(void *, i32); void ScreenFade_StateConstruct(void *, void *);
+void ScreenFade_StartTowardZero(void *, i32, i32, i32); void ScreenFade_StartTowardFull(void *, i32, i32, i32);
 void func_0800EFCC(void *); void func_08050B18(void *, void *);
 void func_080970B0(void *); void func_080977F4(void *); void func_080984A4(void *, void *);
 void func_08098C18(void *, u32, u32, i32); void func_080CD0B0(void *);
@@ -40,8 +43,8 @@ static inline void Clear958(void **slot) {
     if (zero != o) { if (o) func_080D30CC(o, 3, (*(void ***)((u8 *)o + 0x210))[2]); }
     *slot = zero;
 }
-static inline void Fade958(u8 *base, i32 key, i32 mode) { func_08009380(base + 12, key, mode, 1); }
-static inline void FadeIn958(u8 *base, i32 key, i32 mode) { func_08009354(base + 12, key, mode, 1); }
+static inline void Fade958(u8 *base, i32 key, i32 mode) { ScreenFade_StartTowardFull(base + 12, key, mode, 1); }
+static inline void FadeIn958(u8 *base, i32 key, i32 mode) { ScreenFade_StartTowardZero(base + 12, key, mode, 1); }
 static inline i32 Busy958(Task958 *t) { u32 x = t->state; return -x | x; }
 static inline u16 SetH958(u16 *t, u16 v) { *t = v; return v; }
 i32 func_080953A0(u8 *p) {
@@ -59,9 +62,9 @@ i32 func_080953A0(u8 *p) {
         Task958 *t = func_080005D4(16);
         u8 *b = SceneContext_GetDisplayRegs(p);
         t->state = 0; t->b = 0; t->vt = (void **)D_080E4FC0;
-        func_08009308(t->anim, b);
+        ScreenFade_StateConstruct(t->anim, b);
         task = t;
-        func_08009354(t->anim, 0x889, 1, 1);
+        ScreenFade_StartTowardZero(t->anim, 0x889, 1, 1);
     }
     Dispatch958(p, task);
     p[0x33d2] = 2;

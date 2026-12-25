@@ -5,6 +5,9 @@
 #define SceneContext_InputGetNewKeys func_080088D4
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 void func_0807EA7C(void *, i32);
 #undef EC
@@ -30,7 +33,7 @@ void func_0805E5A4(void*,u32);void func_080D314C(void*,void*,u32);
 void func_0804EB50(u32,void*,u32,u32,u32);
 void func_0804E81C(void*,u32,u32,u32,u32,u32);void func_080758E4(void*,i16);void func_08075A80(void*,i16);
 void *func_0800DC88(void*,u32);u16 func_0800DCC0(void*);
-void *SceneContext_GetDisplayRegs(void*);void *func_080005D4(u32);void func_08000608(void*);void func_08009308(void*,void*);void func_08009354(void*,u32,u32,u32);void func_08009380(void*,u32,u32,u32);
+void *SceneContext_GetDisplayRegs(void*);void *func_080005D4(u32);void func_08000608(void*);void ScreenFade_StateConstruct(void*,void*);void ScreenFade_StartTowardZero(void*,u32,u32,u32);void ScreenFade_StartTowardFull(void*,u32,u32,u32);
 void *SceneContext_GetTaskQueue(void*);void SceneContext_UpdateFrame(void*);void SceneContext_InputUpdateKeys(void*);void func_080C90D0(void*);
 u32 SceneContext_InputGetNewKeys(void*);
 void func_080CA3B0(void*,void*);void func_08050BDC(void*,u32);void func_08050BE8(void*);
@@ -79,8 +82,8 @@ void func_0807EAF8(u8 *p) {
  func_080758E4(SP(0x1c),*(i16*)(p+12));func_08075A80(SP(0x1c),(row+8)*8);
  func_0807EA7C(p,SW(16));
  {u8 *r=SceneContext_GetDisplayRegs(p);*(u16*)&own=63;*(u16*)(r+80)=63;}
- o=func_080005D4(16);{void *r=SceneContext_GetDisplayRegs(p);o->a=0;o->b=0;o->vt=D_080E4FC0;func_08009308(&o->guard,r);}own.o=o;
- func_08009354(&o->guard,0x889,1,1);owncall(SceneContext_GetTaskQueue(p),own.o);done=0;
+ o=func_080005D4(16);{void *r=SceneContext_GetDisplayRegs(p);o->a=0;o->b=0;o->vt=D_080E4FC0;ScreenFade_StateConstruct(&o->guard,r);}own.o=o;
+ ScreenFade_StartTowardZero(&o->guard,0x889,1,1);owncall(SceneContext_GetTaskQueue(p),own.o);done=0;
  for(;;){
  SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
  {lo=own.o;list=(u32*)(p+0x2a4);
@@ -114,7 +117,7 @@ void func_0807EAF8(u8 *p) {
   func_0809A6F8((u8*)SP(8)+0x1aa8,it->price);p[0x6a8]=one;func_080C7F74(p);
   func_080CA3B0(p,D_080FDBAC);func_08050BDC(p+0x348,0x54);SW(0x6a4)=1;break;
  case 3:
-  if(SW(0x350)==3){done=1;func_08009380(&lo->guard,0x889,1,1);owncall(SceneContext_GetTaskQueue(p),own.o);}
+  if(SW(0x350)==3){done=1;ScreenFade_StartTowardFull(&lo->guard,0x889,1,1);owncall(SceneContext_GetTaskQueue(p),own.o);}
   break;
  }
  }

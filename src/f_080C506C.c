@@ -2,10 +2,11 @@
 #define SceneContext_UpdateFrame func_080087D0
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StartTowardZero func_08009354
 #include "prelude.h"
 #undef EC
 
-void func_08009354(void *, i32, i32, i32);
+void ScreenFade_StartTowardZero(void *, i32, i32, i32);
 i32 SceneContext_GetTaskQueue(i32 *);
 void func_080D30CC(void *, void *, void *);
 void func_080C2780(void *);
@@ -23,7 +24,7 @@ void func_080C506C(u8 *obj) {
       obj[0x8B7] = 2; obj[0x8B6] = 2;
       obj[0x8B9] = zd; obj[0x8B8] = zd;
     }
-    { i32 v = 0x8B9; i32 p = *(i32 *)(obj + 0x544); v -= 0x30; func_08009354((void *)(p + 0xC), v, 1, 1); }
+    { i32 v = 0x8B9; i32 p = *(i32 *)(obj + 0x544); v -= 0x30; ScreenFade_StartTowardZero((void *)(p + 0xC), v, 1, 1); }
     { u8 *t = (u8 *)SceneContext_GetTaskQueue((i32 *)obj);
       void *a = *(void **)(t + 8);
       i32 b = *(i32 *)(obj + 0x544);

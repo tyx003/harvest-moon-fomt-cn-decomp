@@ -7,6 +7,8 @@
 #define SceneContext_GetTaskQueue func_08008948
 #define SceneContext_GetEvents func_08008954
 #define SoundManager_PlaySongById func_08008B74
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 
 // Five-entry choreography and dialog workflow, complete reachable ROM control flow.
@@ -16,7 +18,7 @@ extern "C" {
 void SceneContext_UpdateFrame(void*);void SceneContext_InputUpdateKeys(void*);
 void*SceneContext_GetInput(void*);void*SceneContext_GetResourceQueue(void*);void*SceneContext_GetDisplayRegs(void*);void*SceneContext_GetTaskQueue(void*);void*SceneContext_GetEvents(void*);
 void SoundManager_PlaySongById(void*,u32);
-void func_08009354(void*,u32,u32,bool);void func_08009380(void*,u32,u32,bool);
+void ScreenFade_StartTowardZero(void*,u32,u32,bool);void ScreenFade_StartTowardFull(void*,u32,u32,bool);
 i32 func_08050AC0(void*);u32 func_08050AC8(void*,void*,void*,void*,void*,void*,void*);
 void func_08050AE8(void*);void func_08050B00(void*);void func_08050B18(void*,const char*);void func_08050B64(void*);void func_08050B70(void*);
 i32 func_08050B7C(void*);void func_08050BBC(void*,const char*,const char*,const char*,u32,u32,void*);void func_08050BDC(void*,u16);
@@ -59,9 +61,9 @@ extern "C" void func_080B05FC(u8*self){
    if(phase==8)F(self,u32,0x838)=1;
    else if(phase==4){firstActive=1;if(firstDone){func_08050AE8(F(self,void*,0x418));phase=5;timeline=0;for(index=0;index<=4;++index){((A848*)self)->v[index]=1;((A91A*)self)->v[index]=1;}}}
    else if(phase==5){secondActive=1;if(secondDone){func_080B04E4(self);func_08050AE8(F(self,void*,0x418));phase=6;timeline=0;
-    Fade*fade=F(self,Fade*,0x43C);if(!Busy(fade)){{u32 snd=0x889;u8*pt=fade->part;func_08009380(pt,snd,1,true);};Enqueue(self);}
+    Fade*fade=F(self,Fade*,0x43C);if(!Busy(fade)){{u32 snd=0x889;u8*pt=fade->part;ScreenFade_StartTowardFull(pt,snd,1,true);};Enqueue(self);}
     while(Busy(F(self,Fade*,0x43C))){SceneContext_UpdateFrame(self);func_080AF24C(self);}
-    {Fade*f=F(self,Fade*,0x43C);u32 snd=0x889;func_08009354(f->part,snd,1,true);};Enqueue(self);
+    {Fade*f=F(self,Fade*,0x43C);u32 snd=0x889;ScreenFade_StartTowardZero(f->part,snd,1,true);};Enqueue(self);
    }}else{
     func_08050AE8(F(self,void*,0x418));if(phase!=0&&phase!=6){++phase;timeline=0;if(phase!=2&&phase!=8){for(index=0;index<=4;++index){((A848*)self)->v[index]=1;((A91A*)self)->v[index]=1;}}}
     if(phase==4){{u32 n=60;i32*tp=timers;for(index=4;index>=0;--index)*tp++=RandN(n)+120;}

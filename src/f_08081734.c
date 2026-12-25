@@ -5,6 +5,9 @@
 #define SceneContext_InputGetNewKeys func_080088D4
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 void func_080816B8(void *, i32);
 #undef EC
@@ -26,7 +29,7 @@ typedef struct {void **obj;u8 *array;u32 x;u16 index;u8 rest[6];} ShopFont;
 void SceneContext_SetDisplayFlagAndWait(void*);void func_080C7FC4(void*);void SceneContext_UpdateFrame(void*);void SceneContext_InputUpdateKeys(void*);
 i32 SceneContext_InputGetNewKeys(void*);void *SceneContext_GetDisplayRegs(void*);void *SceneContext_GetTaskQueue(void*);
 void *func_080005D4(i32);void func_08000608(void*);
-void func_08009308(void*,void*);void func_08009354(void*,i32,i32,i32);void func_08009380(void*,i32,i32,i32);
+void ScreenFade_StateConstruct(void*,void*);void ScreenFade_StartTowardZero(void*,i32,i32,i32);void ScreenFade_StartTowardFull(void*,i32,i32,i32);
 void func_0800DC88(void*,i32);u16 func_0800DCC0(void*);
 void func_0800F4F0(void*,u16);void func_0800E9C4(void*,i32);void func_0800EA48(void*,i32);
 void func_0804E81C(void*,i32,i32,i32,i32,i32);
@@ -87,8 +90,8 @@ func_080816B8(p,W(16));
 {u8 *r=SceneContext_GetDisplayRegs(p);do{*(u16*)ownerSlot=63;}while(0);*(u16*)(r+80)=63;}
 box=func_080005D4(16);{void *r=SceneContext_GetDisplayRegs(p);
 box[0]=0;box[1]=0;box[2]=(u32)D_080E4FC0;
-func_08009308(box+3,r);}*ownerSlot=(u32)box;
-func_08009354(box+3,0x889,1,1);
+ScreenFade_StateConstruct(box+3,r);}*ownerSlot=(u32)box;
+ScreenFade_StartTowardZero(box+3,0x889,1,1);
 SubmitTask(SceneContext_GetTaskQueue(p),ownerSlot);
 done=0;
 {u32 one=1;u32 *ownerSlot2=ownerSlot;u32 *list2;do{do{do{do{do{list2=(u32*)(p+0x2a4);}while(0);}while(0);}while(0);}while(0);}while(0); do{do{do{do{do{do{do{do{do{do{do{purchase=(u8**)(p+0x6ac);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);
@@ -130,7 +133,7 @@ ShopRecord *rec2=&record;
 do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{do{func_0809A6F8(P(8)+0x1aa8,rec2->cost);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);}while(0);
 p[0x6a8]=one;func_080C7F74(p);func_080CA3B0(p,D_080FE4F4);func_08050BDC(p+0x348,0x9a);*state=one;}break;
 case 3:
-if(W(0x350)==3){done=one;func_08009380(owner+12,0x889,one,1);SubmitTask(SceneContext_GetTaskQueue(p),ownerSlot2);}break;
+if(W(0x350)==3){done=one;ScreenFade_StartTowardFull(owner+12,0x889,one,1);SubmitTask(SceneContext_GetTaskQueue(p),ownerSlot2);}break;
 }
 tick:func_080C90D0(p);}
 }

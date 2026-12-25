@@ -1,10 +1,12 @@
+/* HMcn semantic names: generated ABI aliases */
+#define IntrusiveTaskList_NodeDestroy func_080098B4
 #include "prelude.h"
 #undef EC
 
 extern u32 D_080E7714[];
 void func_08000608(void *);
 void sub_08000628(void *);
-void func_080098B4(void *object, i32 value);
+void IntrusiveTaskList_NodeDestroy(void *object, i32 value);
 
 void func_080A45A4(u8 *arg0, i32 arg1) {
     u32 r5;
@@ -31,7 +33,7 @@ void func_080A45A4(u8 *arg0, i32 arg1) {
         r4++;
         r5++;
     } while (r5 <= 2);
-    func_080098B4(r8v, 2);
+    IntrusiveTaskList_NodeDestroy(r8v, 2);
     if (arg1 & 1) {
         func_08000608(arg0);
     }

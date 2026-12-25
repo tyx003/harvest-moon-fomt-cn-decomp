@@ -21,7 +21,7 @@ FIELDS = 'address current_name semantic_name category confidence enabled source 
 # Half-open address bands are navigation hints, not proof of class membership.
 BANDS = [
     (0x08000000,'System'), (0x08000914,'IntroScene'), (0x080037A8,'DiaryMenu'), (0x08004C60,'EntryName'),
-    (0x08007130,'TilePaletteManager'), (0x0800844C,'SceneContext'), (0x08008B04,'SoundManager'), (0x08008E18,'Hardware'), (0x08008E30,'DmaTransfer'), (0x08009134,'InputManager'), (0x08009308,'Hardware'), (0x08009A50,'Farm'), (0x0800DB0C,'Item'),
+    (0x08007130,'TilePaletteManager'), (0x0800844C,'SceneContext'), (0x08008B04,'SoundManager'), (0x08008E30,'DmaTransfer'), (0x08009134,'InputManager'), (0x08009308,'ScreenFade'), (0x08009574,'TaskListGuard'), (0x080096B8,'DisplayBuffer'), (0x0800974C,'OamBuffer'), (0x080098B4,'IntrusiveTaskList'), (0x08009A50,'Farm'), (0x0800DB0C,'Item'),
     (0x0800E334,'Farmer'), (0x0800EFCC,'Rucksack'), (0x0800FF6C,'Item'),
     (0x0801002C,'GameScene'), (0x08010328,'ScriptField'), (0x0801F85C,'Entity'),
     (0x08031E70,'ActorEntity'), (0x08034A80,'NpcEntity'), (0x08035114,'EntityAI'),
@@ -119,7 +119,6 @@ def inventory():
         source=spans[i][2] if i>=0 and a<spans[i][1] else ''
         cat=module(a,source)
         if a in (0x80cfa7c,0x80cfae4):cat='LibC'
-        if a in (0x8009354,0x8009380):cat='Sound'
         if a in (0x80d07c4,0x80d07d4):cat='Interrupt'
         new=f'{cat}_{a:08X}';confidence='module';why='address band only'
         candidates=[existing(x) for x in names if existing(x)]

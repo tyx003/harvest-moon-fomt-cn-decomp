@@ -3,6 +3,8 @@
 #define TilePaletteManager_PalettePool_ReleaseHandle func_080073E8
 #define TilePaletteManager_Unresolved_080079F0 func_080079F0
 #define TilePaletteManager_TilePool_ReleaseHandle func_08007C30
+#define IntrusiveTaskList_NodeDestroy func_080098B4
+#define IntrusiveTaskList_Destroy func_080098E4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -15,8 +17,8 @@ i32 TilePaletteManager_PalettePool_Release(void *,i32);
 i32 TilePaletteManager_PalettePool_ReleaseHandle(void *,i32);
 i32 TilePaletteManager_Unresolved_080079F0(void *,i32);
 i32 TilePaletteManager_TilePool_ReleaseHandle(void *,i32);
-i32 func_080098B4(void *,i32);
-i32 func_080098E4(void *,i32);
+i32 IntrusiveTaskList_NodeDestroy(void *,i32);
+i32 IntrusiveTaskList_Destroy(void *,i32);
 i32 func_080AD6BC(void *,i32);
 i32 func_080E07FC(void *,i32);
 
@@ -42,11 +44,11 @@ void func_0804F428(u8 *p, i32 arg1) {
     TilePaletteManager_Unresolved_080079F0(t3, 2);
     *(i32 *)(p + 0x190) = 0x080E4E68;
     *(i32 *)(p + 0x160) = 0x080E4E68;
-    func_080098B4(p + 0x148, 2);
-    func_080098B4(p + 0x130, 2);
-    func_080098B4(p + 0x120, 2);
+    IntrusiveTaskList_NodeDestroy(p + 0x148, 2);
+    IntrusiveTaskList_NodeDestroy(p + 0x130, 2);
+    IntrusiveTaskList_NodeDestroy(p + 0x120, 2);
     func_080E07FC(p + 0xD0, 2);
-    func_080098B4(p + 0xC0, 2);
+    IntrusiveTaskList_NodeDestroy(p + 0xC0, 2);
     lbase = p + 0x3C;
     lend = lbase + (*(i32 *)(p + 0x3C) * 0x10 + 4);
     lcur = p + 0x40;
@@ -55,7 +57,7 @@ void func_0804F428(u8 *p, i32 arg1) {
             lcur += 0x10;
         } while (lcur != lend);
     }
-    func_080098E4(p + 0x20, 2);
+    IntrusiveTaskList_Destroy(p + 0x20, 2);
     t4 = p + 0x18;
     TilePaletteManager_TilePool_ReleaseHandle(t4, *(i32 *)(t4 + 4));
     TilePaletteManager_Unresolved_080079F0(t4, 2);

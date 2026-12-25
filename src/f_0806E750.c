@@ -2,6 +2,9 @@
 #define SceneContext_UpdateFrame func_080087D0
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardFull func_08009380
+#define ScreenFade_TaskDestroy func_080094C0
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -11,11 +14,11 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 
 extern void *SceneContext_GetDisplayRegs(void *);
 extern int *SceneContext_GetTaskQueue(void *);
-extern void func_08009308(void *, void *);
-extern void func_08009380(void *, int, int, int);
+extern void ScreenFade_StateConstruct(void *, void *);
+extern void ScreenFade_StartTowardFull(void *, int, int, int);
 extern void func_0806FD9C(void *);
 extern void SceneContext_UpdateFrame(void *);
-extern void func_080094C0(void *, int);
+extern void ScreenFade_TaskDestroy(void *, int);
 extern int D_080E4FC0[];
 
 struct Obj { int a; int b; void *vptr; void *m; };
@@ -24,7 +27,7 @@ static inline void Obj_ctor(struct Obj *this, void *p) {
     this->a = 0;
     this->b = 0;
     this->vptr = D_080E4FC0;
-    func_08009308(&this->m, p);
+    ScreenFade_StateConstruct(&this->m, p);
 }
 
 void func_0806E750(void *obj) {
@@ -38,12 +41,12 @@ void func_0806E750(void *obj) {
     v = 0x3F;
     *(u16 *)(w + 0x50) = 0x3F;
     Obj_ctor(&o, SceneContext_GetDisplayRegs(obj));
-    { int id = 0x889; func_08009380(&o.m, id, 1, 1); }
+    { int id = 0x889; ScreenFade_StartTowardFull(&o.m, id, 1, 1); }
     q = SceneContext_GetTaskQueue(obj);
     ((void (*)(int *, void *))(*(int *)(q[2] + 0x10)))(q, &o);
     while ((x = o.a, (-x | x) < 0)) {
         func_0806FD9C(obj);
         SceneContext_UpdateFrame(obj);
     }
-    func_080094C0(&o, 2);
+    ScreenFade_TaskDestroy(&o, 2);
 }

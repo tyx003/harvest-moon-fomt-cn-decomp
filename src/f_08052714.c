@@ -8,6 +8,9 @@
 #define SceneContext_GetTaskQueue func_08008948
 #define SoundManager_PlaySongById func_08008B74
 #define DmaTransfer_BuildCopyDescriptor func_08008F14
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #include "gbaio.h"
 #undef EC
@@ -18,9 +21,9 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
 void SceneContext_SetDisplayFlagAndWait(void *);
 u16 *SceneContext_GetDisplayRegs(void *);
 void *func_080005D4(u32);
-void *func_08009308(void **, void *);
-void func_08009354(void *, i16, i32, i32);
-void func_08009380(void *, i16, i32, i32);
+void *ScreenFade_StateConstruct(void **, void *);
+void ScreenFade_StartTowardZero(void *, i16, i32, i32);
+void ScreenFade_StartTowardFull(void *, i16, i32, i32);
 void func_08054CD0(void *);
 void func_08054FF4(void *);
 void SoundManager_PlaySongById(void *, i32);
@@ -203,7 +206,7 @@ void **func_08052714(void **arg0, UI *ui) {
         tmp->a = sp30;
         tmp->b = sp30;
         tmp->vt = (RecFn *)D_080E4FC0;
-        func_08009308(&tmp->sub, scr);
+        ScreenFade_StateConstruct(&tmp->sub, scr);
         fr.rec = tmp;
     }
     func_08054CD0(ui);
@@ -253,7 +256,7 @@ void **func_08052714(void **arg0, UI *ui) {
             ui->f232A = 0;
             ui->f22C0 = 0;
             ui->f2292 = 0;
-            { Rec *r = fr.rec; i32 id = 0x889; func_08009354(&r->sub, id, 1, 1); }            dlg = (Dlg *)SceneContext_GetTaskQueue(ui);
+            { Rec *r = fr.rec; i32 id = 0x889; ScreenFade_StartTowardZero(&r->sub, id, 1, 1); }            dlg = (Dlg *)SceneContext_GetTaskQueue(ui);
             dlg->vt[4](dlg, fr.rec);
             break;
         }
@@ -485,7 +488,7 @@ void **func_08052714(void **arg0, UI *ui) {
             break;
         case 27: {
             Dlg *dlg;
-            { Rec *r = fr.rec; i32 id = 0x889; func_08009380(&r->sub, id, 1, 1); }
+            { Rec *r = fr.rec; i32 id = 0x889; ScreenFade_StartTowardFull(&r->sub, id, 1, 1); }
             dlg = (Dlg *)SceneContext_GetTaskQueue(ui);
             dlg->vt[4](dlg, fr.rec);
             ui->f2328 = ui->f2328 + 1;

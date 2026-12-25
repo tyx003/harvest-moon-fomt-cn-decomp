@@ -1,3 +1,5 @@
+/* HMcn semantic names: generated ABI aliases */
+#define SceneController_Construct func_08011DA4
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -12,7 +14,7 @@ typedef struct G { O *p; O **ref; O *saved; } G;
 void *func_080005D4(i32);
 O *func_080835F4(void*,u32*,u32,u8,u32,u32,u32,u32);
 O *func_0806FE18(void*,u32,u32*);
-O *func_08011DA4(void*,u32,void*);
+O *SceneController_Construct(void*,u32,void*);
 void func_080D30CC(void*,i32,void*);
 extern void *D_080E82D4[];
 

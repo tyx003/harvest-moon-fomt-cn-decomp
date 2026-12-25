@@ -1,3 +1,6 @@
+/* HMcn semantic names: generated ABI aliases */
+#define TaskListGuard_Clear func_08009574
+#define IntrusiveTaskList_Destroy func_080098E4
 #include "prelude.h"
 #undef EC
 extern u8 D_080E4FD0[];
@@ -21,11 +24,11 @@ typedef i32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_08009574(void *);                       /* extern */
-M2C_UNK func_080098E4(void *, i32);                  /* extern */
+M2C_UNK TaskListGuard_Clear(void *);                       /* extern */
+M2C_UNK IntrusiveTaskList_Destroy(void *, i32);                  /* extern */
 
 void func_080D7074(void *arg0, i32 arg1) {
     M2C_FIELD(arg0, i32 *, 8) = (i32)(D_080E4FD0);
-    func_08009574(arg0);
-    func_080098E4(arg0, arg1);
+    TaskListGuard_Clear(arg0);
+    IntrusiveTaskList_Destroy(arg0, arg1);
 }

@@ -5,6 +5,9 @@
 #define SceneContext_InputGetNewKeys func_080088D4
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 void func_08080C80(i32, i32);
 #undef EC
@@ -20,7 +23,7 @@ extern ShopItem D_080FE184[];
 extern u8 D_080E4FC0[],D_080FE228[],D_080FE240[],D_080FE278[],D_080FE280[],D_080FE2C0[],D_080FE310[],D_080FE328[],D_080FE37C[];
 extern u8 *D_08118A10,*D_081189FC;
 void SceneContext_SetDisplayFlagAndWait(void*);void func_080C7FC4(void*);void func_080809E0(void*);
-void *SceneContext_GetDisplayRegs(void*);void *func_080005D4(u32);void func_08009308(void*,void*);void func_08009354(void*,u32,u32,u32);void func_08009380(void*,u32,u32,u32);
+void *SceneContext_GetDisplayRegs(void*);void *func_080005D4(u32);void ScreenFade_StateConstruct(void*,void*);void ScreenFade_StartTowardZero(void*,u32,u32,u32);void ScreenFade_StartTowardFull(void*,u32,u32,u32);
 void *SceneContext_GetTaskQueue(void*);void SceneContext_UpdateFrame(void*);void SceneContext_InputUpdateKeys(void*);void func_080C90D0(void*);
 u32 SceneContext_InputGetNewKeys(void*);u32 func_0800F75C(void*);void *func_0800C040(void*);u32 func_0800C05C(void*);void func_0800C130(void*);
 u32 func_0800B8F0(void*,u32);u32 func_0800F7E4(void*,u32);u32 func_0800B954(void*,u32);
@@ -59,8 +62,8 @@ void func_08080CC4(u8 *p){
  shopB(p+0x2a4,11);shopB(p+0x2a4,12);shopB(p+0x2a4,13);shopB(p+0x2a4,14);
  func_080809E0(p);func_08080C80((i32)p,SW(0x2a8+SW(16)*4));
  {u8 *w=SceneContext_GetDisplayRegs(p);mask=63;*(u16*)(w+80)=63;}
- {ShopOwner *tmp;void *arg;tmp=func_080005D4(16);arg=SceneContext_GetDisplayRegs(p);tmp->a=0;tmp->b=0;tmp->vt=D_080E4FC0;func_08009308(&tmp->guard,arg);owner=tmp;
- func_08009354(&tmp->guard,0x889,1,1);}owncall(SceneContext_GetTaskQueue(p),owner);done=0;
+ {ShopOwner *tmp;void *arg;tmp=func_080005D4(16);arg=SceneContext_GetDisplayRegs(p);tmp->a=0;tmp->b=0;tmp->vt=D_080E4FC0;ScreenFade_StateConstruct(&tmp->guard,arg);owner=tmp;
+ ScreenFade_StartTowardZero(&tmp->guard,0x889,1,1);}owncall(SceneContext_GetTaskQueue(p),owner);done=0;
  for(;;){
  SceneContext_UpdateFrame(p);SceneContext_InputUpdateKeys(p);
  cur=owner;if((i32)(-cur->a|cur->a)>=0){
@@ -124,7 +127,7 @@ void func_08080CC4(u8 *p){
  func_08050BDC(p+0x348,142);SW(0x6a4)=2;p[0x6a8]=1;
  }else if((short)SceneContext_InputGetNewKeys(p)&2){func_080CA304(p+0x684);SW(0x6a4)=0;SW(20)=-1;}
  else{u8 *sel=p+0x684;if(sel[8])func_080CA19C(sel);}break;
- case 5:if(SW(0x350)==3){ShopOwner *o=owner;if((i32)(-o->a|o->a)>=0){done=1;{u32 k=0x889;func_08009380(&o->guard,k,1,1);}owncall(SceneContext_GetTaskQueue(p),owner);}}break;
+ case 5:if(SW(0x350)==3){ShopOwner *o=owner;if((i32)(-o->a|o->a)>=0){done=1;{u32 k=0x889;ScreenFade_StartTowardFull(&o->guard,k,1,1);}owncall(SceneContext_GetTaskQueue(p),owner);}}break;
  }
  }
  func_080C90D0(p);

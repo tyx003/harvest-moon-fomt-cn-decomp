@@ -6,6 +6,9 @@
 #define SceneContext_InputUpdateKeys func_080088C0
 #define SceneContext_GetDisplayRegs func_08008920
 #define SceneContext_GetTaskQueue func_08008948
+#define ScreenFade_StateConstruct func_08009308
+#define ScreenFade_StartTowardZero func_08009354
+#define ScreenFade_StartTowardFull func_08009380
 #include "prelude.h"
 #undef EC
 typedef void (*MPlayFunc)();
@@ -23,9 +26,9 @@ i32 SceneContext_UpdateFrame(void *);                       /* extern */
 i32 SceneContext_InputUpdateKeys(void *);                       /* extern */
 void *SceneContext_GetDisplayRegs(void *);                         /* extern */
 void *SceneContext_GetTaskQueue(void *);                         /* extern */
-i32 func_08009308(void *, void *);               /* extern */
-void func_08009354(void *, i16, i32, i32);        /* extern */
-void func_08009380(void *, i16, i32, i32);        /* extern */
+i32 ScreenFade_StateConstruct(void *, void *);               /* extern */
+void ScreenFade_StartTowardZero(void *, i16, i32, i32);        /* extern */
+void ScreenFade_StartTowardFull(void *, i16, i32, i32);        /* extern */
 i32 func_08050B18(void *, i32);                  /* extern */
 i32 func_080977F4(void *);                       /* extern */
 i32 func_080984A4(void *, void *);               /* extern */
@@ -76,9 +79,9 @@ i32 func_080975A0(void *dialogue, i32 mode) {
     M2C_FIELD(popupObject, i32 *, 4) = 0;
     M2C_FIELD(popupObject, i32 *, 8) = 0x080E4FC0;
     popupBody = popupObject + 0xC;
-    func_08009308(popupBody, inputState);
+    ScreenFade_StateConstruct(popupBody, inputState);
     popup = popupObject;
-    func_08009354(popupBody, 0x889, 1, 1);
+    ScreenFade_StartTowardZero(popupBody, 0x889, 1, 1);
     view = SceneContext_GetTaskQueue(dialogue);
     ((void(*)(void*,void*))(*(void*** )((u8*)view+8))[4])(view,popup);
     M2C_FIELD(dialogue, u8 *, 0x33D2) = 2U;
@@ -117,7 +120,7 @@ dialogueLoop:
         break;
     case 2:                                         /* switch 1 */
         func_08050B18(dialogue + 0x80, 0x081005D8);
-        func_08009380(popup + 0xC, 0x889, 1, 1);
+        ScreenFade_StartTowardFull(popup + 0xC, 0x889, 1, 1);
         viewAfterClose = SceneContext_GetTaskQueue(dialogue);
         ((void(*)(void*,void*))(*(void*** )((u8*)viewAfterClose+8))[4])(viewAfterClose,popup);
         phase = 3;
