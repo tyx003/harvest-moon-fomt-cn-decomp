@@ -330,7 +330,7 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
         )
 
     is_cpp = repo_source.endswith((".cc", ".cpp"))
-    is_f = Path(repo_source).name.startswith("f_") or repo_source.startswith(("src/003DiaryMenu/", "src/004EntryName/", "src/005TilePaletteManager/", "src/006SceneContext/", "src/007SoundManager/", "src/008DmaTransfer/", "src/009InputManager/", "src/010ScreenFade/", "src/011TaskListGuard/", "src/012DisplayBuffer/", "src/013OamBuffer/", "src/014IntrusiveTaskList/", "src/034GameState/", "src/035GameOptions/", "src/036FarmHouseDecorationSelection/, src/037SaveData/, src/038AnimalNameText/, src/039SceneController/"))
+    is_f = Path(repo_source).name.startswith("f_") or repo_source.startswith(("src/003DiaryMenu/", "src/004EntryName/", "src/005TilePaletteManager/", "src/006SceneContext/", "src/007SoundManager/", "src/008DmaTransfer/", "src/009InputManager/", "src/010ScreenFade/", "src/011TaskListGuard/", "src/012DisplayBuffer/", "src/013OamBuffer/", "src/014IntrusiveTaskList/", "src/034GameState/", "src/035GameOptions/", "src/036FarmHouseDecorationSelection/", "src/037SaveData/", "src/038AnimalNameText/", "src/039SceneController/", "src/040ScriptEntityOps/", "src/041FieldScriptCommands/", "src/042ShopScriptCommands/", "src/043MenuScriptCommands/", "src/044SceneTransitionCommands/", "src/045HeldItemScriptCommands/", "src/046AdvancedScriptCommands/", "src/047GameplayScriptCommands/", "src/048StateScriptCommands/", "src/049NpcAndWorldScriptCommands/", "src/050NpcInteractionCommands/", "src/051PlayerAndUiScriptCommands/", "src/052WorldMapHelpers/", "src/053FieldSceneRuntime/", "src/054FieldObjectRuntime/"))
     if is_cpp:
         compiler = CC1PLUS
         cflags = CXXFLAGS_LENIENT if is_f else CXXFLAGS
@@ -388,11 +388,11 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
         target.cflags = list(CXXFLAGS_LENIENT)
         target.cppflags = [
             "-I",
-            f"{TC_REL}/fill041_tc/stlport",
+            f"{TC_REL}/stlport_4_1b4/stlport",
             "-I",
-            f"{TC_REL}/fill041_tc/cpp-include",
+            f"{TC_REL}/stlport_4_1b4/cpp-include",
             "-I",
-            f"{TC_REL}/fill041_tc/include",
+            f"{TC_REL}/stlport_4_1b4/include",
         ] + CPPFLAGS
 
     if repo_source == "src/state_all.cc":
