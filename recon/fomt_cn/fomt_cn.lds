@@ -508,37 +508,37 @@ SECTIONS
     .cn_033_00017994 0x08017994 : { */src/052WorldMapHelpers/WorldMapHelpers_IsMapInteractionAvailable.o(.text) }
     .cn_033_000179C4 0x080179C4 : { */src/053FieldSceneRuntime/FieldSceneRuntime_MainUpdate.o(.text) }
     .cn_m_0801805C 0x0801805C : { */src/f_0801805C.o(.text) }
-    .cn_033_00019924 0x08019924 : { */src/f_08019924.o(.text) }
+    .cn_033_00019924 0x08019924 : { */src/056ClockAndDaylight/ClockAndDaylight_UpdateMapInteraction.o(.text) }
     .cn_033_00019980 0x08019980 : { */src/f_08019980.o(.text) }
-    .cn_033_00019CCC 0x08019CCC : { */src/f_08019CCC.o(.text) }
-    .cn_033_00019D10 0x08019D10 : { */src/f_08019D10.o(.text) }
-    .cn_033_00019D7C 0x08019D7C : { */src/f_08019D7C.o(.text) }
-    .cn_033_00019DE8 0x08019DE8 : { */src/f_08019DE8.o(.text) }
-    .cn_033_00019ED0 0x08019ED0 : { */src/f_08019ED0.o(.text) }
-    .cn_033_0001A654 0x0801A654 : { */src/f_0801A654.o(.text) }
+    .cn_033_00019CCC 0x08019CCC : { */src/055RandomMapHelpers/RandomMapHelpers_IsRandomMapAvailable.o(.text) }
+    .cn_033_00019D10 0x08019D10 : { */src/055RandomMapHelpers/RandomMapHelpers_GetRandomMapPixelWidth.o(.text) }
+    .cn_033_00019D7C 0x08019D7C : { */src/055RandomMapHelpers/RandomMapHelpers_GetRandomMapPixelHeight.o(.text) }
+    .cn_033_00019DE8 0x08019DE8 : { */src/055RandomMapHelpers/RandomMapHelpers_GetRandomMapResult.o(.text) }
+    .cn_033_00019ED0 0x08019ED0 : { */src/056ClockAndDaylight/ClockAndDaylight_ApplyHourlyLighting.o(.text) }
+    .cn_033_0001A654 0x0801A654 : { */src/056ClockAndDaylight/ClockAndDaylight_ClassifyHour.o(.text) }
     .cn_033_0001A674 0x0801A674 : { */src/f_0801A674.o(.text) }
-    .cn_033_0001B22C 0x0801B22C : { */src/f_0801B22C.o(.text) }
+    .cn_033_0001B22C 0x0801B22C : { */src/058FieldObjectAndCollision/FieldObjectAndCollision_FindNearestOverlappingFieldObject.o(.text) }
     .cn_m_0801B354 0x0801B354 : { */src/f_0801B354.o(.text) }
     .cn_m_0801B77C 0x0801B77C : { */src/f_0801B77C.o(.text) }
-    .cn_033_0001BE74 0x0801BE74 : { */src/f_0801BE74.o(.text) }
-    .cn_033_0001BE8C 0x0801BE8C : { */src/f_0801BE8C.o(.text) }
-    .cn_033_0001BF2C 0x0801BF2C : { */src/f_0801BF2C.o(.text) }
+    .cn_033_0001BE74 0x0801BE74 : { */src/058FieldObjectAndCollision/FieldObjectAndCollision_SetFieldObjectPendingState.o(.text) }
+    .cn_033_0001BE8C 0x0801BE8C : { */src/058FieldObjectAndCollision/FieldObjectAndCollision_TryMapPositionToFarmFieldCell.o(.text) }
+    .cn_033_0001BF2C 0x0801BF2C : { */src/058FieldObjectAndCollision/FieldObjectAndCollision_TryDecodeFieldCellPosition.o(.text) }
     .cn_m_0801C030 0x0801C030 : { */src/f_0801C030.o(.text) }
     .cn_033_0001C170 0x0801C170 : { */src/f_0801C170.o(.text) }
     .cn_033_0001C174 0x0801C174 : { */src/f_0801C174.o(.text) }
-    .cn_033_0001C230 0x0801C230 : { */src/f_0801C230.o(.text) }
-    .cn_033_0001C2E4 0x0801C2E4 : { */src/f_0801C2E4.o(.text) }
-    .cn_033_0001C430 0x0801C430 : { */src/f_0801C430.o(.text) }
-    .cn_033_0001C480 0x0801C480 : { */src/f_0801C480.o(.text) }
+    .cn_033_0001C230 0x0801C230 : { */src/057FarmFieldActions/FarmFieldActions_ApplyFarmFieldToolAction.o(.text) }
+    .cn_033_0001C2E4 0x0801C2E4 : { */src/057FarmFieldActions/FarmFieldActions_CreateFarmFieldEffect.o(.text) }
+    .cn_033_0001C430 0x0801C430 : { */src/057FarmFieldActions/FarmFieldActions_ClearFarmFieldEffect.o(.text) }
+    .cn_033_0001C480 0x0801C480 : { */src/057FarmFieldActions/FarmFieldActions_WaterFarmFieldTile.o(.text) }
     .cn_m_0801C608 0x0801C608 : { */src/f_0801C608.o(.text) }
     .cn_033_0001C7B0 0x0801C7B0 : { */src/f_0801C7B0.o(.text) }
     .cn_033_0001C86C 0x0801C86C : { */src/f_0801C86C.o(.text) }
-    .cn_033_0001C944 0x0801C944 : { */src/f_0801C944.o(.text) }
+    .cn_033_0001C944 0x0801C944 : { */src/057FarmFieldActions/FarmFieldActions_TryPickForageAtFieldPosition.o(.text) }
     .cn_033_0001CA78 0x0801CA78 : { */src/f_0801CA78.o(.text) }
-    .cn_m_0801CB50 0x0801CB50 : { */src/f_0801CB50.o(.text) }
+    .cn_m_0801CB50 0x0801CB50 : { */src/057FarmFieldActions/FarmFieldActions_TillFarmFieldTile.o(.text) }
     .cn_033_0001CC90 0x0801CC90 : { */src/f_0801CC90.o(.text) }
     .cn_033_0001CD4C 0x0801CD4C : { */src/f_0801CD4C.o(.text) }
-    .cn_m_0801CE98 0x0801CE98 : { */src/f_0801CE98.o(.text) }
+    .cn_m_0801CE98 0x0801CE98 : { */src/057FarmFieldActions/FarmFieldActions_FindForagePickup.o(.text) }
     .cn_033_0001CFD0 0x0801CFD0 : { */src/f_0801CFD0.o(.text) }
     .cn_033_0001D190 0x0801D190 : { */src/f_0801D190.o(.text) }
     .cn_033_0001D274 0x0801D274 : { */src/f_0801D274.o(.text) }
@@ -575,22 +575,22 @@ SECTIONS
     .cn_m_0801DC48 0x0801DC48 : { */src/f_0801DC48.o(.text) }
     .cn_033_0001DE18 0x0801DE18 : { */src/f_0801DE18.o(.text) }
     .cn_033_0001E410 0x0801E410 : { */src/f_0801E410.o(.text) }
-    .cn_033_0001E6A0 0x0801E6A0 : { */src/f_0801E6A0.o(.text) }
+    .cn_033_0001E6A0 0x0801E6A0 : { */src/059FieldSceneUtilities/FieldSceneUtilities_RebuildFarmPlotsAfterObjectInteraction.o(.text) }
     .cn_033_0001E834 0x0801E834 : { */src/f_0801E834.o(.text) }
     .cn_033_0001EB94 0x0801EB94 : { */src/f_0801EB94.o(.text) }
-    .cn_033_0001EEE0 0x0801EEE0 : { */src/f_0801EEE0.o(.text) }
+    .cn_033_0001EEE0 0x0801EEE0 : { */src/059FieldSceneUtilities/FieldSceneUtilities_UpdateMapSpecificMessageWindow.o(.text) }
     .cn_033_0001F070 0x0801F070 : { */src/f_0801F070.o(.text) }
-    .cn_m_0801F178 0x0801F178 : { */src/f_0801F178.o(.text) }
-    .cn_033_0001F2AC 0x0801F2AC : { */src/f_0801F2AC.o(.text) }
+    .cn_m_0801F178 0x0801F178 : { */src/060FieldObjectPresentation/FieldObjectPresentation_RefreshFieldObjectPresentation.o(.text) }
+    .cn_033_0001F2AC 0x0801F2AC : { */src/060FieldObjectPresentation/FieldObjectPresentation_UpdateMapSpecificMessageWindow.o(.text) }
     .cn_033_0001F384 0x0801F384 : { */src/f_0801F384.o(.text) }
-    .cn_033_0001F3A8 0x0801F3A8 : { */src/f_0801F3A8.o(.text) }
+    .cn_033_0001F3A8 0x0801F3A8 : { */src/062SceneWindowsAndObjectCache/SceneWindowsAndObjectCache_RebuildMapZeroSeasonalWindows.o(.text) }
     .cn_033_0001F510 0x0801F510 : { */src/f_0801F510.o(.text) }
-    .cn_033_0001F6B8 0x0801F6B8 : { */src/f_0801F6B8.o(.text) }
+    .cn_033_0001F6B8 0x0801F6B8 : { */src/061ShippingLedger/ShippingLedger_RecordShippingMilestones.o(.text) }
     .cn_033_0001F83C 0x0801F83C : { */src/f_0801F83C.o(.text) }
     .cn_033_0001F84C 0x0801F84C : { */src/f_0801F84C.o(.text) }
     .cn_033_0001F85C 0x0801F85C : { */src/f_0801F85C.o(.text) }
     .cn_m_0801F910 0x0801F910 : { */src/f_0801F910.o(.text) }
-    .cn_m_0801F970 0x0801F970 : { */src/f_0801F970.o(.text) }
+    .cn_m_0801F970 0x0801F970 : { */src/061ShippingLedger/ShippingLedger_GetShippingLedgerOffset.o(.text) }
     .cn_m_0801F97C 0x0801F97C : { */src/f_0801F97C.o(.text) }
     .cn_m_0801F988 0x0801F988 : { */src/f_0801F988.o(.text) }
     .cn_m_0801F994 0x0801F994 : { */src/f_0801F994.o(.text) }
@@ -603,11 +603,11 @@ SECTIONS
     .cn_m_0801FA0C 0x0801FA0C : { */src/f_0801FA0C.o(.text) }
     .cn_m_0801FA34 0x0801FA34 : { */src/f_0801FA34.o(.text) }
     .cn_m_0801FA38 0x0801FA38 : { */src/f_0801FA38.o(.text) }
-    .cn_m_0801FA48 0x0801FA48 : { */src/f_0801FA48.o(.text) }
+    .cn_m_0801FA48 0x0801FA48 : { */src/062SceneWindowsAndObjectCache/SceneWindowsAndObjectCache_GetOrBuildFieldObjectPalette.o(.text) }
     .cn_m_0801FA70 0x0801FA70 : { */src/f_0801FA70.o(.text) }
-    .cn_m_0801FA88 0x0801FA88 : { */src/f_0801FA88.o(.text) }
+    .cn_m_0801FA88 0x0801FA88 : { */src/062SceneWindowsAndObjectCache/SceneWindowsAndObjectCache_GetFieldObjectSlot.o(.text) }
     .cn_m_0801FA94 0x0801FA94 : { */src/f_0801FA94.o(.text) }
-    .cn_m_0801FAA0 0x0801FAA0 : { */src/f_0801FAA0.o(.text) }
+    .cn_m_0801FAA0 0x0801FAA0 : { */src/062SceneWindowsAndObjectCache/SceneWindowsAndObjectCache_DestroyAndClearFieldObjectSlot.o(.text) }
     .cn_m_0801FAC4 0x0801FAC4 : { */src/f_0801FAC4.o(.text) }
     .cn_m_0801FAD0 0x0801FAD0 : { */src/f_0801FAD0.o(.text) }
     .cn_m_0801FADC 0x0801FADC : { */src/f_0801FADC.o(.text) }
@@ -642,49 +642,49 @@ SECTIONS
     .cn_m_08020098 0x08020098 : { */src/f_08020098.o(.text) }
     .cn_m_0802009C 0x0802009C : { */src/f_0802009C.o(.text) }
     .cn_m_080200A0 0x080200A0 : { */src/f_080200A0.o(.text) }
-    .cn_m_080200A4 0x080200A4 : { */src/f_080200A4.o(.text) }
-    .cn_m_08020138 0x08020138 : { */src/f_08020138.o(.text) }
+    .cn_m_080200A4 0x080200A4 : { */src/063SavedActorLifecycle/SavedActorLifecycle_Construct.o(.text) }
+    .cn_m_08020138 0x08020138 : { */src/063SavedActorLifecycle/SavedActorLifecycle_DestroyAndSaveLocation.o(.text) }
     .cn_m_080201A4 0x080201A4 : { */src/f_080201A4.o(.text) }
-    .cn_m_080201F4 0x080201F4 : { */src/f_080201F4.o(.text) }
-    .cn_m_08020208 0x08020208 : { */src/f_08020208.o(.text) }
-    .cn_m_0802023C 0x0802023C : { */src/f_0802023C.o(.text) }
-    .cn_m_08020260 0x08020260 : { */src/f_08020260.o(.text) }
-    .cn_m_08020EA0 0x08020EA0 : { */src/f_08020EA0.o(.text) }
-    .cn_m_08020EC4 0x08020EC4 : { */src/f_08020EC4.o(.text) }
-    .cn_m_08020F78 0x08020F78 : { */src/f_08020F78.o(.text) }
+    .cn_m_080201F4 0x080201F4 : { */src/063SavedActorLifecycle/SavedActorLifecycle_HasSavedState5.o(.text) }
+    .cn_m_08020208 0x08020208 : { */src/064SavedActorActions/SavedActorActions_UpdateActionAndCycleCounter.o(.text) }
+    .cn_m_0802023C 0x0802023C : { */src/064SavedActorActions/SavedActorActions_UpdateActionWhenMotionComplete.o(.text) }
+    .cn_m_08020260 0x08020260 : { */src/064SavedActorActions/SavedActorActions_UpdateActionState.o(.text) }
+    .cn_m_08020EA0 0x08020EA0 : { */src/065SavedActorPresentation/SavedActorPresentation_LookupAnimationForState.o(.text) }
+    .cn_m_08020EC4 0x08020EC4 : { */src/065SavedActorPresentation/SavedActorPresentation_ComputeMotionForState.o(.text) }
+    .cn_m_08020F78 0x08020F78 : { */src/065SavedActorPresentation/SavedActorPresentation_ApplyPoseState.o(.text) }
     .cn_m_08020FF8 0x08020FF8 : { */src/f_08020FF8.o(.text) }
-    .cn_m_08021054 0x08021054 : { */src/f_08021054.o(.text) }
+    .cn_m_08021054 0x08021054 : { */src/066SavedActorReactions/SavedActorReactions_RepositionLinkedEntity.o(.text) }
     .cn_m_08021138 0x08021138 : { */src/f_08021138.o(.text) }
-    .cn_m_08021144 0x08021144 : { */src/f_08021144.o(.text) }
-    .cn_m_080211D8 0x080211D8 : { */src/f_080211D8.o(.text) }
+    .cn_m_08021144 0x08021144 : { */src/066SavedActorReactions/SavedActorReactions_StartTimedReactionWithEffect.o(.text) }
+    .cn_m_080211D8 0x080211D8 : { */src/066SavedActorReactions/SavedActorReactions_TryStartReactionInRange.o(.text) }
     .cn_m_080212B0 0x080212B0 : { */src/f_080212B0.o(.text) }
     .cn_m_08021390 0x08021390 : { */src/f_08021390.o(.text) }
     .cn_m_080213B0 0x080213B0 : { */src/f_080213B0.o(.text) }
     .cn_m_080213B4 0x080213B4 : { */src/f_080213B4.o(.text) }
     .cn_m_080213C8 0x080213C8 : { */src/f_080213C8.o(.text) }
-    .cn_m_08021450 0x08021450 : { */src/f_08021450.o(.text) }
-    .cn_m_080214D0 0x080214D0 : { */src/f_080214D0.o(.text) }
-    .cn_m_0802153C 0x0802153C : { */src/f_0802153C.o(.text) }
+    .cn_m_08021450 0x08021450 : { */src/067SavedActorVariant/SavedActorVariant_Construct.o(.text) }
+    .cn_m_080214D0 0x080214D0 : { */src/067SavedActorVariant/SavedActorVariant_DestroyAndSaveLocation.o(.text) }
+    .cn_m_0802153C 0x0802153C : { */src/067SavedActorVariant/SavedActorVariant_SetTimedActionAndRefreshPose.o(.text) }
     .cn_m_08021580 0x08021580 : { */src/f_08021580.o(.text) }
     .cn_m_08021C3C 0x08021C3C : { */src/f_08021C3C.o(.text) }
     .cn_m_08021C74 0x08021C74 : { */src/f_08021C74.o(.text) }
-    .cn_m_08021CD0 0x08021CD0 : { */src/f_08021CD0.o(.text) }
-    .cn_m_08021D1C 0x08021D1C : { */src/f_08021D1C.o(.text) }
-    .cn_m_08021D40 0x08021D40 : { */src/f_08021D40.o(.text) }
-    .cn_m_08021DDC 0x08021DDC : { */src/f_08021DDC.o(.text) }
-    .cn_m_08021E68 0x08021E68 : { */src/f_08021E68.o(.text) }
-    .cn_m_08021E94 0x08021E94 : { */src/f_08021E94.o(.text) }
+    .cn_m_08021CD0 0x08021CD0 : { */src/069SavedActorVariantActions/SavedActorVariantActions_ClearGateAndResetTimedAction.o(.text) }
+    .cn_m_08021D1C 0x08021D1C : { */src/068SavedActorVariantPose/SavedActorVariantPose_LookupAnimationForState.o(.text) }
+    .cn_m_08021D40 0x08021D40 : { */src/068SavedActorVariantPose/SavedActorVariantPose_ComputeMotionForState.o(.text) }
+    .cn_m_08021DDC 0x08021DDC : { */src/068SavedActorVariantPose/SavedActorVariantPose_ApplyPoseState.o(.text) }
+    .cn_m_08021E68 0x08021E68 : { */src/069SavedActorVariantActions/SavedActorVariantActions_ResolvePoseFromSavedAction.o(.text) }
+    .cn_m_08021E94 0x08021E94 : { */src/069SavedActorVariantActions/SavedActorVariantActions_ResetTimedActionIfState2.o(.text) }
     .cn_m_08021EE8 0x08021EE8 : { */src/f_08021EE8.o(.text) }
     .cn_m_08021EF8 0x08021EF8 : { */src/f_08021EF8.o(.text) }
-    .cn_m_08021F30 0x08021F30 : { */src/f_08021F30.o(.text) }
-    .cn_m_08021F84 0x08021F84 : { */src/f_08021F84.o(.text) }
-    .cn_m_0802203C 0x0802203C : { */src/f_0802203C.o(.text) }
+    .cn_m_08021F30 0x08021F30 : { */src/070SavedActorVariantReactions/SavedActorVariantReactions_StartDirectionalReactionAboveThreshold.o(.text) }
+    .cn_m_08021F84 0x08021F84 : { */src/070SavedActorVariantReactions/SavedActorVariantReactions_TryStartReactionInRange.o(.text) }
+    .cn_m_0802203C 0x0802203C : { */src/071SavedActorVariantSprite/SavedActorVariantSprite_Construct.o(.text) }
     .cn_m_08022088 0x08022088 : { */src/f_08022088.o(.text) }
     .cn_m_080220B4 0x080220B4 : { */src/f_080220B4.o(.text) }
     .cn_m_080220C8 0x080220C8 : { */src/f_080220C8.o(.text) }
-    .cn_m_080220DC 0x080220DC : { */src/f_080220DC.o(.text) }
-    .cn_m_0802213C 0x0802213C : { */src/f_0802213C.o(.text) }
-    .cn_m_08022184 0x08022184 : { */src/f_08022184.o(.text) }
+    .cn_m_080220DC 0x080220DC : { */src/071SavedActorVariantSprite/SavedActorVariantSprite_AllocateAndApplyPoseEffect.o(.text) }
+    .cn_m_0802213C 0x0802213C : { */src/072SavedActorVtable57DC/SavedActorVtable57DC_Construct.o(.text) }
+    .cn_m_08022184 0x08022184 : { */src/072SavedActorVtable57DC/SavedActorVtable57DC_DestroyAndSaveLocation.o(.text) }
     .cn_m_080221D8 0x080221D8 : { */src/f_080221D8.o(.text) }
     .cn_m_0802221C 0x0802221C : { */src/f_0802221C.o(.text) }
     .cn_m_08022250 0x08022250 : { */src/f_08022250.o(.text) }
