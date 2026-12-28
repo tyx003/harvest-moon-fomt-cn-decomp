@@ -4,6 +4,13 @@ Names in this batch are function-level semantic classifications; several action/
 
 | Opcode | ROM address | Implementation |
 |---|---|---|
+| `0xFE` | `0x08014AAC` | [RefreshAllNpcSchedules](./NpcWorldScriptCommands_opsFE_RefreshAllNpcSchedules.c) |
+| `0x5B` | `0x08014AE0` | [ChangePlayerStaminaAndFatigue](./NpcWorldScriptCommands_ops5B_ChangePlayerStaminaAndFatigue.c) |
+| `0x100` | `0x08014B08` | [CreateFarmHorse](./NpcWorldScriptCommands_ops100_CreateFarmHorse.c) |
+| `0x101` | `0x08014C04` | [RemoveFarmHorse](./NpcWorldScriptCommands_ops101_RemoveFarmHorse.c) |
+| `0x103` | `0x08014C30` | [GetInteractingAnimalIndex](./NpcWorldScriptCommands_ops103_GetInteractingAnimalIndex.c) |
+| `0x5C` | `0x08014C50` | [IsPlayerHoldingTool](./NpcWorldScriptCommands_ops5C_IsPlayerHoldingTool.c) |
+| `0x110` | `0x08014C70` | [ShowLivestockNeglectDeathSummary](./NpcWorldScriptCommands_ops110_ShowLivestockNeglectDeathSummary.c) |
 | `0x142` | `0x08015630` | [SetNpcAnimation](./NpcWorldScriptCommands_ops142_SetNpcAnimation.c) |
 | `0x61` | `0x08015660` | [TriggerNpcAction](./NpcWorldScriptCommands_ops61_TriggerNpcAction.c) |
 | `0x62` | `0x0801568C` | [ClearNpcAction](./NpcWorldScriptCommands_ops62_ClearNpcAction.c) |

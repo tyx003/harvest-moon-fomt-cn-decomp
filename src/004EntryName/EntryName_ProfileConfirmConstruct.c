@@ -41,7 +41,7 @@ EC void *func_08050A4C(void *, i32, i32, i32, i32, void *, void *);
 EC i32 func_080D3330(void *);
 EC void func_080D314C(void *, void *, i32);
 EC void func_0804E98C(i32, u8 *, i32);
-EC void *func_0800E2C4(i32);
+EC void *GameDate_GetSeasonName(i32);
 extern u8 gUnk_080E7DB8[];
 extern u8 gUnk_080E7DC0[];
 inline static void InitByte(u8 *p, u32 value)
@@ -129,7 +129,7 @@ EC void *EntryName_ProfileConfirmConstruct(void *arg0, u8 *arg1, u32 arg2, u8 *a
     func_080D314C(temp_r5, arg1, var_r4);
     temp_r5[var_r4] = 0;
     func_0804E98C(Day(arg2) + 1, text, 2);
-    temp_r9 = func_0800E2C4(Season(arg2));
+    temp_r9 = GameDate_GetSeasonName(Season(arg2));
     temp_r6 = ((u8 *)arg0) + 0x1844;
     {
         u32 temp_r0;

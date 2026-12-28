@@ -15,7 +15,7 @@ static inline u16 *tileptr2(u32 layer,u32 x,u32 y,u32 m){u32 p=MEM_VRAM+((y&m)<<
 static inline u16 *tileptr1h(u32 layer,u32 x,u32 hy,u32 y,u32 z,u32 m){u32 a=((hy+(x>>5)+layer)<<11); u32 r=MEM_VRAM+(((y+z)&m)<<6); return (u16*)(a+r)+(x&m);}
 static inline u16 *tileptr1(u32 layer,u32 x,u32 y,u32 z){u32 a=(((y>>5)*2+(x>>5)+layer)<<11); u32 r=MEM_VRAM+(((y+z)&31)<<6); return (u16*)(a+r)+(x&31);}
 void DmaTransfer_CopyMemoryDma3(const void*,void*,u32); void func_080D07E4(const void*,void*);
-i32 func_0800BEF4(void*); i32 func_0800BF4C(void*); i32 func_0800BF54(void*); i32 func_0800BF5C(void*); i32 func_0800C540(void*); i32 func_0800CE44(void*); i32 func_0800E304(void*);
+i32 func_0800BEF4(void*); i32 func_0800BF4C(void*); i32 func_0800BF54(void*); i32 func_0800BF5C(void*); i32 func_0800C540(void*); i32 func_0800CE44(void*); i32 GameDate_GetEffectiveSeason(void*);
 void func_0806E7CC(void*,i32,const void*); void func_0806E884(void*,i32,u16,u16,i32,i32,u32);
 typedef struct {u32 images[2];u16 x,y;u8 w,h;u16 pad;} MapIcon;
 extern u16 D_080FB68C[];
@@ -23,7 +23,7 @@ extern MapIcon D_080FB6DC[],D_080FB70C[],D_080FB72C[];
 extern u8 D_080FB74C[],D_080FB74E[];
 void func_0806E8F0(u8 *obj) {
 i32 season; u32 zz; u32 m31; u32 y,x,xx,yy,v,raw; u32 k; u8 *base; volatile u32 *cell;  const u8 *p; i32 index; MapIcon *icon;
-{i32 result;result=func_0800E304(*(u8**)(obj+8)+16);{i32 r=0;if(result==3)r=1;season=r;}}
+{i32 result;result=GameDate_GetEffectiveSeason(*(u8**)(obj+8)+16);{i32 r=0;if(result==3)r=1;season=r;}}
 func_080D07E4((void*)(season?0x082B0BC8:0x082AD72C),(void*)MEM_VRAM);
 DmaTransfer_CopyMemoryDma3((void*)(season?0x082B2B9C:0x082AF8F0),(void*)MEM_PALETTE,512);
 func_0806E7CC(obj,28,(void*)(season?0x082B0834:0x082AD394));

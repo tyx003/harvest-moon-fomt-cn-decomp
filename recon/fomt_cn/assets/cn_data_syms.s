@@ -1551,12 +1551,6 @@
 	.set func_0800BD4C, 0x0800BD4C
 	.global func_0800BDCC
 	.set func_0800BDCC, 0x0800BDCC
-	.global func_0800E2C4
-	.set func_0800E2C4, 0x0800E2C4
-	.global func_0800E2E4
-	.set func_0800E2E4, 0x0800E2E4
-	.global func_0800E304
-	.set func_0800E304, 0x0800E304
 	.global func_0800E4C0
 	.set func_0800E4C0, 0x0800E4C0
 	.global func_0800E4C4
@@ -2941,12 +2935,6 @@
 	.set gUnk_080E93F8, 0x080E8898
 	.global gUnk_080F04E4
 	.set gUnk_080F04E4, 0x080EF984
-	.global gUnk_080F04EE
-	.set gUnk_080F04EE, 0x080EFD52
-	.global gUnk_080F050C
-	.set gUnk_080F050C, 0x080EFD60
-	.global gUnk_080F050F
-	.set gUnk_080F050F, 0x080EFD63
 	.global gUnk_080F0566
 	.set gUnk_080F0566, 0x080EFA06
 	.global gUnk_080F058C

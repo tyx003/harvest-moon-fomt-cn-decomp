@@ -24,12 +24,12 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
  * set, each with its own winter variant. */
 static inline u8 isThree(i32 v){u8 r=0;if(v==3)r=1;return r;}
 extern u8 D_087558A4[],D_08758288[],D_08757B3C[],D_0875A3B4[],D_084DB1DC[],D_084DDBC0[],D_084DB4E8[],D_084DDECC[],D_08757C34[],D_08757C08[],D_08757C28[],D_0875A474[],D_08757BFC[],D_0875A494[],D_08757C68[],D_0875A480[],D_08757C54[];
-i32 func_0800E304(void*);i32 GameState_GetFlagBit0(void*);i32 GameState_GetFlagBit1(void*);i32 GameState_GetFlagBit2(void*);
+i32 GameDate_GetEffectiveSeason(void*);i32 GameState_GetFlagBit0(void*);i32 GameState_GetFlagBit1(void*);i32 GameState_GetFlagBit2(void*);
 void func_080D07E4(void*,void*);void DmaTransfer_CopyMemoryDma3(void*,void*,i32);
 void func_080779BC(void*,i32,void*);void func_080779EC(void*,i32,i32,i32,i32,i32,i32);
 void func_08077A48(u8 *scene){
 i32 season,winter;void *tiles,*palette,*tilemapBank30,*tilemapBank29;
-season=func_0800E304(*(u8**)(scene+8)+16);
+season=GameDate_GetEffectiveSeason(*(u8**)(scene+8)+16);
 winter=isThree(season);
 tiles=(u8*)0x084DB7F4;if(winter)tiles=(u8*)0x084DE1D8;func_080D07E4(tiles,(void*)MEM_VRAM);
 palette=(u8*)0x084DDA8C;if(winter)palette=(u8*)0x084E0304;DmaTransfer_CopyMemoryDma3(palette,(void*)(MEM_PALETTE + 0x20),192);

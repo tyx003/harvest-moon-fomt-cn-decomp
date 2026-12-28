@@ -2,6 +2,7 @@
 #define UNKNOWN_TYPES_HH
 
 #include "prelude.h"
+#include "gamedate.hh"
 
 // TODO: move elsewhere
 struct UnkBarnAnimal2C
@@ -49,26 +50,24 @@ struct Box
 
 struct TerrainInfo
 {
-    // bit 0 is 1 if this is a solid tile
-    // somewhere between bit 1 and 17 is some warp info
-    // bits 17 onward (unknown end) are a interaction script ID
+    // Packed terrain attributes: bits 0-1 affect collision; bits 2-16
+    // contain exit data and bits 17 onward encode an event identifier.
     STRUCT_PAD(0x00, 0x04);
 };
 
-// NOTE: this is not used yet in code, but I'm pretty sure that's correct
 struct MapData
 {
-    /* +00 */ void const * packed_img;
-    /* +04 */ void const * packed_pal1;
-    /* +08 */ void const * packed_pal2;
-    /* +0C */ void const * packed_tiles1;
-    /* +10 */ void const * packed_tiles2;
-    /* +14 */ void const * packed_tiles3;
-    /* +18 */ TerrainInfo const * terrain_info;
+    /* +00 */ void const * tiles;
+    /* +04 */ void const * palette;
+    /* +08 */ void const * palette2;
+    /* +0C */ void const * layer1;
+    /* +10 */ void const * layer2;
+    /* +14 */ void const * layer3;
+    /* +18 */ TerrainInfo const * terrain;
     /* +1C */ u8 const * terrain_map;
     /* +20 */ u16 width;
     /* +22 */ u16 height;
-    /* +24 */ bool is_interior;
+    /* +24 */ bool indoor;
 };
 
 // TODO: rename
@@ -81,42 +80,47 @@ struct UnkMapBox : public Box
     }
 };
 
-// TODO: rename
-// TODO: move elsewhere
-struct UnkMap
+struct MapTerrainView
 {
-    /* +00 */ u16 unk_00, unk_02, unk_04, unk_06;
-    /* +08 */ u32 unk_08;
+    /* +00 */ TerrainInfo const *terrain;
+    /* +04 */ u8 const *indices;
+    /* +08 */ u16 width;
+    /* +0A */ u16 height;
 };
 
 // TODO: move elsewhere
 struct GameObject
 {
     virtual ~GameObject();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual u32 vfunc_14(); // ok, get current map
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual i32 vfunc_2C(u32 map_id); // ok: get map width
-    virtual i32 vfunc_30(u32 map_id); // ok: get map height
-    virtual UnkMap vfunc_34(u32 map_id);
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void * vfunc_68(); // TODO: return type: get map actor sprite
+    virtual void Update(void *context);
+    virtual void Draw(void *context);
+    virtual u32 GetCurrentMap();
+    virtual i16 GetCameraX();
+    virtual i16 GetCameraY();
+    virtual void SetCameraPosition(i32 x, i32 y);
+    virtual void PanCameraTo(i32 x, i32 y, i32 speed);
+    virtual i32 IsCameraMovementComplete();
+    virtual i32 GetMapPixelWidth(u32 map_id);
+    virtual i32 GetMapPixelHeight(u32 map_id);
+    virtual MapTerrainView GetMapTerrain(u32 map_id);
+    virtual void RespawnEntity(i32 index);
+    virtual void RemoveEntity(i32 index);
+    virtual void *GetEntity(u32 id);
+    virtual void *GetEntityConst(i32 index);
+    virtual i32 ClaimSpritePaletteResource(i32 kind);
+    virtual void ClearSpritePaletteResourceFlag(i32 index);
+    virtual i32 GetSpritePaletteBank(i32 index);
+    virtual void SetSpritePaletteColors(void *colors, i32 resource, u8 tint);
+    virtual void *GetEntityAuxiliarySprites();
+    virtual void *GetTelevisionProgramArchive();
+    virtual void *GetFireplaceSpriteArchive();
+    virtual void *GetObjectIconArchive();
+    virtual void * GetActorAnimationArchive();
+    virtual void *GetEmotionBubbleArchive();
+    virtual void *GetNewYearSunriseArchive();
+    virtual void *GetMoonViewingArchive();
+    virtual void *GetEventStarSparkleArchive();
+    virtual void *GetEventScrollingSpriteArchive();
 
     /* +00 */ // vtable
 };
@@ -159,33 +163,6 @@ struct UnknownEntityThing : public UnknownEntityThingBase
     /* +89 */ STRUCT_PAD(0x89, 0x8A);
     /* +8A */ u8 unk_8A_0 : 2;
     /* +8A */ u8 unk_8A_2 : 6;
-};
-
-enum Season
-{
-    SEASON_SPRING,
-    SEASON_SUMMER,
-    SEASON_AUTUMN,
-    SEASON_WINTER,
-};
-
-#define NUM_SEASONS 4u
-
-struct PACKED GameDate
-{
-    /* bit 0 */ Season season : 2;
-    /* bit 2 */ u8 day : 5;
-
-    Season GetSeason() const { return season; }
-    unsigned int GetDay() const { return day; }
-};
-
-struct PACKED ALIGN(2) GameTime
-{
-    /* bit 0 */ u16 clock_hour : 5;
-    /* bit 5 */ u16 clock_minute : 6;
-
-    unsigned int GetHour() const { return clock_hour; }
 };
 
 #endif // UNKNOWN_TYPES_HH

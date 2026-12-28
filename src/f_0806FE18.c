@@ -44,7 +44,7 @@ i32 func_0800C6B8(void * arg0);
 void *func_0800C5AC(void * arg0,u32 arg1);
 void *func_0800C680(void * arg0,u32 arg1);
 i32 func_0809B6E4(void * arg0);
-i32 func_0800E304(void * arg0);
+i32 GameDate_GetEffectiveSeason(void * arg0);
 i32 func_080A190C(void * arg0,u32 arg1,i32 arg2);
 void func_080A16F4(Pt12 *,void * arg0,u32 arg1);
 i32 func_08009B20(void * arg0);
@@ -139,7 +139,7 @@ void *func_0806FE18(u32 *out,u8 *base,void **owned)
  if(it){CPL(&v,(Loc*)it);Draw(o,&v,9);}}
  }}
  CD(func_0809AB4C,o->base+0x34dc,19);
- if(func_0800E304(o->base+0x10)==2){
+ if(GameDate_GetEffectiveSeason(o->base+0x10)==2){
  u8 *p=o->base+0x34c8;u32 i;
  for(i=0x5b;i<=0x5d;i++){
  if((u8)func_080A190C(p,i,2)){

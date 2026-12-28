@@ -7,7 +7,7 @@ x*/
 #include "prelude.h"
 typedef struct {u8 buf[24];u32 cap,value;u8 c0,c1,c2,c3;} F37;
 
-u32 func_080D3330(u8 *); void func_080D314C(void *,void *,u32); void func_0804E98C(u32,u8*,i32); u8 *func_08009AFC(void*); u8 *func_0800E4C0(void*); u32 func_080D0706(u32,u32); u8 *func_0800E2C4(u32); u8 *func_0800E2E4(u8);
+u32 func_080D3330(u8 *); void func_080D314C(void *,void *,u32); void func_0804E98C(u32,u8*,i32); u8 *func_08009AFC(void*); u8 *func_0800E4C0(void*); u32 func_080D0706(u32,u32); u8 *GameDate_GetSeasonName(u32); u8 *GameDate_GetWeekdayName(u8);
 extern u8 gUnk_080E7B7C[],gUnk_080E7B84[],gUnk_080E7B8C[],gUnk_080E7B90[],gUnk_080E7B94[],gUnk_080E7B98[];
 static inline void append2(u8 *d,u8*s1,u8*s2) {u32 n,left,len;u8 *end;n=func_080D3330(d);end=d+n;left=127-n;if(left){len=func_080D3330(s1);if(len>left)len=left;func_080D314C(end,s2,len);end[len]=0;}}static inline void append(u8 *d,u8*s) {u32 n,left,len;u8 *end;n=func_080D3330(d);end=d+n;left=127-n;if(left){len=func_080D3330(s);if(len>left)len=left;func_080D314C(end,s,len);end[len]=0;}}
 
@@ -24,7 +24,7 @@ void DiaryMenu_FormatSaveSummary(void *unused,u8*d,u8*p){
  u32 *v,*w;
  u8 *save,*name;
  u32 g;
-{i16 zero[1];zero[0]=0;d[0]=(u8)zero[0];}t=p+16;f.cap=200;b=p[16];f.value=(b>>3)*7+((u32)(b<<29)>>29);w=&f.value;v=&f.cap;if(f.cap>f.value)v=w;func_0804E98C(*v,f.buf,0);appendC(d,f.buf,0);do{append(d,gUnk_080E7B7C);}while(0);{u8*nm=func_0800E2C4(((u32)(t[1]<<30)>>30));do{append2(d,(u8*)((u32)nm+((u32)(u16)(u32)nm>>16)),nm);}while(0);}append(d,gUnk_080E7B84);func_0804E98C(((u32)(t[1]<<25)>>27)+1,f.buf,0);do{append(d,f.buf);}while(0);do{append(d,gUnk_080E7B8C);}while(0);do{append(d,gUnk_080E7B90);}while(0);a=(u32)(t[0]<<29)>>29;b0=(u32)(t[1]<<30)>>30;c=(u32)(t[1]<<25)>>27;a+=6;{u32 s,y;do{do{s=b0*30+a*120;}while(0);}while(0);day=c+s;y=c+(((u32)(u16)(u32)day)>>16);day+=(((u32)(u16)(g+day))>>16);if(day>6)day=func_080D0706(day+(((u32)(u16)s)>>16)+(((u32)(u16)y)>>16),7);}{u8*nm=func_0800E2E4((u8)day&7);
+{i16 zero[1];zero[0]=0;d[0]=(u8)zero[0];}t=p+16;f.cap=200;b=p[16];f.value=(b>>3)*7+((u32)(b<<29)>>29);w=&f.value;v=&f.cap;if(f.cap>f.value)v=w;func_0804E98C(*v,f.buf,0);appendC(d,f.buf,0);do{append(d,gUnk_080E7B7C);}while(0);{u8*nm=GameDate_GetSeasonName(((u32)(t[1]<<30)>>30));do{append2(d,(u8*)((u32)nm+((u32)(u16)(u32)nm>>16)),nm);}while(0);}append(d,gUnk_080E7B84);func_0804E98C(((u32)(t[1]<<25)>>27)+1,f.buf,0);do{append(d,f.buf);}while(0);do{append(d,gUnk_080E7B8C);}while(0);do{append(d,gUnk_080E7B90);}while(0);a=(u32)(t[0]<<29)>>29;b0=(u32)(t[1]<<30)>>30;c=(u32)(t[1]<<25)>>27;a+=6;{u32 s,y;do{do{s=b0*30+a*120;}while(0);}while(0);day=c+s;y=c+(((u32)(u16)(u32)day)>>16);day+=(((u32)(u16)(g+day))>>16);if(day>6)day=func_080D0706(day+(((u32)(u16)s)>>16)+(((u32)(u16)y)>>16),7);}{u8*nm=GameDate_GetWeekdayName((u8)day&7);
 u8*sv=d;do{append2(d,(u8*)((u32)nm+((u32)(u16)(u32)nm>>16)),nm);}while(0);append(sv,gUnk_080E7B94);}do{character(d,13,&f.c0);}while(0);do{character(d,10,&f.c1);}while(0);{u8*nm=func_08009AFC(p+20);do{append2(d,(u8*)((u32)nm+((u32)(u16)(u32)nm>>16)),nm);}while(0);}do{append(d,gUnk_080E7B98);}while(0);do{character(d,13,&f.c2);}while(0);do{character(d,10,&f.c3);}while(0);{u8*nm=func_0800E4C0(p+0x1BD8);do{append2(d,(u8*)((u32)nm+((u32)(u16)(u32)nm>>16)),nm);}while(0);}}
 
 /* ---- 字面量池（literal pool） ----

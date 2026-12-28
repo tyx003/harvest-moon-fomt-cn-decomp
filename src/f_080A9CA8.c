@@ -2,7 +2,7 @@
 #include "gbaio.h"
 #undef EC
 
-i32 func_0800E304(void *); u8 *func_080A40D0(u32);
+i32 GameDate_GetEffectiveSeason(void *); u8 *func_080A40D0(u32);
 typedef struct { u8 a:5; u16 b:5; } BlendWeight;
 typedef void (*BlendRowFn)(void *, const void *, void *, u32);
 enum ObjType { OBJ_NONE = -1, OBJ_ZERO };
@@ -27,7 +27,7 @@ void func_080A9CA8(u8 *obj, i32 mode, i32 block_index) {
     i32 season, anim_kind, first_pass, second_pass, plain_case, type_id;
     u32 row_i; u8 *dst_row;
     u8 *info;
-    season = func_0800E304(*(u8 **)(obj + 148) + 16);
+    season = GameDate_GetEffectiveSeason(*(u8 **)(obj + 148) + 16);
     type_id = *(i32 *)obj;
     info = *(u8 **)(obj + 148) + 8;
     switch ((enum ObjType)type_id) {

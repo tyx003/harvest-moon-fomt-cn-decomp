@@ -17,7 +17,7 @@ void *sub_080D39E0(void*,const void*,u32);
 void *func_0805E410(void*,const void*);
 void DmaTransfer_CopyMemoryDma3(const void*,void*,u32);
 void func_080D07E4(const void*,void*);
-u32 func_0800E304(void*);
+u32 GameDate_GetEffectiveSeason(void*);
 u8 *func_080A40D0(u32);
 void func_080A9CA8(void*,i32,i32);
 u16 func_080AA960(i32,u8);
@@ -59,7 +59,7 @@ struct Desc95{u8 pad[0x20];const void*src[2];u8 first;u8 count;};
 extern "C" void func_080A8FDC(u8*self,i32 mode,i32 index){
  u8*flags=AT95(self,u8*,0x94)+0x214C;
  u8*definition=func_080A40D0(AT95(self,u32,4));
- i32 season=func_0800E304(AT95(self,u8*,0x94)+0x10);
+ i32 season=GameDate_GetEffectiveSeason(AT95(self,u8*,0x94)+0x10);
  i32 variant=AT95(AT95(self,u8*,0x94),i32,8);
  Archive95 archive;func_0805E410(&archive,(const void*)0x083ED9FC);
  switch(AT95(self,i32,0)){case 45:case 46:season=1;mode=1;variant=0;break;case 47:season=3;mode=1;variant=4;break;case 44:default:break;}

@@ -98,7 +98,7 @@ typedef struct {
 } MapRenderer;
 typedef struct { u8 data[0x20]; u16 width,height; } MapDefinition;
 extern void func_080A58D8(void *);
-extern i32 func_0800E304(void *);
+extern i32 GameDate_GetEffectiveSeason(void *);
 extern void *func_0805E410(void *, const void *);
 extern void func_080A54E8(void *, const void *, i32, Vec *);
 extern void *func_080D314C(void *, const void *, u32);
@@ -165,7 +165,7 @@ void func_080A6EC4(MapRenderer *self,Vec *out) {
     ResourceArchive archive;
     func_080A58D8(self);
     state=self->world+0x214c;
-    season=func_0800E304(self->world+0x10);
+    season=GameDate_GetEffectiveSeason(self->world+0x10);
     func_0805E410(&archive,D_083ED9FC);
     switch(self->map) {case 45:case 46:season=1;break;case 47:season=3;break;case 44:default:break;}
     switch(self->tileset) {

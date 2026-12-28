@@ -10,7 +10,7 @@ void *func_080005D4(u32);
 void func_08039C2C(void*,void*,i32,i32);
 i32 func_08039ED8(void*,void*,i32);
 void func_0803A128(void*,void*,i32,i32);
-i32 func_0800E304(void*);
+i32 GameDate_GetEffectiveSeason(void*);
 typedef struct { unsigned char kind:4; unsigned char other:4; u8 pad[3]; i32 id; i16 x,y; signed int dir:4; unsigned int rest:28; } DDRecord;
 typedef struct { u8 pad[0x4c]; void *vt; i32 id; i16 x,y; i32 fx,fy; u16 timer; u8 flag; } DDObj;
 typedef struct { void *owner,*vt; u32 count; void *items[3]; } DDGroup;
@@ -82,7 +82,7 @@ next:
   q=(*(u8*(**)(void*))(*(u8**)base+0x144))(base);
   {u32 f=((u32)q[10]<<27)>>27; mode=0; if(f-6>11) mode=1;}
   q=VC(base);
-  func_0803A128(g,base,func_0800E304(q+8),mode);
+  func_0803A128(g,base,GameDate_GetEffectiveSeason(q+8),mode);
   result=g;
  }
  return result;

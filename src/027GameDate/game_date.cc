@@ -1,57 +1,35 @@
-#include "prelude.h"
+#include "gamedate.hh"
 
-#include "unknown_types.hh" // for GameDate and Time
-
-#if 0
-
-char const gUnk_080F04EE[4][3] = { "Spring", "Summer", "Fall  ", "Winter" };
-char const gUnk_080F050C[] = "\x96\xB3";
-char const gUnk_080F050F[7][3] = { "Sun.", "Mon.", "Tue.", "Wed.", "Thu.", "Fri.", "Sat." };
-
-#else
-
-extern char const gUnk_080F04EE[][3];
-extern char const gUnk_080F050C[];
-extern char const gUnk_080F050F[][3];
-
-#endif
-
-EC char const * func_0800E2C4(Season season)
+// The translated ROM supplies these encoded strings at 0x080EFD52,
+// 0x080EFD60 and 0x080EFD63 respectively.
+EC char const * GameDate_GetSeasonName(Season season)
 {
     if (season < NUM_SEASONS)
     {
-        return gUnk_080F04EE[season];
+        return gSeasonNames[season];
     }
 
-    return gUnk_080F050C;
+    return gSeasonNameNone;
 }
 
-EC char const * func_0800E2E4(unsigned int week_day)
+EC char const * GameDate_GetWeekdayName(unsigned int week_day)
 {
     if (week_day < 7)
     {
-        return gUnk_080F050F[week_day];
+        return gWeekdayNames[week_day];
     }
 
-    return gUnk_080F050C;
+    return gSeasonNameNone;
 }
 
-struct Unk_0800E324
+EC u32 GameDate_GetEffectiveSeason(GameDateTime const & date_time)
 {
-    u8 unk_00; /* year? */
-    GameDate date;
-    GameTime time;
-};
-
-EC u32 func_0800E304(Unk_0800E324 const & arg_0)
-{
-    GameDate const & date = arg_0.date;
-    GameTime const & time = arg_0.time;
+    GameDate const & date = date_time.date;
+    GameTime const & time = date_time.time;
 
     if (date.GetDay() == 0 && time.GetHour() < 6)
     {
-        /* get previous season
-         * TODO: inline GetPreviousSeason(season)? */
+        /* Before 06:00 on the first day, use the previous season. */
         return (date.GetSeason() % NUM_SEASONS - 1u) % NUM_SEASONS;
     }
 

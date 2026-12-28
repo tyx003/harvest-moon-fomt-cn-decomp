@@ -1,0 +1,83 @@
+{
+  "moves": [
+    [
+      "src/main.cc",
+      "src/system_main.cc",
+      "695a094445cd484a06629640b7f4025bbb2795da113edae0fc858359981b2482"
+    ],
+    [
+      "src/intro_scene_08000914.cc",
+      "src/intro_scene_main.cc",
+      "3b35306d94e3a45b54c005f58263e74af1da8b34c001e2e1e7de627ac41d2bc0"
+    ],
+    [
+      "src/intro_scene_08000D64.cc",
+      "src/intro_scene_update.cc",
+      "532356f53acb6b2ef6b7d26cd83575f8bdee80fe020cc4056b4b9a1b58edded0"
+    ],
+    [
+      "src/intro_scene_08000E1C.cc",
+      "src/intro_scene_load.cc",
+      "803ec88971b57273311c66a7f077127de5f1f1ede67974e8f78304e13dedc804"
+    ],
+    [
+      "src/intro_scene_08000F5C.cc",
+      "src/intro_scene_graphics_init.cc",
+      "4bac7cc54a925b685b2099811393095845ac32762a8fc9d635374d2eb5b7deb5"
+    ],
+    [
+      "src/intro_scene_08000FF8.c",
+      "src/intro_scene_play.c",
+      "5dfbb1dc0035d98bb8a26cc29afd6ac8054429684d630be9e37b26cf46bb535c"
+    ],
+    [
+      "src/intro_scene_080019D8.c",
+      "src/intro_scene_execute_phase.c",
+      "5a3aa19c3794c54ea9d131ce5b393b7ef7a9516fccecc7a0eb2e34dac231822a"
+    ],
+    [
+      "src/intro_scene_080024E0.cc",
+      "src/intro_scene_run_segment.cc",
+      "d306dab9ec3bb964d7121297905efcfc1822a8cf84e234ed734911bbda51ede9"
+    ],
+    [
+      "src/intro_scene_080035E0.c",
+      "src/intro_scene_draw.c",
+      "1c63e035301c973c72913ddb5c9e0e3f6af07d21e7425183bc78b1fc41f4ee52"
+    ],
+    [
+      "src/intro_scene_iface.cc",
+      "src/intro_scene_interface.cc",
+      "09548728af78bfee16816f77e5a6166dd5ae9b5b63cab7c1e8fb74472a0fc8f1"
+    ],
+    [
+      "src/f_08034C94.c",
+      "src/npc_entity_schedule.c",
+      "773a4c01e11bb1c1251bbd431956cd11cdceb56c95158db2be1172058ea3e5c9"
+    ],
+    [
+      "src/f_08036CFC.cc",
+      "src/entity_ai_idle_animation.cc",
+      "ed7f3043a33005675bcb7927108435b93770dc3160e32be21c2b2080b3582092"
+    ],
+    [
+      "src/f_08039ED8.cc",
+      "src/entity_ai_npc_color_coordinate.cc",
+      "c1b1ebed1f0832867cffc229f7ac9efe75a51efe26f817db7200d37b13a4a465"
+    ],
+    [
+      "src/f_080A40D0.c",
+      "src/world_map_header.c",
+      "e62ffdab2ac33acd39452c1356d8b99b8c7359157a9834412517e28ba5f11b66"
+    ],
+    [
+      "src/f_080D05AC.c",
+      "src/font_glyph_copy.c",
+      "273b996938b0d5d9ebde862a62e9ec36b3d580bef3f4803ff5ad508f4646ddde"
+    ]
+  ],
+  "lds_before": "43272ac7d31236a4b7f8e41a4eb9a22ab06c318bf4a3cec423b67a9adbaddda0",
+  "lds_after": "25f018eee9d0b968d3e39c164edd11be1a4aa833ab91fbe1d0ea9484875fb80a",
+  "build_before": "7069fe6801b8dcc9660cecd5b3d9b6129ba7fb98bfc52d583d9b21fdcd220854",
+  "build_after": "7069fe6801b8dcc9660cecd5b3d9b6129ba7fb98bfc52d583d9b21fdcd220854"
+}

@@ -14,7 +14,7 @@ typedef struct { u8 b; } __attribute__((packed)) ArticleUiRecord;
  * slots 0x60..0x73 (berry bushes). Each flagged slot becomes a placement
  * record from gForageItemTable and is drawn. The table pointer must stay a
  * raw literal - an extern declaration stubs the literal-pool load. */
-extern i32 func_0800E304(i32);
+extern i32 GameDate_GetEffectiveSeason(i32);
 extern i32 func_080A190C(i32, i32, i32);
 extern void func_080A16F4(void *, i32, i32);
 extern void func_080AA400(i32, void *);
@@ -29,7 +29,7 @@ void func_080AA6F0(i32 map)
     u8 *ranges;
     u8 item[16];
 
-    season = func_0800E304(*(i32 *)(map + 0x94) + 0x10);
+    season = GameDate_GetEffectiveSeason(*(i32 *)(map + 0x94) + 0x10);
     switch (*(u32 *)(map + 4)) {
     case 14:
         func_080AA84C(map + 0x9C, 0xF2 << 2, 9);

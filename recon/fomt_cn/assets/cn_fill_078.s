@@ -6,15 +6,17 @@
 
 	.incbin "rom/HMCN_original.gba", 0xEFD48, 0xA
 
-	.global gUnk_080F04EE
+	.global gSeasonNames
 	.thumb_func
-gUnk_080F04EE:
+gSeasonNames:
 
 	.incbin "rom/HMCN_original.gba", 0xEFD52, 0xE
 
-	.global gUnk_080F050C
+	.global gSeasonNameNone
 	.thumb_func
-gUnk_080F050C:
+gSeasonNameNone:
 
-	.incbin "rom/HMCN_original.gba", 0xEFD60, 0x2A0
-
+	.incbin "rom/HMCN_original.gba", 0xEFD60, 3
+	.global gWeekdayNames
+gWeekdayNames:
+	.incbin "rom/HMCN_original.gba", 0xEFD63, 0x29D

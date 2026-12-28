@@ -12,7 +12,7 @@ build the Chinese ROM.  `recon/fomt_cn/build.py` verifies every file against
   external `notyourav32bit/include` tree).
 - `libagbc++/`, `libsix/`: headers used by `agbcp`.
 - `tc_longcall/`: patched `agbcc` and headers used for two `long_call` functions.
-- `fill041_tc/`: STLport headers used for two special C++ functions.
+- `stlport_4_1b4/`: STLport headers used for two special C++ functions.
 - `arm-gnu.lock.json`: hashes and version of the external Arm GNU toolchain
   (not stored here because of its size).
 

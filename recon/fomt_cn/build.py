@@ -240,10 +240,10 @@ PROGBITS_RE = re.compile(rb'^\t\.section ([A-Za-z0-9_.]+),"ax",%progbits\r?$', r
 OLD_AGBCC = {
     "src/m4a.c",
     "src/005TilePaletteManager/TilePaletteManager_PaletteHandleSet_Construct.c",
-    "src/f_08032770.c",
-    "src/f_08020034.c",
-    "src/f_08021390.c",
-    "src/f_080228CC.c",
+    "src/098RecordBackedActor/RecordBackedActor_GetBounds.c",
+    "src/071Entity/f_08020034.c",
+    "src/072SavedActor/f_08021390.c",
+    "src/075ChickenActor/f_080228CC.c",
 }
 EXPLICIT_F_SOURCES = {
     "src/f_080A4484.c",
@@ -252,11 +252,11 @@ EXPLICIT_F_SOURCES = {
     "src/f_0803ABEC.c",
     "src/f_0803B0FC.c",
     "src/f_0803AEBC.cc",
-    "src/f_0801B77C.c",
-    "src/f_0801805C.cc",
+    "src/060FieldPaletteCache/FieldPaletteCache_SetPaletteSlotColors.c",
+    "src/055FieldSceneRuntime/FieldSceneRuntime_Draw.cc",
     "src/f_080AADB8.c",
     "src/f_080E03D8.c",
-    "src/f_08023FB8.c",
+    "src/077SheepActor/f_08023FB8.c",
 }
 C_EXTRA_FLAGS = {
     "src/f_080A4484.c": ["-mlong-calls"],
@@ -264,10 +264,10 @@ C_EXTRA_FLAGS = {
     "src/f_0803ABEC.c": ["-mlong-calls"],
     "src/f_080AADB8.c": ["-fno-strength-reduce"],
     "src/f_080E03D8.c": ["-O1"],
-    "src/f_08023FB8.c": ["-O1"],
+    "src/077SheepActor/f_08023FB8.c": ["-O1"],
 }
-TC_LONGCALL_SOURCES = {"src/f_0803B0FC.c", "src/f_0801B77C.c"}
-FILL041_SOURCES = {"src/f_0803AEBC.cc", "src/f_0801805C.cc"}
+TC_LONGCALL_SOURCES = {"src/f_0803B0FC.c", "src/060FieldPaletteCache/FieldPaletteCache_SetPaletteSlotColors.c"}
+FILL041_SOURCES = {"src/f_0803AEBC.cc", "src/055FieldSceneRuntime/FieldSceneRuntime_Draw.cc"}
 SPECIAL_SOURCES = (
     OLD_AGBCC
     | EXPLICIT_F_SOURCES
@@ -330,7 +330,69 @@ def make_source_target(obj: str, repo_source: str, command_source: str) -> Targe
         )
 
     is_cpp = repo_source.endswith((".cc", ".cpp"))
-    is_f = Path(repo_source).name.startswith("f_") or repo_source.startswith(("src/003DiaryMenu/", "src/004EntryName/", "src/005TilePaletteManager/", "src/006SceneContext/", "src/007SoundManager/", "src/008DmaTransfer/", "src/009InputManager/", "src/010ScreenFade/", "src/011TaskListGuard/", "src/012DisplayBuffer/", "src/013OamBuffer/", "src/014IntrusiveTaskList/", "src/034GameState/", "src/035GameOptions/", "src/036FarmHouseDecorationSelection/", "src/037SaveData/", "src/038AnimalNameText/", "src/039SceneController/", "src/040ScriptEntityOps/", "src/041FieldScriptCommands/", "src/042ShopScriptCommands/", "src/043MenuScriptCommands/", "src/044SceneTransitionCommands/", "src/045HeldItemScriptCommands/", "src/046AdvancedScriptCommands/", "src/047GameplayScriptCommands/", "src/048StateScriptCommands/", "src/049NpcAndWorldScriptCommands/", "src/050NpcInteractionCommands/", "src/051PlayerAndUiScriptCommands/", "src/052WorldMapHelpers/", "src/053FieldSceneRuntime/", "src/054FieldObjectRuntime/", "src/055RandomMapHelpers/", "src/056ClockAndDaylight/", "src/057FarmFieldActions/", "src/058FieldObjectAndCollision/", "src/059FieldSceneUtilities/", "src/060FieldObjectPresentation/", "src/061ShippingLedger/", "src/057FarmFieldActions/", "src/058FieldObjectAndCollision/", "src/059FieldSceneUtilities/", "src/060FieldObjectPresentation/", "src/061ShippingLedger/", "src/063SavedActorLifecycle/", "src/064SavedActorActions/", "src/065SavedActorPresentation/", "src/066SavedActorReactions/", "src/067SavedActorVariant/", "src/068SavedActorVariantPose/", "src/069SavedActorVariantActions/", "src/070SavedActorVariantReactions/", "src/071SavedActorVariantSprite/", "src/072SavedActorVtable57DC/"))
+    is_f = Path(repo_source).name.startswith("f_") or repo_source.startswith(("src/003DiaryMenu/", "src/004EntryName/", "src/005TilePaletteManager/", "src/006SceneContext/", "src/007SoundManager/", "src/008DmaTransfer/", "src/009InputManager/", "src/010ScreenFade/", "src/011TaskListGuard/", "src/012DisplayBuffer/", "src/013OamBuffer/", "src/014IntrusiveTaskList/", "src/034GameState/", "src/035GameOptions/", "src/036FarmHouseDecorationSelection/", "src/037SaveData/", "src/038AnimalNameText/", "src/039SceneController/", "src/040opcommands/", "src/046AdvancedScriptCommands/", "src/047GameplayScriptCommands/", "src/048StateScriptCommands/", "src/049NpcAndWorldScriptCommands/", 
+        "src/050InteractionAudioAndData/",
+        "src/051NpcInteractionCommands/",
+        "src/052PlayerAndUiScriptCommands/",
+        "src/053WorldMapHelpers/",
+        "src/054FieldSceneLifecycle/",
+        "src/055FieldSceneRuntime/",
+        "src/056FieldMapTransition/",
+        "src/057RandomMapHelpers/",
+        "src/058ClockAndDaylight/",
+        "src/059FieldObjectAndCollision/",
+        "src/061FieldCellMapping/",
+        "src/062FarmAndMineFieldActions/",
+        "src/063FieldSceneServices/",
+        "src/064MapOverlaysAndRecordPlayer/",
+        "src/065FarmFieldRecovery/",
+        "src/066FieldClockAdvance/",
+        "src/067FieldObjectPresentation/",
+        "src/068ShippingMilestones/",
+        "src/069FieldSceneAccessors/",
+        "src/071Entity/",
+        "src/072SavedActor/",
+        "src/073SavedActorVariant/",
+        "src/074SavedActorVariantSprite/",
+        "src/075ChickenActor/",
+        "src/076CowActor/",
+        "src/077SheepActor/",
+        "src/078ActorBoundsBuilders/",
+        "src/079InventoryItemRank/",
+        "src/080SavedActorVtable5A98/",
+        "src/081ActorStateSetup/",
+        "src/082ActorCollisionProbes/",
+        "src/083ActorToolSlot/",
+        "src/085InventoryRankSelection/",
+        "src/101FarmTaskTarget/",
+        "src/102HarvestSpriteActor/",
+        "src/103HarvestSpriteController/",
+        "src/104NpcScheduleQuery/",
+        "src/105NpcEntity/NPCEntity_Slot",
+        "src/106MovingActorBase/",
+        "src/107MovingActorVtable6724/",
+        "src/108MovingActorVtable66E0/",
+        "src/109MovingActorVtable669C/",
+        "src/110MovingActorVtable6658/",
+        "src/111MovingActorConstruction/",
+        "src/112EggEntity/",
+        "src/113EggSpriteController/",
+        "src/114ItemRecordEntity/",
+        "src/115ItemRecordSpriteController/",
+        "src/116AirborneRecordEntity/",
+        "src/117AirborneRecordSpriteController/",
+    )) and repo_source not in {
+        "src/050InteractionAudioAndData/SceneAudio_FadeOutBackgroundMusic.c",
+        "src/050InteractionAudioAndData/SceneAudio_IsBackgroundMusicActive.c",
+        "src/050InteractionAudioAndData/SceneAudio_StartWorldBackgroundMusic.c",
+        "src/056FieldMapTransition/FieldMapTransition_ChangeMap.cc",
+        "src/062FarmAndMineFieldActions/MineFieldActions_DigMineSoil.c",
+        "src/063FieldSceneServices/SceneAudio_GetWorldBgmSequence.c",
+        "src/063FieldSceneServices/SceneAudio_RefreshWorldBackgroundMusic.c",
+        "src/064MapOverlaysAndRecordPlayer/SceneAudio_RemoveRecordPlayerAlbum.c",
+        "src/064MapOverlaysAndRecordPlayer/SceneAudio_SetRecordPlayerAlbum.c",
+        "src/067FieldObjectPresentation/SceneWindowsAndObjectCache_RebuildMapZeroSeasonalWindows.c",
+    }
     if is_cpp:
         compiler = CC1PLUS
         cflags = CXXFLAGS_LENIENT if is_f else CXXFLAGS

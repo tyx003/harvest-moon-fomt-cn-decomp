@@ -67,7 +67,7 @@ u32 sub_0800CEBC(void *, u32);                      /* extern */
 u32 sub_0800CEE8(void *, u32);                      /* extern */
 u32 sub_0800CF14(void *);                           /* extern */
 u32 sub_0800CF1C(void *);                           /* extern */
-u32 func_0800E304(void *);                              /* extern */
+u32 GameDate_GetEffectiveSeason(void *);                              /* extern */
 i32 sub_0800E9B4(void *);                           /* extern */
 i32 sub_0800F5EC(void *);                           /* extern */
 u32 sub_08010E5C(void *);                           /* extern */
@@ -120,7 +120,7 @@ static inline void DrawFieldA66(u8*self){
 #define B8(e) ((u8)(e)!=0)
 extern "C" void func_080A6098(u8 *self) {
     A66::func_080A56F8(self);
-    i32 season = A66::func_0800E304(D94 + 0x10);
+    i32 season = A66::GameDate_GetEffectiveSeason(D94 + 0x10);
     switch (*(i32*)self) {
     case 0: break;
     case 45: case 46: season = 1; break;
