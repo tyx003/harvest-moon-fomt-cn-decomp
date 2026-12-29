@@ -17,9 +17,9 @@ The build compiles C and C++ with the agbcc toolchain, assembles the remaining c
 - [Rucksack upgrades](src/rucksack.cc) and [NPC schedule updates](src/f_08034C94.c) now compile from C++ and C, respectively.
 - The [intro scene constructor](src/intro_scene_08000914.cc) now produces the original literal pool layout without a post-processing step.
 
-The only inline instruction in the C/C++ sources is the GBA BIOS call `swi 0x2A` in [m4a.c](src/m4a.c). GCC symbol labels do not emit instructions. The build still uses standalone assembly and data from the original ROM.
+The only inline instruction in the C/C++ sources is the GBA BIOS call `swi 0x2A` in [m4a.c](src/343M4ASoundEngine/m4a.c). GCC symbol labels do not emit instructions. The build still uses standalone assembly and data from the original ROM.
 
-The main code region `[0x08000000, 0x080E4E0C)` no longer uses ROM slices or binary replacements for function bodies. The [field](src/field.cc) and [livestock birth](src/barn.cc) routines compile from C++. [Division and remainder](asm/runtime_div.s), [decompression and random number generation](asm/runtime_unpack.s) use Thumb assembly source.
+The main code region `[0x08000000, 0x080E4E0C)` no longer uses ROM slices or binary replacements for function bodies. The [field](src/field.cc) and [livestock birth](src/barn.cc) routines compile from C++. [Division and remainder](src/340RuntimeDivision/runtime_div.s), [decompression and random number generation](src/342RuntimeUnpackAndRandom/runtime_unpack.s) use Thumb assembly source.
 
 Two qualifications matter: [apply_pins.py](analysis/apply_pins.py) writes two Thumb NOPs (4 bytes) at `0x080A2F0A` to reproduce a call removed by the translation. The unpacker also branches outside the main code region to `0x0827A730`, where the input ROM still supplies the translation-specific code.
 
@@ -203,7 +203,7 @@ Addresses below refer to the target Chinese ROM in GBA address space. Ranges inc
 | `0x080F0D74` | Idle animation weights, 4 × 4 B | `gIdleAnimations` in [cn_animation.c](src/cn_animation.c); section `.cn_idle` |
 | `0x080F0F22` | Coordinate pairs, 4 × 4 B | `gCoordinateTable` in [cn_animation.c](src/cn_animation.c); section `.cn_coords`; alias `gUnk_080F0F22` |
 | `0x080F12DC–0x080F3834` | Ten NPC schedule blocks: 75 schedules, 374 events, 141 routes (119 `TimedKey`, 22 `RouteStep`) | Typed data in [cn_schedules.c](src/cn_schedules.c), sections `.cn_sched_0`–`.cn_sched_9`; each block ends with `bad_alloc`; selector functions link by relocation |
-| `0x080F8230` | Script pointer table, 1329 entries | `gScriptTable`; `Load(gScriptTable[id])` in [script_engine.cc](src/script_engine.cc); ends at `0x080F96F4` |
+| `0x080F8230` | Script pointer table, 1329 entries | `gScriptTable`; `Load(gScriptTable[id])` in [script_engine.cc](src/142ScriptEngine/script_engine.cc); ends at `0x080F96F4` |
 | `0x08105A24` | Map table, 66 × 0x28 | Ends at `0x08106474`; followed by `gPieceTable` |
 | `0x08106474` | `gPieceTable`, 82 × 0x18 |  |
 | `0x0813ABCC` | `gMPlayJumpTableTemplate`, 36 × ptr |  |

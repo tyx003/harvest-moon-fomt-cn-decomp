@@ -1,0 +1,110 @@
+#ifndef FIELD_RENDER_RECT_DESCRIPTORS_HH
+#define FIELD_RENDER_RECT_DESCRIPTORS_HH
+
+#include "map_data.hh"
+
+union FieldRenderTileAttributes;
+
+struct FieldRenderRectDescriptor
+{
+    u8 width;
+    u8 height;
+    u16 const * tilemap_layers[3];
+    FieldRenderTileAttributes const * terrain_attributes;
+    u8 const * terrain_indices;
+};
+
+struct FieldRenderPatchPlacement
+{
+    FieldRenderPatchPlacement(FieldRenderRectDescriptor const * patch, u32 x, u32 y)
+        : patch(patch), x(x), y(y) {}
+
+    FieldRenderRectDescriptor const * patch;
+    u32 x;
+    u32 y;
+};
+
+extern FieldRenderRectDescriptor const gFarmHouseLevel0Patch;
+extern FieldRenderRectDescriptor const gFarmHouseLevel0WinterPatch;
+extern FieldRenderRectDescriptor const gFarmHouseLevel1Patch;
+extern FieldRenderRectDescriptor const gFarmHouseLevel1WinterPatch;
+extern FieldRenderRectDescriptor const gFarmHouseLevel2Patch;
+extern FieldRenderRectDescriptor const gFarmHouseLevel2WinterPatch;
+extern FieldRenderRectDescriptor const gBarnLevel0Patch;
+extern FieldRenderRectDescriptor const gBarnLevel0WinterPatch;
+extern FieldRenderRectDescriptor const gBarnLevel1Patch;
+extern FieldRenderRectDescriptor const gBarnLevel1WinterPatch;
+extern FieldRenderRectDescriptor const gCoopLevel0Patch;
+extern FieldRenderRectDescriptor const gCoopLevel0WinterPatch;
+extern FieldRenderRectDescriptor const gCoopLevel1Patch;
+extern FieldRenderRectDescriptor const gCoopLevel1WinterPatch;
+extern FieldRenderRectDescriptor const gFarmHouseClockMenuPatch;
+extern FieldRenderRectDescriptor const gFarmHouseClockRestorePatch;
+extern FieldRenderRectDescriptor const gFarmHouseCookingMenuPatch;
+extern FieldRenderRectDescriptor const gFarmHouseCookingRestorePatch;
+extern FieldRenderRectDescriptor const gFarmHouseRecipeMenuPatch;
+extern FieldRenderRectDescriptor const gFarmHouseRecipeRestorePatch;
+extern FieldRenderRectDescriptor const gFarmHouseRecordPlayerAbsentPatch;
+extern FieldRenderRectDescriptor const gFarmHouseRecordPlayerWithAlbumPatch;
+extern FieldRenderRectDescriptor const gFarmHouseRecordPlayerEmptyPatch;
+extern FieldRenderRectDescriptor const gFarmHouseKitchenPatch;
+extern FieldRenderRectDescriptor const gFarmHouseFireplacePatch;
+extern FieldRenderRectDescriptor const gFarmHouseLargeBedPatch;
+extern FieldRenderRectDescriptor const gFarmHouseCarpetPatch;
+extern FieldRenderRectDescriptor const gFarmHouseVasePatch;
+extern FieldRenderRectDescriptor const gFarmHouseMirrorPatch;
+extern FieldRenderRectDescriptor const gFarmHouseClockPatch;
+extern FieldRenderRectDescriptor const gFarmHouseBathroomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gFarmHouseBathroomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gCoopMayonnaiseMakerPatch;
+extern FieldRenderRectDescriptor const gBarnYarnMakerPatch;
+extern FieldRenderRectDescriptor const gBarnCheeseMakerPatch;
+extern FieldRenderRectDescriptor const gBarnFeedTroughPatch;
+extern FieldRenderRectDescriptor const gCoopFeedTroughPatch;
+extern FieldRenderRectDescriptor const gMothersHillFrozenLakePatch;
+extern FieldRenderRectDescriptor const gTownCottageExteriorPatch;
+extern FieldRenderRectDescriptor const gTownCottageExteriorWinterPatch;
+extern FieldRenderRectDescriptor const gBeachCottageExteriorPatch;
+extern FieldRenderRectDescriptor const gBeachCottageExteriorWinterPatch;
+extern FieldRenderRectDescriptor const gMineralBeachParasolsPatch;
+extern FieldRenderRectDescriptor const gMineralBeachFrisbeeCounterPatch;
+extern FieldRenderRectDescriptor const gMountainCottageExteriorPatch;
+extern FieldRenderRectDescriptor const gMountainCottageExteriorWinterPatch;
+extern FieldRenderRectDescriptor const gSupermarketRucksackDisplayPatch;
+extern FieldRenderRectDescriptor const gSupermarketBlueFeatherDisplayPatch;
+extern FieldRenderRectDescriptor const gSupermarketEmptyItemDisplayPatch;
+extern FieldRenderRectDescriptor const gSupermarketSpringDisplayPatch;
+extern FieldRenderRectDescriptor const gSupermarketSummerDisplayPatch;
+extern FieldRenderRectDescriptor const gSupermarketFallDisplayPatch;
+extern FieldRenderRectDescriptor const gInn2FVanCounterPatch;
+extern FieldRenderRectDescriptor const gAjaWineryMannaRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gAjaWineryMannaRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gInnBackRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gInnBackRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gInnDougRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gInnDougRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gInnAnnRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gInnAnnRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gInn2FEastDoorClosedPatch;
+extern FieldRenderRectDescriptor const gInn2FEastDoorOpenPatch;
+extern FieldRenderRectDescriptor const gInn2FWestDoorClosedPatch;
+extern FieldRenderRectDescriptor const gInn2FWestDoorOpenPatch;
+extern FieldRenderRectDescriptor const gClinicElliRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gClinicElliRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gClinicDoctorRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gClinicDoctorRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gChurchBackDoorClosedPatch;
+extern FieldRenderRectDescriptor const gChurchBackDoorOpenPatch;
+extern FieldRenderRectDescriptor const gChurchConfessionalDoorClosedPatch;
+extern FieldRenderRectDescriptor const gChurchConfessionalDoorOpenPatch;
+extern FieldRenderRectDescriptor const gSaibaraPrivateRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gSaibaraPrivateRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gSupermarketBackRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gSupermarketBackRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gHotSpringEntranceDoorClosedPatch;
+extern FieldRenderRectDescriptor const gHotSpringEntranceDoorOpenPatch;
+extern FieldRenderRectDescriptor const gHotSpringEntranceDoorWinterClosedPatch;
+extern FieldRenderRectDescriptor const gHotSpringEntranceDoorWinterOpenPatch;
+extern FieldRenderRectDescriptor const gCoopIncubatorPatch;
+
+#endif // FIELD_RENDER_RECT_DESCRIPTORS_HH

@@ -17,9 +17,9 @@ HMcn 是 GBA《牧场物语：矿石镇的伙伴们》**贴吧 2013 完美汉化
 - [背包升级](src/rucksack.cc)和 [NPC 日程更新](src/f_08034C94.c)已分别改用 C++ 和 C 实现。
 - [开场场景构造函数](src/intro_scene_08000914.cc)现在由编译器直接生成与原版一致的字面池布局，无需再用脚本调整。
 
-C/C++ 源码中唯一保留的内联汇编指令是 [m4a.c](src/m4a.c) 中的 GBA BIOS 调用 `swi 0x2A`。用于指定链接符号名的 GCC 标签不生成指令。工程仍使用独立汇编文件和原 ROM 数据。
+C/C++ 源码中唯一保留的内联汇编指令是 [m4a.c](src/343M4ASoundEngine/m4a.c) 中的 GBA BIOS 调用 `swi 0x2A`。用于指定链接符号名的 GCC 标签不生成指令。工程仍使用独立汇编文件和原 ROM 数据。
 
-主代码区 `[0x08000000, 0x080E4E0C)` 不再从 ROM 切取代码，也不再用二进制文件替换函数体。[田地](src/field.cc)和[牲畜生产](src/barn.cc)逻辑由 C++ 编译；[除法与取模](asm/runtime_div.s)、[解压与随机数](asm/runtime_unpack.s)使用 Thumb 汇编源码。
+主代码区 `[0x08000000, 0x080E4E0C)` 不再从 ROM 切取代码，也不再用二进制文件替换函数体。[田地](src/field.cc)和[牲畜生产](src/barn.cc)逻辑由 C++ 编译；[除法与取模](src/340RuntimeDivision/runtime_div.s)、[解压与随机数](src/342RuntimeUnpackAndRandom/runtime_unpack.s)使用 Thumb 汇编源码。
 
 仍有两点需要区分：构建时通过 [apply_pins.py](analysis/apply_pins.py) 在 `0x080A2F0A` 写入两条 Thumb NOP（共 4 字节），复现汉化版取消的一次调用；解压器还会跳转到主代码区外的 `0x0827A730`，该处汉化代码仍由输入 ROM 提供。
 
@@ -203,7 +203,7 @@ python tools/ExtractVoice/m4a_emu.py --rom $rom --extract 1-210 --out out/songs 
 | `0x080F0D74` | 待机动画权重，4 × 4 B | [cn_animation.c](src/cn_animation.c) 中的 `gIdleAnimations`，段 `.cn_idle` |
 | `0x080F0F22` | 坐标对，4 × 4 B | [cn_animation.c](src/cn_animation.c) 中的 `gCoordinateTable`，段 `.cn_coords`；别名 `gUnk_080F0F22` |
 | `0x080F12DC–0x080F3834` | 10 个 NPC 日程块：75 个日程、374 个事件、141 条路径（119 条 `TimedKey`、22 条 `RouteStep`） | [cn_schedules.c](src/cn_schedules.c) 中的类型化数据，段 `.cn_sched_0`–`.cn_sched_9`；每块末尾保留 `bad_alloc`；选择函数通过重定位引用 |
-| `0x080F8230` | 脚本指针表，1329 项 | `gScriptTable`；[script_engine.cc](src/script_engine.cc) 的 `Load(gScriptTable[id])`；结束于 `0x080F96F4` |
+| `0x080F8230` | 脚本指针表，1329 项 | `gScriptTable`；[script_engine.cc](src/142ScriptEngine/script_engine.cc) 的 `Load(gScriptTable[id])`；结束于 `0x080F96F4` |
 | `0x08105A24` | 地图表，66 × 0x28 | 结束于 `0x08106474`；随后为 `gPieceTable` |
 | `0x08106474` | `gPieceTable`，82 × 0x18 |  |
 | `0x0813ABCC` | `gMPlayJumpTableTemplate`，36 × ptr |  |

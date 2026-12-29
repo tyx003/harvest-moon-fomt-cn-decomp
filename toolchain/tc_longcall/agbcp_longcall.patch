@@ -1,0 +1,72 @@
+--- a/g++/config/arm/thumb.c
++++ b/g++/config/arm/thumb.c
+@@ -2117,7 +2117,7 @@
+   if (args != NULL_TREE)
+     return 0;
+ 
+-  if (is_attribute_p ("naked", attr))
++  if ((is_attribute_p ("naked", attr) || is_attribute_p ("long_call", attr)))
+     return TREE_CODE (decl) == FUNCTION_DECL;
+   
+   if (is_attribute_p ("interfacearm", attr))
+--- a/g++/config/arm/thumb.h
++++ b/g++/config/arm/thumb.h
+@@ -88,6 +88,8 @@
+      (target_flags & THUMB_FLAG_CALLER_SUPER_INTERWORKING)
+ 
+ #define TARGET_LONG_CALLS		(target_flags & ARM_FLAG_LONG_CALLS)
++#define THUMB_LONG_CALL_P(X)   (TARGET_LONG_CALLS || (GET_CODE (X) == SYMBOL_REF && SYMBOL_REF_FLAG (X)))
++#define ENCODE_SECTION_INFO(DECL)   do {     if (TREE_CODE (DECL) == FUNCTION_DECL         && DECL_RTL (DECL) != NULL_RTX         && GET_CODE (DECL_RTL (DECL)) == MEM         && GET_CODE (XEXP (DECL_RTL (DECL), 0)) == SYMBOL_REF         && lookup_attribute ("long_call", DECL_MACHINE_ATTRIBUTES (DECL)) != NULL_TREE)       SYMBOL_REF_FLAG (XEXP (DECL_RTL (DECL), 0)) = 1;   } while (0)
+ 
+ /* SUBTARGET_SWITCHES is used to add flags on a per-config basis. */
+ #ifndef SUBTARGET_SWITCHES
+--- a/g++/config/arm/thumb.md
++++ b/g++/config/arm/thumb.md
+@@ -1007,7 +1007,7 @@
+   ""
+   "
+ {
+-  if (TARGET_LONG_CALLS && GET_CODE (XEXP (operands[0], 0)) != REG)
++  if (THUMB_LONG_CALL_P (XEXP (operands[0], 0)) && GET_CODE (XEXP (operands[0], 0)) != REG)
+     XEXP (operands[0], 0) = force_reg (Pmode, XEXP (operands[0], 0));
+ }")
+ 
+@@ -1036,7 +1036,7 @@
+   ""
+   "
+ {
+-  if (TARGET_LONG_CALLS && GET_CODE (XEXP (operands[1], 0)) != REG)
++  if (THUMB_LONG_CALL_P (XEXP (operands[1], 0)) && GET_CODE (XEXP (operands[1], 0)) != REG)
+     XEXP (operands[1], 0) = force_reg (Pmode, XEXP (operands[1], 0));
+ }")
+ 
+@@ -1061,7 +1061,7 @@
+ (define_insn "*call_insn"
+   [(call (mem:SI (match_operand:SI 0 "" "i"))
+ 	 (match_operand:SI 1 "" ""))]
+-  "! TARGET_LONG_CALLS && GET_CODE (operands[0]) == SYMBOL_REF"
++  "! THUMB_LONG_CALL_P (operands[0]) && GET_CODE (operands[0]) == SYMBOL_REF"
+   "bl\\t%a0"
+ [(set_attr "length" "4")])
+ 
+@@ -1069,7 +1069,7 @@
+   [(set (match_operand 0 "s_register_operand" "=l")
+ 	(call (mem:SI (match_operand 1 "" "i"))
+ 	      (match_operand 2 "" "")))]
+-  "! TARGET_LONG_CALLS && GET_CODE (operands[1]) == SYMBOL_REF"
++  "! THUMB_LONG_CALL_P (operands[1]) && GET_CODE (operands[1]) == SYMBOL_REF"
+   "bl\\t%a1"
+ [(set_attr "length" "4")])
+ 
+--- a/g++/cp/call.c
++++ b/g++/cp/call.c
+@@ -3430,7 +3430,8 @@
+ 	  else if (TYPE_HAS_TRIVIAL_INIT_REF (DECL_CONTEXT (fn)))
+ 	    {
+ 	      val = build_decl (VAR_DECL, NULL_TREE, DECL_CONTEXT (fn));
+-	      val = build (TARGET_EXPR, DECL_CONTEXT (fn), val, arg, 0, 0);
++	      val = build (TARGET_EXPR, DECL_CONTEXT (fn), val, arg,
++	                   NULL_TREE, NULL_TREE);
+ 	      TREE_SIDE_EFFECTS (val) = 1;
+ 	      return val;
+ 	    }
